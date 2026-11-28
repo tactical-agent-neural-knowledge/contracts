@@ -61,8 +61,9 @@ type BrowseServiceClient interface {
 	// anyone in the conversation and take it back at any time; the current driver may hand it
 	// back to the owner. An empty user_id gives it back to the owner.
 	SetDriver(context.Context, *connect.Request[v1.SetDriverRequest]) (*connect.Response[v1.SetDriverResponse], error)
-	// The page's screen as it changes (about once a second while it moves), with Neural's
-	// marks on it. Any member of the conversation may watch.
+	// The page's screen as it changes (pushed when it changes, a few times a second at most), with
+	// Neural's marks on it, and the whole page as tiles when it loads or changes (Capture). Any
+	// member of the conversation may watch.
 	WatchPage(context.Context, *connect.Request[v1.WatchPageRequest]) (*connect.ServerStreamForClient[v1.WatchPageResponse], error)
 }
 
@@ -170,8 +171,9 @@ type BrowseServiceHandler interface {
 	// anyone in the conversation and take it back at any time; the current driver may hand it
 	// back to the owner. An empty user_id gives it back to the owner.
 	SetDriver(context.Context, *connect.Request[v1.SetDriverRequest]) (*connect.Response[v1.SetDriverResponse], error)
-	// The page's screen as it changes (about once a second while it moves), with Neural's
-	// marks on it. Any member of the conversation may watch.
+	// The page's screen as it changes (pushed when it changes, a few times a second at most), with
+	// Neural's marks on it, and the whole page as tiles when it loads or changes (Capture). Any
+	// member of the conversation may watch.
 	WatchPage(context.Context, *connect.Request[v1.WatchPageRequest], *connect.ServerStream[v1.WatchPageResponse]) error
 }
 
