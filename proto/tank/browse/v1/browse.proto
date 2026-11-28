@@ -119,6 +119,9 @@ message ActResponse {
 
 message WatchPageRequest {
   string page_id = 1;
+  // The client draws whole-page captures (WatchPageResponse.capture and tile); a client that
+  // does not ask gets frames only, so it is not sent tiles it cannot use.
+  bool tiles = 2;
 }
 message WatchPageResponse {
   oneof event {

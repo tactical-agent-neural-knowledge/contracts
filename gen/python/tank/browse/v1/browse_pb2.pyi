@@ -132,10 +132,12 @@ class ActResponse(_message.Message):
     def __init__(self, page: _Optional[_Union[Page, _Mapping]] = ...) -> None: ...
 
 class WatchPageRequest(_message.Message):
-    __slots__ = ("page_id",)
+    __slots__ = ("page_id", "tiles")
     PAGE_ID_FIELD_NUMBER: _ClassVar[int]
+    TILES_FIELD_NUMBER: _ClassVar[int]
     page_id: str
-    def __init__(self, page_id: _Optional[str] = ...) -> None: ...
+    tiles: bool
+    def __init__(self, page_id: _Optional[str] = ..., tiles: bool = ...) -> None: ...
 
 class WatchPageResponse(_message.Message):
     __slots__ = ("frame", "page", "capture", "tile")
