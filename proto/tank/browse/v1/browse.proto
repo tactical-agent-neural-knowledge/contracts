@@ -28,8 +28,9 @@ service BrowseService {
   // anyone in the conversation and take it back at any time; the current driver may hand it
   // back to the owner. An empty user_id gives it back to the owner.
   rpc SetDriver(SetDriverRequest) returns (SetDriverResponse);
-  // The page's screen as it changes (about once a second while it moves), with Neural's
-  // marks on it. Any member of the conversation may watch.
+  // The page's screen as it changes (pushed when it changes, a few times a second at most), with
+  // Neural's marks on it, and the whole page as tiles when it loads or changes (Capture). Any
+  // member of the conversation may watch.
   rpc WatchPage(WatchPageRequest) returns (stream WatchPageResponse);
 }
 
@@ -99,6 +100,13 @@ message ActRequest {
     bool forward = 7;
     string navigate = 8;
     bool reload = 9;
+    // A tap at a point of the whole page (Capture), in the page's own CSS pixels from its
+    // top left: the client resolved it on the tiles it shows, and the browser scrolls there
+    // and presses it behind (Robby, 2026-11-28).
+    Point tap_page = 10;
+    // Scroll the browser so the top of its screen is this far down the page, in CSS pixels:
+    // the client scrolled the tiles itself and the browser catches up behind.
+    int32 scroll_to = 11;
   }
 }
 message Point {
@@ -117,7 +125,76 @@ message WatchPageResponse {
     Frame frame = 1;
     // The page itself changed (address, title, state).
     Page page = 2;
+    // The whole page, captured to be scrolled and zoomed on the client with no round trip
+    // (Robby, 2026-11-28). Its tiles follow as tile events; a client that does not know this
+    // event keeps showing frames, which never stop.
+    Capture capture = 3;
+    Tile tile = 4;
   }
+}
+
+// Capture is the whole page at one moment, as tiles of its full height (capped), with the
+// boxes of what can be used on it, so a client scrolls, zooms and resolves a tap itself. All
+// sizes are the page's CSS pixels; y grows down the page from its top.
+message Capture {
+  // Grows with each capture of the page; tiles name the capture they belong to.
+  int64 id = 1;
+  string url = 2;
+  string title = 3;
+  google.protobuf.Timestamp at = 4;
+  // The page's width and the browser's screen height.
+  int32 width = 5;
+  int32 viewport_height = 6;
+  // How tall the page is, and how much of it the tiles cover (from the top).
+  int32 scroll_height = 7;
+  int32 captured_height = 8;
+  // Where the browser's screen is now.
+  int32 scroll_y = 9;
+  // How many tiles this capture has; they arrive the screen's first.
+  int32 tiles = 10;
+  repeated Target targets = 11;
+  // The page's sections, top to bottom: headings and named anchors with where they start.
+  repeated Section sections = 12;
+  // Kept from before (the page being gone back to) or read ahead in the background (a
+  // link likely to be opened next): shown at once while the browser gets there, and replaced
+  // by a fresh capture when it has.
+  bool ahead = 13;
+}
+
+// Tile is one horizontal band of a capture.
+message Tile {
+  int64 capture_id = 1;
+  int32 index = 2;
+  // Where the band starts and how tall it is, in CSS pixels.
+  int32 y = 3;
+  int32 height = 4;
+  bytes jpeg = 5;
+  // Image pixels per CSS pixel: sharper (2) where the screen is, plainer (1) elsewhere.
+  double scale = 6;
+}
+
+// Target is something on the page a tap would use.
+message Target {
+  // "link", "button", "input" (somewhere to type) or "search" (a search box).
+  string kind = 1;
+  string name = 2;
+  // A link's address.
+  string href = 3;
+  double x = 4;
+  double y = 5;
+  double w = 6;
+  double h = 7;
+  // A tap on it opens another page of the same site by plain GET: the client may show it
+  // opening before the browser has.
+  bool navigates = 8;
+}
+
+// Section is where one part of the page starts.
+message Section {
+  string name = 1;
+  int32 y = 2;
+  // A heading's level (1-6); 0 for an anchor.
+  int32 level = 3;
 }
 // Frame is the page's screen at one moment.
 message Frame {
@@ -132,4 +209,8 @@ message Frame {
   // Neural is waiting for the person to tap the marked box (it would submit or change
   // something), with the sentence to show.
   string waiting_for_tap = 8;
+  // Where on the whole page this screen is, in CSS pixels from the top, and the capture it
+  // goes with: a client showing the capture lays the live screen over it there.
+  int32 scroll_y = 9;
+  int64 capture_id = 10;
 }
