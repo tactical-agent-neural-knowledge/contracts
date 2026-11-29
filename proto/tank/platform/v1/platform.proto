@@ -814,6 +814,102 @@ message CreateWorkspaceResponse {
   WorkspaceRow workspace = 1;
 }
 
+// Benchmarks (Robby, 2026-11-29): how long a task takes from the ask until a person can
+// see it, how often it finishes, and what it costs TANK against what TANK bills for it.
+// Every figure is the server's; the console draws what it is handed.
+//
+// A task is a tasks row from the day tasks began (tasks_from). Before that there were no
+// task rows, so a thread's runs are taken as one task: from its first run to its last
+// run's ending, a later run in the thread being rework. methods says which period was
+// counted which way.
+message GetBenchmarksRequest {
+  int32 days = 1;                              // back from now; 0 is everything recorded
+  string workspace_id = 2;                     // one workspace; empty is every workspace
+}
+
+// BenchmarkGroup is one slice of tasks: the whole range, a day, a size or a workspace.
+// A task falls in the day it was asked for.
+message BenchmarkGroup {
+  string key = 1;                              // "all", a day (YYYY-MM-DD), a size, or a workspace id
+  string name = 2;                             // a workspace's name; empty otherwise
+  string method = 3;                           // "tasks", "runs", or "mixed" when the slice spans both
+  int32 tasks = 4;
+  int32 finished = 5;                          // done, ready to check or waiting on a deploy
+  int32 not_finished = 6;                      // stuck, failed, or stopped by the system
+  int32 cancelled = 7;                         // stopped by a person; outside the rate
+  int32 open = 8;                              // still queued, working or waiting on a person
+  int32 first_try = 9;                         // finished in one run with nothing sent back
+  double success_rate = 10;                    // finished / (finished + not_finished)
+  double first_try_rate = 11;                  // first_try / finished
+  int32 timed = 12;                            // finished tasks whose ready moment is known
+  double duration_median_s = 13;               // ask to ready, over timed
+  double duration_p90_s = 14;
+  bool cost_recorded = 15;                     // false for a day before model cost was recorded
+  double model_usd = 16;                       // model calls at provider cost
+  double sandbox_usd = 17;                     // estimate: run time at sandbox_hour_usd
+  double warm_usd = 18;                        // warm sandboxes the task's runs claimed
+  double cost_usd = 19;                        // model + sandbox + warm: what the tasks cost TANK
+  double priced_usd = 20;                      // model cost at each workspace's markup (what Spend shows)
+  double billed_usd = 21;                      // priced, only where the workspace pays for agent time
+  double margin_usd = 22;                      // billed - cost
+  double cost_median_usd = 23;                 // per task, over tasks with cost recorded
+  double cost_p90_usd = 24;
+  double billed_median_usd = 25;
+  double billed_p90_usd = 26;
+}
+
+// BenchmarkStage is how long after the ask a milestone was reached, over the tasks where
+// it was recorded: acked, first_reply, sandbox_ready, first_edit, pull_request,
+// checks_green, live.
+message BenchmarkStage {
+  string key = 1;
+  int32 tasks = 2;
+  double median_s = 3;
+  double p90_s = 4;
+  google.protobuf.Timestamp recorded_from = 5; // the first time this milestone was ever recorded
+}
+
+// BenchmarkLine is a cost that belongs to no one task: the control plane's own model calls,
+// runs that are not a person's task, warm sandboxes nobody claimed, TANK checks.
+message BenchmarkLine {
+  string key = 1;                              // control_calls, other_runs, warm_unclaimed, checks
+  double usd = 2;
+  bool recorded = 3;                           // false: no dollar figure is recorded for it
+  bool estimate = 4;
+  int32 count = 5;                             // calls, runs, sandboxes or checks
+  double hours = 6;                            // runner or sandbox hours, where it has them
+  google.protobuf.Timestamp recorded_from = 7;
+}
+
+// BenchmarkMethod is a stretch of the range counted one way: "runs" before tasks existed,
+// "tasks" after.
+message BenchmarkMethod {
+  string method = 1;
+  google.protobuf.Timestamp from = 2;
+  google.protobuf.Timestamp to = 3;
+}
+
+message GetBenchmarksResponse {
+  google.protobuf.Timestamp from = 1;          // the range actually covered
+  google.protobuf.Timestamp to = 2;
+  BenchmarkGroup total = 3;
+  repeated BenchmarkGroup days = 4;            // every day from the first run recorded in the range
+  repeated BenchmarkGroup sizes = 5;           // tiny, single_area, multi_area, assist, other
+  repeated BenchmarkGroup workspaces = 6;      // most tasks first, at most 100
+  repeated BenchmarkStage stages = 7;
+  repeated BenchmarkLine platform = 8;
+  repeated BenchmarkMethod methods = 9;
+  google.protobuf.Timestamp runs_from = 10;    // where each series' data starts
+  google.protobuf.Timestamp tasks_from = 11;
+  google.protobuf.Timestamp cost_from = 12;
+  google.protobuf.Timestamp stages_from = 13;
+  google.protobuf.Timestamp warm_from = 14;
+  google.protobuf.Timestamp checks_from = 15;
+  double sandbox_hour_usd = 16;                // the hourly basis of sandbox_usd
+  double charged_usd = 17;                     // debited from prepaid agent time in charged_months
+  repeated string charged_months = 18;         // YYYY-MM, every month the range touches
+}
+
 service PlatformService {
   rpc ListAgentures(ListAgenturesRequest) returns (ListAgenturesResponse);
   rpc SetAllocation(SetAllocationRequest) returns (SetAllocationResponse);
@@ -848,4 +944,6 @@ service PlatformService {
   rpc GetEvalRun(GetEvalRunRequest) returns (GetEvalRunResponse);
   rpc GetEvalSeries(GetEvalSeriesRequest) returns (GetEvalSeriesResponse);
   rpc StartEvalRun(StartEvalRunRequest) returns (StartEvalRunResponse);
+
+  rpc GetBenchmarks(GetBenchmarksRequest) returns (GetBenchmarksResponse);
 }
