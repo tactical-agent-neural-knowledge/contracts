@@ -1260,3 +1260,147 @@ class CreateWorkspaceResponse(_message.Message):
     WORKSPACE_FIELD_NUMBER: _ClassVar[int]
     workspace: WorkspaceRow
     def __init__(self, workspace: _Optional[_Union[WorkspaceRow, _Mapping]] = ...) -> None: ...
+
+class GetBenchmarksRequest(_message.Message):
+    __slots__ = ("days", "workspace_id")
+    DAYS_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    days: int
+    workspace_id: str
+    def __init__(self, days: _Optional[int] = ..., workspace_id: _Optional[str] = ...) -> None: ...
+
+class BenchmarkGroup(_message.Message):
+    __slots__ = ("key", "name", "method", "tasks", "finished", "not_finished", "cancelled", "open", "first_try", "success_rate", "first_try_rate", "timed", "duration_median_s", "duration_p90_s", "cost_recorded", "model_usd", "sandbox_usd", "warm_usd", "cost_usd", "priced_usd", "billed_usd", "margin_usd", "cost_median_usd", "cost_p90_usd", "billed_median_usd", "billed_p90_usd")
+    KEY_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    METHOD_FIELD_NUMBER: _ClassVar[int]
+    TASKS_FIELD_NUMBER: _ClassVar[int]
+    FINISHED_FIELD_NUMBER: _ClassVar[int]
+    NOT_FINISHED_FIELD_NUMBER: _ClassVar[int]
+    CANCELLED_FIELD_NUMBER: _ClassVar[int]
+    OPEN_FIELD_NUMBER: _ClassVar[int]
+    FIRST_TRY_FIELD_NUMBER: _ClassVar[int]
+    SUCCESS_RATE_FIELD_NUMBER: _ClassVar[int]
+    FIRST_TRY_RATE_FIELD_NUMBER: _ClassVar[int]
+    TIMED_FIELD_NUMBER: _ClassVar[int]
+    DURATION_MEDIAN_S_FIELD_NUMBER: _ClassVar[int]
+    DURATION_P90_S_FIELD_NUMBER: _ClassVar[int]
+    COST_RECORDED_FIELD_NUMBER: _ClassVar[int]
+    MODEL_USD_FIELD_NUMBER: _ClassVar[int]
+    SANDBOX_USD_FIELD_NUMBER: _ClassVar[int]
+    WARM_USD_FIELD_NUMBER: _ClassVar[int]
+    COST_USD_FIELD_NUMBER: _ClassVar[int]
+    PRICED_USD_FIELD_NUMBER: _ClassVar[int]
+    BILLED_USD_FIELD_NUMBER: _ClassVar[int]
+    MARGIN_USD_FIELD_NUMBER: _ClassVar[int]
+    COST_MEDIAN_USD_FIELD_NUMBER: _ClassVar[int]
+    COST_P90_USD_FIELD_NUMBER: _ClassVar[int]
+    BILLED_MEDIAN_USD_FIELD_NUMBER: _ClassVar[int]
+    BILLED_P90_USD_FIELD_NUMBER: _ClassVar[int]
+    key: str
+    name: str
+    method: str
+    tasks: int
+    finished: int
+    not_finished: int
+    cancelled: int
+    open: int
+    first_try: int
+    success_rate: float
+    first_try_rate: float
+    timed: int
+    duration_median_s: float
+    duration_p90_s: float
+    cost_recorded: bool
+    model_usd: float
+    sandbox_usd: float
+    warm_usd: float
+    cost_usd: float
+    priced_usd: float
+    billed_usd: float
+    margin_usd: float
+    cost_median_usd: float
+    cost_p90_usd: float
+    billed_median_usd: float
+    billed_p90_usd: float
+    def __init__(self, key: _Optional[str] = ..., name: _Optional[str] = ..., method: _Optional[str] = ..., tasks: _Optional[int] = ..., finished: _Optional[int] = ..., not_finished: _Optional[int] = ..., cancelled: _Optional[int] = ..., open: _Optional[int] = ..., first_try: _Optional[int] = ..., success_rate: _Optional[float] = ..., first_try_rate: _Optional[float] = ..., timed: _Optional[int] = ..., duration_median_s: _Optional[float] = ..., duration_p90_s: _Optional[float] = ..., cost_recorded: bool = ..., model_usd: _Optional[float] = ..., sandbox_usd: _Optional[float] = ..., warm_usd: _Optional[float] = ..., cost_usd: _Optional[float] = ..., priced_usd: _Optional[float] = ..., billed_usd: _Optional[float] = ..., margin_usd: _Optional[float] = ..., cost_median_usd: _Optional[float] = ..., cost_p90_usd: _Optional[float] = ..., billed_median_usd: _Optional[float] = ..., billed_p90_usd: _Optional[float] = ...) -> None: ...
+
+class BenchmarkStage(_message.Message):
+    __slots__ = ("key", "tasks", "median_s", "p90_s", "recorded_from")
+    KEY_FIELD_NUMBER: _ClassVar[int]
+    TASKS_FIELD_NUMBER: _ClassVar[int]
+    MEDIAN_S_FIELD_NUMBER: _ClassVar[int]
+    P90_S_FIELD_NUMBER: _ClassVar[int]
+    RECORDED_FROM_FIELD_NUMBER: _ClassVar[int]
+    key: str
+    tasks: int
+    median_s: float
+    p90_s: float
+    recorded_from: _timestamp_pb2.Timestamp
+    def __init__(self, key: _Optional[str] = ..., tasks: _Optional[int] = ..., median_s: _Optional[float] = ..., p90_s: _Optional[float] = ..., recorded_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class BenchmarkLine(_message.Message):
+    __slots__ = ("key", "usd", "recorded", "estimate", "count", "hours", "recorded_from")
+    KEY_FIELD_NUMBER: _ClassVar[int]
+    USD_FIELD_NUMBER: _ClassVar[int]
+    RECORDED_FIELD_NUMBER: _ClassVar[int]
+    ESTIMATE_FIELD_NUMBER: _ClassVar[int]
+    COUNT_FIELD_NUMBER: _ClassVar[int]
+    HOURS_FIELD_NUMBER: _ClassVar[int]
+    RECORDED_FROM_FIELD_NUMBER: _ClassVar[int]
+    key: str
+    usd: float
+    recorded: bool
+    estimate: bool
+    count: int
+    hours: float
+    recorded_from: _timestamp_pb2.Timestamp
+    def __init__(self, key: _Optional[str] = ..., usd: _Optional[float] = ..., recorded: bool = ..., estimate: bool = ..., count: _Optional[int] = ..., hours: _Optional[float] = ..., recorded_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class BenchmarkMethod(_message.Message):
+    __slots__ = ("method", "to")
+    METHOD_FIELD_NUMBER: _ClassVar[int]
+    FROM_FIELD_NUMBER: _ClassVar[int]
+    TO_FIELD_NUMBER: _ClassVar[int]
+    method: str
+    to: _timestamp_pb2.Timestamp
+    def __init__(self, method: _Optional[str] = ..., to: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., **kwargs) -> None: ...
+
+class GetBenchmarksResponse(_message.Message):
+    __slots__ = ("to", "total", "days", "sizes", "workspaces", "stages", "platform", "methods", "runs_from", "tasks_from", "cost_from", "stages_from", "warm_from", "checks_from", "sandbox_hour_usd", "charged_usd", "charged_months")
+    FROM_FIELD_NUMBER: _ClassVar[int]
+    TO_FIELD_NUMBER: _ClassVar[int]
+    TOTAL_FIELD_NUMBER: _ClassVar[int]
+    DAYS_FIELD_NUMBER: _ClassVar[int]
+    SIZES_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACES_FIELD_NUMBER: _ClassVar[int]
+    STAGES_FIELD_NUMBER: _ClassVar[int]
+    PLATFORM_FIELD_NUMBER: _ClassVar[int]
+    METHODS_FIELD_NUMBER: _ClassVar[int]
+    RUNS_FROM_FIELD_NUMBER: _ClassVar[int]
+    TASKS_FROM_FIELD_NUMBER: _ClassVar[int]
+    COST_FROM_FIELD_NUMBER: _ClassVar[int]
+    STAGES_FROM_FIELD_NUMBER: _ClassVar[int]
+    WARM_FROM_FIELD_NUMBER: _ClassVar[int]
+    CHECKS_FROM_FIELD_NUMBER: _ClassVar[int]
+    SANDBOX_HOUR_USD_FIELD_NUMBER: _ClassVar[int]
+    CHARGED_USD_FIELD_NUMBER: _ClassVar[int]
+    CHARGED_MONTHS_FIELD_NUMBER: _ClassVar[int]
+    to: _timestamp_pb2.Timestamp
+    total: BenchmarkGroup
+    days: _containers.RepeatedCompositeFieldContainer[BenchmarkGroup]
+    sizes: _containers.RepeatedCompositeFieldContainer[BenchmarkGroup]
+    workspaces: _containers.RepeatedCompositeFieldContainer[BenchmarkGroup]
+    stages: _containers.RepeatedCompositeFieldContainer[BenchmarkStage]
+    platform: _containers.RepeatedCompositeFieldContainer[BenchmarkLine]
+    methods: _containers.RepeatedCompositeFieldContainer[BenchmarkMethod]
+    runs_from: _timestamp_pb2.Timestamp
+    tasks_from: _timestamp_pb2.Timestamp
+    cost_from: _timestamp_pb2.Timestamp
+    stages_from: _timestamp_pb2.Timestamp
+    warm_from: _timestamp_pb2.Timestamp
+    checks_from: _timestamp_pb2.Timestamp
+    sandbox_hour_usd: float
+    charged_usd: float
+    charged_months: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, to: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., total: _Optional[_Union[BenchmarkGroup, _Mapping]] = ..., days: _Optional[_Iterable[_Union[BenchmarkGroup, _Mapping]]] = ..., sizes: _Optional[_Iterable[_Union[BenchmarkGroup, _Mapping]]] = ..., workspaces: _Optional[_Iterable[_Union[BenchmarkGroup, _Mapping]]] = ..., stages: _Optional[_Iterable[_Union[BenchmarkStage, _Mapping]]] = ..., platform: _Optional[_Iterable[_Union[BenchmarkLine, _Mapping]]] = ..., methods: _Optional[_Iterable[_Union[BenchmarkMethod, _Mapping]]] = ..., runs_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., tasks_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., cost_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., stages_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., warm_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., checks_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., sandbox_hour_usd: _Optional[float] = ..., charged_usd: _Optional[float] = ..., charged_months: _Optional[_Iterable[str]] = ..., **kwargs) -> None: ...

@@ -118,6 +118,9 @@ const (
 	// PlatformServiceStartEvalRunProcedure is the fully-qualified name of the PlatformService's
 	// StartEvalRun RPC.
 	PlatformServiceStartEvalRunProcedure = "/tank.platform.v1.PlatformService/StartEvalRun"
+	// PlatformServiceGetBenchmarksProcedure is the fully-qualified name of the PlatformService's
+	// GetBenchmarks RPC.
+	PlatformServiceGetBenchmarksProcedure = "/tank.platform.v1.PlatformService/GetBenchmarks"
 )
 
 // PlatformServiceClient is a client for the tank.platform.v1.PlatformService service.
@@ -151,6 +154,7 @@ type PlatformServiceClient interface {
 	GetEvalRun(context.Context, *connect.Request[v1.GetEvalRunRequest]) (*connect.Response[v1.GetEvalRunResponse], error)
 	GetEvalSeries(context.Context, *connect.Request[v1.GetEvalSeriesRequest]) (*connect.Response[v1.GetEvalSeriesResponse], error)
 	StartEvalRun(context.Context, *connect.Request[v1.StartEvalRunRequest]) (*connect.Response[v1.StartEvalRunResponse], error)
+	GetBenchmarks(context.Context, *connect.Request[v1.GetBenchmarksRequest]) (*connect.Response[v1.GetBenchmarksResponse], error)
 }
 
 // NewPlatformServiceClient constructs a client for the tank.platform.v1.PlatformService service. By
@@ -338,6 +342,12 @@ func NewPlatformServiceClient(httpClient connect.HTTPClient, baseURL string, opt
 			connect.WithSchema(platformServiceMethods.ByName("StartEvalRun")),
 			connect.WithClientOptions(opts...),
 		),
+		getBenchmarks: connect.NewClient[v1.GetBenchmarksRequest, v1.GetBenchmarksResponse](
+			httpClient,
+			baseURL+PlatformServiceGetBenchmarksProcedure,
+			connect.WithSchema(platformServiceMethods.ByName("GetBenchmarks")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -372,6 +382,7 @@ type platformServiceClient struct {
 	getEvalRun             *connect.Client[v1.GetEvalRunRequest, v1.GetEvalRunResponse]
 	getEvalSeries          *connect.Client[v1.GetEvalSeriesRequest, v1.GetEvalSeriesResponse]
 	startEvalRun           *connect.Client[v1.StartEvalRunRequest, v1.StartEvalRunResponse]
+	getBenchmarks          *connect.Client[v1.GetBenchmarksRequest, v1.GetBenchmarksResponse]
 }
 
 // ListAgentures calls tank.platform.v1.PlatformService.ListAgentures.
@@ -519,6 +530,11 @@ func (c *platformServiceClient) StartEvalRun(ctx context.Context, req *connect.R
 	return c.startEvalRun.CallUnary(ctx, req)
 }
 
+// GetBenchmarks calls tank.platform.v1.PlatformService.GetBenchmarks.
+func (c *platformServiceClient) GetBenchmarks(ctx context.Context, req *connect.Request[v1.GetBenchmarksRequest]) (*connect.Response[v1.GetBenchmarksResponse], error) {
+	return c.getBenchmarks.CallUnary(ctx, req)
+}
+
 // PlatformServiceHandler is an implementation of the tank.platform.v1.PlatformService service.
 type PlatformServiceHandler interface {
 	ListAgentures(context.Context, *connect.Request[v1.ListAgenturesRequest]) (*connect.Response[v1.ListAgenturesResponse], error)
@@ -550,6 +566,7 @@ type PlatformServiceHandler interface {
 	GetEvalRun(context.Context, *connect.Request[v1.GetEvalRunRequest]) (*connect.Response[v1.GetEvalRunResponse], error)
 	GetEvalSeries(context.Context, *connect.Request[v1.GetEvalSeriesRequest]) (*connect.Response[v1.GetEvalSeriesResponse], error)
 	StartEvalRun(context.Context, *connect.Request[v1.StartEvalRunRequest]) (*connect.Response[v1.StartEvalRunResponse], error)
+	GetBenchmarks(context.Context, *connect.Request[v1.GetBenchmarksRequest]) (*connect.Response[v1.GetBenchmarksResponse], error)
 }
 
 // NewPlatformServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -733,6 +750,12 @@ func NewPlatformServiceHandler(svc PlatformServiceHandler, opts ...connect.Handl
 		connect.WithSchema(platformServiceMethods.ByName("StartEvalRun")),
 		connect.WithHandlerOptions(opts...),
 	)
+	platformServiceGetBenchmarksHandler := connect.NewUnaryHandler(
+		PlatformServiceGetBenchmarksProcedure,
+		svc.GetBenchmarks,
+		connect.WithSchema(platformServiceMethods.ByName("GetBenchmarks")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.platform.v1.PlatformService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case PlatformServiceListAgenturesProcedure:
@@ -793,6 +816,8 @@ func NewPlatformServiceHandler(svc PlatformServiceHandler, opts ...connect.Handl
 			platformServiceGetEvalSeriesHandler.ServeHTTP(w, r)
 		case PlatformServiceStartEvalRunProcedure:
 			platformServiceStartEvalRunHandler.ServeHTTP(w, r)
+		case PlatformServiceGetBenchmarksProcedure:
+			platformServiceGetBenchmarksHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -916,4 +941,8 @@ func (UnimplementedPlatformServiceHandler) GetEvalSeries(context.Context, *conne
 
 func (UnimplementedPlatformServiceHandler) StartEvalRun(context.Context, *connect.Request[v1.StartEvalRunRequest]) (*connect.Response[v1.StartEvalRunResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.platform.v1.PlatformService.StartEvalRun is not implemented"))
+}
+
+func (UnimplementedPlatformServiceHandler) GetBenchmarks(context.Context, *connect.Request[v1.GetBenchmarksRequest]) (*connect.Response[v1.GetBenchmarksResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.platform.v1.PlatformService.GetBenchmarks is not implemented"))
 }
