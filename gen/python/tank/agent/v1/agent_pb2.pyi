@@ -788,18 +788,20 @@ class SpendByDay(_message.Message):
     def __init__(self, day: _Optional[str] = ..., runs: _Optional[int] = ..., spend_usd: _Optional[float] = ...) -> None: ...
 
 class SpendByKind(_message.Message):
-    __slots__ = ("kind", "runs_month", "spend_month_usd", "runs_today", "spend_today_usd")
+    __slots__ = ("kind", "runs_month", "spend_month_usd", "runs_today", "spend_today_usd", "cap_month_usd")
     KIND_FIELD_NUMBER: _ClassVar[int]
     RUNS_MONTH_FIELD_NUMBER: _ClassVar[int]
     SPEND_MONTH_USD_FIELD_NUMBER: _ClassVar[int]
     RUNS_TODAY_FIELD_NUMBER: _ClassVar[int]
     SPEND_TODAY_USD_FIELD_NUMBER: _ClassVar[int]
+    CAP_MONTH_USD_FIELD_NUMBER: _ClassVar[int]
     kind: str
     runs_month: int
     spend_month_usd: float
     runs_today: int
     spend_today_usd: float
-    def __init__(self, kind: _Optional[str] = ..., runs_month: _Optional[int] = ..., spend_month_usd: _Optional[float] = ..., runs_today: _Optional[int] = ..., spend_today_usd: _Optional[float] = ...) -> None: ...
+    cap_month_usd: float
+    def __init__(self, kind: _Optional[str] = ..., runs_month: _Optional[int] = ..., spend_month_usd: _Optional[float] = ..., runs_today: _Optional[int] = ..., spend_today_usd: _Optional[float] = ..., cap_month_usd: _Optional[float] = ...) -> None: ...
 
 class WorkspaceSpend(_message.Message):
     __slots__ = ("spend_today_usd", "spend_month_usd", "runs_today", "runs_month", "running_now", "cap_month_usd", "booked_month_usd", "people", "treads", "teams", "kinds", "days", "books_on", "cost_per_run", "neural_saved_month_usd", "claude5_capped", "claude5_month_usd", "claude5_cap_month_usd")
