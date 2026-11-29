@@ -2752,3 +2752,88 @@ message PagePublishedResponse {
   // The page's address for people, ready to post.
   string url = 1;
 }
+
+// Warm sandboxes (Lightning, 2026-11-29: "depending on activity in a workspace, get ready").
+// A Tread with recent activity keeps a sandbox running with its repositories cloned at the
+// current head and dependencies installed, so a run there starts in it instead of in a new
+// pod. The warm sandbox belongs to no run and holds no run's credential: its own token opens
+// AwaitClaim, the read-only git proxy for the Tread's repositories and the egress proxy for
+// the Tread's hosts, and nothing else (no model, no thread, no secret). When a run in that
+// Tread and workspace starts, the control plane claims the sandbox for it and seals the run's
+// tokens to the public key the sandbox sent, so they exist in plaintext only inside the
+// claimed pod; the warm token stops working at the claim.
+enum WarmState {
+  WARM_STATE_UNSPECIFIED = 0;
+  // Nothing yet; ask again.
+  WARM_STATE_WAITING = 1;
+  // A run claimed this sandbox: `env` and `sealed_tokens` are set.
+  WARM_STATE_CLAIMED = 2;
+  // The sandbox is no longer wanted (expired, its Tread went quiet, warming was turned
+  // off): the runner exits cleanly.
+  WARM_STATE_OVER = 3;
+}
+
+// Long-poll by a warm sandbox. Returns when a run claims it, when it is no longer wanted, or
+// after wait_ms with WAITING so the sandbox asks again. Carries
+// "Authorization: Bearer <WARM_TOKEN>".
+message AwaitClaimRequest {
+  int32 wait_ms = 1;
+  // The sandbox's own X25519 public key (32 bytes), made when it started and kept in its
+  // memory only. The run's tokens are sealed to it.
+  bytes public_key = 2;
+  // True once the repositories are cloned and dependencies installed: only a ready
+  // sandbox is claimed.
+  bool ready = 3;
+  // What the sandbox has done, for the run panel and the speed report (e.g. "cloned
+  // owner/web at 1a2b3c4, dependencies installed in 41 s").
+  string detail = 4;
+}
+message AwaitClaimResponse {
+  WarmState state = 1;
+  // CLAIMED: the environment the run's own sandbox would have started with, without its
+  // two tokens (RUN_ID, BRANCH, PHASE, MODEL, ...).
+  map<string, string> env = 2;
+  // CLAIMED: the run token and the LLM token as JSON {"run_token":…,"llm_token":…},
+  // sealed to public_key: the control plane's ephemeral X25519 public key (32 bytes), a
+  // 12-byte nonce, then AES-256-GCM ciphertext under SHA-256(shared secret).
+  bytes sealed_tokens = 3;
+}
+
+// WarmService is the one call a warm sandbox makes to the control plane.
+service WarmService {
+  rpc AwaitClaim(AwaitClaimRequest) returns (AwaitClaimResponse);
+}
+
+// What people are doing in a Tread, reported by the api so the control plane can warm a
+// sandbox ahead of an ask (Lightning). Never message text.
+enum ActivityKind {
+  ACTIVITY_KIND_UNSPECIFIED = 0;
+  // Someone opened the workspace (the app came to the foreground in it).
+  ACTIVITY_KIND_WORKSPACE_OPENED = 1;
+  // Someone opened the Tread, or a thread in it.
+  ACTIVITY_KIND_TREAD_OPENED = 2;
+  // Someone with the Tread open is online (a presence heartbeat).
+  ACTIVITY_KIND_PRESENT = 3;
+  // Someone is typing in the Tread's composer.
+  ACTIVITY_KIND_TYPING = 4;
+  // A task was queued for the Tread's agent.
+  ACTIVITY_KIND_TASK_QUEUED = 5;
+}
+message NoteActivityRequest {
+  string workspace_id = 1;
+  // Empty for WORKSPACE_OPENED.
+  string channel_id = 2;
+  string user_id = 3;
+  ActivityKind kind = 4;
+  // The thread, when the activity is in one.
+  string thread_root_id = 5;
+}
+message NoteActivityResponse {
+  // A sandbox is warm, or being warmed, for this Tread.
+  bool warming = 1;
+}
+
+// ActivityService takes activity signals from the api (service token).
+service ActivityService {
+  rpc NoteActivity(NoteActivityRequest) returns (NoteActivityResponse);
+}
