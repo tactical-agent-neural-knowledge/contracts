@@ -25,6 +25,10 @@ const (
 	RunnerServiceName = "tank.agentctl.v1.RunnerService"
 	// ControlServiceName is the fully-qualified name of the ControlService service.
 	ControlServiceName = "tank.agentctl.v1.ControlService"
+	// WarmServiceName is the fully-qualified name of the WarmService service.
+	WarmServiceName = "tank.agentctl.v1.WarmService"
+	// ActivityServiceName is the fully-qualified name of the ActivityService service.
+	ActivityServiceName = "tank.agentctl.v1.ActivityService"
 )
 
 // These constants are the fully-qualified names of the RPCs defined in this package. They're
@@ -522,6 +526,11 @@ const (
 	// ControlServiceTakeWorkspacePredictedWorkProcedure is the fully-qualified name of the
 	// ControlService's TakeWorkspacePredictedWork RPC.
 	ControlServiceTakeWorkspacePredictedWorkProcedure = "/tank.agentctl.v1.ControlService/TakeWorkspacePredictedWork"
+	// WarmServiceAwaitClaimProcedure is the fully-qualified name of the WarmService's AwaitClaim RPC.
+	WarmServiceAwaitClaimProcedure = "/tank.agentctl.v1.WarmService/AwaitClaim"
+	// ActivityServiceNoteActivityProcedure is the fully-qualified name of the ActivityService's
+	// NoteActivity RPC.
+	ActivityServiceNoteActivityProcedure = "/tank.agentctl.v1.ActivityService/NoteActivity"
 )
 
 // RunnerServiceClient is a client for the tank.agentctl.v1.RunnerService service.
@@ -5197,4 +5206,144 @@ func (UnimplementedControlServiceHandler) DismissWorkspacePredictedWork(context.
 
 func (UnimplementedControlServiceHandler) TakeWorkspacePredictedWork(context.Context, *connect.Request[v1.TakeWorkspacePredictedWorkRequest]) (*connect.Response[v1.TakeWorkspacePredictedWorkResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.TakeWorkspacePredictedWork is not implemented"))
+}
+
+// WarmServiceClient is a client for the tank.agentctl.v1.WarmService service.
+type WarmServiceClient interface {
+	AwaitClaim(context.Context, *connect.Request[v1.AwaitClaimRequest]) (*connect.Response[v1.AwaitClaimResponse], error)
+}
+
+// NewWarmServiceClient constructs a client for the tank.agentctl.v1.WarmService service. By
+// default, it uses the Connect protocol with the binary Protobuf Codec, asks for gzipped responses,
+// and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply the
+// connect.WithGRPC() or connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewWarmServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) WarmServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	warmServiceMethods := v1.File_tank_agentctl_v1_agentctl_proto.Services().ByName("WarmService").Methods()
+	return &warmServiceClient{
+		awaitClaim: connect.NewClient[v1.AwaitClaimRequest, v1.AwaitClaimResponse](
+			httpClient,
+			baseURL+WarmServiceAwaitClaimProcedure,
+			connect.WithSchema(warmServiceMethods.ByName("AwaitClaim")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// warmServiceClient implements WarmServiceClient.
+type warmServiceClient struct {
+	awaitClaim *connect.Client[v1.AwaitClaimRequest, v1.AwaitClaimResponse]
+}
+
+// AwaitClaim calls tank.agentctl.v1.WarmService.AwaitClaim.
+func (c *warmServiceClient) AwaitClaim(ctx context.Context, req *connect.Request[v1.AwaitClaimRequest]) (*connect.Response[v1.AwaitClaimResponse], error) {
+	return c.awaitClaim.CallUnary(ctx, req)
+}
+
+// WarmServiceHandler is an implementation of the tank.agentctl.v1.WarmService service.
+type WarmServiceHandler interface {
+	AwaitClaim(context.Context, *connect.Request[v1.AwaitClaimRequest]) (*connect.Response[v1.AwaitClaimResponse], error)
+}
+
+// NewWarmServiceHandler builds an HTTP handler from the service implementation. It returns the path
+// on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewWarmServiceHandler(svc WarmServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	warmServiceMethods := v1.File_tank_agentctl_v1_agentctl_proto.Services().ByName("WarmService").Methods()
+	warmServiceAwaitClaimHandler := connect.NewUnaryHandler(
+		WarmServiceAwaitClaimProcedure,
+		svc.AwaitClaim,
+		connect.WithSchema(warmServiceMethods.ByName("AwaitClaim")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/tank.agentctl.v1.WarmService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case WarmServiceAwaitClaimProcedure:
+			warmServiceAwaitClaimHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedWarmServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedWarmServiceHandler struct{}
+
+func (UnimplementedWarmServiceHandler) AwaitClaim(context.Context, *connect.Request[v1.AwaitClaimRequest]) (*connect.Response[v1.AwaitClaimResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.WarmService.AwaitClaim is not implemented"))
+}
+
+// ActivityServiceClient is a client for the tank.agentctl.v1.ActivityService service.
+type ActivityServiceClient interface {
+	NoteActivity(context.Context, *connect.Request[v1.NoteActivityRequest]) (*connect.Response[v1.NoteActivityResponse], error)
+}
+
+// NewActivityServiceClient constructs a client for the tank.agentctl.v1.ActivityService service. By
+// default, it uses the Connect protocol with the binary Protobuf Codec, asks for gzipped responses,
+// and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply the
+// connect.WithGRPC() or connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewActivityServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) ActivityServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	activityServiceMethods := v1.File_tank_agentctl_v1_agentctl_proto.Services().ByName("ActivityService").Methods()
+	return &activityServiceClient{
+		noteActivity: connect.NewClient[v1.NoteActivityRequest, v1.NoteActivityResponse](
+			httpClient,
+			baseURL+ActivityServiceNoteActivityProcedure,
+			connect.WithSchema(activityServiceMethods.ByName("NoteActivity")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// activityServiceClient implements ActivityServiceClient.
+type activityServiceClient struct {
+	noteActivity *connect.Client[v1.NoteActivityRequest, v1.NoteActivityResponse]
+}
+
+// NoteActivity calls tank.agentctl.v1.ActivityService.NoteActivity.
+func (c *activityServiceClient) NoteActivity(ctx context.Context, req *connect.Request[v1.NoteActivityRequest]) (*connect.Response[v1.NoteActivityResponse], error) {
+	return c.noteActivity.CallUnary(ctx, req)
+}
+
+// ActivityServiceHandler is an implementation of the tank.agentctl.v1.ActivityService service.
+type ActivityServiceHandler interface {
+	NoteActivity(context.Context, *connect.Request[v1.NoteActivityRequest]) (*connect.Response[v1.NoteActivityResponse], error)
+}
+
+// NewActivityServiceHandler builds an HTTP handler from the service implementation. It returns the
+// path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewActivityServiceHandler(svc ActivityServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	activityServiceMethods := v1.File_tank_agentctl_v1_agentctl_proto.Services().ByName("ActivityService").Methods()
+	activityServiceNoteActivityHandler := connect.NewUnaryHandler(
+		ActivityServiceNoteActivityProcedure,
+		svc.NoteActivity,
+		connect.WithSchema(activityServiceMethods.ByName("NoteActivity")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/tank.agentctl.v1.ActivityService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case ActivityServiceNoteActivityProcedure:
+			activityServiceNoteActivityHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedActivityServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedActivityServiceHandler struct{}
+
+func (UnimplementedActivityServiceHandler) NoteActivity(context.Context, *connect.Request[v1.NoteActivityRequest]) (*connect.Response[v1.NoteActivityResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ActivityService.NoteActivity is not implemented"))
 }

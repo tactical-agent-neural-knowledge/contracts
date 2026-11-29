@@ -45,6 +45,22 @@ class InboxKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     INBOX_KIND_ANSWER: _ClassVar[InboxKind]
     INBOX_KIND_CANCEL: _ClassVar[InboxKind]
     INBOX_KIND_HANDOFF: _ClassVar[InboxKind]
+
+class WarmState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    WARM_STATE_UNSPECIFIED: _ClassVar[WarmState]
+    WARM_STATE_WAITING: _ClassVar[WarmState]
+    WARM_STATE_CLAIMED: _ClassVar[WarmState]
+    WARM_STATE_OVER: _ClassVar[WarmState]
+
+class ActivityKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    ACTIVITY_KIND_UNSPECIFIED: _ClassVar[ActivityKind]
+    ACTIVITY_KIND_WORKSPACE_OPENED: _ClassVar[ActivityKind]
+    ACTIVITY_KIND_TREAD_OPENED: _ClassVar[ActivityKind]
+    ACTIVITY_KIND_PRESENT: _ClassVar[ActivityKind]
+    ACTIVITY_KIND_TYPING: _ClassVar[ActivityKind]
+    ACTIVITY_KIND_TASK_QUEUED: _ClassVar[ActivityKind]
 RUN_PHASE_UNSPECIFIED: RunPhase
 RUN_PHASE_PLANNING: RunPhase
 RUN_PHASE_IMPLEMENTING: RunPhase
@@ -63,6 +79,16 @@ INBOX_KIND_APPROVAL: InboxKind
 INBOX_KIND_ANSWER: InboxKind
 INBOX_KIND_CANCEL: InboxKind
 INBOX_KIND_HANDOFF: InboxKind
+WARM_STATE_UNSPECIFIED: WarmState
+WARM_STATE_WAITING: WarmState
+WARM_STATE_CLAIMED: WarmState
+WARM_STATE_OVER: WarmState
+ACTIVITY_KIND_UNSPECIFIED: ActivityKind
+ACTIVITY_KIND_WORKSPACE_OPENED: ActivityKind
+ACTIVITY_KIND_TREAD_OPENED: ActivityKind
+ACTIVITY_KIND_PRESENT: ActivityKind
+ACTIVITY_KIND_TYPING: ActivityKind
+ACTIVITY_KIND_TASK_QUEUED: ActivityKind
 
 class Attachment(_message.Message):
     __slots__ = ("file_id", "name", "mime", "size", "message_id")
@@ -4102,3 +4128,52 @@ class PagePublishedResponse(_message.Message):
     URL_FIELD_NUMBER: _ClassVar[int]
     url: str
     def __init__(self, url: _Optional[str] = ...) -> None: ...
+
+class AwaitClaimRequest(_message.Message):
+    __slots__ = ("wait_ms", "public_key", "ready", "detail")
+    WAIT_MS_FIELD_NUMBER: _ClassVar[int]
+    PUBLIC_KEY_FIELD_NUMBER: _ClassVar[int]
+    READY_FIELD_NUMBER: _ClassVar[int]
+    DETAIL_FIELD_NUMBER: _ClassVar[int]
+    wait_ms: int
+    public_key: bytes
+    ready: bool
+    detail: str
+    def __init__(self, wait_ms: _Optional[int] = ..., public_key: _Optional[bytes] = ..., ready: bool = ..., detail: _Optional[str] = ...) -> None: ...
+
+class AwaitClaimResponse(_message.Message):
+    __slots__ = ("state", "env", "sealed_tokens")
+    class EnvEntry(_message.Message):
+        __slots__ = ("key", "value")
+        KEY_FIELD_NUMBER: _ClassVar[int]
+        VALUE_FIELD_NUMBER: _ClassVar[int]
+        key: str
+        value: str
+        def __init__(self, key: _Optional[str] = ..., value: _Optional[str] = ...) -> None: ...
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    ENV_FIELD_NUMBER: _ClassVar[int]
+    SEALED_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    state: WarmState
+    env: _containers.ScalarMap[str, str]
+    sealed_tokens: bytes
+    def __init__(self, state: _Optional[_Union[WarmState, str]] = ..., env: _Optional[_Mapping[str, str]] = ..., sealed_tokens: _Optional[bytes] = ...) -> None: ...
+
+class NoteActivityRequest(_message.Message):
+    __slots__ = ("workspace_id", "channel_id", "user_id", "kind", "thread_root_id")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    USER_ID_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    THREAD_ROOT_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    channel_id: str
+    user_id: str
+    kind: ActivityKind
+    thread_root_id: str
+    def __init__(self, workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., user_id: _Optional[str] = ..., kind: _Optional[_Union[ActivityKind, str]] = ..., thread_root_id: _Optional[str] = ...) -> None: ...
+
+class NoteActivityResponse(_message.Message):
+    __slots__ = ("warming",)
+    WARMING_FIELD_NUMBER: _ClassVar[int]
+    warming: bool
+    def __init__(self, warming: bool = ...) -> None: ...
