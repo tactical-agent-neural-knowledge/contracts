@@ -19,8 +19,8 @@ Source of truth for every TANK wire type: Connect RPC services, realtime WebSock
 | `tank.agent.v1` | agent runs, states, scoped session tokens |
 | `tank.admin.v1` | `AdminService`: the owner / admin console — members (filters, roles, deactivate / reactivate / remove), invites, channels (archive, set members), `WorkspaceSettings` (name, icon, default channels, who-can-create / invite, per-channel-type retention, guests, `require_sso`, legal hold), audit log, eDiscovery exports, usage, SCIM tokens |
 
-Consumers: Go module `github.com/tactical-agent-neural-knowledge/contracts/gen/go`; npm
-`@tactical-agent-neural-knowledge/contracts` (GitHub Packages, canary on main, semver on `v*` tags).
+Consumers: Go module `github.com/tactical-agent-neural-knowledge/contracts/gen/go`; TypeScript
+vendored from `gen/ts` into `sdk-ts` (`pnpm sync-contracts <sha>`). Nothing is published to npm.
 
 `make check` runs what CI runs. Changes are additive-first: add fields, ship every client, wait for the mobile build to
 land, then remove. `buf breaking` enforces the wire half.
