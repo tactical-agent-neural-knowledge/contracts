@@ -45,6 +45,8 @@ const (
 	BrowseServiceSetDriverProcedure = "/tank.browse.v1.BrowseService/SetDriver"
 	// BrowseServiceWatchPageProcedure is the fully-qualified name of the BrowseService's WatchPage RPC.
 	BrowseServiceWatchPageProcedure = "/tank.browse.v1.BrowseService/WatchPage"
+	// BrowseServiceSearchWebProcedure is the fully-qualified name of the BrowseService's SearchWeb RPC.
+	BrowseServiceSearchWebProcedure = "/tank.browse.v1.BrowseService/SearchWeb"
 )
 
 // BrowseServiceClient is a client for the tank.browse.v1.BrowseService service.
@@ -65,6 +67,9 @@ type BrowseServiceClient interface {
 	// Neural's marks on it, and the whole page as tiles when it loads or changes (Capture). Any
 	// member of the conversation may watch.
 	WatchPage(context.Context, *connect.Request[v1.WatchPageRequest]) (*connect.ServerStreamForClient[v1.WatchPageResponse], error)
+	// Search the web from the connect-a-webpage sheet (Robby, 2026-11-30): a list of results to
+	// pick from. Picking one is OpenPage on its url; nothing about the search is stored.
+	SearchWeb(context.Context, *connect.Request[v1.SearchWebRequest]) (*connect.Response[v1.SearchWebResponse], error)
 }
 
 // NewBrowseServiceClient constructs a client for the tank.browse.v1.BrowseService service. By
@@ -114,6 +119,12 @@ func NewBrowseServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(browseServiceMethods.ByName("WatchPage")),
 			connect.WithClientOptions(opts...),
 		),
+		searchWeb: connect.NewClient[v1.SearchWebRequest, v1.SearchWebResponse](
+			httpClient,
+			baseURL+BrowseServiceSearchWebProcedure,
+			connect.WithSchema(browseServiceMethods.ByName("SearchWeb")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -125,6 +136,7 @@ type browseServiceClient struct {
 	act       *connect.Client[v1.ActRequest, v1.ActResponse]
 	setDriver *connect.Client[v1.SetDriverRequest, v1.SetDriverResponse]
 	watchPage *connect.Client[v1.WatchPageRequest, v1.WatchPageResponse]
+	searchWeb *connect.Client[v1.SearchWebRequest, v1.SearchWebResponse]
 }
 
 // OpenPage calls tank.browse.v1.BrowseService.OpenPage.
@@ -157,6 +169,11 @@ func (c *browseServiceClient) WatchPage(ctx context.Context, req *connect.Reques
 	return c.watchPage.CallServerStream(ctx, req)
 }
 
+// SearchWeb calls tank.browse.v1.BrowseService.SearchWeb.
+func (c *browseServiceClient) SearchWeb(ctx context.Context, req *connect.Request[v1.SearchWebRequest]) (*connect.Response[v1.SearchWebResponse], error) {
+	return c.searchWeb.CallUnary(ctx, req)
+}
+
 // BrowseServiceHandler is an implementation of the tank.browse.v1.BrowseService service.
 type BrowseServiceHandler interface {
 	OpenPage(context.Context, *connect.Request[v1.OpenPageRequest]) (*connect.Response[v1.OpenPageResponse], error)
@@ -175,6 +192,9 @@ type BrowseServiceHandler interface {
 	// Neural's marks on it, and the whole page as tiles when it loads or changes (Capture). Any
 	// member of the conversation may watch.
 	WatchPage(context.Context, *connect.Request[v1.WatchPageRequest], *connect.ServerStream[v1.WatchPageResponse]) error
+	// Search the web from the connect-a-webpage sheet (Robby, 2026-11-30): a list of results to
+	// pick from. Picking one is OpenPage on its url; nothing about the search is stored.
+	SearchWeb(context.Context, *connect.Request[v1.SearchWebRequest]) (*connect.Response[v1.SearchWebResponse], error)
 }
 
 // NewBrowseServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -220,6 +240,12 @@ func NewBrowseServiceHandler(svc BrowseServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(browseServiceMethods.ByName("WatchPage")),
 		connect.WithHandlerOptions(opts...),
 	)
+	browseServiceSearchWebHandler := connect.NewUnaryHandler(
+		BrowseServiceSearchWebProcedure,
+		svc.SearchWeb,
+		connect.WithSchema(browseServiceMethods.ByName("SearchWeb")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.browse.v1.BrowseService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case BrowseServiceOpenPageProcedure:
@@ -234,6 +260,8 @@ func NewBrowseServiceHandler(svc BrowseServiceHandler, opts ...connect.HandlerOp
 			browseServiceSetDriverHandler.ServeHTTP(w, r)
 		case BrowseServiceWatchPageProcedure:
 			browseServiceWatchPageHandler.ServeHTTP(w, r)
+		case BrowseServiceSearchWebProcedure:
+			browseServiceSearchWebHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -265,4 +293,8 @@ func (UnimplementedBrowseServiceHandler) SetDriver(context.Context, *connect.Req
 
 func (UnimplementedBrowseServiceHandler) WatchPage(context.Context, *connect.Request[v1.WatchPageRequest], *connect.ServerStream[v1.WatchPageResponse]) error {
 	return connect.NewError(connect.CodeUnimplemented, errors.New("tank.browse.v1.BrowseService.WatchPage is not implemented"))
+}
+
+func (UnimplementedBrowseServiceHandler) SearchWeb(context.Context, *connect.Request[v1.SearchWebRequest]) (*connect.Response[v1.SearchWebResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.browse.v1.BrowseService.SearchWeb is not implemented"))
 }
