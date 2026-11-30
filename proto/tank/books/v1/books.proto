@@ -682,6 +682,89 @@ message SetRecurringStatusRequest {
 }
 message SetRecurringStatusResponse { Recurring rule = 1; }
 
+enum GoalMetric {
+  GOAL_METRIC_UNSPECIFIED = 0;
+  GOAL_METRIC_NET_CASH = 1;          // cash in less cash out in the period; reach target_cents (0 = break even)
+  GOAL_METRIC_CASH_IN = 2;           // cash received in the period; reach target_cents
+  GOAL_METRIC_CASH_OUT = 3;          // cash paid out in the period; stay at or under target_cents
+  GOAL_METRIC_CUSTOMER_CASH_IN = 4;  // cash received from one customer in the period; reach target_cents
+}
+
+enum GoalStatus {
+  GOAL_STATUS_UNSPECIFIED = 0;
+  GOAL_STATUS_ACTIVE = 1;
+  GOAL_STATUS_PAUSED = 2;
+  GOAL_STATUS_ARCHIVED = 3;
+}
+
+// Where a goal stands against what was actually booked. Never forecast.
+enum GoalState {
+  GOAL_STATE_UNSPECIFIED = 0;
+  GOAL_STATE_NOT_STARTED = 1;
+  GOAL_STATE_ON_TRACK = 2;           // at or ahead of an even pace to the end date
+  GOAL_STATE_BEHIND = 3;
+  GOAL_STATE_REACHED = 4;            // a floor met, or a ceiling still held at the end of the period
+  GOAL_STATE_MISSED = 5;             // the period ended short of a floor, or a ceiling was crossed
+}
+
+// A target to track actuals against, such as "net cash at or above zero by Dec 31". A goal
+// is not a forecast rule: it never counts as booked or expected money and never changes the
+// forecast; Books only reads actual cash against it.
+message Goal {
+  string id = 1;                     // a Snowflake id
+  string name = 2;
+  GoalMetric metric = 3;
+  // The target, in the books' currency cents. NET_CASH may be zero or negative.
+  int64 target_cents = 4;
+  // The period it is measured over, as days at midnight in the books' timezone; ends_on inclusive.
+  google.protobuf.Timestamp starts_on = 5;
+  google.protobuf.Timestamp ends_on = 6;
+  string customer_id = 7;            // CUSTOMER_CASH_IN only
+  string customer_name = 8;
+  string note = 9;
+  GoalStatus status = 10;
+  string created_by = 11;            // user id, or "agent"
+  google.protobuf.Timestamp created_at = 12;
+  GoalProgress progress = 13;        // filled when listed
+}
+
+message GoalProgress {
+  int64 actual_cents = 1;            // what the books show for the metric over the period so far
+  // Floor goals: target less actual, floored at zero. Ceiling goals: target less actual,
+  // negative once crossed.
+  int64 remaining_cents = 2;
+  // actual as a share of target, in whole percent; 0 when the target is zero or less.
+  int32 percent = 3;
+  // Where an even pace from the first day to the last puts the target today.
+  int64 pace_cents = 4;
+  GoalState state = 5;
+  int32 days_left = 6;               // whole days to ends_on, 0 once it has passed
+  int32 days_total = 7;
+}
+
+message ListGoalsRequest { string workspace_id = 1; }
+message ListGoalsResponse {
+  repeated Goal goals = 1;           // active and paused, soonest end first; progress filled
+  repeated Goal archived = 2;
+  bool can_edit = 3;                 // the caller may pause and archive goals
+  string currency = 4;
+}
+
+message UpsertGoalRequest {
+  string workspace_id = 1;
+  // id empty to add one. Read from it: name, metric, target_cents, starts_on (unset = today),
+  // ends_on (required), customer_id (CUSTOMER_CASH_IN), note. Changing a goal is an admin's call.
+  Goal goal = 2;
+}
+message UpsertGoalResponse { Goal goal = 1; }
+
+message SetGoalStatusRequest {
+  string workspace_id = 1;
+  string id = 2;
+  GoalStatus status = 3;
+}
+message SetGoalStatusResponse { Goal goal = 1; }
+
 // What is behind one cell: the invoices, payments and expenses in a category and a
 // period, on a basis.
 message ListTransactionsRequest {
@@ -770,4 +853,8 @@ service BooksService {
   rpc UpsertRecurring(UpsertRecurringRequest) returns (UpsertRecurringResponse);
   rpc SetRecurringStatus(SetRecurringStatusRequest) returns (SetRecurringStatusResponse);
   rpc GetForecast(GetForecastRequest) returns (GetForecastResponse);
+  // Goals: targets tracked against actuals, separate from forecast rules.
+  rpc ListGoals(ListGoalsRequest) returns (ListGoalsResponse);
+  rpc UpsertGoal(UpsertGoalRequest) returns (UpsertGoalResponse);
+  rpc SetGoalStatus(SetGoalStatusRequest) returns (SetGoalStatusResponse);
 }

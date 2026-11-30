@@ -6749,6 +6749,240 @@ func (x *BooksProposeRecurringResponse) GetOutcome() string {
 	return ""
 }
 
+// Forecast goals: a target Books tracks actual cash against. A goal is never a forecast rule
+// and never changes the forecast.
+type BooksListGoalsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BooksListGoalsRequest) Reset() {
+	*x = BooksListGoalsRequest{}
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[96]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BooksListGoalsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BooksListGoalsRequest) ProtoMessage() {}
+
+func (x *BooksListGoalsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[96]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BooksListGoalsRequest.ProtoReflect.Descriptor instead.
+func (*BooksListGoalsRequest) Descriptor() ([]byte, []int) {
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{96}
+}
+
+type BooksListGoalsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Goals         []*v13.Goal            `protobuf:"bytes,1,rep,name=goals,proto3" json:"goals,omitempty"` // active and paused, with progress
+	Archived      []*v13.Goal            `protobuf:"bytes,2,rep,name=archived,proto3" json:"archived,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BooksListGoalsResponse) Reset() {
+	*x = BooksListGoalsResponse{}
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[97]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BooksListGoalsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BooksListGoalsResponse) ProtoMessage() {}
+
+func (x *BooksListGoalsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[97]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BooksListGoalsResponse.ProtoReflect.Descriptor instead.
+func (*BooksListGoalsResponse) Descriptor() ([]byte, []int) {
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{97}
+}
+
+func (x *BooksListGoalsResponse) GetGoals() []*v13.Goal {
+	if x != nil {
+		return x.Goals
+	}
+	return nil
+}
+
+func (x *BooksListGoalsResponse) GetArchived() []*v13.Goal {
+	if x != nil {
+		return x.Archived
+	}
+	return nil
+}
+
+type BooksSetGoalRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`                                     // "Cache7 at 2x November"
+	Metric        string                 `protobuf:"bytes,2,opt,name=metric,proto3" json:"metric,omitempty"`                                 // net_cash | cash_in | cash_out | customer_cash_in
+	TargetCents   int64                  `protobuf:"varint,3,opt,name=target_cents,json=targetCents,proto3" json:"target_cents,omitempty"`   // net_cash may be zero (break even) or negative
+	StartsOn      string                 `protobuf:"bytes,4,opt,name=starts_on,json=startsOn,proto3" json:"starts_on,omitempty"`             // YYYY-MM-DD; empty = today
+	EndsOn        string                 `protobuf:"bytes,5,opt,name=ends_on,json=endsOn,proto3" json:"ends_on,omitempty"`                   // YYYY-MM-DD, inclusive
+	CustomerName  string                 `protobuf:"bytes,6,opt,name=customer_name,json=customerName,proto3" json:"customer_name,omitempty"` // customer_cash_in: found by name, never created
+	Note          string                 `protobuf:"bytes,7,opt,name=note,proto3" json:"note,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BooksSetGoalRequest) Reset() {
+	*x = BooksSetGoalRequest{}
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[98]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BooksSetGoalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BooksSetGoalRequest) ProtoMessage() {}
+
+func (x *BooksSetGoalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[98]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BooksSetGoalRequest.ProtoReflect.Descriptor instead.
+func (*BooksSetGoalRequest) Descriptor() ([]byte, []int) {
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{98}
+}
+
+func (x *BooksSetGoalRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *BooksSetGoalRequest) GetMetric() string {
+	if x != nil {
+		return x.Metric
+	}
+	return ""
+}
+
+func (x *BooksSetGoalRequest) GetTargetCents() int64 {
+	if x != nil {
+		return x.TargetCents
+	}
+	return 0
+}
+
+func (x *BooksSetGoalRequest) GetStartsOn() string {
+	if x != nil {
+		return x.StartsOn
+	}
+	return ""
+}
+
+func (x *BooksSetGoalRequest) GetEndsOn() string {
+	if x != nil {
+		return x.EndsOn
+	}
+	return ""
+}
+
+func (x *BooksSetGoalRequest) GetCustomerName() string {
+	if x != nil {
+		return x.CustomerName
+	}
+	return ""
+}
+
+func (x *BooksSetGoalRequest) GetNote() string {
+	if x != nil {
+		return x.Note
+	}
+	return ""
+}
+
+type BooksSetGoalResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Goal          *v13.Goal              `protobuf:"bytes,1,opt,name=goal,proto3" json:"goal,omitempty"`
+	Outcome       string                 `protobuf:"bytes,2,opt,name=outcome,proto3" json:"outcome,omitempty"` // set | already_there
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BooksSetGoalResponse) Reset() {
+	*x = BooksSetGoalResponse{}
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[99]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BooksSetGoalResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BooksSetGoalResponse) ProtoMessage() {}
+
+func (x *BooksSetGoalResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[99]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BooksSetGoalResponse.ProtoReflect.Descriptor instead.
+func (*BooksSetGoalResponse) Descriptor() ([]byte, []int) {
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{99}
+}
+
+func (x *BooksSetGoalResponse) GetGoal() *v13.Goal {
+	if x != nil {
+		return x.Goal
+	}
+	return nil
+}
+
+func (x *BooksSetGoalResponse) GetOutcome() string {
+	if x != nil {
+		return x.Outcome
+	}
+	return ""
+}
+
 type BooksRecordPaymentRequest struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	InvoiceNumber     string                 `protobuf:"bytes,1,opt,name=invoice_number,json=invoiceNumber,proto3" json:"invoice_number,omitempty"` // e.g. INV-0007
@@ -6762,7 +6996,7 @@ type BooksRecordPaymentRequest struct {
 
 func (x *BooksRecordPaymentRequest) Reset() {
 	*x = BooksRecordPaymentRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[96]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6774,7 +7008,7 @@ func (x *BooksRecordPaymentRequest) String() string {
 func (*BooksRecordPaymentRequest) ProtoMessage() {}
 
 func (x *BooksRecordPaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[96]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6787,7 +7021,7 @@ func (x *BooksRecordPaymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BooksRecordPaymentRequest.ProtoReflect.Descriptor instead.
 func (*BooksRecordPaymentRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{96}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *BooksRecordPaymentRequest) GetInvoiceNumber() string {
@@ -6834,7 +7068,7 @@ type BooksRecordPaymentResponse struct {
 
 func (x *BooksRecordPaymentResponse) Reset() {
 	*x = BooksRecordPaymentResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[97]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6846,7 +7080,7 @@ func (x *BooksRecordPaymentResponse) String() string {
 func (*BooksRecordPaymentResponse) ProtoMessage() {}
 
 func (x *BooksRecordPaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[97]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6859,7 +7093,7 @@ func (x *BooksRecordPaymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BooksRecordPaymentResponse.ProtoReflect.Descriptor instead.
 func (*BooksRecordPaymentResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{97}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *BooksRecordPaymentResponse) GetInvoice() *v13.Invoice {
@@ -6878,7 +7112,7 @@ type BooksReportRequest struct {
 
 func (x *BooksReportRequest) Reset() {
 	*x = BooksReportRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[98]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6890,7 +7124,7 @@ func (x *BooksReportRequest) String() string {
 func (*BooksReportRequest) ProtoMessage() {}
 
 func (x *BooksReportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[98]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6903,7 +7137,7 @@ func (x *BooksReportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BooksReportRequest.ProtoReflect.Descriptor instead.
 func (*BooksReportRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{98}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *BooksReportRequest) GetPeriod() string {
@@ -6923,7 +7157,7 @@ type SocialAccountsRequest struct {
 
 func (x *SocialAccountsRequest) Reset() {
 	*x = SocialAccountsRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[99]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6935,7 +7169,7 @@ func (x *SocialAccountsRequest) String() string {
 func (*SocialAccountsRequest) ProtoMessage() {}
 
 func (x *SocialAccountsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[99]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6948,7 +7182,7 @@ func (x *SocialAccountsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SocialAccountsRequest.ProtoReflect.Descriptor instead.
 func (*SocialAccountsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{99}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{103}
 }
 
 type SocialAccountsResponse struct {
@@ -6963,7 +7197,7 @@ type SocialAccountsResponse struct {
 
 func (x *SocialAccountsResponse) Reset() {
 	*x = SocialAccountsResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[100]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6975,7 +7209,7 @@ func (x *SocialAccountsResponse) String() string {
 func (*SocialAccountsResponse) ProtoMessage() {}
 
 func (x *SocialAccountsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[100]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6988,7 +7222,7 @@ func (x *SocialAccountsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SocialAccountsResponse.ProtoReflect.Descriptor instead.
 func (*SocialAccountsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{100}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *SocialAccountsResponse) GetEnabled() bool {
@@ -7030,7 +7264,7 @@ type SocialCreatePostRequest struct {
 
 func (x *SocialCreatePostRequest) Reset() {
 	*x = SocialCreatePostRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[101]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7042,7 +7276,7 @@ func (x *SocialCreatePostRequest) String() string {
 func (*SocialCreatePostRequest) ProtoMessage() {}
 
 func (x *SocialCreatePostRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[101]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7055,7 +7289,7 @@ func (x *SocialCreatePostRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SocialCreatePostRequest.ProtoReflect.Descriptor instead.
 func (*SocialCreatePostRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{101}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *SocialCreatePostRequest) GetPlatform() v14.Platform {
@@ -7089,7 +7323,7 @@ type SocialCreatePostResponse struct {
 
 func (x *SocialCreatePostResponse) Reset() {
 	*x = SocialCreatePostResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[102]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7101,7 +7335,7 @@ func (x *SocialCreatePostResponse) String() string {
 func (*SocialCreatePostResponse) ProtoMessage() {}
 
 func (x *SocialCreatePostResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[102]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7114,7 +7348,7 @@ func (x *SocialCreatePostResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SocialCreatePostResponse.ProtoReflect.Descriptor instead.
 func (*SocialCreatePostResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{102}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *SocialCreatePostResponse) GetPost() *v14.Post {
@@ -7140,7 +7374,7 @@ type SocialPublishPostRequest struct {
 
 func (x *SocialPublishPostRequest) Reset() {
 	*x = SocialPublishPostRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[103]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7152,7 +7386,7 @@ func (x *SocialPublishPostRequest) String() string {
 func (*SocialPublishPostRequest) ProtoMessage() {}
 
 func (x *SocialPublishPostRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[103]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7165,7 +7399,7 @@ func (x *SocialPublishPostRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SocialPublishPostRequest.ProtoReflect.Descriptor instead.
 func (*SocialPublishPostRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{103}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *SocialPublishPostRequest) GetPostId() string {
@@ -7184,7 +7418,7 @@ type SocialPublishPostResponse struct {
 
 func (x *SocialPublishPostResponse) Reset() {
 	*x = SocialPublishPostResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[104]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7196,7 +7430,7 @@ func (x *SocialPublishPostResponse) String() string {
 func (*SocialPublishPostResponse) ProtoMessage() {}
 
 func (x *SocialPublishPostResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[104]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7209,7 +7443,7 @@ func (x *SocialPublishPostResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SocialPublishPostResponse.ProtoReflect.Descriptor instead.
 func (*SocialPublishPostResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{104}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *SocialPublishPostResponse) GetPost() *v14.Post {
@@ -7229,7 +7463,7 @@ type WriteUpThreadRequest struct {
 
 func (x *WriteUpThreadRequest) Reset() {
 	*x = WriteUpThreadRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[105]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7241,7 +7475,7 @@ func (x *WriteUpThreadRequest) String() string {
 func (*WriteUpThreadRequest) ProtoMessage() {}
 
 func (x *WriteUpThreadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[105]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7254,7 +7488,7 @@ func (x *WriteUpThreadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WriteUpThreadRequest.ProtoReflect.Descriptor instead.
 func (*WriteUpThreadRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{105}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *WriteUpThreadRequest) GetTitle() string {
@@ -7276,7 +7510,7 @@ type WriteUpThreadResponse struct {
 
 func (x *WriteUpThreadResponse) Reset() {
 	*x = WriteUpThreadResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[106]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7288,7 +7522,7 @@ func (x *WriteUpThreadResponse) String() string {
 func (*WriteUpThreadResponse) ProtoMessage() {}
 
 func (x *WriteUpThreadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[106]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7301,7 +7535,7 @@ func (x *WriteUpThreadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WriteUpThreadResponse.ProtoReflect.Descriptor instead.
 func (*WriteUpThreadResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{106}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *WriteUpThreadResponse) GetCanvasId() string {
@@ -7341,7 +7575,7 @@ type ReadCanvasRequest struct {
 
 func (x *ReadCanvasRequest) Reset() {
 	*x = ReadCanvasRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[107]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7353,7 +7587,7 @@ func (x *ReadCanvasRequest) String() string {
 func (*ReadCanvasRequest) ProtoMessage() {}
 
 func (x *ReadCanvasRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[107]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7366,7 +7600,7 @@ func (x *ReadCanvasRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadCanvasRequest.ProtoReflect.Descriptor instead.
 func (*ReadCanvasRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{107}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *ReadCanvasRequest) GetCanvasId() string {
@@ -7387,7 +7621,7 @@ type ListApiKeysRequest struct {
 
 func (x *ListApiKeysRequest) Reset() {
 	*x = ListApiKeysRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[108]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7399,7 +7633,7 @@ func (x *ListApiKeysRequest) String() string {
 func (*ListApiKeysRequest) ProtoMessage() {}
 
 func (x *ListApiKeysRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[108]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7412,7 +7646,7 @@ func (x *ListApiKeysRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListApiKeysRequest.ProtoReflect.Descriptor instead.
 func (*ListApiKeysRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{108}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{112}
 }
 
 type ListApiKeysResponse struct {
@@ -7424,7 +7658,7 @@ type ListApiKeysResponse struct {
 
 func (x *ListApiKeysResponse) Reset() {
 	*x = ListApiKeysResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[109]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7436,7 +7670,7 @@ func (x *ListApiKeysResponse) String() string {
 func (*ListApiKeysResponse) ProtoMessage() {}
 
 func (x *ListApiKeysResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[109]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7449,7 +7683,7 @@ func (x *ListApiKeysResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListApiKeysResponse.ProtoReflect.Descriptor instead.
 func (*ListApiKeysResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{109}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *ListApiKeysResponse) GetKeys() []*v15.ApiKey {
@@ -7468,7 +7702,7 @@ type CreateApiKeyRequest struct {
 
 func (x *CreateApiKeyRequest) Reset() {
 	*x = CreateApiKeyRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[110]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7480,7 +7714,7 @@ func (x *CreateApiKeyRequest) String() string {
 func (*CreateApiKeyRequest) ProtoMessage() {}
 
 func (x *CreateApiKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[110]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7493,7 +7727,7 @@ func (x *CreateApiKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateApiKeyRequest.ProtoReflect.Descriptor instead.
 func (*CreateApiKeyRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{110}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *CreateApiKeyRequest) GetName() string {
@@ -7512,7 +7746,7 @@ type CreateApiKeyResponse struct {
 
 func (x *CreateApiKeyResponse) Reset() {
 	*x = CreateApiKeyResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[111]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7524,7 +7758,7 @@ func (x *CreateApiKeyResponse) String() string {
 func (*CreateApiKeyResponse) ProtoMessage() {}
 
 func (x *CreateApiKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[111]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7537,7 +7771,7 @@ func (x *CreateApiKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateApiKeyResponse.ProtoReflect.Descriptor instead.
 func (*CreateApiKeyResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{111}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *CreateApiKeyResponse) GetCreated() *v15.ApiKey {
@@ -7559,7 +7793,7 @@ type RevokeApiKeyRequest struct {
 
 func (x *RevokeApiKeyRequest) Reset() {
 	*x = RevokeApiKeyRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[112]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7571,7 +7805,7 @@ func (x *RevokeApiKeyRequest) String() string {
 func (*RevokeApiKeyRequest) ProtoMessage() {}
 
 func (x *RevokeApiKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[112]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7584,7 +7818,7 @@ func (x *RevokeApiKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeApiKeyRequest.ProtoReflect.Descriptor instead.
 func (*RevokeApiKeyRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{112}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *RevokeApiKeyRequest) GetKeyId() string {
@@ -7611,7 +7845,7 @@ type RevokeApiKeyResponse struct {
 
 func (x *RevokeApiKeyResponse) Reset() {
 	*x = RevokeApiKeyResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[113]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7623,7 +7857,7 @@ func (x *RevokeApiKeyResponse) String() string {
 func (*RevokeApiKeyResponse) ProtoMessage() {}
 
 func (x *RevokeApiKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[113]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7636,7 +7870,7 @@ func (x *RevokeApiKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeApiKeyResponse.ProtoReflect.Descriptor instead.
 func (*RevokeApiKeyResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{113}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *RevokeApiKeyResponse) GetGateId() string {
@@ -7661,7 +7895,7 @@ type ApiUsageRequest struct {
 
 func (x *ApiUsageRequest) Reset() {
 	*x = ApiUsageRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[114]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7673,7 +7907,7 @@ func (x *ApiUsageRequest) String() string {
 func (*ApiUsageRequest) ProtoMessage() {}
 
 func (x *ApiUsageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[114]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7686,7 +7920,7 @@ func (x *ApiUsageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApiUsageRequest.ProtoReflect.Descriptor instead.
 func (*ApiUsageRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{114}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{118}
 }
 
 type ApiUsageResponse struct {
@@ -7699,7 +7933,7 @@ type ApiUsageResponse struct {
 
 func (x *ApiUsageResponse) Reset() {
 	*x = ApiUsageResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[115]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7711,7 +7945,7 @@ func (x *ApiUsageResponse) String() string {
 func (*ApiUsageResponse) ProtoMessage() {}
 
 func (x *ApiUsageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[115]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7724,7 +7958,7 @@ func (x *ApiUsageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApiUsageResponse.ProtoReflect.Descriptor instead.
 func (*ApiUsageResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{115}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *ApiUsageResponse) GetUsage() *v15.GetApiUsageResponse {
@@ -7754,7 +7988,7 @@ type WriteOnCanvasRequest struct {
 
 func (x *WriteOnCanvasRequest) Reset() {
 	*x = WriteOnCanvasRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[116]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7766,7 +8000,7 @@ func (x *WriteOnCanvasRequest) String() string {
 func (*WriteOnCanvasRequest) ProtoMessage() {}
 
 func (x *WriteOnCanvasRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[116]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7779,7 +8013,7 @@ func (x *WriteOnCanvasRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WriteOnCanvasRequest.ProtoReflect.Descriptor instead.
 func (*WriteOnCanvasRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{116}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *WriteOnCanvasRequest) GetCanvasId() string {
@@ -7813,7 +8047,7 @@ type WriteOnCanvasResponse struct {
 
 func (x *WriteOnCanvasResponse) Reset() {
 	*x = WriteOnCanvasResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[117]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7825,7 +8059,7 @@ func (x *WriteOnCanvasResponse) String() string {
 func (*WriteOnCanvasResponse) ProtoMessage() {}
 
 func (x *WriteOnCanvasResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[117]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7838,7 +8072,7 @@ func (x *WriteOnCanvasResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WriteOnCanvasResponse.ProtoReflect.Descriptor instead.
 func (*WriteOnCanvasResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{117}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *WriteOnCanvasResponse) GetTitle() string {
@@ -7864,7 +8098,7 @@ type ReadCanvasResponse struct {
 
 func (x *ReadCanvasResponse) Reset() {
 	*x = ReadCanvasResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[118]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7876,7 +8110,7 @@ func (x *ReadCanvasResponse) String() string {
 func (*ReadCanvasResponse) ProtoMessage() {}
 
 func (x *ReadCanvasResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[118]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7889,7 +8123,7 @@ func (x *ReadCanvasResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadCanvasResponse.ProtoReflect.Descriptor instead.
 func (*ReadCanvasResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{118}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *ReadCanvasResponse) GetCanvas() *v16.Canvas {
@@ -7912,7 +8146,7 @@ type CreatePageRequest struct {
 
 func (x *CreatePageRequest) Reset() {
 	*x = CreatePageRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[119]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7924,7 +8158,7 @@ func (x *CreatePageRequest) String() string {
 func (*CreatePageRequest) ProtoMessage() {}
 
 func (x *CreatePageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[119]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7937,7 +8171,7 @@ func (x *CreatePageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePageRequest.ProtoReflect.Descriptor instead.
 func (*CreatePageRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{119}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *CreatePageRequest) GetTitle() string {
@@ -7966,7 +8200,7 @@ type CreatePageResponse struct {
 
 func (x *CreatePageResponse) Reset() {
 	*x = CreatePageResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[120]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7978,7 +8212,7 @@ func (x *CreatePageResponse) String() string {
 func (*CreatePageResponse) ProtoMessage() {}
 
 func (x *CreatePageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[120]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7991,7 +8225,7 @@ func (x *CreatePageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePageResponse.ProtoReflect.Descriptor instead.
 func (*CreatePageResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{120}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *CreatePageResponse) GetCanvasId() string {
@@ -8032,7 +8266,7 @@ type AskCanvasRequest struct {
 
 func (x *AskCanvasRequest) Reset() {
 	*x = AskCanvasRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[121]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8044,7 +8278,7 @@ func (x *AskCanvasRequest) String() string {
 func (*AskCanvasRequest) ProtoMessage() {}
 
 func (x *AskCanvasRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[121]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8057,7 +8291,7 @@ func (x *AskCanvasRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AskCanvasRequest.ProtoReflect.Descriptor instead.
 func (*AskCanvasRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{121}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *AskCanvasRequest) GetQuestion() string {
@@ -8084,7 +8318,7 @@ type AskCanvasResponse struct {
 
 func (x *AskCanvasResponse) Reset() {
 	*x = AskCanvasResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[122]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8096,7 +8330,7 @@ func (x *AskCanvasResponse) String() string {
 func (*AskCanvasResponse) ProtoMessage() {}
 
 func (x *AskCanvasResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[122]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8109,7 +8343,7 @@ func (x *AskCanvasResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AskCanvasResponse.ProtoReflect.Descriptor instead.
 func (*AskCanvasResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{122}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *AskCanvasResponse) GetSummary() string {
@@ -8136,7 +8370,7 @@ type BooksReportResponse struct {
 
 func (x *BooksReportResponse) Reset() {
 	*x = BooksReportResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[123]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8148,7 +8382,7 @@ func (x *BooksReportResponse) String() string {
 func (*BooksReportResponse) ProtoMessage() {}
 
 func (x *BooksReportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[123]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8161,7 +8395,7 @@ func (x *BooksReportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BooksReportResponse.ProtoReflect.Descriptor instead.
 func (*BooksReportResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{123}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *BooksReportResponse) GetEnabled() bool {
@@ -8187,7 +8421,7 @@ type ListBoardsRequest struct {
 
 func (x *ListBoardsRequest) Reset() {
 	*x = ListBoardsRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[124]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8199,7 +8433,7 @@ func (x *ListBoardsRequest) String() string {
 func (*ListBoardsRequest) ProtoMessage() {}
 
 func (x *ListBoardsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[124]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8212,7 +8446,7 @@ func (x *ListBoardsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBoardsRequest.ProtoReflect.Descriptor instead.
 func (*ListBoardsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{124}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *ListBoardsRequest) GetLimit() int32 {
@@ -8234,7 +8468,7 @@ type BoardListing struct {
 
 func (x *BoardListing) Reset() {
 	*x = BoardListing{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[125]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8246,7 +8480,7 @@ func (x *BoardListing) String() string {
 func (*BoardListing) ProtoMessage() {}
 
 func (x *BoardListing) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[125]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8259,7 +8493,7 @@ func (x *BoardListing) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BoardListing.ProtoReflect.Descriptor instead.
 func (*BoardListing) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{125}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *BoardListing) GetBoardId() string {
@@ -8299,7 +8533,7 @@ type ListBoardsResponse struct {
 
 func (x *ListBoardsResponse) Reset() {
 	*x = ListBoardsResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[126]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8311,7 +8545,7 @@ func (x *ListBoardsResponse) String() string {
 func (*ListBoardsResponse) ProtoMessage() {}
 
 func (x *ListBoardsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[126]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8324,7 +8558,7 @@ func (x *ListBoardsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBoardsResponse.ProtoReflect.Descriptor instead.
 func (*ListBoardsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{126}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *ListBoardsResponse) GetBoards() []*BoardListing {
@@ -8343,7 +8577,7 @@ type ReadBoardRequest struct {
 
 func (x *ReadBoardRequest) Reset() {
 	*x = ReadBoardRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[127]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8355,7 +8589,7 @@ func (x *ReadBoardRequest) String() string {
 func (*ReadBoardRequest) ProtoMessage() {}
 
 func (x *ReadBoardRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[127]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8368,7 +8602,7 @@ func (x *ReadBoardRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadBoardRequest.ProtoReflect.Descriptor instead.
 func (*ReadBoardRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{127}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *ReadBoardRequest) GetBoardId() string {
@@ -8387,7 +8621,7 @@ type ReadBoardResponse struct {
 
 func (x *ReadBoardResponse) Reset() {
 	*x = ReadBoardResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[128]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8399,7 +8633,7 @@ func (x *ReadBoardResponse) String() string {
 func (*ReadBoardResponse) ProtoMessage() {}
 
 func (x *ReadBoardResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[128]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8412,7 +8646,7 @@ func (x *ReadBoardResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadBoardResponse.ProtoReflect.Descriptor instead.
 func (*ReadBoardResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{128}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *ReadBoardResponse) GetBoard() *v17.Board {
@@ -8450,7 +8684,7 @@ type BoardShape struct {
 
 func (x *BoardShape) Reset() {
 	*x = BoardShape{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[129]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8462,7 +8696,7 @@ func (x *BoardShape) String() string {
 func (*BoardShape) ProtoMessage() {}
 
 func (x *BoardShape) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[129]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8475,7 +8709,7 @@ func (x *BoardShape) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BoardShape.ProtoReflect.Descriptor instead.
 func (*BoardShape) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{129}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *BoardShape) GetId() string {
@@ -8589,7 +8823,7 @@ type AppFrameSpec struct {
 
 func (x *AppFrameSpec) Reset() {
 	*x = AppFrameSpec{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[130]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8601,7 +8835,7 @@ func (x *AppFrameSpec) String() string {
 func (*AppFrameSpec) ProtoMessage() {}
 
 func (x *AppFrameSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[130]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8614,7 +8848,7 @@ func (x *AppFrameSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppFrameSpec.ProtoReflect.Descriptor instead.
 func (*AppFrameSpec) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{130}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *AppFrameSpec) GetRepo() string {
@@ -8669,7 +8903,7 @@ type WorkbenchStep struct {
 
 func (x *WorkbenchStep) Reset() {
 	*x = WorkbenchStep{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[131]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8681,7 +8915,7 @@ func (x *WorkbenchStep) String() string {
 func (*WorkbenchStep) ProtoMessage() {}
 
 func (x *WorkbenchStep) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[131]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8694,7 +8928,7 @@ func (x *WorkbenchStep) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkbenchStep.ProtoReflect.Descriptor instead.
 func (*WorkbenchStep) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{131}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *WorkbenchStep) GetId() string {
@@ -8734,7 +8968,7 @@ type WorkbenchStepsRequest struct {
 
 func (x *WorkbenchStepsRequest) Reset() {
 	*x = WorkbenchStepsRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[132]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8746,7 +8980,7 @@ func (x *WorkbenchStepsRequest) String() string {
 func (*WorkbenchStepsRequest) ProtoMessage() {}
 
 func (x *WorkbenchStepsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[132]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8759,7 +8993,7 @@ func (x *WorkbenchStepsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkbenchStepsRequest.ProtoReflect.Descriptor instead.
 func (*WorkbenchStepsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{132}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *WorkbenchStepsRequest) GetSteps() []*WorkbenchStep {
@@ -8778,7 +9012,7 @@ type WorkbenchStepsResponse struct {
 
 func (x *WorkbenchStepsResponse) Reset() {
 	*x = WorkbenchStepsResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[133]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8790,7 +9024,7 @@ func (x *WorkbenchStepsResponse) String() string {
 func (*WorkbenchStepsResponse) ProtoMessage() {}
 
 func (x *WorkbenchStepsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[133]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8803,7 +9037,7 @@ func (x *WorkbenchStepsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkbenchStepsResponse.ProtoReflect.Descriptor instead.
 func (*WorkbenchStepsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{133}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *WorkbenchStepsResponse) GetBoardId() string {
@@ -8830,7 +9064,7 @@ type WorkbenchShowRequest struct {
 
 func (x *WorkbenchShowRequest) Reset() {
 	*x = WorkbenchShowRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[134]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8842,7 +9076,7 @@ func (x *WorkbenchShowRequest) String() string {
 func (*WorkbenchShowRequest) ProtoMessage() {}
 
 func (x *WorkbenchShowRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[134]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8855,7 +9089,7 @@ func (x *WorkbenchShowRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkbenchShowRequest.ProtoReflect.Descriptor instead.
 func (*WorkbenchShowRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{134}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *WorkbenchShowRequest) GetKind() string {
@@ -8922,7 +9156,7 @@ type Explanation struct {
 
 func (x *Explanation) Reset() {
 	*x = Explanation{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[135]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8934,7 +9168,7 @@ func (x *Explanation) String() string {
 func (*Explanation) ProtoMessage() {}
 
 func (x *Explanation) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[135]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8947,7 +9181,7 @@ func (x *Explanation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Explanation.ProtoReflect.Descriptor instead.
 func (*Explanation) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{135}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *Explanation) GetFlow() []*ExplainHop {
@@ -8991,7 +9225,7 @@ type ExplainHop struct {
 
 func (x *ExplainHop) Reset() {
 	*x = ExplainHop{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[136]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9003,7 +9237,7 @@ func (x *ExplainHop) String() string {
 func (*ExplainHop) ProtoMessage() {}
 
 func (x *ExplainHop) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[136]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9016,7 +9250,7 @@ func (x *ExplainHop) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExplainHop.ProtoReflect.Descriptor instead.
 func (*ExplainHop) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{136}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *ExplainHop) GetId() string {
@@ -9065,7 +9299,7 @@ type ExplainTable struct {
 
 func (x *ExplainTable) Reset() {
 	*x = ExplainTable{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[137]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9077,7 +9311,7 @@ func (x *ExplainTable) String() string {
 func (*ExplainTable) ProtoMessage() {}
 
 func (x *ExplainTable) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[137]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9090,7 +9324,7 @@ func (x *ExplainTable) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExplainTable.ProtoReflect.Descriptor instead.
 func (*ExplainTable) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{137}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *ExplainTable) GetName() string {
@@ -9126,7 +9360,7 @@ type ExplainColumn struct {
 
 func (x *ExplainColumn) Reset() {
 	*x = ExplainColumn{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[138]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9138,7 +9372,7 @@ func (x *ExplainColumn) String() string {
 func (*ExplainColumn) ProtoMessage() {}
 
 func (x *ExplainColumn) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[138]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9151,7 +9385,7 @@ func (x *ExplainColumn) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExplainColumn.ProtoReflect.Descriptor instead.
 func (*ExplainColumn) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{138}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *ExplainColumn) GetName() string {
@@ -9197,7 +9431,7 @@ type ExplainReplay struct {
 
 func (x *ExplainReplay) Reset() {
 	*x = ExplainReplay{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[139]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9209,7 +9443,7 @@ func (x *ExplainReplay) String() string {
 func (*ExplainReplay) ProtoMessage() {}
 
 func (x *ExplainReplay) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[139]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9222,7 +9456,7 @@ func (x *ExplainReplay) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExplainReplay.ProtoReflect.Descriptor instead.
 func (*ExplainReplay) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{139}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *ExplainReplay) GetMethod() string {
@@ -9284,7 +9518,7 @@ type WorkbenchShowResponse struct {
 
 func (x *WorkbenchShowResponse) Reset() {
 	*x = WorkbenchShowResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[140]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9296,7 +9530,7 @@ func (x *WorkbenchShowResponse) String() string {
 func (*WorkbenchShowResponse) ProtoMessage() {}
 
 func (x *WorkbenchShowResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[140]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9309,7 +9543,7 @@ func (x *WorkbenchShowResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkbenchShowResponse.ProtoReflect.Descriptor instead.
 func (*WorkbenchShowResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{140}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *WorkbenchShowResponse) GetBoardId() string {
@@ -9340,7 +9574,7 @@ type DrawOnBoardRequest struct {
 
 func (x *DrawOnBoardRequest) Reset() {
 	*x = DrawOnBoardRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[141]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9352,7 +9586,7 @@ func (x *DrawOnBoardRequest) String() string {
 func (*DrawOnBoardRequest) ProtoMessage() {}
 
 func (x *DrawOnBoardRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[141]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9365,7 +9599,7 @@ func (x *DrawOnBoardRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DrawOnBoardRequest.ProtoReflect.Descriptor instead.
 func (*DrawOnBoardRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{141}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *DrawOnBoardRequest) GetBoardId() string {
@@ -9408,7 +9642,7 @@ type DrawOnBoardResponse struct {
 
 func (x *DrawOnBoardResponse) Reset() {
 	*x = DrawOnBoardResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[142]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9420,7 +9654,7 @@ func (x *DrawOnBoardResponse) String() string {
 func (*DrawOnBoardResponse) ProtoMessage() {}
 
 func (x *DrawOnBoardResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[142]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9433,7 +9667,7 @@ func (x *DrawOnBoardResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DrawOnBoardResponse.ProtoReflect.Descriptor instead.
 func (*DrawOnBoardResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{142}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *DrawOnBoardResponse) GetObjectIds() []string {
@@ -9478,7 +9712,7 @@ type ArrangeBoardRequest struct {
 
 func (x *ArrangeBoardRequest) Reset() {
 	*x = ArrangeBoardRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[143]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9490,7 +9724,7 @@ func (x *ArrangeBoardRequest) String() string {
 func (*ArrangeBoardRequest) ProtoMessage() {}
 
 func (x *ArrangeBoardRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[143]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9503,7 +9737,7 @@ func (x *ArrangeBoardRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArrangeBoardRequest.ProtoReflect.Descriptor instead.
 func (*ArrangeBoardRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{143}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *ArrangeBoardRequest) GetBoardId() string {
@@ -9560,7 +9794,7 @@ type ArrangeBoardResponse struct {
 
 func (x *ArrangeBoardResponse) Reset() {
 	*x = ArrangeBoardResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[144]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9572,7 +9806,7 @@ func (x *ArrangeBoardResponse) String() string {
 func (*ArrangeBoardResponse) ProtoMessage() {}
 
 func (x *ArrangeBoardResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[144]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9585,7 +9819,7 @@ func (x *ArrangeBoardResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArrangeBoardResponse.ProtoReflect.Descriptor instead.
 func (*ArrangeBoardResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{144}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *ArrangeBoardResponse) GetMoved() int32 {
@@ -9634,7 +9868,7 @@ type OpenPullRequestRequest struct {
 
 func (x *OpenPullRequestRequest) Reset() {
 	*x = OpenPullRequestRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[145]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9646,7 +9880,7 @@ func (x *OpenPullRequestRequest) String() string {
 func (*OpenPullRequestRequest) ProtoMessage() {}
 
 func (x *OpenPullRequestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[145]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9659,7 +9893,7 @@ func (x *OpenPullRequestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenPullRequestRequest.ProtoReflect.Descriptor instead.
 func (*OpenPullRequestRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{145}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{149}
 }
 
 func (x *OpenPullRequestRequest) GetTitle() string {
@@ -9724,7 +9958,7 @@ type OpenPullRequestResponse struct {
 
 func (x *OpenPullRequestResponse) Reset() {
 	*x = OpenPullRequestResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[146]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9736,7 +9970,7 @@ func (x *OpenPullRequestResponse) String() string {
 func (*OpenPullRequestResponse) ProtoMessage() {}
 
 func (x *OpenPullRequestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[146]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9749,7 +9983,7 @@ func (x *OpenPullRequestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenPullRequestResponse.ProtoReflect.Descriptor instead.
 func (*OpenPullRequestResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{146}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *OpenPullRequestResponse) GetPrUrl() string {
@@ -9789,7 +10023,7 @@ type ClosePullRequestRequest struct {
 
 func (x *ClosePullRequestRequest) Reset() {
 	*x = ClosePullRequestRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[147]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9801,7 +10035,7 @@ func (x *ClosePullRequestRequest) String() string {
 func (*ClosePullRequestRequest) ProtoMessage() {}
 
 func (x *ClosePullRequestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[147]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9814,7 +10048,7 @@ func (x *ClosePullRequestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClosePullRequestRequest.ProtoReflect.Descriptor instead.
 func (*ClosePullRequestRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{147}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{151}
 }
 
 func (x *ClosePullRequestRequest) GetRepo() string {
@@ -9851,7 +10085,7 @@ type ClosePullRequestResponse struct {
 
 func (x *ClosePullRequestResponse) Reset() {
 	*x = ClosePullRequestResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[148]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9863,7 +10097,7 @@ func (x *ClosePullRequestResponse) String() string {
 func (*ClosePullRequestResponse) ProtoMessage() {}
 
 func (x *ClosePullRequestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[148]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9876,7 +10110,7 @@ func (x *ClosePullRequestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClosePullRequestResponse.ProtoReflect.Descriptor instead.
 func (*ClosePullRequestResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{148}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *ClosePullRequestResponse) GetPrUrl() string {
@@ -9912,7 +10146,7 @@ type GuardrailRefusal struct {
 
 func (x *GuardrailRefusal) Reset() {
 	*x = GuardrailRefusal{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[149]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9924,7 +10158,7 @@ func (x *GuardrailRefusal) String() string {
 func (*GuardrailRefusal) ProtoMessage() {}
 
 func (x *GuardrailRefusal) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[149]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9937,7 +10171,7 @@ func (x *GuardrailRefusal) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GuardrailRefusal.ProtoReflect.Descriptor instead.
 func (*GuardrailRefusal) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{149}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *GuardrailRefusal) GetGuardrailId() string {
@@ -9971,7 +10205,7 @@ type RequestCiWatchRequest struct {
 
 func (x *RequestCiWatchRequest) Reset() {
 	*x = RequestCiWatchRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[150]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9983,7 +10217,7 @@ func (x *RequestCiWatchRequest) String() string {
 func (*RequestCiWatchRequest) ProtoMessage() {}
 
 func (x *RequestCiWatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[150]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9996,7 +10230,7 @@ func (x *RequestCiWatchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RequestCiWatchRequest.ProtoReflect.Descriptor instead.
 func (*RequestCiWatchRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{150}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *RequestCiWatchRequest) GetHeadSha() string {
@@ -10022,7 +10256,7 @@ type RequestCiWatchResponse struct {
 
 func (x *RequestCiWatchResponse) Reset() {
 	*x = RequestCiWatchResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[151]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10034,7 +10268,7 @@ func (x *RequestCiWatchResponse) String() string {
 func (*RequestCiWatchResponse) ProtoMessage() {}
 
 func (x *RequestCiWatchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[151]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10047,7 +10281,7 @@ func (x *RequestCiWatchResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RequestCiWatchResponse.ProtoReflect.Descriptor instead.
 func (*RequestCiWatchResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{151}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *RequestCiWatchResponse) GetWatchId() string {
@@ -10066,7 +10300,7 @@ type GetCiFailureRequest struct {
 
 func (x *GetCiFailureRequest) Reset() {
 	*x = GetCiFailureRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[152]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10078,7 +10312,7 @@ func (x *GetCiFailureRequest) String() string {
 func (*GetCiFailureRequest) ProtoMessage() {}
 
 func (x *GetCiFailureRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[152]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10091,7 +10325,7 @@ func (x *GetCiFailureRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCiFailureRequest.ProtoReflect.Descriptor instead.
 func (*GetCiFailureRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{152}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *GetCiFailureRequest) GetHeadSha() string {
@@ -10113,7 +10347,7 @@ type GetCiFailureResponse struct {
 
 func (x *GetCiFailureResponse) Reset() {
 	*x = GetCiFailureResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[153]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10125,7 +10359,7 @@ func (x *GetCiFailureResponse) String() string {
 func (*GetCiFailureResponse) ProtoMessage() {}
 
 func (x *GetCiFailureResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[153]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10138,7 +10372,7 @@ func (x *GetCiFailureResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCiFailureResponse.ProtoReflect.Descriptor instead.
 func (*GetCiFailureResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{153}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *GetCiFailureResponse) GetComplete() bool {
@@ -10187,7 +10421,7 @@ type ReleaseStatusRequest struct {
 
 func (x *ReleaseStatusRequest) Reset() {
 	*x = ReleaseStatusRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[154]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10199,7 +10433,7 @@ func (x *ReleaseStatusRequest) String() string {
 func (*ReleaseStatusRequest) ProtoMessage() {}
 
 func (x *ReleaseStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[154]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10212,7 +10446,7 @@ func (x *ReleaseStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseStatusRequest.ProtoReflect.Descriptor instead.
 func (*ReleaseStatusRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{154}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *ReleaseStatusRequest) GetRepo() string {
@@ -10259,7 +10493,7 @@ type ReleaseStatusResponse struct {
 
 func (x *ReleaseStatusResponse) Reset() {
 	*x = ReleaseStatusResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[155]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10271,7 +10505,7 @@ func (x *ReleaseStatusResponse) String() string {
 func (*ReleaseStatusResponse) ProtoMessage() {}
 
 func (x *ReleaseStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[155]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10284,7 +10518,7 @@ func (x *ReleaseStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseStatusResponse.ProtoReflect.Descriptor instead.
 func (*ReleaseStatusResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{155}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *ReleaseStatusResponse) GetRepo() string {
@@ -10372,7 +10606,7 @@ type ReleaseWorkflow struct {
 
 func (x *ReleaseWorkflow) Reset() {
 	*x = ReleaseWorkflow{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[156]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10384,7 +10618,7 @@ func (x *ReleaseWorkflow) String() string {
 func (*ReleaseWorkflow) ProtoMessage() {}
 
 func (x *ReleaseWorkflow) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[156]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10397,7 +10631,7 @@ func (x *ReleaseWorkflow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseWorkflow.ProtoReflect.Descriptor instead.
 func (*ReleaseWorkflow) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{156}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *ReleaseWorkflow) GetName() string {
@@ -10460,7 +10694,7 @@ type ReleaseJob struct {
 
 func (x *ReleaseJob) Reset() {
 	*x = ReleaseJob{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[157]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10472,7 +10706,7 @@ func (x *ReleaseJob) String() string {
 func (*ReleaseJob) ProtoMessage() {}
 
 func (x *ReleaseJob) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[157]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10485,7 +10719,7 @@ func (x *ReleaseJob) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseJob.ProtoReflect.Descriptor instead.
 func (*ReleaseJob) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{157}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *ReleaseJob) GetName() string {
@@ -10531,7 +10765,7 @@ type ReleasePlatform struct {
 
 func (x *ReleasePlatform) Reset() {
 	*x = ReleasePlatform{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[158]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10543,7 +10777,7 @@ func (x *ReleasePlatform) String() string {
 func (*ReleasePlatform) ProtoMessage() {}
 
 func (x *ReleasePlatform) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[158]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10556,7 +10790,7 @@ func (x *ReleasePlatform) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleasePlatform.ProtoReflect.Descriptor instead.
 func (*ReleasePlatform) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{158}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *ReleasePlatform) GetPlatform() string {
@@ -10640,7 +10874,7 @@ type RecordDecisionRequest struct {
 
 func (x *RecordDecisionRequest) Reset() {
 	*x = RecordDecisionRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[159]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10652,7 +10886,7 @@ func (x *RecordDecisionRequest) String() string {
 func (*RecordDecisionRequest) ProtoMessage() {}
 
 func (x *RecordDecisionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[159]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10665,7 +10899,7 @@ func (x *RecordDecisionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordDecisionRequest.ProtoReflect.Descriptor instead.
 func (*RecordDecisionRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{159}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *RecordDecisionRequest) GetTitle() string {
@@ -10698,7 +10932,7 @@ type RecordDecisionResponse struct {
 
 func (x *RecordDecisionResponse) Reset() {
 	*x = RecordDecisionResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[160]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10710,7 +10944,7 @@ func (x *RecordDecisionResponse) String() string {
 func (*RecordDecisionResponse) ProtoMessage() {}
 
 func (x *RecordDecisionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[160]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10723,7 +10957,7 @@ func (x *RecordDecisionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecordDecisionResponse.ProtoReflect.Descriptor instead.
 func (*RecordDecisionResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{160}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *RecordDecisionResponse) GetDecisionId() string {
@@ -10743,7 +10977,7 @@ type RememberRequest struct {
 
 func (x *RememberRequest) Reset() {
 	*x = RememberRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[161]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10755,7 +10989,7 @@ func (x *RememberRequest) String() string {
 func (*RememberRequest) ProtoMessage() {}
 
 func (x *RememberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[161]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10768,7 +11002,7 @@ func (x *RememberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RememberRequest.ProtoReflect.Descriptor instead.
 func (*RememberRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{161}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *RememberRequest) GetKey() string {
@@ -10793,7 +11027,7 @@ type RememberResponse struct {
 
 func (x *RememberResponse) Reset() {
 	*x = RememberResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[162]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10805,7 +11039,7 @@ func (x *RememberResponse) String() string {
 func (*RememberResponse) ProtoMessage() {}
 
 func (x *RememberResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[162]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10818,7 +11052,7 @@ func (x *RememberResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RememberResponse.ProtoReflect.Descriptor instead.
 func (*RememberResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{162}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{166}
 }
 
 type ReportMigrationProofRequest struct {
@@ -10834,7 +11068,7 @@ type ReportMigrationProofRequest struct {
 
 func (x *ReportMigrationProofRequest) Reset() {
 	*x = ReportMigrationProofRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[163]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10846,7 +11080,7 @@ func (x *ReportMigrationProofRequest) String() string {
 func (*ReportMigrationProofRequest) ProtoMessage() {}
 
 func (x *ReportMigrationProofRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[163]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10859,7 +11093,7 @@ func (x *ReportMigrationProofRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportMigrationProofRequest.ProtoReflect.Descriptor instead.
 func (*ReportMigrationProofRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{163}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *ReportMigrationProofRequest) GetTier() string {
@@ -10905,7 +11139,7 @@ type ReportMigrationProofResponse struct {
 
 func (x *ReportMigrationProofResponse) Reset() {
 	*x = ReportMigrationProofResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[164]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10917,7 +11151,7 @@ func (x *ReportMigrationProofResponse) String() string {
 func (*ReportMigrationProofResponse) ProtoMessage() {}
 
 func (x *ReportMigrationProofResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[164]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10930,7 +11164,7 @@ func (x *ReportMigrationProofResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportMigrationProofResponse.ProtoReflect.Descriptor instead.
 func (*ReportMigrationProofResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{164}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{168}
 }
 
 // One SELECT (or WITH … SELECT), run in a read-only transaction as a read-only role, with a
@@ -10947,7 +11181,7 @@ type AskProductDatabaseRequest struct {
 
 func (x *AskProductDatabaseRequest) Reset() {
 	*x = AskProductDatabaseRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[165]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10959,7 +11193,7 @@ func (x *AskProductDatabaseRequest) String() string {
 func (*AskProductDatabaseRequest) ProtoMessage() {}
 
 func (x *AskProductDatabaseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[165]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10972,7 +11206,7 @@ func (x *AskProductDatabaseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AskProductDatabaseRequest.ProtoReflect.Descriptor instead.
 func (*AskProductDatabaseRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{165}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *AskProductDatabaseRequest) GetQuery() string {
@@ -11003,7 +11237,7 @@ type ColumnSummary struct {
 
 func (x *ColumnSummary) Reset() {
 	*x = ColumnSummary{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[166]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11015,7 +11249,7 @@ func (x *ColumnSummary) String() string {
 func (*ColumnSummary) ProtoMessage() {}
 
 func (x *ColumnSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[166]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11028,7 +11262,7 @@ func (x *ColumnSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ColumnSummary.ProtoReflect.Descriptor instead.
 func (*ColumnSummary) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{166}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *ColumnSummary) GetName() string {
@@ -11079,7 +11313,7 @@ type AskProductDatabaseResponse struct {
 
 func (x *AskProductDatabaseResponse) Reset() {
 	*x = AskProductDatabaseResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[167]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11091,7 +11325,7 @@ func (x *AskProductDatabaseResponse) String() string {
 func (*AskProductDatabaseResponse) ProtoMessage() {}
 
 func (x *AskProductDatabaseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[167]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11104,7 +11338,7 @@ func (x *AskProductDatabaseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AskProductDatabaseResponse.ProtoReflect.Descriptor instead.
 func (*AskProductDatabaseResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{167}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *AskProductDatabaseResponse) GetRows() int32 {
@@ -11154,7 +11388,7 @@ type MigrationFile struct {
 
 func (x *MigrationFile) Reset() {
 	*x = MigrationFile{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[168]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11166,7 +11400,7 @@ func (x *MigrationFile) String() string {
 func (*MigrationFile) ProtoMessage() {}
 
 func (x *MigrationFile) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[168]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11179,7 +11413,7 @@ func (x *MigrationFile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MigrationFile.ProtoReflect.Descriptor instead.
 func (*MigrationFile) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{168}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *MigrationFile) GetName() string {
@@ -11206,7 +11440,7 @@ type ProveMigrationOnCloneRequest struct {
 
 func (x *ProveMigrationOnCloneRequest) Reset() {
 	*x = ProveMigrationOnCloneRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[169]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11218,7 +11452,7 @@ func (x *ProveMigrationOnCloneRequest) String() string {
 func (*ProveMigrationOnCloneRequest) ProtoMessage() {}
 
 func (x *ProveMigrationOnCloneRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[169]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11231,7 +11465,7 @@ func (x *ProveMigrationOnCloneRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProveMigrationOnCloneRequest.ProtoReflect.Descriptor instead.
 func (*ProveMigrationOnCloneRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{169}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *ProveMigrationOnCloneRequest) GetFiles() []*MigrationFile {
@@ -11261,7 +11495,7 @@ type ProveMigrationOnCloneResponse struct {
 
 func (x *ProveMigrationOnCloneResponse) Reset() {
 	*x = ProveMigrationOnCloneResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[170]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11273,7 +11507,7 @@ func (x *ProveMigrationOnCloneResponse) String() string {
 func (*ProveMigrationOnCloneResponse) ProtoMessage() {}
 
 func (x *ProveMigrationOnCloneResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[170]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11286,7 +11520,7 @@ func (x *ProveMigrationOnCloneResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProveMigrationOnCloneResponse.ProtoReflect.Descriptor instead.
 func (*ProveMigrationOnCloneResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{170}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *ProveMigrationOnCloneResponse) GetOk() bool {
@@ -11338,7 +11572,7 @@ type Usage struct {
 
 func (x *Usage) Reset() {
 	*x = Usage{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[171]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11350,7 +11584,7 @@ func (x *Usage) String() string {
 func (*Usage) ProtoMessage() {}
 
 func (x *Usage) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[171]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11363,7 +11597,7 @@ func (x *Usage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Usage.ProtoReflect.Descriptor instead.
 func (*Usage) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{171}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *Usage) GetInputTokens() int64 {
@@ -11431,7 +11665,7 @@ type RunEvent struct {
 
 func (x *RunEvent) Reset() {
 	*x = RunEvent{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[172]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11443,7 +11677,7 @@ func (x *RunEvent) String() string {
 func (*RunEvent) ProtoMessage() {}
 
 func (x *RunEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[172]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11456,7 +11690,7 @@ func (x *RunEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunEvent.ProtoReflect.Descriptor instead.
 func (*RunEvent) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{172}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *RunEvent) GetSeq() int64 {
@@ -11573,7 +11807,7 @@ type StreamEventsRequest struct {
 
 func (x *StreamEventsRequest) Reset() {
 	*x = StreamEventsRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[173]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11585,7 +11819,7 @@ func (x *StreamEventsRequest) String() string {
 func (*StreamEventsRequest) ProtoMessage() {}
 
 func (x *StreamEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[173]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11598,7 +11832,7 @@ func (x *StreamEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamEventsRequest.ProtoReflect.Descriptor instead.
 func (*StreamEventsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{173}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *StreamEventsRequest) GetEvent() *RunEvent {
@@ -11617,7 +11851,7 @@ type StreamEventsResponse struct {
 
 func (x *StreamEventsResponse) Reset() {
 	*x = StreamEventsResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[174]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11629,7 +11863,7 @@ func (x *StreamEventsResponse) String() string {
 func (*StreamEventsResponse) ProtoMessage() {}
 
 func (x *StreamEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[174]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11642,7 +11876,7 @@ func (x *StreamEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamEventsResponse.ProtoReflect.Descriptor instead.
 func (*StreamEventsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{174}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *StreamEventsResponse) GetAccepted() int64 {
@@ -11670,7 +11904,7 @@ type SessionEntry struct {
 
 func (x *SessionEntry) Reset() {
 	*x = SessionEntry{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[175]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11682,7 +11916,7 @@ func (x *SessionEntry) String() string {
 func (*SessionEntry) ProtoMessage() {}
 
 func (x *SessionEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[175]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11695,7 +11929,7 @@ func (x *SessionEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionEntry.ProtoReflect.Descriptor instead.
 func (*SessionEntry) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{175}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{179}
 }
 
 func (x *SessionEntry) GetSessionId() string {
@@ -11758,7 +11992,7 @@ type SessionSummary struct {
 
 func (x *SessionSummary) Reset() {
 	*x = SessionSummary{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[176]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11770,7 +12004,7 @@ func (x *SessionSummary) String() string {
 func (*SessionSummary) ProtoMessage() {}
 
 func (x *SessionSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[176]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11783,7 +12017,7 @@ func (x *SessionSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionSummary.ProtoReflect.Descriptor instead.
 func (*SessionSummary) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{176}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{180}
 }
 
 func (x *SessionSummary) GetSessionId() string {
@@ -11817,7 +12051,7 @@ type SessionStorePutRequest struct {
 
 func (x *SessionStorePutRequest) Reset() {
 	*x = SessionStorePutRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[177]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11829,7 +12063,7 @@ func (x *SessionStorePutRequest) String() string {
 func (*SessionStorePutRequest) ProtoMessage() {}
 
 func (x *SessionStorePutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[177]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11842,7 +12076,7 @@ func (x *SessionStorePutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionStorePutRequest.ProtoReflect.Descriptor instead.
 func (*SessionStorePutRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{177}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{181}
 }
 
 func (x *SessionStorePutRequest) GetEntries() []*SessionEntry {
@@ -11868,7 +12102,7 @@ type SessionStorePutResponse struct {
 
 func (x *SessionStorePutResponse) Reset() {
 	*x = SessionStorePutResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[178]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11880,7 +12114,7 @@ func (x *SessionStorePutResponse) String() string {
 func (*SessionStorePutResponse) ProtoMessage() {}
 
 func (x *SessionStorePutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[178]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11893,7 +12127,7 @@ func (x *SessionStorePutResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionStorePutResponse.ProtoReflect.Descriptor instead.
 func (*SessionStorePutResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{178}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{182}
 }
 
 func (x *SessionStorePutResponse) GetWritten() int32 {
@@ -11916,7 +12150,7 @@ type SessionStoreListRequest struct {
 
 func (x *SessionStoreListRequest) Reset() {
 	*x = SessionStoreListRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[179]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[183]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11928,7 +12162,7 @@ func (x *SessionStoreListRequest) String() string {
 func (*SessionStoreListRequest) ProtoMessage() {}
 
 func (x *SessionStoreListRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[179]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[183]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11941,7 +12175,7 @@ func (x *SessionStoreListRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionStoreListRequest.ProtoReflect.Descriptor instead.
 func (*SessionStoreListRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{179}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{183}
 }
 
 func (x *SessionStoreListRequest) GetSessionId() string {
@@ -11990,7 +12224,7 @@ type SessionStoreListResponse struct {
 
 func (x *SessionStoreListResponse) Reset() {
 	*x = SessionStoreListResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[180]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[184]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12002,7 +12236,7 @@ func (x *SessionStoreListResponse) String() string {
 func (*SessionStoreListResponse) ProtoMessage() {}
 
 func (x *SessionStoreListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[180]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[184]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12015,7 +12249,7 @@ func (x *SessionStoreListResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionStoreListResponse.ProtoReflect.Descriptor instead.
 func (*SessionStoreListResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{180}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{184}
 }
 
 func (x *SessionStoreListResponse) GetEntries() []*SessionEntry {
@@ -12048,7 +12282,7 @@ type SessionStoreListSessionsRequest struct {
 
 func (x *SessionStoreListSessionsRequest) Reset() {
 	*x = SessionStoreListSessionsRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[181]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[185]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12060,7 +12294,7 @@ func (x *SessionStoreListSessionsRequest) String() string {
 func (*SessionStoreListSessionsRequest) ProtoMessage() {}
 
 func (x *SessionStoreListSessionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[181]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[185]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12073,7 +12307,7 @@ func (x *SessionStoreListSessionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionStoreListSessionsRequest.ProtoReflect.Descriptor instead.
 func (*SessionStoreListSessionsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{181}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{185}
 }
 
 func (x *SessionStoreListSessionsRequest) GetProjectKey() string {
@@ -12092,7 +12326,7 @@ type SessionStoreListSessionsResponse struct {
 
 func (x *SessionStoreListSessionsResponse) Reset() {
 	*x = SessionStoreListSessionsResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[182]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[186]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12104,7 +12338,7 @@ func (x *SessionStoreListSessionsResponse) String() string {
 func (*SessionStoreListSessionsResponse) ProtoMessage() {}
 
 func (x *SessionStoreListSessionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[182]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[186]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12117,7 +12351,7 @@ func (x *SessionStoreListSessionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionStoreListSessionsResponse.ProtoReflect.Descriptor instead.
 func (*SessionStoreListSessionsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{182}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{186}
 }
 
 func (x *SessionStoreListSessionsResponse) GetSessions() []*SessionSummary {
@@ -12137,7 +12371,7 @@ type SessionStoreListSubkeysRequest struct {
 
 func (x *SessionStoreListSubkeysRequest) Reset() {
 	*x = SessionStoreListSubkeysRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[183]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[187]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12149,7 +12383,7 @@ func (x *SessionStoreListSubkeysRequest) String() string {
 func (*SessionStoreListSubkeysRequest) ProtoMessage() {}
 
 func (x *SessionStoreListSubkeysRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[183]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[187]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12162,7 +12396,7 @@ func (x *SessionStoreListSubkeysRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionStoreListSubkeysRequest.ProtoReflect.Descriptor instead.
 func (*SessionStoreListSubkeysRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{183}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{187}
 }
 
 func (x *SessionStoreListSubkeysRequest) GetSessionId() string {
@@ -12188,7 +12422,7 @@ type SessionStoreListSubkeysResponse struct {
 
 func (x *SessionStoreListSubkeysResponse) Reset() {
 	*x = SessionStoreListSubkeysResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[184]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[188]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12200,7 +12434,7 @@ func (x *SessionStoreListSubkeysResponse) String() string {
 func (*SessionStoreListSubkeysResponse) ProtoMessage() {}
 
 func (x *SessionStoreListSubkeysResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[184]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[188]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12213,7 +12447,7 @@ func (x *SessionStoreListSubkeysResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionStoreListSubkeysResponse.ProtoReflect.Descriptor instead.
 func (*SessionStoreListSubkeysResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{184}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{188}
 }
 
 func (x *SessionStoreListSubkeysResponse) GetSubpaths() []string {
@@ -12234,7 +12468,7 @@ type SessionStoreDeleteRequest struct {
 
 func (x *SessionStoreDeleteRequest) Reset() {
 	*x = SessionStoreDeleteRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[185]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[189]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12246,7 +12480,7 @@ func (x *SessionStoreDeleteRequest) String() string {
 func (*SessionStoreDeleteRequest) ProtoMessage() {}
 
 func (x *SessionStoreDeleteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[185]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[189]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12259,7 +12493,7 @@ func (x *SessionStoreDeleteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionStoreDeleteRequest.ProtoReflect.Descriptor instead.
 func (*SessionStoreDeleteRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{185}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{189}
 }
 
 func (x *SessionStoreDeleteRequest) GetSessionId() string {
@@ -12291,7 +12525,7 @@ type SessionStoreDeleteResponse struct {
 
 func (x *SessionStoreDeleteResponse) Reset() {
 	*x = SessionStoreDeleteResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[186]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[190]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12303,7 +12537,7 @@ func (x *SessionStoreDeleteResponse) String() string {
 func (*SessionStoreDeleteResponse) ProtoMessage() {}
 
 func (x *SessionStoreDeleteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[186]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[190]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12316,7 +12550,7 @@ func (x *SessionStoreDeleteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SessionStoreDeleteResponse.ProtoReflect.Descriptor instead.
 func (*SessionStoreDeleteResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{186}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{190}
 }
 
 type InboxItem struct {
@@ -12337,7 +12571,7 @@ type InboxItem struct {
 
 func (x *InboxItem) Reset() {
 	*x = InboxItem{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[187]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[191]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12349,7 +12583,7 @@ func (x *InboxItem) String() string {
 func (*InboxItem) ProtoMessage() {}
 
 func (x *InboxItem) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[187]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[191]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12362,7 +12596,7 @@ func (x *InboxItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InboxItem.ProtoReflect.Descriptor instead.
 func (*InboxItem) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{187}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{191}
 }
 
 func (x *InboxItem) GetSeq() int64 {
@@ -12447,7 +12681,7 @@ type PollInboxRequest struct {
 
 func (x *PollInboxRequest) Reset() {
 	*x = PollInboxRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[188]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[192]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12459,7 +12693,7 @@ func (x *PollInboxRequest) String() string {
 func (*PollInboxRequest) ProtoMessage() {}
 
 func (x *PollInboxRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[188]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[192]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12472,7 +12706,7 @@ func (x *PollInboxRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PollInboxRequest.ProtoReflect.Descriptor instead.
 func (*PollInboxRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{188}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{192}
 }
 
 func (x *PollInboxRequest) GetAfterSeq() int64 {
@@ -12498,7 +12732,7 @@ type PollInboxResponse struct {
 
 func (x *PollInboxResponse) Reset() {
 	*x = PollInboxResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[189]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[193]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12510,7 +12744,7 @@ func (x *PollInboxResponse) String() string {
 func (*PollInboxResponse) ProtoMessage() {}
 
 func (x *PollInboxResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[189]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[193]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12523,7 +12757,7 @@ func (x *PollInboxResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PollInboxResponse.ProtoReflect.Descriptor instead.
 func (*PollInboxResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{189}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{193}
 }
 
 func (x *PollInboxResponse) GetItems() []*InboxItem {
@@ -12547,7 +12781,7 @@ type AwaitStartRequest struct {
 
 func (x *AwaitStartRequest) Reset() {
 	*x = AwaitStartRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[190]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[194]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12559,7 +12793,7 @@ func (x *AwaitStartRequest) String() string {
 func (*AwaitStartRequest) ProtoMessage() {}
 
 func (x *AwaitStartRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[190]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[194]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12572,7 +12806,7 @@ func (x *AwaitStartRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AwaitStartRequest.ProtoReflect.Descriptor instead.
 func (*AwaitStartRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{190}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{194}
 }
 
 func (x *AwaitStartRequest) GetWaitMs() int32 {
@@ -12594,7 +12828,7 @@ type AwaitStartResponse struct {
 
 func (x *AwaitStartResponse) Reset() {
 	*x = AwaitStartResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[191]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[195]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12606,7 +12840,7 @@ func (x *AwaitStartResponse) String() string {
 func (*AwaitStartResponse) ProtoMessage() {}
 
 func (x *AwaitStartResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[191]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[195]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12619,7 +12853,7 @@ func (x *AwaitStartResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AwaitStartResponse.ProtoReflect.Descriptor instead.
 func (*AwaitStartResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{191}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{195}
 }
 
 func (x *AwaitStartResponse) GetState() v18.PreparationState {
@@ -12673,7 +12907,7 @@ type StartRunRequest struct {
 
 func (x *StartRunRequest) Reset() {
 	*x = StartRunRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[192]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[196]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12685,7 +12919,7 @@ func (x *StartRunRequest) String() string {
 func (*StartRunRequest) ProtoMessage() {}
 
 func (x *StartRunRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[192]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[196]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12698,7 +12932,7 @@ func (x *StartRunRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartRunRequest.ProtoReflect.Descriptor instead.
 func (*StartRunRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{192}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{196}
 }
 
 func (x *StartRunRequest) GetWorkspaceId() string {
@@ -12811,7 +13045,7 @@ type StartRunResponse struct {
 
 func (x *StartRunResponse) Reset() {
 	*x = StartRunResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[193]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[197]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12823,7 +13057,7 @@ func (x *StartRunResponse) String() string {
 func (*StartRunResponse) ProtoMessage() {}
 
 func (x *StartRunResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[193]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[197]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12836,7 +13070,7 @@ func (x *StartRunResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartRunResponse.ProtoReflect.Descriptor instead.
 func (*StartRunResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{193}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{197}
 }
 
 func (x *StartRunResponse) GetRun() *v11.Run {
@@ -12876,7 +13110,7 @@ type PrepareRunRequest struct {
 
 func (x *PrepareRunRequest) Reset() {
 	*x = PrepareRunRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[194]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[198]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12888,7 +13122,7 @@ func (x *PrepareRunRequest) String() string {
 func (*PrepareRunRequest) ProtoMessage() {}
 
 func (x *PrepareRunRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[194]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[198]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12901,7 +13135,7 @@ func (x *PrepareRunRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrepareRunRequest.ProtoReflect.Descriptor instead.
 func (*PrepareRunRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{194}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{198}
 }
 
 func (x *PrepareRunRequest) GetWorkspaceId() string {
@@ -12957,7 +13191,7 @@ type PrepareRunResponse struct {
 
 func (x *PrepareRunResponse) Reset() {
 	*x = PrepareRunResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[195]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[199]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12969,7 +13203,7 @@ func (x *PrepareRunResponse) String() string {
 func (*PrepareRunResponse) ProtoMessage() {}
 
 func (x *PrepareRunResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[195]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[199]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12982,7 +13216,7 @@ func (x *PrepareRunResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrepareRunResponse.ProtoReflect.Descriptor instead.
 func (*PrepareRunResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{195}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{199}
 }
 
 func (x *PrepareRunResponse) GetPreparationId() string {
@@ -13019,7 +13253,7 @@ type CancelPreparationRequest struct {
 
 func (x *CancelPreparationRequest) Reset() {
 	*x = CancelPreparationRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[196]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[200]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13031,7 +13265,7 @@ func (x *CancelPreparationRequest) String() string {
 func (*CancelPreparationRequest) ProtoMessage() {}
 
 func (x *CancelPreparationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[196]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[200]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13044,7 +13278,7 @@ func (x *CancelPreparationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelPreparationRequest.ProtoReflect.Descriptor instead.
 func (*CancelPreparationRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{196}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{200}
 }
 
 func (x *CancelPreparationRequest) GetPreparationId() string {
@@ -13070,7 +13304,7 @@ type CancelPreparationResponse struct {
 
 func (x *CancelPreparationResponse) Reset() {
 	*x = CancelPreparationResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[197]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[201]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13082,7 +13316,7 @@ func (x *CancelPreparationResponse) String() string {
 func (*CancelPreparationResponse) ProtoMessage() {}
 
 func (x *CancelPreparationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[197]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[201]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13095,7 +13329,7 @@ func (x *CancelPreparationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelPreparationResponse.ProtoReflect.Descriptor instead.
 func (*CancelPreparationResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{197}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{201}
 }
 
 func (x *CancelPreparationResponse) GetState() v18.PreparationState {
@@ -13120,7 +13354,7 @@ type StageReplyRequest struct {
 
 func (x *StageReplyRequest) Reset() {
 	*x = StageReplyRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[198]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[202]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13132,7 +13366,7 @@ func (x *StageReplyRequest) String() string {
 func (*StageReplyRequest) ProtoMessage() {}
 
 func (x *StageReplyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[198]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[202]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13145,7 +13379,7 @@ func (x *StageReplyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StageReplyRequest.ProtoReflect.Descriptor instead.
 func (*StageReplyRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{198}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{202}
 }
 
 func (x *StageReplyRequest) GetWorkspaceId() string {
@@ -13200,7 +13434,7 @@ type StageReplyResponse struct {
 
 func (x *StageReplyResponse) Reset() {
 	*x = StageReplyResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[199]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[203]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13212,7 +13446,7 @@ func (x *StageReplyResponse) String() string {
 func (*StageReplyResponse) ProtoMessage() {}
 
 func (x *StageReplyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[199]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[203]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13225,7 +13459,7 @@ func (x *StageReplyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StageReplyResponse.ProtoReflect.Descriptor instead.
 func (*StageReplyResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{199}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{203}
 }
 
 func (x *StageReplyResponse) GetStaged() bool {
@@ -13244,7 +13478,7 @@ type GetRunRequest struct {
 
 func (x *GetRunRequest) Reset() {
 	*x = GetRunRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[200]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[204]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13256,7 +13490,7 @@ func (x *GetRunRequest) String() string {
 func (*GetRunRequest) ProtoMessage() {}
 
 func (x *GetRunRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[200]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[204]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13269,7 +13503,7 @@ func (x *GetRunRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRunRequest.ProtoReflect.Descriptor instead.
 func (*GetRunRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{200}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{204}
 }
 
 func (x *GetRunRequest) GetRunId() string {
@@ -13290,7 +13524,7 @@ type GetRunReplayRequest struct {
 
 func (x *GetRunReplayRequest) Reset() {
 	*x = GetRunReplayRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[201]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[205]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13302,7 +13536,7 @@ func (x *GetRunReplayRequest) String() string {
 func (*GetRunReplayRequest) ProtoMessage() {}
 
 func (x *GetRunReplayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[201]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[205]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13315,7 +13549,7 @@ func (x *GetRunReplayRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRunReplayRequest.ProtoReflect.Descriptor instead.
 func (*GetRunReplayRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{201}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{205}
 }
 
 func (x *GetRunReplayRequest) GetWorkspaceId() string {
@@ -13348,7 +13582,7 @@ type GetRunReplayResponse struct {
 
 func (x *GetRunReplayResponse) Reset() {
 	*x = GetRunReplayResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[202]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[206]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13360,7 +13594,7 @@ func (x *GetRunReplayResponse) String() string {
 func (*GetRunReplayResponse) ProtoMessage() {}
 
 func (x *GetRunReplayResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[202]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[206]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13373,7 +13607,7 @@ func (x *GetRunReplayResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRunReplayResponse.ProtoReflect.Descriptor instead.
 func (*GetRunReplayResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{202}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{206}
 }
 
 func (x *GetRunReplayResponse) GetReplay() *v17.RunReplay {
@@ -13395,7 +13629,7 @@ type GetRunResponse struct {
 
 func (x *GetRunResponse) Reset() {
 	*x = GetRunResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[203]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[207]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13407,7 +13641,7 @@ func (x *GetRunResponse) String() string {
 func (*GetRunResponse) ProtoMessage() {}
 
 func (x *GetRunResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[203]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[207]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13420,7 +13654,7 @@ func (x *GetRunResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRunResponse.ProtoReflect.Descriptor instead.
 func (*GetRunResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{203}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{207}
 }
 
 func (x *GetRunResponse) GetRun() *v11.Run {
@@ -13467,7 +13701,7 @@ type Gate struct {
 
 func (x *Gate) Reset() {
 	*x = Gate{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[204]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[208]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13479,7 +13713,7 @@ func (x *Gate) String() string {
 func (*Gate) ProtoMessage() {}
 
 func (x *Gate) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[204]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[208]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13492,7 +13726,7 @@ func (x *Gate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Gate.ProtoReflect.Descriptor instead.
 func (*Gate) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{204}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{208}
 }
 
 func (x *Gate) GetId() string {
@@ -13563,7 +13797,7 @@ type GateDecision struct {
 
 func (x *GateDecision) Reset() {
 	*x = GateDecision{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[205]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[209]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13575,7 +13809,7 @@ func (x *GateDecision) String() string {
 func (*GateDecision) ProtoMessage() {}
 
 func (x *GateDecision) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[205]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[209]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13588,7 +13822,7 @@ func (x *GateDecision) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GateDecision.ProtoReflect.Descriptor instead.
 func (*GateDecision) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{205}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{209}
 }
 
 func (x *GateDecision) GetUserId() string {
@@ -13631,7 +13865,7 @@ type ListRunsRequest struct {
 
 func (x *ListRunsRequest) Reset() {
 	*x = ListRunsRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[206]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[210]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13643,7 +13877,7 @@ func (x *ListRunsRequest) String() string {
 func (*ListRunsRequest) ProtoMessage() {}
 
 func (x *ListRunsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[206]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[210]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13656,7 +13890,7 @@ func (x *ListRunsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRunsRequest.ProtoReflect.Descriptor instead.
 func (*ListRunsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{206}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{210}
 }
 
 func (x *ListRunsRequest) GetWorkspaceId() string {
@@ -13696,7 +13930,7 @@ type ListRunsResponse struct {
 
 func (x *ListRunsResponse) Reset() {
 	*x = ListRunsResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[207]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[211]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13708,7 +13942,7 @@ func (x *ListRunsResponse) String() string {
 func (*ListRunsResponse) ProtoMessage() {}
 
 func (x *ListRunsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[207]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[211]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13721,7 +13955,7 @@ func (x *ListRunsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRunsResponse.ProtoReflect.Descriptor instead.
 func (*ListRunsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{207}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{211}
 }
 
 func (x *ListRunsResponse) GetRuns() []*v11.Run {
@@ -13744,7 +13978,7 @@ type DecideGateRequest struct {
 
 func (x *DecideGateRequest) Reset() {
 	*x = DecideGateRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[208]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[212]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13756,7 +13990,7 @@ func (x *DecideGateRequest) String() string {
 func (*DecideGateRequest) ProtoMessage() {}
 
 func (x *DecideGateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[208]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[212]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13769,7 +14003,7 @@ func (x *DecideGateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DecideGateRequest.ProtoReflect.Descriptor instead.
 func (*DecideGateRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{208}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{212}
 }
 
 func (x *DecideGateRequest) GetRunId() string {
@@ -13816,7 +14050,7 @@ type DecideGateResponse struct {
 
 func (x *DecideGateResponse) Reset() {
 	*x = DecideGateResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[209]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[213]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13828,7 +14062,7 @@ func (x *DecideGateResponse) String() string {
 func (*DecideGateResponse) ProtoMessage() {}
 
 func (x *DecideGateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[209]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[213]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13841,7 +14075,7 @@ func (x *DecideGateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DecideGateResponse.ProtoReflect.Descriptor instead.
 func (*DecideGateResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{209}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{213}
 }
 
 func (x *DecideGateResponse) GetGate() *Gate {
@@ -13862,7 +14096,7 @@ type SteerRunRequest struct {
 
 func (x *SteerRunRequest) Reset() {
 	*x = SteerRunRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[210]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[214]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13874,7 +14108,7 @@ func (x *SteerRunRequest) String() string {
 func (*SteerRunRequest) ProtoMessage() {}
 
 func (x *SteerRunRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[210]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[214]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13887,7 +14121,7 @@ func (x *SteerRunRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SteerRunRequest.ProtoReflect.Descriptor instead.
 func (*SteerRunRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{210}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{214}
 }
 
 func (x *SteerRunRequest) GetRunId() string {
@@ -13919,7 +14153,7 @@ type SteerRunResponse struct {
 
 func (x *SteerRunResponse) Reset() {
 	*x = SteerRunResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[211]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[215]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13931,7 +14165,7 @@ func (x *SteerRunResponse) String() string {
 func (*SteerRunResponse) ProtoMessage() {}
 
 func (x *SteerRunResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[211]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[215]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13944,7 +14178,7 @@ func (x *SteerRunResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SteerRunResponse.ProtoReflect.Descriptor instead.
 func (*SteerRunResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{211}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{215}
 }
 
 type CancelRunRequest struct {
@@ -13958,7 +14192,7 @@ type CancelRunRequest struct {
 
 func (x *CancelRunRequest) Reset() {
 	*x = CancelRunRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[212]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[216]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13970,7 +14204,7 @@ func (x *CancelRunRequest) String() string {
 func (*CancelRunRequest) ProtoMessage() {}
 
 func (x *CancelRunRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[212]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[216]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13983,7 +14217,7 @@ func (x *CancelRunRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelRunRequest.ProtoReflect.Descriptor instead.
 func (*CancelRunRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{212}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{216}
 }
 
 func (x *CancelRunRequest) GetRunId() string {
@@ -14015,7 +14249,7 @@ type CancelRunResponse struct {
 
 func (x *CancelRunResponse) Reset() {
 	*x = CancelRunResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[213]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[217]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14027,7 +14261,7 @@ func (x *CancelRunResponse) String() string {
 func (*CancelRunResponse) ProtoMessage() {}
 
 func (x *CancelRunResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[213]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[217]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14040,7 +14274,7 @@ func (x *CancelRunResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelRunResponse.ProtoReflect.Descriptor instead.
 func (*CancelRunResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{213}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{217}
 }
 
 type ListRunEventsRequest struct {
@@ -14054,7 +14288,7 @@ type ListRunEventsRequest struct {
 
 func (x *ListRunEventsRequest) Reset() {
 	*x = ListRunEventsRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[214]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[218]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14066,7 +14300,7 @@ func (x *ListRunEventsRequest) String() string {
 func (*ListRunEventsRequest) ProtoMessage() {}
 
 func (x *ListRunEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[214]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[218]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14079,7 +14313,7 @@ func (x *ListRunEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRunEventsRequest.ProtoReflect.Descriptor instead.
 func (*ListRunEventsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{214}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{218}
 }
 
 func (x *ListRunEventsRequest) GetRunId() string {
@@ -14113,7 +14347,7 @@ type ListRunEventsResponse struct {
 
 func (x *ListRunEventsResponse) Reset() {
 	*x = ListRunEventsResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[215]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[219]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14125,7 +14359,7 @@ func (x *ListRunEventsResponse) String() string {
 func (*ListRunEventsResponse) ProtoMessage() {}
 
 func (x *ListRunEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[215]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[219]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14138,7 +14372,7 @@ func (x *ListRunEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRunEventsResponse.ProtoReflect.Descriptor instead.
 func (*ListRunEventsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{215}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{219}
 }
 
 func (x *ListRunEventsResponse) GetEvents() []*RunEvent {
@@ -14169,7 +14403,7 @@ type RefreshNeuralKnowledgeRequest struct {
 
 func (x *RefreshNeuralKnowledgeRequest) Reset() {
 	*x = RefreshNeuralKnowledgeRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[216]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[220]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14181,7 +14415,7 @@ func (x *RefreshNeuralKnowledgeRequest) String() string {
 func (*RefreshNeuralKnowledgeRequest) ProtoMessage() {}
 
 func (x *RefreshNeuralKnowledgeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[216]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[220]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14194,7 +14428,7 @@ func (x *RefreshNeuralKnowledgeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefreshNeuralKnowledgeRequest.ProtoReflect.Descriptor instead.
 func (*RefreshNeuralKnowledgeRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{216}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{220}
 }
 
 func (x *RefreshNeuralKnowledgeRequest) GetWorkspaceId() string {
@@ -14229,7 +14463,7 @@ type RefreshNeuralKnowledgeResponse struct {
 
 func (x *RefreshNeuralKnowledgeResponse) Reset() {
 	*x = RefreshNeuralKnowledgeResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[217]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[221]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14241,7 +14475,7 @@ func (x *RefreshNeuralKnowledgeResponse) String() string {
 func (*RefreshNeuralKnowledgeResponse) ProtoMessage() {}
 
 func (x *RefreshNeuralKnowledgeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[217]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[221]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14254,7 +14488,7 @@ func (x *RefreshNeuralKnowledgeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefreshNeuralKnowledgeResponse.ProtoReflect.Descriptor instead.
 func (*RefreshNeuralKnowledgeResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{217}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{221}
 }
 
 func (x *RefreshNeuralKnowledgeResponse) GetChannelId() string {
@@ -14291,7 +14525,7 @@ type OpenThreadRequest struct {
 
 func (x *OpenThreadRequest) Reset() {
 	*x = OpenThreadRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[218]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[222]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14303,7 +14537,7 @@ func (x *OpenThreadRequest) String() string {
 func (*OpenThreadRequest) ProtoMessage() {}
 
 func (x *OpenThreadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[218]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[222]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14316,7 +14550,7 @@ func (x *OpenThreadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenThreadRequest.ProtoReflect.Descriptor instead.
 func (*OpenThreadRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{218}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{222}
 }
 
 func (x *OpenThreadRequest) GetWorkspaceId() string {
@@ -14349,7 +14583,7 @@ type OpenThreadResponse struct {
 
 func (x *OpenThreadResponse) Reset() {
 	*x = OpenThreadResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[219]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[223]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14361,7 +14595,7 @@ func (x *OpenThreadResponse) String() string {
 func (*OpenThreadResponse) ProtoMessage() {}
 
 func (x *OpenThreadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[219]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[223]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14374,7 +14608,7 @@ func (x *OpenThreadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenThreadResponse.ProtoReflect.Descriptor instead.
 func (*OpenThreadResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{219}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{223}
 }
 
 func (x *OpenThreadResponse) GetThreadRootId() string {
@@ -14402,7 +14636,7 @@ type SetUpPreviewWorkflowRequest struct {
 
 func (x *SetUpPreviewWorkflowRequest) Reset() {
 	*x = SetUpPreviewWorkflowRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[220]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[224]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14414,7 +14648,7 @@ func (x *SetUpPreviewWorkflowRequest) String() string {
 func (*SetUpPreviewWorkflowRequest) ProtoMessage() {}
 
 func (x *SetUpPreviewWorkflowRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[220]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[224]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14427,7 +14661,7 @@ func (x *SetUpPreviewWorkflowRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetUpPreviewWorkflowRequest.ProtoReflect.Descriptor instead.
 func (*SetUpPreviewWorkflowRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{220}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{224}
 }
 
 func (x *SetUpPreviewWorkflowRequest) GetWorkspaceId() string {
@@ -14487,7 +14721,7 @@ type PreviewWorkflowResult struct {
 
 func (x *PreviewWorkflowResult) Reset() {
 	*x = PreviewWorkflowResult{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[221]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[225]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14499,7 +14733,7 @@ func (x *PreviewWorkflowResult) String() string {
 func (*PreviewWorkflowResult) ProtoMessage() {}
 
 func (x *PreviewWorkflowResult) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[221]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[225]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14512,7 +14746,7 @@ func (x *PreviewWorkflowResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewWorkflowResult.ProtoReflect.Descriptor instead.
 func (*PreviewWorkflowResult) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{221}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{225}
 }
 
 func (x *PreviewWorkflowResult) GetRepo() string {
@@ -14573,7 +14807,7 @@ type SetUpPreviewWorkflowResponse struct {
 
 func (x *SetUpPreviewWorkflowResponse) Reset() {
 	*x = SetUpPreviewWorkflowResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[222]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[226]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14585,7 +14819,7 @@ func (x *SetUpPreviewWorkflowResponse) String() string {
 func (*SetUpPreviewWorkflowResponse) ProtoMessage() {}
 
 func (x *SetUpPreviewWorkflowResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[222]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[226]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14598,7 +14832,7 @@ func (x *SetUpPreviewWorkflowResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetUpPreviewWorkflowResponse.ProtoReflect.Descriptor instead.
 func (*SetUpPreviewWorkflowResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{222}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{226}
 }
 
 func (x *SetUpPreviewWorkflowResponse) GetResults() []*PreviewWorkflowResult {
@@ -14620,7 +14854,7 @@ type RegisterDeploymentRequest struct {
 
 func (x *RegisterDeploymentRequest) Reset() {
 	*x = RegisterDeploymentRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[223]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[227]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14632,7 +14866,7 @@ func (x *RegisterDeploymentRequest) String() string {
 func (*RegisterDeploymentRequest) ProtoMessage() {}
 
 func (x *RegisterDeploymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[223]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[227]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14645,7 +14879,7 @@ func (x *RegisterDeploymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterDeploymentRequest.ProtoReflect.Descriptor instead.
 func (*RegisterDeploymentRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{223}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{227}
 }
 
 func (x *RegisterDeploymentRequest) GetWorkspaceId() string {
@@ -14685,7 +14919,7 @@ type RegisterDeploymentResponse struct {
 
 func (x *RegisterDeploymentResponse) Reset() {
 	*x = RegisterDeploymentResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[224]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[228]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14697,7 +14931,7 @@ func (x *RegisterDeploymentResponse) String() string {
 func (*RegisterDeploymentResponse) ProtoMessage() {}
 
 func (x *RegisterDeploymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[224]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[228]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14710,7 +14944,7 @@ func (x *RegisterDeploymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterDeploymentResponse.ProtoReflect.Descriptor instead.
 func (*RegisterDeploymentResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{224}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{228}
 }
 
 func (x *RegisterDeploymentResponse) GetUrl() string {
@@ -14729,7 +14963,7 @@ type GetDeploymentRequest struct {
 
 func (x *GetDeploymentRequest) Reset() {
 	*x = GetDeploymentRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[225]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[229]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14741,7 +14975,7 @@ func (x *GetDeploymentRequest) String() string {
 func (*GetDeploymentRequest) ProtoMessage() {}
 
 func (x *GetDeploymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[225]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[229]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14754,7 +14988,7 @@ func (x *GetDeploymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeploymentRequest.ProtoReflect.Descriptor instead.
 func (*GetDeploymentRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{225}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{229}
 }
 
 func (x *GetDeploymentRequest) GetSlug() string {
@@ -14787,7 +15021,7 @@ type ProductProcess struct {
 
 func (x *ProductProcess) Reset() {
 	*x = ProductProcess{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[226]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[230]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14799,7 +15033,7 @@ func (x *ProductProcess) String() string {
 func (*ProductProcess) ProtoMessage() {}
 
 func (x *ProductProcess) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[226]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[230]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14812,7 +15046,7 @@ func (x *ProductProcess) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProductProcess.ProtoReflect.Descriptor instead.
 func (*ProductProcess) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{226}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{230}
 }
 
 func (x *ProductProcess) GetName() string {
@@ -14927,7 +15161,7 @@ type ProductParts struct {
 
 func (x *ProductParts) Reset() {
 	*x = ProductParts{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[227]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[231]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14939,7 +15173,7 @@ func (x *ProductParts) String() string {
 func (*ProductParts) ProtoMessage() {}
 
 func (x *ProductParts) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[227]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[231]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14952,7 +15186,7 @@ func (x *ProductParts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProductParts.ProtoReflect.Descriptor instead.
 func (*ProductParts) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{227}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{231}
 }
 
 func (x *ProductParts) GetDatabases() []*ProductDatabase {
@@ -15002,7 +15236,7 @@ type ProductDatabase struct {
 
 func (x *ProductDatabase) Reset() {
 	*x = ProductDatabase{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[228]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[232]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15014,7 +15248,7 @@ func (x *ProductDatabase) String() string {
 func (*ProductDatabase) ProtoMessage() {}
 
 func (x *ProductDatabase) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[228]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[232]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15027,7 +15261,7 @@ func (x *ProductDatabase) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProductDatabase.ProtoReflect.Descriptor instead.
 func (*ProductDatabase) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{228}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{232}
 }
 
 func (x *ProductDatabase) GetName() string {
@@ -15080,7 +15314,7 @@ type ProductSpecChange struct {
 
 func (x *ProductSpecChange) Reset() {
 	*x = ProductSpecChange{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[229]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[233]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15092,7 +15326,7 @@ func (x *ProductSpecChange) String() string {
 func (*ProductSpecChange) ProtoMessage() {}
 
 func (x *ProductSpecChange) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[229]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[233]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15105,7 +15339,7 @@ func (x *ProductSpecChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProductSpecChange.ProtoReflect.Descriptor instead.
 func (*ProductSpecChange) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{229}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{233}
 }
 
 func (x *ProductSpecChange) GetKind() string {
@@ -15213,7 +15447,7 @@ type PreviewProductSpecRequest struct {
 
 func (x *PreviewProductSpecRequest) Reset() {
 	*x = PreviewProductSpecRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[230]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[234]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15225,7 +15459,7 @@ func (x *PreviewProductSpecRequest) String() string {
 func (*PreviewProductSpecRequest) ProtoMessage() {}
 
 func (x *PreviewProductSpecRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[230]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[234]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15238,7 +15472,7 @@ func (x *PreviewProductSpecRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewProductSpecRequest.ProtoReflect.Descriptor instead.
 func (*PreviewProductSpecRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{230}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{234}
 }
 
 func (x *PreviewProductSpecRequest) GetSlug() string {
@@ -15301,7 +15535,7 @@ type PreviewProductSpecResponse struct {
 
 func (x *PreviewProductSpecResponse) Reset() {
 	*x = PreviewProductSpecResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[231]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[235]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15313,7 +15547,7 @@ func (x *PreviewProductSpecResponse) String() string {
 func (*PreviewProductSpecResponse) ProtoMessage() {}
 
 func (x *PreviewProductSpecResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[231]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[235]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15326,7 +15560,7 @@ func (x *PreviewProductSpecResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewProductSpecResponse.ProtoReflect.Descriptor instead.
 func (*PreviewProductSpecResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{231}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{235}
 }
 
 func (x *PreviewProductSpecResponse) GetText() string {
@@ -15377,7 +15611,7 @@ type ApplyProductSpecRequest struct {
 
 func (x *ApplyProductSpecRequest) Reset() {
 	*x = ApplyProductSpecRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[232]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[236]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15389,7 +15623,7 @@ func (x *ApplyProductSpecRequest) String() string {
 func (*ApplyProductSpecRequest) ProtoMessage() {}
 
 func (x *ApplyProductSpecRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[232]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[236]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15402,7 +15636,7 @@ func (x *ApplyProductSpecRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplyProductSpecRequest.ProtoReflect.Descriptor instead.
 func (*ApplyProductSpecRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{232}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{236}
 }
 
 func (x *ApplyProductSpecRequest) GetSlug() string {
@@ -15492,7 +15726,7 @@ type ApplyProductSpecResponse struct {
 
 func (x *ApplyProductSpecResponse) Reset() {
 	*x = ApplyProductSpecResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[233]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[237]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15504,7 +15738,7 @@ func (x *ApplyProductSpecResponse) String() string {
 func (*ApplyProductSpecResponse) ProtoMessage() {}
 
 func (x *ApplyProductSpecResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[233]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[237]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15517,7 +15751,7 @@ func (x *ApplyProductSpecResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApplyProductSpecResponse.ProtoReflect.Descriptor instead.
 func (*ApplyProductSpecResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{233}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{237}
 }
 
 func (x *ApplyProductSpecResponse) GetCommitSha() string {
@@ -15550,7 +15784,7 @@ type GetProductSpecTextRequest struct {
 
 func (x *GetProductSpecTextRequest) Reset() {
 	*x = GetProductSpecTextRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[234]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[238]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15562,7 +15796,7 @@ func (x *GetProductSpecTextRequest) String() string {
 func (*GetProductSpecTextRequest) ProtoMessage() {}
 
 func (x *GetProductSpecTextRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[234]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[238]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15575,7 +15809,7 @@ func (x *GetProductSpecTextRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProductSpecTextRequest.ProtoReflect.Descriptor instead.
 func (*GetProductSpecTextRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{234}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{238}
 }
 
 func (x *GetProductSpecTextRequest) GetSlug() string {
@@ -15594,7 +15828,7 @@ type GetProductSpecTextResponse struct {
 
 func (x *GetProductSpecTextResponse) Reset() {
 	*x = GetProductSpecTextResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[235]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[239]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15606,7 +15840,7 @@ func (x *GetProductSpecTextResponse) String() string {
 func (*GetProductSpecTextResponse) ProtoMessage() {}
 
 func (x *GetProductSpecTextResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[235]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[239]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15619,7 +15853,7 @@ func (x *GetProductSpecTextResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProductSpecTextResponse.ProtoReflect.Descriptor instead.
 func (*GetProductSpecTextResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{235}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{239}
 }
 
 func (x *GetProductSpecTextResponse) GetText() string {
@@ -15640,7 +15874,7 @@ type ProductCost struct {
 
 func (x *ProductCost) Reset() {
 	*x = ProductCost{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[236]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[240]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15652,7 +15886,7 @@ func (x *ProductCost) String() string {
 func (*ProductCost) ProtoMessage() {}
 
 func (x *ProductCost) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[236]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[240]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15665,7 +15899,7 @@ func (x *ProductCost) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProductCost.ProtoReflect.Descriptor instead.
 func (*ProductCost) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{236}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{240}
 }
 
 func (x *ProductCost) GetBaseCents() int64 {
@@ -15703,7 +15937,7 @@ type PendingBuild struct {
 
 func (x *PendingBuild) Reset() {
 	*x = PendingBuild{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[237]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[241]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15715,7 +15949,7 @@ func (x *PendingBuild) String() string {
 func (*PendingBuild) ProtoMessage() {}
 
 func (x *PendingBuild) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[237]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[241]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15728,7 +15962,7 @@ func (x *PendingBuild) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PendingBuild.ProtoReflect.Descriptor instead.
 func (*PendingBuild) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{237}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{241}
 }
 
 func (x *PendingBuild) GetSha() string {
@@ -15788,7 +16022,7 @@ type ProcessState struct {
 
 func (x *ProcessState) Reset() {
 	*x = ProcessState{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[238]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[242]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15800,7 +16034,7 @@ func (x *ProcessState) String() string {
 func (*ProcessState) ProtoMessage() {}
 
 func (x *ProcessState) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[238]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[242]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15813,7 +16047,7 @@ func (x *ProcessState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProcessState.ProtoReflect.Descriptor instead.
 func (*ProcessState) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{238}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{242}
 }
 
 func (x *ProcessState) GetName() string {
@@ -15875,7 +16109,7 @@ type JobRun struct {
 
 func (x *JobRun) Reset() {
 	*x = JobRun{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[239]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[243]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15887,7 +16121,7 @@ func (x *JobRun) String() string {
 func (*JobRun) ProtoMessage() {}
 
 func (x *JobRun) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[239]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[243]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15900,7 +16134,7 @@ func (x *JobRun) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobRun.ProtoReflect.Descriptor instead.
 func (*JobRun) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{239}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{243}
 }
 
 func (x *JobRun) GetJob() string {
@@ -15929,7 +16163,7 @@ type ProductChange struct {
 
 func (x *ProductChange) Reset() {
 	*x = ProductChange{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[240]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[244]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15941,7 +16175,7 @@ func (x *ProductChange) String() string {
 func (*ProductChange) ProtoMessage() {}
 
 func (x *ProductChange) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[240]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[244]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15954,7 +16188,7 @@ func (x *ProductChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProductChange.ProtoReflect.Descriptor instead.
 func (*ProductChange) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{240}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{244}
 }
 
 func (x *ProductChange) GetSha() string {
@@ -15994,7 +16228,7 @@ type ValidateSpecRequest struct {
 
 func (x *ValidateSpecRequest) Reset() {
 	*x = ValidateSpecRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[241]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[245]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16006,7 +16240,7 @@ func (x *ValidateSpecRequest) String() string {
 func (*ValidateSpecRequest) ProtoMessage() {}
 
 func (x *ValidateSpecRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[241]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[245]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16019,7 +16253,7 @@ func (x *ValidateSpecRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidateSpecRequest.ProtoReflect.Descriptor instead.
 func (*ValidateSpecRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{241}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{245}
 }
 
 func (x *ValidateSpecRequest) GetTankYaml() string {
@@ -16041,7 +16275,7 @@ type ValidateSpecResponse struct {
 
 func (x *ValidateSpecResponse) Reset() {
 	*x = ValidateSpecResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[242]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[246]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16053,7 +16287,7 @@ func (x *ValidateSpecResponse) String() string {
 func (*ValidateSpecResponse) ProtoMessage() {}
 
 func (x *ValidateSpecResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[242]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[246]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16066,7 +16300,7 @@ func (x *ValidateSpecResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidateSpecResponse.ProtoReflect.Descriptor instead.
 func (*ValidateSpecResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{242}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{246}
 }
 
 func (x *ValidateSpecResponse) GetOk() bool {
@@ -16106,7 +16340,7 @@ type GetProductSpecRequest struct {
 
 func (x *GetProductSpecRequest) Reset() {
 	*x = GetProductSpecRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[243]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[247]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16118,7 +16352,7 @@ func (x *GetProductSpecRequest) String() string {
 func (*GetProductSpecRequest) ProtoMessage() {}
 
 func (x *GetProductSpecRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[243]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[247]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16131,7 +16365,7 @@ func (x *GetProductSpecRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProductSpecRequest.ProtoReflect.Descriptor instead.
 func (*GetProductSpecRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{243}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{247}
 }
 
 func (x *GetProductSpecRequest) GetSlug() string {
@@ -16160,7 +16394,7 @@ type GetProductSpecResponse struct {
 
 func (x *GetProductSpecResponse) Reset() {
 	*x = GetProductSpecResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[244]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[248]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16172,7 +16406,7 @@ func (x *GetProductSpecResponse) String() string {
 func (*GetProductSpecResponse) ProtoMessage() {}
 
 func (x *GetProductSpecResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[244]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[248]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16185,7 +16419,7 @@ func (x *GetProductSpecResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProductSpecResponse.ProtoReflect.Descriptor instead.
 func (*GetProductSpecResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{244}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{248}
 }
 
 func (x *GetProductSpecResponse) GetProcesses() []*ProductProcess {
@@ -16277,7 +16511,7 @@ type ProductPreview struct {
 
 func (x *ProductPreview) Reset() {
 	*x = ProductPreview{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[245]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[249]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16289,7 +16523,7 @@ func (x *ProductPreview) String() string {
 func (*ProductPreview) ProtoMessage() {}
 
 func (x *ProductPreview) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[245]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[249]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16302,7 +16536,7 @@ func (x *ProductPreview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProductPreview.ProtoReflect.Descriptor instead.
 func (*ProductPreview) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{245}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{249}
 }
 
 func (x *ProductPreview) GetPullRequest() int32 {
@@ -16344,7 +16578,7 @@ type ApproveProductBuildRequest struct {
 
 func (x *ApproveProductBuildRequest) Reset() {
 	*x = ApproveProductBuildRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[246]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[250]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16356,7 +16590,7 @@ func (x *ApproveProductBuildRequest) String() string {
 func (*ApproveProductBuildRequest) ProtoMessage() {}
 
 func (x *ApproveProductBuildRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[246]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[250]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16369,7 +16603,7 @@ func (x *ApproveProductBuildRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApproveProductBuildRequest.ProtoReflect.Descriptor instead.
 func (*ApproveProductBuildRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{246}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{250}
 }
 
 func (x *ApproveProductBuildRequest) GetSlug() string {
@@ -16401,7 +16635,7 @@ type ApproveProductBuildResponse struct {
 
 func (x *ApproveProductBuildResponse) Reset() {
 	*x = ApproveProductBuildResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[247]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[251]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16413,7 +16647,7 @@ func (x *ApproveProductBuildResponse) String() string {
 func (*ApproveProductBuildResponse) ProtoMessage() {}
 
 func (x *ApproveProductBuildResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[247]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[251]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16426,7 +16660,7 @@ func (x *ApproveProductBuildResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApproveProductBuildResponse.ProtoReflect.Descriptor instead.
 func (*ApproveProductBuildResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{247}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{251}
 }
 
 type OperateProductRequest struct {
@@ -16441,7 +16675,7 @@ type OperateProductRequest struct {
 
 func (x *OperateProductRequest) Reset() {
 	*x = OperateProductRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[248]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[252]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16453,7 +16687,7 @@ func (x *OperateProductRequest) String() string {
 func (*OperateProductRequest) ProtoMessage() {}
 
 func (x *OperateProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[248]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[252]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16466,7 +16700,7 @@ func (x *OperateProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OperateProductRequest.ProtoReflect.Descriptor instead.
 func (*OperateProductRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{248}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{252}
 }
 
 func (x *OperateProductRequest) GetSlug() string {
@@ -16506,7 +16740,7 @@ type OperateProductResponse struct {
 
 func (x *OperateProductResponse) Reset() {
 	*x = OperateProductResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[249]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[253]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16518,7 +16752,7 @@ func (x *OperateProductResponse) String() string {
 func (*OperateProductResponse) ProtoMessage() {}
 
 func (x *OperateProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[249]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[253]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16531,7 +16765,7 @@ func (x *OperateProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OperateProductResponse.ProtoReflect.Descriptor instead.
 func (*OperateProductResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{249}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{253}
 }
 
 func (x *OperateProductResponse) GetRunId() string {
@@ -16551,7 +16785,7 @@ type ListProductChangesRequest struct {
 
 func (x *ListProductChangesRequest) Reset() {
 	*x = ListProductChangesRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[250]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[254]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16563,7 +16797,7 @@ func (x *ListProductChangesRequest) String() string {
 func (*ListProductChangesRequest) ProtoMessage() {}
 
 func (x *ListProductChangesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[250]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[254]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16576,7 +16810,7 @@ func (x *ListProductChangesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProductChangesRequest.ProtoReflect.Descriptor instead.
 func (*ListProductChangesRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{250}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{254}
 }
 
 func (x *ListProductChangesRequest) GetSlug() string {
@@ -16602,7 +16836,7 @@ type ListProductChangesResponse struct {
 
 func (x *ListProductChangesResponse) Reset() {
 	*x = ListProductChangesResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[251]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[255]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16614,7 +16848,7 @@ func (x *ListProductChangesResponse) String() string {
 func (*ListProductChangesResponse) ProtoMessage() {}
 
 func (x *ListProductChangesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[251]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[255]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16627,7 +16861,7 @@ func (x *ListProductChangesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListProductChangesResponse.ProtoReflect.Descriptor instead.
 func (*ListProductChangesResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{251}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{255}
 }
 
 func (x *ListProductChangesResponse) GetChanges() []*ProductChange {
@@ -16648,7 +16882,7 @@ type RollbackProductRequest struct {
 
 func (x *RollbackProductRequest) Reset() {
 	*x = RollbackProductRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[252]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[256]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16660,7 +16894,7 @@ func (x *RollbackProductRequest) String() string {
 func (*RollbackProductRequest) ProtoMessage() {}
 
 func (x *RollbackProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[252]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[256]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16673,7 +16907,7 @@ func (x *RollbackProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RollbackProductRequest.ProtoReflect.Descriptor instead.
 func (*RollbackProductRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{252}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{256}
 }
 
 func (x *RollbackProductRequest) GetSlug() string {
@@ -16709,7 +16943,7 @@ type RollbackProductResponse struct {
 
 func (x *RollbackProductResponse) Reset() {
 	*x = RollbackProductResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[253]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[257]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16721,7 +16955,7 @@ func (x *RollbackProductResponse) String() string {
 func (*RollbackProductResponse) ProtoMessage() {}
 
 func (x *RollbackProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[253]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[257]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16734,7 +16968,7 @@ func (x *RollbackProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RollbackProductResponse.ProtoReflect.Descriptor instead.
 func (*RollbackProductResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{253}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{257}
 }
 
 func (x *RollbackProductResponse) GetApplied() bool {
@@ -16776,7 +17010,7 @@ type SetProductSecretRequest struct {
 
 func (x *SetProductSecretRequest) Reset() {
 	*x = SetProductSecretRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[254]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[258]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16788,7 +17022,7 @@ func (x *SetProductSecretRequest) String() string {
 func (*SetProductSecretRequest) ProtoMessage() {}
 
 func (x *SetProductSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[254]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[258]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16801,7 +17035,7 @@ func (x *SetProductSecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetProductSecretRequest.ProtoReflect.Descriptor instead.
 func (*SetProductSecretRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{254}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{258}
 }
 
 func (x *SetProductSecretRequest) GetSlug() string {
@@ -16833,7 +17067,7 @@ type SetProductSecretResponse struct {
 
 func (x *SetProductSecretResponse) Reset() {
 	*x = SetProductSecretResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[255]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[259]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16845,7 +17079,7 @@ func (x *SetProductSecretResponse) String() string {
 func (*SetProductSecretResponse) ProtoMessage() {}
 
 func (x *SetProductSecretResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[255]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[259]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16858,7 +17092,7 @@ func (x *SetProductSecretResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetProductSecretResponse.ProtoReflect.Descriptor instead.
 func (*SetProductSecretResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{255}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{259}
 }
 
 type ExportProductRequest struct {
@@ -16870,7 +17104,7 @@ type ExportProductRequest struct {
 
 func (x *ExportProductRequest) Reset() {
 	*x = ExportProductRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[256]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[260]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16882,7 +17116,7 @@ func (x *ExportProductRequest) String() string {
 func (*ExportProductRequest) ProtoMessage() {}
 
 func (x *ExportProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[256]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[260]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16895,7 +17129,7 @@ func (x *ExportProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportProductRequest.ProtoReflect.Descriptor instead.
 func (*ExportProductRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{256}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{260}
 }
 
 func (x *ExportProductRequest) GetSlug() string {
@@ -16915,7 +17149,7 @@ type ExportProductResponse struct {
 
 func (x *ExportProductResponse) Reset() {
 	*x = ExportProductResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[257]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[261]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16927,7 +17161,7 @@ func (x *ExportProductResponse) String() string {
 func (*ExportProductResponse) ProtoMessage() {}
 
 func (x *ExportProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[257]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[261]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16940,7 +17174,7 @@ func (x *ExportProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportProductResponse.ProtoReflect.Descriptor instead.
 func (*ExportProductResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{257}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{261}
 }
 
 func (x *ExportProductResponse) GetComposeYaml() string {
@@ -16973,7 +17207,7 @@ type UpdateProductSpecRequest struct {
 
 func (x *UpdateProductSpecRequest) Reset() {
 	*x = UpdateProductSpecRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[258]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[262]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16985,7 +17219,7 @@ func (x *UpdateProductSpecRequest) String() string {
 func (*UpdateProductSpecRequest) ProtoMessage() {}
 
 func (x *UpdateProductSpecRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[258]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[262]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16998,7 +17232,7 @@ func (x *UpdateProductSpecRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateProductSpecRequest.ProtoReflect.Descriptor instead.
 func (*UpdateProductSpecRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{258}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{262}
 }
 
 func (x *UpdateProductSpecRequest) GetSlug() string {
@@ -17067,7 +17301,7 @@ type UpdateProductSpecResponse struct {
 
 func (x *UpdateProductSpecResponse) Reset() {
 	*x = UpdateProductSpecResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[259]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[263]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17079,7 +17313,7 @@ func (x *UpdateProductSpecResponse) String() string {
 func (*UpdateProductSpecResponse) ProtoMessage() {}
 
 func (x *UpdateProductSpecResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[259]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[263]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17092,7 +17326,7 @@ func (x *UpdateProductSpecResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateProductSpecResponse.ProtoReflect.Descriptor instead.
 func (*UpdateProductSpecResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{259}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{263}
 }
 
 func (x *UpdateProductSpecResponse) GetCommitSha() string {
@@ -17131,7 +17365,7 @@ type ProductState struct {
 
 func (x *ProductState) Reset() {
 	*x = ProductState{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[260]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[264]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17143,7 +17377,7 @@ func (x *ProductState) String() string {
 func (*ProductState) ProtoMessage() {}
 
 func (x *ProductState) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[260]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[264]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17156,7 +17390,7 @@ func (x *ProductState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProductState.ProtoReflect.Descriptor instead.
 func (*ProductState) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{260}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{264}
 }
 
 func (x *ProductState) GetPhase() string {
@@ -17262,7 +17496,7 @@ type ProductEvent struct {
 
 func (x *ProductEvent) Reset() {
 	*x = ProductEvent{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[261]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[265]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17274,7 +17508,7 @@ func (x *ProductEvent) String() string {
 func (*ProductEvent) ProtoMessage() {}
 
 func (x *ProductEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[261]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[265]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17287,7 +17521,7 @@ func (x *ProductEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProductEvent.ProtoReflect.Descriptor instead.
 func (*ProductEvent) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{261}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{265}
 }
 
 func (x *ProductEvent) GetAt() string {
@@ -17328,7 +17562,7 @@ type CheckProductPageRequest struct {
 
 func (x *CheckProductPageRequest) Reset() {
 	*x = CheckProductPageRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[262]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[266]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17340,7 +17574,7 @@ func (x *CheckProductPageRequest) String() string {
 func (*CheckProductPageRequest) ProtoMessage() {}
 
 func (x *CheckProductPageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[262]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[266]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17353,7 +17587,7 @@ func (x *CheckProductPageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckProductPageRequest.ProtoReflect.Descriptor instead.
 func (*CheckProductPageRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{262}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{266}
 }
 
 func (x *CheckProductPageRequest) GetSlug() string {
@@ -17379,7 +17613,7 @@ type CheckProductPageResponse struct {
 
 func (x *CheckProductPageResponse) Reset() {
 	*x = CheckProductPageResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[263]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[267]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17391,7 +17625,7 @@ func (x *CheckProductPageResponse) String() string {
 func (*CheckProductPageResponse) ProtoMessage() {}
 
 func (x *CheckProductPageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[263]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[267]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17404,7 +17638,7 @@ func (x *CheckProductPageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckProductPageResponse.ProtoReflect.Descriptor instead.
 func (*CheckProductPageResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{263}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{267}
 }
 
 func (x *CheckProductPageResponse) GetCheck() *CheckLiveResponse {
@@ -17424,7 +17658,7 @@ type GetProductStateRequest struct {
 
 func (x *GetProductStateRequest) Reset() {
 	*x = GetProductStateRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[264]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[268]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17436,7 +17670,7 @@ func (x *GetProductStateRequest) String() string {
 func (*GetProductStateRequest) ProtoMessage() {}
 
 func (x *GetProductStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[264]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[268]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17449,7 +17683,7 @@ func (x *GetProductStateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProductStateRequest.ProtoReflect.Descriptor instead.
 func (*GetProductStateRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{264}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{268}
 }
 
 func (x *GetProductStateRequest) GetSlug() string {
@@ -17476,7 +17710,7 @@ type GetProductStateResponse struct {
 
 func (x *GetProductStateResponse) Reset() {
 	*x = GetProductStateResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[265]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[269]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17488,7 +17722,7 @@ func (x *GetProductStateResponse) String() string {
 func (*GetProductStateResponse) ProtoMessage() {}
 
 func (x *GetProductStateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[265]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[269]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17501,7 +17735,7 @@ func (x *GetProductStateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetProductStateResponse.ProtoReflect.Descriptor instead.
 func (*GetProductStateResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{265}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{269}
 }
 
 func (x *GetProductStateResponse) GetState() *ProductState {
@@ -17532,7 +17766,7 @@ type GetDeploymentResponse struct {
 
 func (x *GetDeploymentResponse) Reset() {
 	*x = GetDeploymentResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[266]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[270]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17544,7 +17778,7 @@ func (x *GetDeploymentResponse) String() string {
 func (*GetDeploymentResponse) ProtoMessage() {}
 
 func (x *GetDeploymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[266]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[270]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17557,7 +17791,7 @@ func (x *GetDeploymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeploymentResponse.ProtoReflect.Descriptor instead.
 func (*GetDeploymentResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{266}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{270}
 }
 
 func (x *GetDeploymentResponse) GetRepo() string {
@@ -17613,7 +17847,7 @@ type SetProductReplicasRequest struct {
 
 func (x *SetProductReplicasRequest) Reset() {
 	*x = SetProductReplicasRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[267]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[271]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17625,7 +17859,7 @@ func (x *SetProductReplicasRequest) String() string {
 func (*SetProductReplicasRequest) ProtoMessage() {}
 
 func (x *SetProductReplicasRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[267]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[271]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17638,7 +17872,7 @@ func (x *SetProductReplicasRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetProductReplicasRequest.ProtoReflect.Descriptor instead.
 func (*SetProductReplicasRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{267}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{271}
 }
 
 func (x *SetProductReplicasRequest) GetSlug() string {
@@ -17671,7 +17905,7 @@ type SetProductReplicasResponse struct {
 
 func (x *SetProductReplicasResponse) Reset() {
 	*x = SetProductReplicasResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[268]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[272]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17683,7 +17917,7 @@ func (x *SetProductReplicasResponse) String() string {
 func (*SetProductReplicasResponse) ProtoMessage() {}
 
 func (x *SetProductReplicasResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[268]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[272]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17696,7 +17930,7 @@ func (x *SetProductReplicasResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetProductReplicasResponse.ProtoReflect.Descriptor instead.
 func (*SetProductReplicasResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{268}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{272}
 }
 
 func (x *SetProductReplicasResponse) GetUrl() string {
@@ -17717,7 +17951,7 @@ type CreateProductRepoRequest struct {
 
 func (x *CreateProductRepoRequest) Reset() {
 	*x = CreateProductRepoRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[269]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[273]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17729,7 +17963,7 @@ func (x *CreateProductRepoRequest) String() string {
 func (*CreateProductRepoRequest) ProtoMessage() {}
 
 func (x *CreateProductRepoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[269]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[273]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17742,7 +17976,7 @@ func (x *CreateProductRepoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateProductRepoRequest.ProtoReflect.Descriptor instead.
 func (*CreateProductRepoRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{269}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{273}
 }
 
 func (x *CreateProductRepoRequest) GetWorkspaceId() string {
@@ -17775,7 +18009,7 @@ type CreateProductRepoResponse struct {
 
 func (x *CreateProductRepoResponse) Reset() {
 	*x = CreateProductRepoResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[270]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[274]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17787,7 +18021,7 @@ func (x *CreateProductRepoResponse) String() string {
 func (*CreateProductRepoResponse) ProtoMessage() {}
 
 func (x *CreateProductRepoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[270]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[274]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17800,7 +18034,7 @@ func (x *CreateProductRepoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateProductRepoResponse.ProtoReflect.Descriptor instead.
 func (*CreateProductRepoResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{270}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{274}
 }
 
 func (x *CreateProductRepoResponse) GetRepo() string {
@@ -17824,7 +18058,7 @@ type CommitProductFilesRequest struct {
 
 func (x *CommitProductFilesRequest) Reset() {
 	*x = CommitProductFilesRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[271]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[275]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17836,7 +18070,7 @@ func (x *CommitProductFilesRequest) String() string {
 func (*CommitProductFilesRequest) ProtoMessage() {}
 
 func (x *CommitProductFilesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[271]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[275]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17849,7 +18083,7 @@ func (x *CommitProductFilesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitProductFilesRequest.ProtoReflect.Descriptor instead.
 func (*CommitProductFilesRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{271}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{275}
 }
 
 func (x *CommitProductFilesRequest) GetSlug() string {
@@ -17889,7 +18123,7 @@ type CommitProductFilesResponse struct {
 
 func (x *CommitProductFilesResponse) Reset() {
 	*x = CommitProductFilesResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[272]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[276]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17901,7 +18135,7 @@ func (x *CommitProductFilesResponse) String() string {
 func (*CommitProductFilesResponse) ProtoMessage() {}
 
 func (x *CommitProductFilesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[272]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[276]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17914,7 +18148,7 @@ func (x *CommitProductFilesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitProductFilesResponse.ProtoReflect.Descriptor instead.
 func (*CommitProductFilesResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{272}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{276}
 }
 
 func (x *CommitProductFilesResponse) GetCommitted() int32 {
@@ -17942,7 +18176,7 @@ type BindChannelRepoRequest struct {
 
 func (x *BindChannelRepoRequest) Reset() {
 	*x = BindChannelRepoRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[273]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[277]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17954,7 +18188,7 @@ func (x *BindChannelRepoRequest) String() string {
 func (*BindChannelRepoRequest) ProtoMessage() {}
 
 func (x *BindChannelRepoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[273]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[277]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17967,7 +18201,7 @@ func (x *BindChannelRepoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindChannelRepoRequest.ProtoReflect.Descriptor instead.
 func (*BindChannelRepoRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{273}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{277}
 }
 
 func (x *BindChannelRepoRequest) GetWorkspaceId() string {
@@ -18033,7 +18267,7 @@ type BindChannelRepoResponse struct {
 
 func (x *BindChannelRepoResponse) Reset() {
 	*x = BindChannelRepoResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[274]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[278]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18045,7 +18279,7 @@ func (x *BindChannelRepoResponse) String() string {
 func (*BindChannelRepoResponse) ProtoMessage() {}
 
 func (x *BindChannelRepoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[274]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[278]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18058,7 +18292,7 @@ func (x *BindChannelRepoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindChannelRepoResponse.ProtoReflect.Descriptor instead.
 func (*BindChannelRepoResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{274}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{278}
 }
 
 func (x *BindChannelRepoResponse) GetRepo() string {
@@ -18100,7 +18334,7 @@ type UnbindChannelRepoRequest struct {
 
 func (x *UnbindChannelRepoRequest) Reset() {
 	*x = UnbindChannelRepoRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[275]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[279]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18112,7 +18346,7 @@ func (x *UnbindChannelRepoRequest) String() string {
 func (*UnbindChannelRepoRequest) ProtoMessage() {}
 
 func (x *UnbindChannelRepoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[275]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[279]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18125,7 +18359,7 @@ func (x *UnbindChannelRepoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnbindChannelRepoRequest.ProtoReflect.Descriptor instead.
 func (*UnbindChannelRepoRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{275}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{279}
 }
 
 func (x *UnbindChannelRepoRequest) GetWorkspaceId() string {
@@ -18158,7 +18392,7 @@ type UnbindChannelRepoResponse struct {
 
 func (x *UnbindChannelRepoResponse) Reset() {
 	*x = UnbindChannelRepoResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[276]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[280]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18170,7 +18404,7 @@ func (x *UnbindChannelRepoResponse) String() string {
 func (*UnbindChannelRepoResponse) ProtoMessage() {}
 
 func (x *UnbindChannelRepoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[276]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[280]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18183,7 +18417,7 @@ func (x *UnbindChannelRepoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnbindChannelRepoResponse.ProtoReflect.Descriptor instead.
 func (*UnbindChannelRepoResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{276}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{280}
 }
 
 func (x *UnbindChannelRepoResponse) GetRemoved() bool {
@@ -18203,7 +18437,7 @@ type RepoAccessEntry struct {
 
 func (x *RepoAccessEntry) Reset() {
 	*x = RepoAccessEntry{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[277]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[281]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18215,7 +18449,7 @@ func (x *RepoAccessEntry) String() string {
 func (*RepoAccessEntry) ProtoMessage() {}
 
 func (x *RepoAccessEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[277]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[281]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18228,7 +18462,7 @@ func (x *RepoAccessEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RepoAccessEntry.ProtoReflect.Descriptor instead.
 func (*RepoAccessEntry) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{277}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{281}
 }
 
 func (x *RepoAccessEntry) GetRepo() string {
@@ -18260,7 +18494,7 @@ type SetChannelRepoAccessRequest struct {
 
 func (x *SetChannelRepoAccessRequest) Reset() {
 	*x = SetChannelRepoAccessRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[278]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[282]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18272,7 +18506,7 @@ func (x *SetChannelRepoAccessRequest) String() string {
 func (*SetChannelRepoAccessRequest) ProtoMessage() {}
 
 func (x *SetChannelRepoAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[278]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[282]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18285,7 +18519,7 @@ func (x *SetChannelRepoAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetChannelRepoAccessRequest.ProtoReflect.Descriptor instead.
 func (*SetChannelRepoAccessRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{278}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{282}
 }
 
 func (x *SetChannelRepoAccessRequest) GetWorkspaceId() string {
@@ -18328,7 +18562,7 @@ type SetChannelRepoAccessResponse struct {
 
 func (x *SetChannelRepoAccessResponse) Reset() {
 	*x = SetChannelRepoAccessResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[279]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[283]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18340,7 +18574,7 @@ func (x *SetChannelRepoAccessResponse) String() string {
 func (*SetChannelRepoAccessResponse) ProtoMessage() {}
 
 func (x *SetChannelRepoAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[279]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[283]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18353,7 +18587,7 @@ func (x *SetChannelRepoAccessResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetChannelRepoAccessResponse.ProtoReflect.Descriptor instead.
 func (*SetChannelRepoAccessResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{279}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{283}
 }
 
 func (x *SetChannelRepoAccessResponse) GetEntries() []*RepoAccessEntry {
@@ -18383,7 +18617,7 @@ type CreateGitHubConnectStateRequest struct {
 
 func (x *CreateGitHubConnectStateRequest) Reset() {
 	*x = CreateGitHubConnectStateRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[280]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[284]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18395,7 +18629,7 @@ func (x *CreateGitHubConnectStateRequest) String() string {
 func (*CreateGitHubConnectStateRequest) ProtoMessage() {}
 
 func (x *CreateGitHubConnectStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[280]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[284]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18408,7 +18642,7 @@ func (x *CreateGitHubConnectStateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGitHubConnectStateRequest.ProtoReflect.Descriptor instead.
 func (*CreateGitHubConnectStateRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{280}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{284}
 }
 
 func (x *CreateGitHubConnectStateRequest) GetWorkspaceId() string {
@@ -18442,7 +18676,7 @@ type CreateGitHubConnectStateResponse struct {
 
 func (x *CreateGitHubConnectStateResponse) Reset() {
 	*x = CreateGitHubConnectStateResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[281]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[285]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18454,7 +18688,7 @@ func (x *CreateGitHubConnectStateResponse) String() string {
 func (*CreateGitHubConnectStateResponse) ProtoMessage() {}
 
 func (x *CreateGitHubConnectStateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[281]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[285]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18467,7 +18701,7 @@ func (x *CreateGitHubConnectStateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGitHubConnectStateResponse.ProtoReflect.Descriptor instead.
 func (*CreateGitHubConnectStateResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{281}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{285}
 }
 
 func (x *CreateGitHubConnectStateResponse) GetStateToken() string {
@@ -18500,7 +18734,7 @@ type SetChannelAgentSettingsRequest struct {
 
 func (x *SetChannelAgentSettingsRequest) Reset() {
 	*x = SetChannelAgentSettingsRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[282]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[286]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18512,7 +18746,7 @@ func (x *SetChannelAgentSettingsRequest) String() string {
 func (*SetChannelAgentSettingsRequest) ProtoMessage() {}
 
 func (x *SetChannelAgentSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[282]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[286]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18525,7 +18759,7 @@ func (x *SetChannelAgentSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetChannelAgentSettingsRequest.ProtoReflect.Descriptor instead.
 func (*SetChannelAgentSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{282}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{286}
 }
 
 func (x *SetChannelAgentSettingsRequest) GetWorkspaceId() string {
@@ -18565,7 +18799,7 @@ type SetChannelAgentSettingsResponse struct {
 
 func (x *SetChannelAgentSettingsResponse) Reset() {
 	*x = SetChannelAgentSettingsResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[283]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[287]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18577,7 +18811,7 @@ func (x *SetChannelAgentSettingsResponse) String() string {
 func (*SetChannelAgentSettingsResponse) ProtoMessage() {}
 
 func (x *SetChannelAgentSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[283]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[287]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18590,7 +18824,7 @@ func (x *SetChannelAgentSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetChannelAgentSettingsResponse.ProtoReflect.Descriptor instead.
 func (*SetChannelAgentSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{283}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{287}
 }
 
 func (x *SetChannelAgentSettingsResponse) GetSettings() *v11.TreadSettings {
@@ -18615,7 +18849,7 @@ type SetWorkspaceAgentPolicyRequest struct {
 
 func (x *SetWorkspaceAgentPolicyRequest) Reset() {
 	*x = SetWorkspaceAgentPolicyRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[284]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[288]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18627,7 +18861,7 @@ func (x *SetWorkspaceAgentPolicyRequest) String() string {
 func (*SetWorkspaceAgentPolicyRequest) ProtoMessage() {}
 
 func (x *SetWorkspaceAgentPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[284]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[288]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18640,7 +18874,7 @@ func (x *SetWorkspaceAgentPolicyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWorkspaceAgentPolicyRequest.ProtoReflect.Descriptor instead.
 func (*SetWorkspaceAgentPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{284}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{288}
 }
 
 func (x *SetWorkspaceAgentPolicyRequest) GetWorkspaceId() string {
@@ -18673,7 +18907,7 @@ type SetWorkspaceAgentPolicyResponse struct {
 
 func (x *SetWorkspaceAgentPolicyResponse) Reset() {
 	*x = SetWorkspaceAgentPolicyResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[285]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[289]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18685,7 +18919,7 @@ func (x *SetWorkspaceAgentPolicyResponse) String() string {
 func (*SetWorkspaceAgentPolicyResponse) ProtoMessage() {}
 
 func (x *SetWorkspaceAgentPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[285]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[289]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18698,7 +18932,7 @@ func (x *SetWorkspaceAgentPolicyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWorkspaceAgentPolicyResponse.ProtoReflect.Descriptor instead.
 func (*SetWorkspaceAgentPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{285}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{289}
 }
 
 func (x *SetWorkspaceAgentPolicyResponse) GetPolicy() []byte {
@@ -18718,7 +18952,7 @@ type ListGuardrailsRequest struct {
 
 func (x *ListGuardrailsRequest) Reset() {
 	*x = ListGuardrailsRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[286]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[290]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18730,7 +18964,7 @@ func (x *ListGuardrailsRequest) String() string {
 func (*ListGuardrailsRequest) ProtoMessage() {}
 
 func (x *ListGuardrailsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[286]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[290]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18743,7 +18977,7 @@ func (x *ListGuardrailsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGuardrailsRequest.ProtoReflect.Descriptor instead.
 func (*ListGuardrailsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{286}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{290}
 }
 
 func (x *ListGuardrailsRequest) GetWorkspaceId() string {
@@ -18769,7 +19003,7 @@ type ListGuardrailsResponse struct {
 
 func (x *ListGuardrailsResponse) Reset() {
 	*x = ListGuardrailsResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[287]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[291]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18781,7 +19015,7 @@ func (x *ListGuardrailsResponse) String() string {
 func (*ListGuardrailsResponse) ProtoMessage() {}
 
 func (x *ListGuardrailsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[287]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[291]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18794,7 +19028,7 @@ func (x *ListGuardrailsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGuardrailsResponse.ProtoReflect.Descriptor instead.
 func (*ListGuardrailsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{287}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{291}
 }
 
 func (x *ListGuardrailsResponse) GetGuardrails() []*v12.Guardrail {
@@ -18815,7 +19049,7 @@ type PutGuardrailRequest struct {
 
 func (x *PutGuardrailRequest) Reset() {
 	*x = PutGuardrailRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[288]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[292]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18827,7 +19061,7 @@ func (x *PutGuardrailRequest) String() string {
 func (*PutGuardrailRequest) ProtoMessage() {}
 
 func (x *PutGuardrailRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[288]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[292]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18840,7 +19074,7 @@ func (x *PutGuardrailRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutGuardrailRequest.ProtoReflect.Descriptor instead.
 func (*PutGuardrailRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{288}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{292}
 }
 
 func (x *PutGuardrailRequest) GetWorkspaceId() string {
@@ -18873,7 +19107,7 @@ type PutGuardrailResponse struct {
 
 func (x *PutGuardrailResponse) Reset() {
 	*x = PutGuardrailResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[289]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[293]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18885,7 +19119,7 @@ func (x *PutGuardrailResponse) String() string {
 func (*PutGuardrailResponse) ProtoMessage() {}
 
 func (x *PutGuardrailResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[289]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[293]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18898,7 +19132,7 @@ func (x *PutGuardrailResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutGuardrailResponse.ProtoReflect.Descriptor instead.
 func (*PutGuardrailResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{289}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{293}
 }
 
 func (x *PutGuardrailResponse) GetGuardrail() *v12.Guardrail {
@@ -18919,7 +19153,7 @@ type DeleteGuardrailRequest struct {
 
 func (x *DeleteGuardrailRequest) Reset() {
 	*x = DeleteGuardrailRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[290]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[294]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18931,7 +19165,7 @@ func (x *DeleteGuardrailRequest) String() string {
 func (*DeleteGuardrailRequest) ProtoMessage() {}
 
 func (x *DeleteGuardrailRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[290]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[294]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18944,7 +19178,7 @@ func (x *DeleteGuardrailRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteGuardrailRequest.ProtoReflect.Descriptor instead.
 func (*DeleteGuardrailRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{290}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{294}
 }
 
 func (x *DeleteGuardrailRequest) GetWorkspaceId() string {
@@ -18976,7 +19210,7 @@ type DeleteGuardrailResponse struct {
 
 func (x *DeleteGuardrailResponse) Reset() {
 	*x = DeleteGuardrailResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[291]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[295]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18988,7 +19222,7 @@ func (x *DeleteGuardrailResponse) String() string {
 func (*DeleteGuardrailResponse) ProtoMessage() {}
 
 func (x *DeleteGuardrailResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[291]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[295]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19001,7 +19235,7 @@ func (x *DeleteGuardrailResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteGuardrailResponse.ProtoReflect.Descriptor instead.
 func (*DeleteGuardrailResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{291}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{295}
 }
 
 type RateGuardrailRequest struct {
@@ -19017,7 +19251,7 @@ type RateGuardrailRequest struct {
 
 func (x *RateGuardrailRequest) Reset() {
 	*x = RateGuardrailRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[292]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[296]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19029,7 +19263,7 @@ func (x *RateGuardrailRequest) String() string {
 func (*RateGuardrailRequest) ProtoMessage() {}
 
 func (x *RateGuardrailRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[292]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[296]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19042,7 +19276,7 @@ func (x *RateGuardrailRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RateGuardrailRequest.ProtoReflect.Descriptor instead.
 func (*RateGuardrailRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{292}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{296}
 }
 
 func (x *RateGuardrailRequest) GetWorkspaceId() string {
@@ -19089,7 +19323,7 @@ type RateGuardrailResponse struct {
 
 func (x *RateGuardrailResponse) Reset() {
 	*x = RateGuardrailResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[293]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[297]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19101,7 +19335,7 @@ func (x *RateGuardrailResponse) String() string {
 func (*RateGuardrailResponse) ProtoMessage() {}
 
 func (x *RateGuardrailResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[293]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[297]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19114,7 +19348,7 @@ func (x *RateGuardrailResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RateGuardrailResponse.ProtoReflect.Descriptor instead.
 func (*RateGuardrailResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{293}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{297}
 }
 
 func (x *RateGuardrailResponse) GetRating() *v12.Rating {
@@ -19136,7 +19370,7 @@ type ListGuardrailVerdictsRequest struct {
 
 func (x *ListGuardrailVerdictsRequest) Reset() {
 	*x = ListGuardrailVerdictsRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[294]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[298]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19148,7 +19382,7 @@ func (x *ListGuardrailVerdictsRequest) String() string {
 func (*ListGuardrailVerdictsRequest) ProtoMessage() {}
 
 func (x *ListGuardrailVerdictsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[294]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[298]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19161,7 +19395,7 @@ func (x *ListGuardrailVerdictsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGuardrailVerdictsRequest.ProtoReflect.Descriptor instead.
 func (*ListGuardrailVerdictsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{294}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{298}
 }
 
 func (x *ListGuardrailVerdictsRequest) GetWorkspaceId() string {
@@ -19201,7 +19435,7 @@ type ListGuardrailVerdictsResponse struct {
 
 func (x *ListGuardrailVerdictsResponse) Reset() {
 	*x = ListGuardrailVerdictsResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[295]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[299]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19213,7 +19447,7 @@ func (x *ListGuardrailVerdictsResponse) String() string {
 func (*ListGuardrailVerdictsResponse) ProtoMessage() {}
 
 func (x *ListGuardrailVerdictsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[295]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[299]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19226,7 +19460,7 @@ func (x *ListGuardrailVerdictsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGuardrailVerdictsResponse.ProtoReflect.Descriptor instead.
 func (*ListGuardrailVerdictsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{295}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{299}
 }
 
 func (x *ListGuardrailVerdictsResponse) GetVerdicts() []*v12.Verdict {
@@ -19247,7 +19481,7 @@ type ExtractGuardrailsRequest struct {
 
 func (x *ExtractGuardrailsRequest) Reset() {
 	*x = ExtractGuardrailsRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[296]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[300]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19259,7 +19493,7 @@ func (x *ExtractGuardrailsRequest) String() string {
 func (*ExtractGuardrailsRequest) ProtoMessage() {}
 
 func (x *ExtractGuardrailsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[296]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[300]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19272,7 +19506,7 @@ func (x *ExtractGuardrailsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExtractGuardrailsRequest.ProtoReflect.Descriptor instead.
 func (*ExtractGuardrailsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{296}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{300}
 }
 
 func (x *ExtractGuardrailsRequest) GetWorkspaceId() string {
@@ -19306,7 +19540,7 @@ type ExtractGuardrailsResponse struct {
 
 func (x *ExtractGuardrailsResponse) Reset() {
 	*x = ExtractGuardrailsResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[297]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[301]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19318,7 +19552,7 @@ func (x *ExtractGuardrailsResponse) String() string {
 func (*ExtractGuardrailsResponse) ProtoMessage() {}
 
 func (x *ExtractGuardrailsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[297]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[301]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19331,7 +19565,7 @@ func (x *ExtractGuardrailsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExtractGuardrailsResponse.ProtoReflect.Descriptor instead.
 func (*ExtractGuardrailsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{297}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{301}
 }
 
 func (x *ExtractGuardrailsResponse) GetProposals() []*v12.Guardrail {
@@ -19362,7 +19596,7 @@ type ArenaTurnRequest struct {
 
 func (x *ArenaTurnRequest) Reset() {
 	*x = ArenaTurnRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[298]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[302]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19374,7 +19608,7 @@ func (x *ArenaTurnRequest) String() string {
 func (*ArenaTurnRequest) ProtoMessage() {}
 
 func (x *ArenaTurnRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[298]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[302]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19387,7 +19621,7 @@ func (x *ArenaTurnRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArenaTurnRequest.ProtoReflect.Descriptor instead.
 func (*ArenaTurnRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{298}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{302}
 }
 
 func (x *ArenaTurnRequest) GetEnvironmentId() string {
@@ -19445,7 +19679,7 @@ type ArenaTurnResponse struct {
 
 func (x *ArenaTurnResponse) Reset() {
 	*x = ArenaTurnResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[299]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[303]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19457,7 +19691,7 @@ func (x *ArenaTurnResponse) String() string {
 func (*ArenaTurnResponse) ProtoMessage() {}
 
 func (x *ArenaTurnResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[299]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[303]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19470,7 +19704,7 @@ func (x *ArenaTurnResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArenaTurnResponse.ProtoReflect.Descriptor instead.
 func (*ArenaTurnResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{299}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{303}
 }
 
 func (x *ArenaTurnResponse) GetText() string {
@@ -19522,7 +19756,7 @@ type ReadRepoRequest struct {
 
 func (x *ReadRepoRequest) Reset() {
 	*x = ReadRepoRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[300]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[304]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19534,7 +19768,7 @@ func (x *ReadRepoRequest) String() string {
 func (*ReadRepoRequest) ProtoMessage() {}
 
 func (x *ReadRepoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[300]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[304]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19547,7 +19781,7 @@ func (x *ReadRepoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadRepoRequest.ProtoReflect.Descriptor instead.
 func (*ReadRepoRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{300}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{304}
 }
 
 func (x *ReadRepoRequest) GetWorkspaceId() string {
@@ -19606,7 +19840,7 @@ type ReadRepoResponse struct {
 
 func (x *ReadRepoResponse) Reset() {
 	*x = ReadRepoResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[301]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[305]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19618,7 +19852,7 @@ func (x *ReadRepoResponse) String() string {
 func (*ReadRepoResponse) ProtoMessage() {}
 
 func (x *ReadRepoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[301]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[305]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19631,7 +19865,7 @@ func (x *ReadRepoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadRepoResponse.ProtoReflect.Descriptor instead.
 func (*ReadRepoResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{301}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{305}
 }
 
 func (x *ReadRepoResponse) GetSha() string {
@@ -19687,7 +19921,7 @@ type BuildPreviewRequest struct {
 
 func (x *BuildPreviewRequest) Reset() {
 	*x = BuildPreviewRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[302]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[306]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19699,7 +19933,7 @@ func (x *BuildPreviewRequest) String() string {
 func (*BuildPreviewRequest) ProtoMessage() {}
 
 func (x *BuildPreviewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[302]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[306]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19712,7 +19946,7 @@ func (x *BuildPreviewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildPreviewRequest.ProtoReflect.Descriptor instead.
 func (*BuildPreviewRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{302}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{306}
 }
 
 func (x *BuildPreviewRequest) GetWorkspaceId() string {
@@ -19749,7 +19983,7 @@ type BuildPreviewResponse struct {
 
 func (x *BuildPreviewResponse) Reset() {
 	*x = BuildPreviewResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[303]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[307]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19761,7 +19995,7 @@ func (x *BuildPreviewResponse) String() string {
 func (*BuildPreviewResponse) ProtoMessage() {}
 
 func (x *BuildPreviewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[303]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[307]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19774,7 +20008,7 @@ func (x *BuildPreviewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BuildPreviewResponse.ProtoReflect.Descriptor instead.
 func (*BuildPreviewResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{303}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{307}
 }
 
 func (x *BuildPreviewResponse) GetState() string {
@@ -19824,7 +20058,7 @@ type OpenSetupPullRequestRequest struct {
 
 func (x *OpenSetupPullRequestRequest) Reset() {
 	*x = OpenSetupPullRequestRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[304]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[308]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19836,7 +20070,7 @@ func (x *OpenSetupPullRequestRequest) String() string {
 func (*OpenSetupPullRequestRequest) ProtoMessage() {}
 
 func (x *OpenSetupPullRequestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[304]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[308]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19849,7 +20083,7 @@ func (x *OpenSetupPullRequestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenSetupPullRequestRequest.ProtoReflect.Descriptor instead.
 func (*OpenSetupPullRequestRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{304}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{308}
 }
 
 func (x *OpenSetupPullRequestRequest) GetWorkspaceId() string {
@@ -19895,7 +20129,7 @@ type OpenSetupPullRequestResponse struct {
 
 func (x *OpenSetupPullRequestResponse) Reset() {
 	*x = OpenSetupPullRequestResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[305]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[309]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19907,7 +20141,7 @@ func (x *OpenSetupPullRequestResponse) String() string {
 func (*OpenSetupPullRequestResponse) ProtoMessage() {}
 
 func (x *OpenSetupPullRequestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[305]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[309]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19920,7 +20154,7 @@ func (x *OpenSetupPullRequestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenSetupPullRequestResponse.ProtoReflect.Descriptor instead.
 func (*OpenSetupPullRequestResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{305}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{309}
 }
 
 func (x *OpenSetupPullRequestResponse) GetUrl() string {
@@ -19971,7 +20205,7 @@ type ReadElementAtRequest struct {
 
 func (x *ReadElementAtRequest) Reset() {
 	*x = ReadElementAtRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[306]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[310]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19983,7 +20217,7 @@ func (x *ReadElementAtRequest) String() string {
 func (*ReadElementAtRequest) ProtoMessage() {}
 
 func (x *ReadElementAtRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[306]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[310]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19996,7 +20230,7 @@ func (x *ReadElementAtRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadElementAtRequest.ProtoReflect.Descriptor instead.
 func (*ReadElementAtRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{306}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{310}
 }
 
 func (x *ReadElementAtRequest) GetUrl() string {
@@ -20052,7 +20286,7 @@ type ReadElementAtResponse struct {
 
 func (x *ReadElementAtResponse) Reset() {
 	*x = ReadElementAtResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[307]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[311]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20064,7 +20298,7 @@ func (x *ReadElementAtResponse) String() string {
 func (*ReadElementAtResponse) ProtoMessage() {}
 
 func (x *ReadElementAtResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[307]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[311]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20077,7 +20311,7 @@ func (x *ReadElementAtResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadElementAtResponse.ProtoReflect.Descriptor instead.
 func (*ReadElementAtResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{307}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{311}
 }
 
 func (x *ReadElementAtResponse) GetTag() string {
@@ -20161,7 +20395,7 @@ type MergeChangeRequest struct {
 
 func (x *MergeChangeRequest) Reset() {
 	*x = MergeChangeRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[308]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[312]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20173,7 +20407,7 @@ func (x *MergeChangeRequest) String() string {
 func (*MergeChangeRequest) ProtoMessage() {}
 
 func (x *MergeChangeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[308]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[312]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20186,7 +20420,7 @@ func (x *MergeChangeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MergeChangeRequest.ProtoReflect.Descriptor instead.
 func (*MergeChangeRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{308}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{312}
 }
 
 func (x *MergeChangeRequest) GetWorkspaceId() string {
@@ -20221,7 +20455,7 @@ type MergeChangeResponse struct {
 
 func (x *MergeChangeResponse) Reset() {
 	*x = MergeChangeResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[309]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[313]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20233,7 +20467,7 @@ func (x *MergeChangeResponse) String() string {
 func (*MergeChangeResponse) ProtoMessage() {}
 
 func (x *MergeChangeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[309]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[313]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20246,7 +20480,7 @@ func (x *MergeChangeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MergeChangeResponse.ProtoReflect.Descriptor instead.
 func (*MergeChangeResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{309}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{313}
 }
 
 func (x *MergeChangeResponse) GetMerged() bool {
@@ -20290,7 +20524,7 @@ type InfraConnectionBrief struct {
 
 func (x *InfraConnectionBrief) Reset() {
 	*x = InfraConnectionBrief{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[310]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[314]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20302,7 +20536,7 @@ func (x *InfraConnectionBrief) String() string {
 func (*InfraConnectionBrief) ProtoMessage() {}
 
 func (x *InfraConnectionBrief) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[310]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[314]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20315,7 +20549,7 @@ func (x *InfraConnectionBrief) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InfraConnectionBrief.ProtoReflect.Descriptor instead.
 func (*InfraConnectionBrief) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{310}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{314}
 }
 
 func (x *InfraConnectionBrief) GetName() string {
@@ -20384,7 +20618,7 @@ type TestLoginBrief struct {
 
 func (x *TestLoginBrief) Reset() {
 	*x = TestLoginBrief{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[311]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[315]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20396,7 +20630,7 @@ func (x *TestLoginBrief) String() string {
 func (*TestLoginBrief) ProtoMessage() {}
 
 func (x *TestLoginBrief) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[311]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[315]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20409,7 +20643,7 @@ func (x *TestLoginBrief) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestLoginBrief.ProtoReflect.Descriptor instead.
 func (*TestLoginBrief) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{311}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{315}
 }
 
 func (x *TestLoginBrief) GetName() string {
@@ -20482,7 +20716,7 @@ type TestLoginPage struct {
 
 func (x *TestLoginPage) Reset() {
 	*x = TestLoginPage{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[312]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[316]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20494,7 +20728,7 @@ func (x *TestLoginPage) String() string {
 func (*TestLoginPage) ProtoMessage() {}
 
 func (x *TestLoginPage) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[312]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[316]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20507,7 +20741,7 @@ func (x *TestLoginPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestLoginPage.ProtoReflect.Descriptor instead.
 func (*TestLoginPage) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{312}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{316}
 }
 
 func (x *TestLoginPage) GetSessionId() string {
@@ -20601,7 +20835,7 @@ type TestLoginOpenRequest struct {
 
 func (x *TestLoginOpenRequest) Reset() {
 	*x = TestLoginOpenRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[313]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[317]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20613,7 +20847,7 @@ func (x *TestLoginOpenRequest) String() string {
 func (*TestLoginOpenRequest) ProtoMessage() {}
 
 func (x *TestLoginOpenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[313]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[317]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20626,7 +20860,7 @@ func (x *TestLoginOpenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestLoginOpenRequest.ProtoReflect.Descriptor instead.
 func (*TestLoginOpenRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{313}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{317}
 }
 
 func (x *TestLoginOpenRequest) GetLogin() string {
@@ -20687,7 +20921,7 @@ type TestLoginOpenResponse struct {
 
 func (x *TestLoginOpenResponse) Reset() {
 	*x = TestLoginOpenResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[314]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[318]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20699,7 +20933,7 @@ func (x *TestLoginOpenResponse) String() string {
 func (*TestLoginOpenResponse) ProtoMessage() {}
 
 func (x *TestLoginOpenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[314]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[318]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20712,7 +20946,7 @@ func (x *TestLoginOpenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestLoginOpenResponse.ProtoReflect.Descriptor instead.
 func (*TestLoginOpenResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{314}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{318}
 }
 
 func (x *TestLoginOpenResponse) GetPage() *TestLoginPage {
@@ -20744,7 +20978,7 @@ type TestLoginActRequest struct {
 
 func (x *TestLoginActRequest) Reset() {
 	*x = TestLoginActRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[315]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[319]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20756,7 +20990,7 @@ func (x *TestLoginActRequest) String() string {
 func (*TestLoginActRequest) ProtoMessage() {}
 
 func (x *TestLoginActRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[315]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[319]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20769,7 +21003,7 @@ func (x *TestLoginActRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestLoginActRequest.ProtoReflect.Descriptor instead.
 func (*TestLoginActRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{315}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{319}
 }
 
 func (x *TestLoginActRequest) GetSessionId() string {
@@ -20851,7 +21085,7 @@ type TestLoginActResponse struct {
 
 func (x *TestLoginActResponse) Reset() {
 	*x = TestLoginActResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[316]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[320]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20863,7 +21097,7 @@ func (x *TestLoginActResponse) String() string {
 func (*TestLoginActResponse) ProtoMessage() {}
 
 func (x *TestLoginActResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[316]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[320]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20876,7 +21110,7 @@ func (x *TestLoginActResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestLoginActResponse.ProtoReflect.Descriptor instead.
 func (*TestLoginActResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{316}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{320}
 }
 
 func (x *TestLoginActResponse) GetPage() *TestLoginPage {
@@ -20895,7 +21129,7 @@ type TestLoginCloseRequest struct {
 
 func (x *TestLoginCloseRequest) Reset() {
 	*x = TestLoginCloseRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[317]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[321]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20907,7 +21141,7 @@ func (x *TestLoginCloseRequest) String() string {
 func (*TestLoginCloseRequest) ProtoMessage() {}
 
 func (x *TestLoginCloseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[317]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[321]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20920,7 +21154,7 @@ func (x *TestLoginCloseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestLoginCloseRequest.ProtoReflect.Descriptor instead.
 func (*TestLoginCloseRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{317}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{321}
 }
 
 func (x *TestLoginCloseRequest) GetSessionId() string {
@@ -20938,7 +21172,7 @@ type TestLoginCloseResponse struct {
 
 func (x *TestLoginCloseResponse) Reset() {
 	*x = TestLoginCloseResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[318]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[322]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20950,7 +21184,7 @@ func (x *TestLoginCloseResponse) String() string {
 func (*TestLoginCloseResponse) ProtoMessage() {}
 
 func (x *TestLoginCloseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[318]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[322]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20963,7 +21197,7 @@ func (x *TestLoginCloseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestLoginCloseResponse.ProtoReflect.Descriptor instead.
 func (*TestLoginCloseResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{318}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{322}
 }
 
 type BrowserRecordStartRequest struct {
@@ -20975,7 +21209,7 @@ type BrowserRecordStartRequest struct {
 
 func (x *BrowserRecordStartRequest) Reset() {
 	*x = BrowserRecordStartRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[319]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[323]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20987,7 +21221,7 @@ func (x *BrowserRecordStartRequest) String() string {
 func (*BrowserRecordStartRequest) ProtoMessage() {}
 
 func (x *BrowserRecordStartRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[319]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[323]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21000,7 +21234,7 @@ func (x *BrowserRecordStartRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BrowserRecordStartRequest.ProtoReflect.Descriptor instead.
 func (*BrowserRecordStartRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{319}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{323}
 }
 
 func (x *BrowserRecordStartRequest) GetSessionId() string {
@@ -21022,7 +21256,7 @@ type BrowserRecordStartResponse struct {
 
 func (x *BrowserRecordStartResponse) Reset() {
 	*x = BrowserRecordStartResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[320]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[324]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21034,7 +21268,7 @@ func (x *BrowserRecordStartResponse) String() string {
 func (*BrowserRecordStartResponse) ProtoMessage() {}
 
 func (x *BrowserRecordStartResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[320]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[324]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21047,7 +21281,7 @@ func (x *BrowserRecordStartResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BrowserRecordStartResponse.ProtoReflect.Descriptor instead.
 func (*BrowserRecordStartResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{320}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{324}
 }
 
 func (x *BrowserRecordStartResponse) GetRefused() string {
@@ -21075,7 +21309,7 @@ type BrowserRecordStopRequest struct {
 
 func (x *BrowserRecordStopRequest) Reset() {
 	*x = BrowserRecordStopRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[321]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[325]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21087,7 +21321,7 @@ func (x *BrowserRecordStopRequest) String() string {
 func (*BrowserRecordStopRequest) ProtoMessage() {}
 
 func (x *BrowserRecordStopRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[321]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[325]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21100,7 +21334,7 @@ func (x *BrowserRecordStopRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BrowserRecordStopRequest.ProtoReflect.Descriptor instead.
 func (*BrowserRecordStopRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{321}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{325}
 }
 
 func (x *BrowserRecordStopRequest) GetSessionId() string {
@@ -21131,7 +21365,7 @@ type BrowserRecordStopResponse struct {
 
 func (x *BrowserRecordStopResponse) Reset() {
 	*x = BrowserRecordStopResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[322]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[326]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21143,7 +21377,7 @@ func (x *BrowserRecordStopResponse) String() string {
 func (*BrowserRecordStopResponse) ProtoMessage() {}
 
 func (x *BrowserRecordStopResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[322]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[326]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21156,7 +21390,7 @@ func (x *BrowserRecordStopResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BrowserRecordStopResponse.ProtoReflect.Descriptor instead.
 func (*BrowserRecordStopResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{322}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{326}
 }
 
 func (x *BrowserRecordStopResponse) GetFileId() string {
@@ -21208,7 +21442,7 @@ type InfraRunRequest struct {
 
 func (x *InfraRunRequest) Reset() {
 	*x = InfraRunRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[323]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[327]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21220,7 +21454,7 @@ func (x *InfraRunRequest) String() string {
 func (*InfraRunRequest) ProtoMessage() {}
 
 func (x *InfraRunRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[323]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[327]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21233,7 +21467,7 @@ func (x *InfraRunRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InfraRunRequest.ProtoReflect.Descriptor instead.
 func (*InfraRunRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{323}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{327}
 }
 
 func (x *InfraRunRequest) GetConnection() string {
@@ -21278,7 +21512,7 @@ type InfraRunResponse struct {
 
 func (x *InfraRunResponse) Reset() {
 	*x = InfraRunResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[324]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[328]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21290,7 +21524,7 @@ func (x *InfraRunResponse) String() string {
 func (*InfraRunResponse) ProtoMessage() {}
 
 func (x *InfraRunResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[324]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[328]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21303,7 +21537,7 @@ func (x *InfraRunResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InfraRunResponse.ProtoReflect.Descriptor instead.
 func (*InfraRunResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{324}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{328}
 }
 
 func (x *InfraRunResponse) GetOutput() string {
@@ -21353,7 +21587,7 @@ type InfraHttpRequest struct {
 
 func (x *InfraHttpRequest) Reset() {
 	*x = InfraHttpRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[325]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[329]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21365,7 +21599,7 @@ func (x *InfraHttpRequest) String() string {
 func (*InfraHttpRequest) ProtoMessage() {}
 
 func (x *InfraHttpRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[325]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[329]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21378,7 +21612,7 @@ func (x *InfraHttpRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InfraHttpRequest.ProtoReflect.Descriptor instead.
 func (*InfraHttpRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{325}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{329}
 }
 
 func (x *InfraHttpRequest) GetConnection() string {
@@ -21422,7 +21656,7 @@ type InfraHttpResponse struct {
 
 func (x *InfraHttpResponse) Reset() {
 	*x = InfraHttpResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[326]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[330]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21434,7 +21668,7 @@ func (x *InfraHttpResponse) String() string {
 func (*InfraHttpResponse) ProtoMessage() {}
 
 func (x *InfraHttpResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[326]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[330]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21447,7 +21681,7 @@ func (x *InfraHttpResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InfraHttpResponse.ProtoReflect.Descriptor instead.
 func (*InfraHttpResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{326}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{330}
 }
 
 func (x *InfraHttpResponse) GetStatus() int32 {
@@ -21496,7 +21730,7 @@ type InfraCostsRequest struct {
 
 func (x *InfraCostsRequest) Reset() {
 	*x = InfraCostsRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[327]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[331]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21508,7 +21742,7 @@ func (x *InfraCostsRequest) String() string {
 func (*InfraCostsRequest) ProtoMessage() {}
 
 func (x *InfraCostsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[327]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[331]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21521,7 +21755,7 @@ func (x *InfraCostsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InfraCostsRequest.ProtoReflect.Descriptor instead.
 func (*InfraCostsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{327}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{331}
 }
 
 func (x *InfraCostsRequest) GetConnection() string {
@@ -21556,7 +21790,7 @@ type InfraCostLine struct {
 
 func (x *InfraCostLine) Reset() {
 	*x = InfraCostLine{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[328]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[332]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21568,7 +21802,7 @@ func (x *InfraCostLine) String() string {
 func (*InfraCostLine) ProtoMessage() {}
 
 func (x *InfraCostLine) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[328]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[332]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21581,7 +21815,7 @@ func (x *InfraCostLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InfraCostLine.ProtoReflect.Descriptor instead.
 func (*InfraCostLine) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{328}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{332}
 }
 
 func (x *InfraCostLine) GetService() string {
@@ -21618,7 +21852,7 @@ type InfraCostsResponse struct {
 
 func (x *InfraCostsResponse) Reset() {
 	*x = InfraCostsResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[329]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[333]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21630,7 +21864,7 @@ func (x *InfraCostsResponse) String() string {
 func (*InfraCostsResponse) ProtoMessage() {}
 
 func (x *InfraCostsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[329]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[333]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21643,7 +21877,7 @@ func (x *InfraCostsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InfraCostsResponse.ProtoReflect.Descriptor instead.
 func (*InfraCostsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{329}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{333}
 }
 
 func (x *InfraCostsResponse) GetLines() []*InfraCostLine {
@@ -21689,7 +21923,7 @@ type ListRunbooksRequest struct {
 
 func (x *ListRunbooksRequest) Reset() {
 	*x = ListRunbooksRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[330]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[334]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21701,7 +21935,7 @@ func (x *ListRunbooksRequest) String() string {
 func (*ListRunbooksRequest) ProtoMessage() {}
 
 func (x *ListRunbooksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[330]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[334]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21714,7 +21948,7 @@ func (x *ListRunbooksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRunbooksRequest.ProtoReflect.Descriptor instead.
 func (*ListRunbooksRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{330}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{334}
 }
 
 type ListRunbooksResponse struct {
@@ -21726,7 +21960,7 @@ type ListRunbooksResponse struct {
 
 func (x *ListRunbooksResponse) Reset() {
 	*x = ListRunbooksResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[331]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[335]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21738,7 +21972,7 @@ func (x *ListRunbooksResponse) String() string {
 func (*ListRunbooksResponse) ProtoMessage() {}
 
 func (x *ListRunbooksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[331]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[335]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21751,7 +21985,7 @@ func (x *ListRunbooksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRunbooksResponse.ProtoReflect.Descriptor instead.
 func (*ListRunbooksResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{331}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{335}
 }
 
 func (x *ListRunbooksResponse) GetRunbooks() []*v19.Runbook {
@@ -21773,7 +22007,7 @@ type RunRunbookRequest struct {
 
 func (x *RunRunbookRequest) Reset() {
 	*x = RunRunbookRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[332]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[336]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21785,7 +22019,7 @@ func (x *RunRunbookRequest) String() string {
 func (*RunRunbookRequest) ProtoMessage() {}
 
 func (x *RunRunbookRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[332]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[336]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21798,7 +22032,7 @@ func (x *RunRunbookRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunRunbookRequest.ProtoReflect.Descriptor instead.
 func (*RunRunbookRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{332}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{336}
 }
 
 func (x *RunRunbookRequest) GetRunbook() string {
@@ -21833,7 +22067,7 @@ type RunRunbookResponse struct {
 
 func (x *RunRunbookResponse) Reset() {
 	*x = RunRunbookResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[333]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[337]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21845,7 +22079,7 @@ func (x *RunRunbookResponse) String() string {
 func (*RunRunbookResponse) ProtoMessage() {}
 
 func (x *RunRunbookResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[333]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[337]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21858,7 +22092,7 @@ func (x *RunRunbookResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunRunbookResponse.ProtoReflect.Descriptor instead.
 func (*RunRunbookResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{333}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{337}
 }
 
 func (x *RunRunbookResponse) GetGateId() string {
@@ -21892,7 +22126,7 @@ type ListNeuralAppsRequest struct {
 
 func (x *ListNeuralAppsRequest) Reset() {
 	*x = ListNeuralAppsRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[334]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[338]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21904,7 +22138,7 @@ func (x *ListNeuralAppsRequest) String() string {
 func (*ListNeuralAppsRequest) ProtoMessage() {}
 
 func (x *ListNeuralAppsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[334]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[338]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21917,7 +22151,7 @@ func (x *ListNeuralAppsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNeuralAppsRequest.ProtoReflect.Descriptor instead.
 func (*ListNeuralAppsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{334}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{338}
 }
 
 func (x *ListNeuralAppsRequest) GetRequest() *v110.ListAppsRequest {
@@ -21936,7 +22170,7 @@ type ListNeuralAppsResponse struct {
 
 func (x *ListNeuralAppsResponse) Reset() {
 	*x = ListNeuralAppsResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[335]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[339]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21948,7 +22182,7 @@ func (x *ListNeuralAppsResponse) String() string {
 func (*ListNeuralAppsResponse) ProtoMessage() {}
 
 func (x *ListNeuralAppsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[335]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[339]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21961,7 +22195,7 @@ func (x *ListNeuralAppsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNeuralAppsResponse.ProtoReflect.Descriptor instead.
 func (*ListNeuralAppsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{335}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{339}
 }
 
 func (x *ListNeuralAppsResponse) GetResponse() *v110.ListAppsResponse {
@@ -21980,7 +22214,7 @@ type GetNeuralAppToolsRequest struct {
 
 func (x *GetNeuralAppToolsRequest) Reset() {
 	*x = GetNeuralAppToolsRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[336]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[340]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21992,7 +22226,7 @@ func (x *GetNeuralAppToolsRequest) String() string {
 func (*GetNeuralAppToolsRequest) ProtoMessage() {}
 
 func (x *GetNeuralAppToolsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[336]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[340]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22005,7 +22239,7 @@ func (x *GetNeuralAppToolsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNeuralAppToolsRequest.ProtoReflect.Descriptor instead.
 func (*GetNeuralAppToolsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{336}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{340}
 }
 
 func (x *GetNeuralAppToolsRequest) GetRequest() *v110.GetToolsRequest {
@@ -22024,7 +22258,7 @@ type GetNeuralAppToolsResponse struct {
 
 func (x *GetNeuralAppToolsResponse) Reset() {
 	*x = GetNeuralAppToolsResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[337]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[341]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22036,7 +22270,7 @@ func (x *GetNeuralAppToolsResponse) String() string {
 func (*GetNeuralAppToolsResponse) ProtoMessage() {}
 
 func (x *GetNeuralAppToolsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[337]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[341]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22049,7 +22283,7 @@ func (x *GetNeuralAppToolsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNeuralAppToolsResponse.ProtoReflect.Descriptor instead.
 func (*GetNeuralAppToolsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{337}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{341}
 }
 
 func (x *GetNeuralAppToolsResponse) GetResponse() *v110.GetToolsResponse {
@@ -22068,7 +22302,7 @@ type CallNeuralAppToolRequest struct {
 
 func (x *CallNeuralAppToolRequest) Reset() {
 	*x = CallNeuralAppToolRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[338]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[342]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22080,7 +22314,7 @@ func (x *CallNeuralAppToolRequest) String() string {
 func (*CallNeuralAppToolRequest) ProtoMessage() {}
 
 func (x *CallNeuralAppToolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[338]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[342]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22093,7 +22327,7 @@ func (x *CallNeuralAppToolRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallNeuralAppToolRequest.ProtoReflect.Descriptor instead.
 func (*CallNeuralAppToolRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{338}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{342}
 }
 
 func (x *CallNeuralAppToolRequest) GetRequest() *v110.CallToolRequest {
@@ -22112,7 +22346,7 @@ type CallNeuralAppToolResponse struct {
 
 func (x *CallNeuralAppToolResponse) Reset() {
 	*x = CallNeuralAppToolResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[339]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[343]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22124,7 +22358,7 @@ func (x *CallNeuralAppToolResponse) String() string {
 func (*CallNeuralAppToolResponse) ProtoMessage() {}
 
 func (x *CallNeuralAppToolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[339]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[343]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22137,7 +22371,7 @@ func (x *CallNeuralAppToolResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallNeuralAppToolResponse.ProtoReflect.Descriptor instead.
 func (*CallNeuralAppToolResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{339}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{343}
 }
 
 func (x *CallNeuralAppToolResponse) GetResponse() *v110.CallToolResponse {
@@ -22161,7 +22395,7 @@ type StartNeuralAppLoginRequest struct {
 
 func (x *StartNeuralAppLoginRequest) Reset() {
 	*x = StartNeuralAppLoginRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[340]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[344]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22173,7 +22407,7 @@ func (x *StartNeuralAppLoginRequest) String() string {
 func (*StartNeuralAppLoginRequest) ProtoMessage() {}
 
 func (x *StartNeuralAppLoginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[340]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[344]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22186,7 +22420,7 @@ func (x *StartNeuralAppLoginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartNeuralAppLoginRequest.ProtoReflect.Descriptor instead.
 func (*StartNeuralAppLoginRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{340}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{344}
 }
 
 func (x *StartNeuralAppLoginRequest) GetUserId() string {
@@ -22220,7 +22454,7 @@ type StartNeuralAppLoginResponse struct {
 
 func (x *StartNeuralAppLoginResponse) Reset() {
 	*x = StartNeuralAppLoginResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[341]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[345]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22232,7 +22466,7 @@ func (x *StartNeuralAppLoginResponse) String() string {
 func (*StartNeuralAppLoginResponse) ProtoMessage() {}
 
 func (x *StartNeuralAppLoginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[341]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[345]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22245,7 +22479,7 @@ func (x *StartNeuralAppLoginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartNeuralAppLoginResponse.ProtoReflect.Descriptor instead.
 func (*StartNeuralAppLoginResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{341}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{345}
 }
 
 func (x *StartNeuralAppLoginResponse) GetUrl() string {
@@ -22265,7 +22499,7 @@ type ListNeuralAppAccountsRequest struct {
 
 func (x *ListNeuralAppAccountsRequest) Reset() {
 	*x = ListNeuralAppAccountsRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[342]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[346]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22277,7 +22511,7 @@ func (x *ListNeuralAppAccountsRequest) String() string {
 func (*ListNeuralAppAccountsRequest) ProtoMessage() {}
 
 func (x *ListNeuralAppAccountsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[342]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[346]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22290,7 +22524,7 @@ func (x *ListNeuralAppAccountsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNeuralAppAccountsRequest.ProtoReflect.Descriptor instead.
 func (*ListNeuralAppAccountsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{342}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{346}
 }
 
 func (x *ListNeuralAppAccountsRequest) GetUserId() string {
@@ -22309,7 +22543,7 @@ type ListNeuralAppAccountsResponse struct {
 
 func (x *ListNeuralAppAccountsResponse) Reset() {
 	*x = ListNeuralAppAccountsResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[343]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[347]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22321,7 +22555,7 @@ func (x *ListNeuralAppAccountsResponse) String() string {
 func (*ListNeuralAppAccountsResponse) ProtoMessage() {}
 
 func (x *ListNeuralAppAccountsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[343]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[347]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22334,7 +22568,7 @@ func (x *ListNeuralAppAccountsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNeuralAppAccountsResponse.ProtoReflect.Descriptor instead.
 func (*ListNeuralAppAccountsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{343}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{347}
 }
 
 func (x *ListNeuralAppAccountsResponse) GetAccounts() []*v110.AppAccount {
@@ -22356,7 +22590,7 @@ type SignOutOfNeuralAppRequest struct {
 
 func (x *SignOutOfNeuralAppRequest) Reset() {
 	*x = SignOutOfNeuralAppRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[344]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[348]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22368,7 +22602,7 @@ func (x *SignOutOfNeuralAppRequest) String() string {
 func (*SignOutOfNeuralAppRequest) ProtoMessage() {}
 
 func (x *SignOutOfNeuralAppRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[344]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[348]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22381,7 +22615,7 @@ func (x *SignOutOfNeuralAppRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignOutOfNeuralAppRequest.ProtoReflect.Descriptor instead.
 func (*SignOutOfNeuralAppRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{344}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{348}
 }
 
 func (x *SignOutOfNeuralAppRequest) GetUserId() string {
@@ -22406,7 +22640,7 @@ type SignOutOfNeuralAppResponse struct {
 
 func (x *SignOutOfNeuralAppResponse) Reset() {
 	*x = SignOutOfNeuralAppResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[345]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[349]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22418,7 +22652,7 @@ func (x *SignOutOfNeuralAppResponse) String() string {
 func (*SignOutOfNeuralAppResponse) ProtoMessage() {}
 
 func (x *SignOutOfNeuralAppResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[345]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[349]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22431,7 +22665,7 @@ func (x *SignOutOfNeuralAppResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignOutOfNeuralAppResponse.ProtoReflect.Descriptor instead.
 func (*SignOutOfNeuralAppResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{345}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{349}
 }
 
 type ListInfraConnectionsRequest struct {
@@ -22443,7 +22677,7 @@ type ListInfraConnectionsRequest struct {
 
 func (x *ListInfraConnectionsRequest) Reset() {
 	*x = ListInfraConnectionsRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[346]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[350]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22455,7 +22689,7 @@ func (x *ListInfraConnectionsRequest) String() string {
 func (*ListInfraConnectionsRequest) ProtoMessage() {}
 
 func (x *ListInfraConnectionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[346]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[350]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22468,7 +22702,7 @@ func (x *ListInfraConnectionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInfraConnectionsRequest.ProtoReflect.Descriptor instead.
 func (*ListInfraConnectionsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{346}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{350}
 }
 
 func (x *ListInfraConnectionsRequest) GetRequest() *v19.ListConnectionsRequest {
@@ -22487,7 +22721,7 @@ type ListInfraConnectionsResponse struct {
 
 func (x *ListInfraConnectionsResponse) Reset() {
 	*x = ListInfraConnectionsResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[347]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[351]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22499,7 +22733,7 @@ func (x *ListInfraConnectionsResponse) String() string {
 func (*ListInfraConnectionsResponse) ProtoMessage() {}
 
 func (x *ListInfraConnectionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[347]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[351]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22512,7 +22746,7 @@ func (x *ListInfraConnectionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInfraConnectionsResponse.ProtoReflect.Descriptor instead.
 func (*ListInfraConnectionsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{347}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{351}
 }
 
 func (x *ListInfraConnectionsResponse) GetResponse() *v19.ListConnectionsResponse {
@@ -22531,7 +22765,7 @@ type GetInfraConnectionRequest struct {
 
 func (x *GetInfraConnectionRequest) Reset() {
 	*x = GetInfraConnectionRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[348]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[352]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22543,7 +22777,7 @@ func (x *GetInfraConnectionRequest) String() string {
 func (*GetInfraConnectionRequest) ProtoMessage() {}
 
 func (x *GetInfraConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[348]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[352]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22556,7 +22790,7 @@ func (x *GetInfraConnectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInfraConnectionRequest.ProtoReflect.Descriptor instead.
 func (*GetInfraConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{348}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{352}
 }
 
 func (x *GetInfraConnectionRequest) GetRequest() *v19.GetConnectionRequest {
@@ -22575,7 +22809,7 @@ type GetInfraConnectionResponse struct {
 
 func (x *GetInfraConnectionResponse) Reset() {
 	*x = GetInfraConnectionResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[349]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[353]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22587,7 +22821,7 @@ func (x *GetInfraConnectionResponse) String() string {
 func (*GetInfraConnectionResponse) ProtoMessage() {}
 
 func (x *GetInfraConnectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[349]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[353]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22600,7 +22834,7 @@ func (x *GetInfraConnectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInfraConnectionResponse.ProtoReflect.Descriptor instead.
 func (*GetInfraConnectionResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{349}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{353}
 }
 
 func (x *GetInfraConnectionResponse) GetResponse() *v19.GetConnectionResponse {
@@ -22619,7 +22853,7 @@ type CreateInfraConnectionRequest struct {
 
 func (x *CreateInfraConnectionRequest) Reset() {
 	*x = CreateInfraConnectionRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[350]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[354]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22631,7 +22865,7 @@ func (x *CreateInfraConnectionRequest) String() string {
 func (*CreateInfraConnectionRequest) ProtoMessage() {}
 
 func (x *CreateInfraConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[350]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[354]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22644,7 +22878,7 @@ func (x *CreateInfraConnectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInfraConnectionRequest.ProtoReflect.Descriptor instead.
 func (*CreateInfraConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{350}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{354}
 }
 
 func (x *CreateInfraConnectionRequest) GetRequest() *v19.CreateConnectionRequest {
@@ -22663,7 +22897,7 @@ type CreateInfraConnectionResponse struct {
 
 func (x *CreateInfraConnectionResponse) Reset() {
 	*x = CreateInfraConnectionResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[351]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[355]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22675,7 +22909,7 @@ func (x *CreateInfraConnectionResponse) String() string {
 func (*CreateInfraConnectionResponse) ProtoMessage() {}
 
 func (x *CreateInfraConnectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[351]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[355]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22688,7 +22922,7 @@ func (x *CreateInfraConnectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInfraConnectionResponse.ProtoReflect.Descriptor instead.
 func (*CreateInfraConnectionResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{351}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{355}
 }
 
 func (x *CreateInfraConnectionResponse) GetResponse() *v19.CreateConnectionResponse {
@@ -22707,7 +22941,7 @@ type UpdateInfraConnectionRequest struct {
 
 func (x *UpdateInfraConnectionRequest) Reset() {
 	*x = UpdateInfraConnectionRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[352]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[356]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22719,7 +22953,7 @@ func (x *UpdateInfraConnectionRequest) String() string {
 func (*UpdateInfraConnectionRequest) ProtoMessage() {}
 
 func (x *UpdateInfraConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[352]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[356]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22732,7 +22966,7 @@ func (x *UpdateInfraConnectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateInfraConnectionRequest.ProtoReflect.Descriptor instead.
 func (*UpdateInfraConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{352}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{356}
 }
 
 func (x *UpdateInfraConnectionRequest) GetRequest() *v19.UpdateConnectionRequest {
@@ -22751,7 +22985,7 @@ type UpdateInfraConnectionResponse struct {
 
 func (x *UpdateInfraConnectionResponse) Reset() {
 	*x = UpdateInfraConnectionResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[353]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[357]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22763,7 +22997,7 @@ func (x *UpdateInfraConnectionResponse) String() string {
 func (*UpdateInfraConnectionResponse) ProtoMessage() {}
 
 func (x *UpdateInfraConnectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[353]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[357]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22776,7 +23010,7 @@ func (x *UpdateInfraConnectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateInfraConnectionResponse.ProtoReflect.Descriptor instead.
 func (*UpdateInfraConnectionResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{353}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{357}
 }
 
 func (x *UpdateInfraConnectionResponse) GetResponse() *v19.UpdateConnectionResponse {
@@ -22795,7 +23029,7 @@ type DeleteInfraConnectionRequest struct {
 
 func (x *DeleteInfraConnectionRequest) Reset() {
 	*x = DeleteInfraConnectionRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[354]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[358]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22807,7 +23041,7 @@ func (x *DeleteInfraConnectionRequest) String() string {
 func (*DeleteInfraConnectionRequest) ProtoMessage() {}
 
 func (x *DeleteInfraConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[354]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[358]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22820,7 +23054,7 @@ func (x *DeleteInfraConnectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteInfraConnectionRequest.ProtoReflect.Descriptor instead.
 func (*DeleteInfraConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{354}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{358}
 }
 
 func (x *DeleteInfraConnectionRequest) GetRequest() *v19.DeleteConnectionRequest {
@@ -22839,7 +23073,7 @@ type DeleteInfraConnectionResponse struct {
 
 func (x *DeleteInfraConnectionResponse) Reset() {
 	*x = DeleteInfraConnectionResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[355]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[359]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22851,7 +23085,7 @@ func (x *DeleteInfraConnectionResponse) String() string {
 func (*DeleteInfraConnectionResponse) ProtoMessage() {}
 
 func (x *DeleteInfraConnectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[355]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[359]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22864,7 +23098,7 @@ func (x *DeleteInfraConnectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteInfraConnectionResponse.ProtoReflect.Descriptor instead.
 func (*DeleteInfraConnectionResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{355}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{359}
 }
 
 func (x *DeleteInfraConnectionResponse) GetResponse() *v19.DeleteConnectionResponse {
@@ -22883,7 +23117,7 @@ type TestInfraConnectionRequest struct {
 
 func (x *TestInfraConnectionRequest) Reset() {
 	*x = TestInfraConnectionRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[356]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[360]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22895,7 +23129,7 @@ func (x *TestInfraConnectionRequest) String() string {
 func (*TestInfraConnectionRequest) ProtoMessage() {}
 
 func (x *TestInfraConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[356]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[360]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22908,7 +23142,7 @@ func (x *TestInfraConnectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestInfraConnectionRequest.ProtoReflect.Descriptor instead.
 func (*TestInfraConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{356}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{360}
 }
 
 func (x *TestInfraConnectionRequest) GetRequest() *v19.TestConnectionRequest {
@@ -22927,7 +23161,7 @@ type TestInfraConnectionResponse struct {
 
 func (x *TestInfraConnectionResponse) Reset() {
 	*x = TestInfraConnectionResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[357]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[361]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22939,7 +23173,7 @@ func (x *TestInfraConnectionResponse) String() string {
 func (*TestInfraConnectionResponse) ProtoMessage() {}
 
 func (x *TestInfraConnectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[357]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[361]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22952,7 +23186,7 @@ func (x *TestInfraConnectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TestInfraConnectionResponse.ProtoReflect.Descriptor instead.
 func (*TestInfraConnectionResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{357}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{361}
 }
 
 func (x *TestInfraConnectionResponse) GetResponse() *v19.TestConnectionResponse {
@@ -22971,7 +23205,7 @@ type GetInfraSetupGuideRequest struct {
 
 func (x *GetInfraSetupGuideRequest) Reset() {
 	*x = GetInfraSetupGuideRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[358]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[362]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22983,7 +23217,7 @@ func (x *GetInfraSetupGuideRequest) String() string {
 func (*GetInfraSetupGuideRequest) ProtoMessage() {}
 
 func (x *GetInfraSetupGuideRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[358]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[362]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22996,7 +23230,7 @@ func (x *GetInfraSetupGuideRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInfraSetupGuideRequest.ProtoReflect.Descriptor instead.
 func (*GetInfraSetupGuideRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{358}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{362}
 }
 
 func (x *GetInfraSetupGuideRequest) GetRequest() *v19.GetSetupGuideRequest {
@@ -23015,7 +23249,7 @@ type GetInfraSetupGuideResponse struct {
 
 func (x *GetInfraSetupGuideResponse) Reset() {
 	*x = GetInfraSetupGuideResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[359]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[363]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23027,7 +23261,7 @@ func (x *GetInfraSetupGuideResponse) String() string {
 func (*GetInfraSetupGuideResponse) ProtoMessage() {}
 
 func (x *GetInfraSetupGuideResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[359]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[363]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23040,7 +23274,7 @@ func (x *GetInfraSetupGuideResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetInfraSetupGuideResponse.ProtoReflect.Descriptor instead.
 func (*GetInfraSetupGuideResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{359}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{363}
 }
 
 func (x *GetInfraSetupGuideResponse) GetResponse() *v19.GetSetupGuideResponse {
@@ -23059,7 +23293,7 @@ type ListInfraUsesRequest struct {
 
 func (x *ListInfraUsesRequest) Reset() {
 	*x = ListInfraUsesRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[360]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[364]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23071,7 +23305,7 @@ func (x *ListInfraUsesRequest) String() string {
 func (*ListInfraUsesRequest) ProtoMessage() {}
 
 func (x *ListInfraUsesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[360]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[364]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23084,7 +23318,7 @@ func (x *ListInfraUsesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInfraUsesRequest.ProtoReflect.Descriptor instead.
 func (*ListInfraUsesRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{360}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{364}
 }
 
 func (x *ListInfraUsesRequest) GetRequest() *v19.ListUsesRequest {
@@ -23103,7 +23337,7 @@ type ListInfraUsesResponse struct {
 
 func (x *ListInfraUsesResponse) Reset() {
 	*x = ListInfraUsesResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[361]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[365]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23115,7 +23349,7 @@ func (x *ListInfraUsesResponse) String() string {
 func (*ListInfraUsesResponse) ProtoMessage() {}
 
 func (x *ListInfraUsesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[361]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[365]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23128,7 +23362,7 @@ func (x *ListInfraUsesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInfraUsesResponse.ProtoReflect.Descriptor instead.
 func (*ListInfraUsesResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{361}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{365}
 }
 
 func (x *ListInfraUsesResponse) GetResponse() *v19.ListUsesResponse {
@@ -23147,7 +23381,7 @@ type ListInfraRunbooksRequest struct {
 
 func (x *ListInfraRunbooksRequest) Reset() {
 	*x = ListInfraRunbooksRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[362]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[366]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23159,7 +23393,7 @@ func (x *ListInfraRunbooksRequest) String() string {
 func (*ListInfraRunbooksRequest) ProtoMessage() {}
 
 func (x *ListInfraRunbooksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[362]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[366]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23172,7 +23406,7 @@ func (x *ListInfraRunbooksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInfraRunbooksRequest.ProtoReflect.Descriptor instead.
 func (*ListInfraRunbooksRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{362}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{366}
 }
 
 func (x *ListInfraRunbooksRequest) GetRequest() *v19.ListRunbooksRequest {
@@ -23191,7 +23425,7 @@ type ListInfraRunbooksResponse struct {
 
 func (x *ListInfraRunbooksResponse) Reset() {
 	*x = ListInfraRunbooksResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[363]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[367]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23203,7 +23437,7 @@ func (x *ListInfraRunbooksResponse) String() string {
 func (*ListInfraRunbooksResponse) ProtoMessage() {}
 
 func (x *ListInfraRunbooksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[363]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[367]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23216,7 +23450,7 @@ func (x *ListInfraRunbooksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInfraRunbooksResponse.ProtoReflect.Descriptor instead.
 func (*ListInfraRunbooksResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{363}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{367}
 }
 
 func (x *ListInfraRunbooksResponse) GetResponse() *v19.ListRunbooksResponse {
@@ -23235,7 +23469,7 @@ type PutInfraRunbookRequest struct {
 
 func (x *PutInfraRunbookRequest) Reset() {
 	*x = PutInfraRunbookRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[364]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[368]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23247,7 +23481,7 @@ func (x *PutInfraRunbookRequest) String() string {
 func (*PutInfraRunbookRequest) ProtoMessage() {}
 
 func (x *PutInfraRunbookRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[364]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[368]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23260,7 +23494,7 @@ func (x *PutInfraRunbookRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutInfraRunbookRequest.ProtoReflect.Descriptor instead.
 func (*PutInfraRunbookRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{364}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{368}
 }
 
 func (x *PutInfraRunbookRequest) GetRequest() *v19.PutRunbookRequest {
@@ -23279,7 +23513,7 @@ type PutInfraRunbookResponse struct {
 
 func (x *PutInfraRunbookResponse) Reset() {
 	*x = PutInfraRunbookResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[365]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[369]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23291,7 +23525,7 @@ func (x *PutInfraRunbookResponse) String() string {
 func (*PutInfraRunbookResponse) ProtoMessage() {}
 
 func (x *PutInfraRunbookResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[365]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[369]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23304,7 +23538,7 @@ func (x *PutInfraRunbookResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutInfraRunbookResponse.ProtoReflect.Descriptor instead.
 func (*PutInfraRunbookResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{365}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{369}
 }
 
 func (x *PutInfraRunbookResponse) GetResponse() *v19.PutRunbookResponse {
@@ -23323,7 +23557,7 @@ type DeleteInfraRunbookRequest struct {
 
 func (x *DeleteInfraRunbookRequest) Reset() {
 	*x = DeleteInfraRunbookRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[366]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[370]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23335,7 +23569,7 @@ func (x *DeleteInfraRunbookRequest) String() string {
 func (*DeleteInfraRunbookRequest) ProtoMessage() {}
 
 func (x *DeleteInfraRunbookRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[366]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[370]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23348,7 +23582,7 @@ func (x *DeleteInfraRunbookRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteInfraRunbookRequest.ProtoReflect.Descriptor instead.
 func (*DeleteInfraRunbookRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{366}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{370}
 }
 
 func (x *DeleteInfraRunbookRequest) GetRequest() *v19.DeleteRunbookRequest {
@@ -23367,7 +23601,7 @@ type DeleteInfraRunbookResponse struct {
 
 func (x *DeleteInfraRunbookResponse) Reset() {
 	*x = DeleteInfraRunbookResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[367]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[371]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23379,7 +23613,7 @@ func (x *DeleteInfraRunbookResponse) String() string {
 func (*DeleteInfraRunbookResponse) ProtoMessage() {}
 
 func (x *DeleteInfraRunbookResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[367]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[371]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23392,7 +23626,7 @@ func (x *DeleteInfraRunbookResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteInfraRunbookResponse.ProtoReflect.Descriptor instead.
 func (*DeleteInfraRunbookResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{367}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{371}
 }
 
 func (x *DeleteInfraRunbookResponse) GetResponse() *v19.DeleteRunbookResponse {
@@ -23411,7 +23645,7 @@ type ListInfraWorkflowCandidatesRequest struct {
 
 func (x *ListInfraWorkflowCandidatesRequest) Reset() {
 	*x = ListInfraWorkflowCandidatesRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[368]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[372]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23423,7 +23657,7 @@ func (x *ListInfraWorkflowCandidatesRequest) String() string {
 func (*ListInfraWorkflowCandidatesRequest) ProtoMessage() {}
 
 func (x *ListInfraWorkflowCandidatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[368]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[372]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23436,7 +23670,7 @@ func (x *ListInfraWorkflowCandidatesRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListInfraWorkflowCandidatesRequest.ProtoReflect.Descriptor instead.
 func (*ListInfraWorkflowCandidatesRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{368}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{372}
 }
 
 func (x *ListInfraWorkflowCandidatesRequest) GetRequest() *v19.ListWorkflowCandidatesRequest {
@@ -23455,7 +23689,7 @@ type ListInfraWorkflowCandidatesResponse struct {
 
 func (x *ListInfraWorkflowCandidatesResponse) Reset() {
 	*x = ListInfraWorkflowCandidatesResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[369]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[373]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23467,7 +23701,7 @@ func (x *ListInfraWorkflowCandidatesResponse) String() string {
 func (*ListInfraWorkflowCandidatesResponse) ProtoMessage() {}
 
 func (x *ListInfraWorkflowCandidatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[369]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[373]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23480,7 +23714,7 @@ func (x *ListInfraWorkflowCandidatesResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ListInfraWorkflowCandidatesResponse.ProtoReflect.Descriptor instead.
 func (*ListInfraWorkflowCandidatesResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{369}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{373}
 }
 
 func (x *ListInfraWorkflowCandidatesResponse) GetResponse() *v19.ListWorkflowCandidatesResponse {
@@ -23499,7 +23733,7 @@ type ListInfraRelaysRequest struct {
 
 func (x *ListInfraRelaysRequest) Reset() {
 	*x = ListInfraRelaysRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[370]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[374]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23511,7 +23745,7 @@ func (x *ListInfraRelaysRequest) String() string {
 func (*ListInfraRelaysRequest) ProtoMessage() {}
 
 func (x *ListInfraRelaysRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[370]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[374]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23524,7 +23758,7 @@ func (x *ListInfraRelaysRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInfraRelaysRequest.ProtoReflect.Descriptor instead.
 func (*ListInfraRelaysRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{370}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{374}
 }
 
 func (x *ListInfraRelaysRequest) GetRequest() *v19.ListRelaysRequest {
@@ -23543,7 +23777,7 @@ type ListInfraRelaysResponse struct {
 
 func (x *ListInfraRelaysResponse) Reset() {
 	*x = ListInfraRelaysResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[371]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[375]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23555,7 +23789,7 @@ func (x *ListInfraRelaysResponse) String() string {
 func (*ListInfraRelaysResponse) ProtoMessage() {}
 
 func (x *ListInfraRelaysResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[371]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[375]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23568,7 +23802,7 @@ func (x *ListInfraRelaysResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInfraRelaysResponse.ProtoReflect.Descriptor instead.
 func (*ListInfraRelaysResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{371}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{375}
 }
 
 func (x *ListInfraRelaysResponse) GetResponse() *v19.ListRelaysResponse {
@@ -23587,7 +23821,7 @@ type CreateInfraRelayRequest struct {
 
 func (x *CreateInfraRelayRequest) Reset() {
 	*x = CreateInfraRelayRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[372]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[376]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23599,7 +23833,7 @@ func (x *CreateInfraRelayRequest) String() string {
 func (*CreateInfraRelayRequest) ProtoMessage() {}
 
 func (x *CreateInfraRelayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[372]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[376]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23612,7 +23846,7 @@ func (x *CreateInfraRelayRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInfraRelayRequest.ProtoReflect.Descriptor instead.
 func (*CreateInfraRelayRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{372}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{376}
 }
 
 func (x *CreateInfraRelayRequest) GetRequest() *v19.CreateRelayRequest {
@@ -23631,7 +23865,7 @@ type CreateInfraRelayResponse struct {
 
 func (x *CreateInfraRelayResponse) Reset() {
 	*x = CreateInfraRelayResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[373]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[377]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23643,7 +23877,7 @@ func (x *CreateInfraRelayResponse) String() string {
 func (*CreateInfraRelayResponse) ProtoMessage() {}
 
 func (x *CreateInfraRelayResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[373]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[377]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23656,7 +23890,7 @@ func (x *CreateInfraRelayResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInfraRelayResponse.ProtoReflect.Descriptor instead.
 func (*CreateInfraRelayResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{373}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{377}
 }
 
 func (x *CreateInfraRelayResponse) GetResponse() *v19.CreateRelayResponse {
@@ -23675,7 +23909,7 @@ type RevokeInfraRelayRequest struct {
 
 func (x *RevokeInfraRelayRequest) Reset() {
 	*x = RevokeInfraRelayRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[374]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[378]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23687,7 +23921,7 @@ func (x *RevokeInfraRelayRequest) String() string {
 func (*RevokeInfraRelayRequest) ProtoMessage() {}
 
 func (x *RevokeInfraRelayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[374]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[378]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23700,7 +23934,7 @@ func (x *RevokeInfraRelayRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeInfraRelayRequest.ProtoReflect.Descriptor instead.
 func (*RevokeInfraRelayRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{374}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{378}
 }
 
 func (x *RevokeInfraRelayRequest) GetRequest() *v19.RevokeRelayRequest {
@@ -23719,7 +23953,7 @@ type RevokeInfraRelayResponse struct {
 
 func (x *RevokeInfraRelayResponse) Reset() {
 	*x = RevokeInfraRelayResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[375]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[379]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23731,7 +23965,7 @@ func (x *RevokeInfraRelayResponse) String() string {
 func (*RevokeInfraRelayResponse) ProtoMessage() {}
 
 func (x *RevokeInfraRelayResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[375]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[379]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23744,7 +23978,7 @@ func (x *RevokeInfraRelayResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeInfraRelayResponse.ProtoReflect.Descriptor instead.
 func (*RevokeInfraRelayResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{375}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{379}
 }
 
 func (x *RevokeInfraRelayResponse) GetResponse() *v19.RevokeRelayResponse {
@@ -23765,7 +23999,7 @@ type ListWorkspaceRepoDeliveryRequest struct {
 
 func (x *ListWorkspaceRepoDeliveryRequest) Reset() {
 	*x = ListWorkspaceRepoDeliveryRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[376]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[380]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23777,7 +24011,7 @@ func (x *ListWorkspaceRepoDeliveryRequest) String() string {
 func (*ListWorkspaceRepoDeliveryRequest) ProtoMessage() {}
 
 func (x *ListWorkspaceRepoDeliveryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[376]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[380]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23790,7 +24024,7 @@ func (x *ListWorkspaceRepoDeliveryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListWorkspaceRepoDeliveryRequest.ProtoReflect.Descriptor instead.
 func (*ListWorkspaceRepoDeliveryRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{376}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{380}
 }
 
 func (x *ListWorkspaceRepoDeliveryRequest) GetRequest() *v11.ListRepoDeliveryRequest {
@@ -23809,7 +24043,7 @@ type ListWorkspaceRepoDeliveryResponse struct {
 
 func (x *ListWorkspaceRepoDeliveryResponse) Reset() {
 	*x = ListWorkspaceRepoDeliveryResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[377]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[381]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23821,7 +24055,7 @@ func (x *ListWorkspaceRepoDeliveryResponse) String() string {
 func (*ListWorkspaceRepoDeliveryResponse) ProtoMessage() {}
 
 func (x *ListWorkspaceRepoDeliveryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[377]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[381]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23834,7 +24068,7 @@ func (x *ListWorkspaceRepoDeliveryResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ListWorkspaceRepoDeliveryResponse.ProtoReflect.Descriptor instead.
 func (*ListWorkspaceRepoDeliveryResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{377}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{381}
 }
 
 func (x *ListWorkspaceRepoDeliveryResponse) GetResponse() *v11.ListRepoDeliveryResponse {
@@ -23854,7 +24088,7 @@ type SetWorkspaceRepoDeliveryRequest struct {
 
 func (x *SetWorkspaceRepoDeliveryRequest) Reset() {
 	*x = SetWorkspaceRepoDeliveryRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[378]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[382]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23866,7 +24100,7 @@ func (x *SetWorkspaceRepoDeliveryRequest) String() string {
 func (*SetWorkspaceRepoDeliveryRequest) ProtoMessage() {}
 
 func (x *SetWorkspaceRepoDeliveryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[378]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[382]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23879,7 +24113,7 @@ func (x *SetWorkspaceRepoDeliveryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWorkspaceRepoDeliveryRequest.ProtoReflect.Descriptor instead.
 func (*SetWorkspaceRepoDeliveryRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{378}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{382}
 }
 
 func (x *SetWorkspaceRepoDeliveryRequest) GetRequest() *v11.SetRepoDeliveryRequest {
@@ -23905,7 +24139,7 @@ type SetWorkspaceRepoDeliveryResponse struct {
 
 func (x *SetWorkspaceRepoDeliveryResponse) Reset() {
 	*x = SetWorkspaceRepoDeliveryResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[379]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[383]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23917,7 +24151,7 @@ func (x *SetWorkspaceRepoDeliveryResponse) String() string {
 func (*SetWorkspaceRepoDeliveryResponse) ProtoMessage() {}
 
 func (x *SetWorkspaceRepoDeliveryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[379]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[383]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23930,7 +24164,7 @@ func (x *SetWorkspaceRepoDeliveryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWorkspaceRepoDeliveryResponse.ProtoReflect.Descriptor instead.
 func (*SetWorkspaceRepoDeliveryResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{379}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{383}
 }
 
 func (x *SetWorkspaceRepoDeliveryResponse) GetResponse() *v11.SetRepoDeliveryResponse {
@@ -23950,7 +24184,7 @@ type SetWorkspaceDeliveryDefaultRequest struct {
 
 func (x *SetWorkspaceDeliveryDefaultRequest) Reset() {
 	*x = SetWorkspaceDeliveryDefaultRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[380]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[384]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -23962,7 +24196,7 @@ func (x *SetWorkspaceDeliveryDefaultRequest) String() string {
 func (*SetWorkspaceDeliveryDefaultRequest) ProtoMessage() {}
 
 func (x *SetWorkspaceDeliveryDefaultRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[380]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[384]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -23975,7 +24209,7 @@ func (x *SetWorkspaceDeliveryDefaultRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use SetWorkspaceDeliveryDefaultRequest.ProtoReflect.Descriptor instead.
 func (*SetWorkspaceDeliveryDefaultRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{380}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{384}
 }
 
 func (x *SetWorkspaceDeliveryDefaultRequest) GetRequest() *v11.SetWorkspaceDeliveryRequest {
@@ -24001,7 +24235,7 @@ type SetWorkspaceDeliveryDefaultResponse struct {
 
 func (x *SetWorkspaceDeliveryDefaultResponse) Reset() {
 	*x = SetWorkspaceDeliveryDefaultResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[381]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[385]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24013,7 +24247,7 @@ func (x *SetWorkspaceDeliveryDefaultResponse) String() string {
 func (*SetWorkspaceDeliveryDefaultResponse) ProtoMessage() {}
 
 func (x *SetWorkspaceDeliveryDefaultResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[381]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[385]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24026,7 +24260,7 @@ func (x *SetWorkspaceDeliveryDefaultResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use SetWorkspaceDeliveryDefaultResponse.ProtoReflect.Descriptor instead.
 func (*SetWorkspaceDeliveryDefaultResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{381}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{385}
 }
 
 func (x *SetWorkspaceDeliveryDefaultResponse) GetResponse() *v11.SetWorkspaceDeliveryResponse {
@@ -24046,7 +24280,7 @@ type SetWorkspaceAutoDefaultRequest struct {
 
 func (x *SetWorkspaceAutoDefaultRequest) Reset() {
 	*x = SetWorkspaceAutoDefaultRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[382]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[386]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24058,7 +24292,7 @@ func (x *SetWorkspaceAutoDefaultRequest) String() string {
 func (*SetWorkspaceAutoDefaultRequest) ProtoMessage() {}
 
 func (x *SetWorkspaceAutoDefaultRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[382]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[386]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24071,7 +24305,7 @@ func (x *SetWorkspaceAutoDefaultRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWorkspaceAutoDefaultRequest.ProtoReflect.Descriptor instead.
 func (*SetWorkspaceAutoDefaultRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{382}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{386}
 }
 
 func (x *SetWorkspaceAutoDefaultRequest) GetRequest() *v11.SetWorkspaceAutoRequest {
@@ -24097,7 +24331,7 @@ type SetWorkspaceAutoDefaultResponse struct {
 
 func (x *SetWorkspaceAutoDefaultResponse) Reset() {
 	*x = SetWorkspaceAutoDefaultResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[383]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[387]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24109,7 +24343,7 @@ func (x *SetWorkspaceAutoDefaultResponse) String() string {
 func (*SetWorkspaceAutoDefaultResponse) ProtoMessage() {}
 
 func (x *SetWorkspaceAutoDefaultResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[383]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[387]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24122,7 +24356,7 @@ func (x *SetWorkspaceAutoDefaultResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWorkspaceAutoDefaultResponse.ProtoReflect.Descriptor instead.
 func (*SetWorkspaceAutoDefaultResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{383}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{387}
 }
 
 func (x *SetWorkspaceAutoDefaultResponse) GetResponse() *v11.SetWorkspaceAutoResponse {
@@ -24142,7 +24376,7 @@ type ListWorkspacePredictedWorkRequest struct {
 
 func (x *ListWorkspacePredictedWorkRequest) Reset() {
 	*x = ListWorkspacePredictedWorkRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[384]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[388]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24154,7 +24388,7 @@ func (x *ListWorkspacePredictedWorkRequest) String() string {
 func (*ListWorkspacePredictedWorkRequest) ProtoMessage() {}
 
 func (x *ListWorkspacePredictedWorkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[384]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[388]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24167,7 +24401,7 @@ func (x *ListWorkspacePredictedWorkRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ListWorkspacePredictedWorkRequest.ProtoReflect.Descriptor instead.
 func (*ListWorkspacePredictedWorkRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{384}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{388}
 }
 
 func (x *ListWorkspacePredictedWorkRequest) GetRequest() *v11.ListPredictedWorkRequest {
@@ -24193,7 +24427,7 @@ type ListWorkspacePredictedWorkResponse struct {
 
 func (x *ListWorkspacePredictedWorkResponse) Reset() {
 	*x = ListWorkspacePredictedWorkResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[385]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[389]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24205,7 +24439,7 @@ func (x *ListWorkspacePredictedWorkResponse) String() string {
 func (*ListWorkspacePredictedWorkResponse) ProtoMessage() {}
 
 func (x *ListWorkspacePredictedWorkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[385]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[389]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24218,7 +24452,7 @@ func (x *ListWorkspacePredictedWorkResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListWorkspacePredictedWorkResponse.ProtoReflect.Descriptor instead.
 func (*ListWorkspacePredictedWorkResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{385}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{389}
 }
 
 func (x *ListWorkspacePredictedWorkResponse) GetResponse() *v11.ListPredictedWorkResponse {
@@ -24238,7 +24472,7 @@ type DismissWorkspacePredictedWorkRequest struct {
 
 func (x *DismissWorkspacePredictedWorkRequest) Reset() {
 	*x = DismissWorkspacePredictedWorkRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[386]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[390]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24250,7 +24484,7 @@ func (x *DismissWorkspacePredictedWorkRequest) String() string {
 func (*DismissWorkspacePredictedWorkRequest) ProtoMessage() {}
 
 func (x *DismissWorkspacePredictedWorkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[386]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[390]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24263,7 +24497,7 @@ func (x *DismissWorkspacePredictedWorkRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use DismissWorkspacePredictedWorkRequest.ProtoReflect.Descriptor instead.
 func (*DismissWorkspacePredictedWorkRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{386}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{390}
 }
 
 func (x *DismissWorkspacePredictedWorkRequest) GetRequest() *v11.DismissPredictedWorkRequest {
@@ -24288,7 +24522,7 @@ type DismissWorkspacePredictedWorkResponse struct {
 
 func (x *DismissWorkspacePredictedWorkResponse) Reset() {
 	*x = DismissWorkspacePredictedWorkResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[387]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[391]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24300,7 +24534,7 @@ func (x *DismissWorkspacePredictedWorkResponse) String() string {
 func (*DismissWorkspacePredictedWorkResponse) ProtoMessage() {}
 
 func (x *DismissWorkspacePredictedWorkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[387]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[391]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24313,7 +24547,7 @@ func (x *DismissWorkspacePredictedWorkResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use DismissWorkspacePredictedWorkResponse.ProtoReflect.Descriptor instead.
 func (*DismissWorkspacePredictedWorkResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{387}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{391}
 }
 
 // addon says whether the workspace has the add-on: without it nothing was built to take.
@@ -24328,7 +24562,7 @@ type TakeWorkspacePredictedWorkRequest struct {
 
 func (x *TakeWorkspacePredictedWorkRequest) Reset() {
 	*x = TakeWorkspacePredictedWorkRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[388]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[392]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24340,7 +24574,7 @@ func (x *TakeWorkspacePredictedWorkRequest) String() string {
 func (*TakeWorkspacePredictedWorkRequest) ProtoMessage() {}
 
 func (x *TakeWorkspacePredictedWorkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[388]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[392]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24353,7 +24587,7 @@ func (x *TakeWorkspacePredictedWorkRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use TakeWorkspacePredictedWorkRequest.ProtoReflect.Descriptor instead.
 func (*TakeWorkspacePredictedWorkRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{388}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{392}
 }
 
 func (x *TakeWorkspacePredictedWorkRequest) GetRequest() *v11.TakePredictedWorkRequest {
@@ -24386,7 +24620,7 @@ type TakeWorkspacePredictedWorkResponse struct {
 
 func (x *TakeWorkspacePredictedWorkResponse) Reset() {
 	*x = TakeWorkspacePredictedWorkResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[389]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[393]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24398,7 +24632,7 @@ func (x *TakeWorkspacePredictedWorkResponse) String() string {
 func (*TakeWorkspacePredictedWorkResponse) ProtoMessage() {}
 
 func (x *TakeWorkspacePredictedWorkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[389]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[393]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24411,7 +24645,7 @@ func (x *TakeWorkspacePredictedWorkResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use TakeWorkspacePredictedWorkResponse.ProtoReflect.Descriptor instead.
 func (*TakeWorkspacePredictedWorkResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{389}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{393}
 }
 
 func (x *TakeWorkspacePredictedWorkResponse) GetResponse() *v11.TakePredictedWorkResponse {
@@ -24437,7 +24671,7 @@ type PublishPageRequest struct {
 
 func (x *PublishPageRequest) Reset() {
 	*x = PublishPageRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[390]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[394]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24449,7 +24683,7 @@ func (x *PublishPageRequest) String() string {
 func (*PublishPageRequest) ProtoMessage() {}
 
 func (x *PublishPageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[390]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[394]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24462,7 +24696,7 @@ func (x *PublishPageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishPageRequest.ProtoReflect.Descriptor instead.
 func (*PublishPageRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{390}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{394}
 }
 
 func (x *PublishPageRequest) GetEntry() string {
@@ -24497,7 +24731,7 @@ type PageFile struct {
 
 func (x *PageFile) Reset() {
 	*x = PageFile{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[391]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[395]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24509,7 +24743,7 @@ func (x *PageFile) String() string {
 func (*PageFile) ProtoMessage() {}
 
 func (x *PageFile) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[391]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[395]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24522,7 +24756,7 @@ func (x *PageFile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PageFile.ProtoReflect.Descriptor instead.
 func (*PageFile) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{391}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{395}
 }
 
 func (x *PageFile) GetPath() string {
@@ -24557,7 +24791,7 @@ type PublishPageResponse struct {
 
 func (x *PublishPageResponse) Reset() {
 	*x = PublishPageResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[392]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[396]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24569,7 +24803,7 @@ func (x *PublishPageResponse) String() string {
 func (*PublishPageResponse) ProtoMessage() {}
 
 func (x *PublishPageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[392]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[396]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24582,7 +24816,7 @@ func (x *PublishPageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishPageResponse.ProtoReflect.Descriptor instead.
 func (*PublishPageResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{392}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{396}
 }
 
 func (x *PublishPageResponse) GetBuildId() string {
@@ -24638,7 +24872,7 @@ type PagePublishedRequest struct {
 
 func (x *PagePublishedRequest) Reset() {
 	*x = PagePublishedRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[393]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[397]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24650,7 +24884,7 @@ func (x *PagePublishedRequest) String() string {
 func (*PagePublishedRequest) ProtoMessage() {}
 
 func (x *PagePublishedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[393]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[397]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24663,7 +24897,7 @@ func (x *PagePublishedRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PagePublishedRequest.ProtoReflect.Descriptor instead.
 func (*PagePublishedRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{393}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{397}
 }
 
 func (x *PagePublishedRequest) GetBuildId() string {
@@ -24697,7 +24931,7 @@ type PagePublishedResponse struct {
 
 func (x *PagePublishedResponse) Reset() {
 	*x = PagePublishedResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[394]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[398]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24709,7 +24943,7 @@ func (x *PagePublishedResponse) String() string {
 func (*PagePublishedResponse) ProtoMessage() {}
 
 func (x *PagePublishedResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[394]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[398]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24722,7 +24956,7 @@ func (x *PagePublishedResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PagePublishedResponse.ProtoReflect.Descriptor instead.
 func (*PagePublishedResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{394}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{398}
 }
 
 func (x *PagePublishedResponse) GetUrl() string {
@@ -24753,7 +24987,7 @@ type AwaitClaimRequest struct {
 
 func (x *AwaitClaimRequest) Reset() {
 	*x = AwaitClaimRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[395]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[399]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24765,7 +24999,7 @@ func (x *AwaitClaimRequest) String() string {
 func (*AwaitClaimRequest) ProtoMessage() {}
 
 func (x *AwaitClaimRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[395]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[399]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24778,7 +25012,7 @@ func (x *AwaitClaimRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AwaitClaimRequest.ProtoReflect.Descriptor instead.
 func (*AwaitClaimRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{395}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{399}
 }
 
 func (x *AwaitClaimRequest) GetWaitMs() int32 {
@@ -24825,7 +25059,7 @@ type AwaitClaimResponse struct {
 
 func (x *AwaitClaimResponse) Reset() {
 	*x = AwaitClaimResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[396]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[400]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24837,7 +25071,7 @@ func (x *AwaitClaimResponse) String() string {
 func (*AwaitClaimResponse) ProtoMessage() {}
 
 func (x *AwaitClaimResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[396]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[400]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24850,7 +25084,7 @@ func (x *AwaitClaimResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AwaitClaimResponse.ProtoReflect.Descriptor instead.
 func (*AwaitClaimResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{396}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{400}
 }
 
 func (x *AwaitClaimResponse) GetState() WarmState {
@@ -24889,7 +25123,7 @@ type NoteActivityRequest struct {
 
 func (x *NoteActivityRequest) Reset() {
 	*x = NoteActivityRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[397]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[401]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24901,7 +25135,7 @@ func (x *NoteActivityRequest) String() string {
 func (*NoteActivityRequest) ProtoMessage() {}
 
 func (x *NoteActivityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[397]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[401]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24914,7 +25148,7 @@ func (x *NoteActivityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NoteActivityRequest.ProtoReflect.Descriptor instead.
 func (*NoteActivityRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{397}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{401}
 }
 
 func (x *NoteActivityRequest) GetWorkspaceId() string {
@@ -24962,7 +25196,7 @@ type NoteActivityResponse struct {
 
 func (x *NoteActivityResponse) Reset() {
 	*x = NoteActivityResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[398]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[402]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -24974,7 +25208,7 @@ func (x *NoteActivityResponse) String() string {
 func (*NoteActivityResponse) ProtoMessage() {}
 
 func (x *NoteActivityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[398]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[402]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -24987,7 +25221,7 @@ func (x *NoteActivityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NoteActivityResponse.ProtoReflect.Descriptor instead.
 func (*NoteActivityResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{398}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{402}
 }
 
 func (x *NoteActivityResponse) GetWarming() bool {
@@ -25014,7 +25248,7 @@ type ProveFixRequest struct {
 
 func (x *ProveFixRequest) Reset() {
 	*x = ProveFixRequest{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[399]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[403]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25026,7 +25260,7 @@ func (x *ProveFixRequest) String() string {
 func (*ProveFixRequest) ProtoMessage() {}
 
 func (x *ProveFixRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[399]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[403]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25039,7 +25273,7 @@ func (x *ProveFixRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProveFixRequest.ProtoReflect.Descriptor instead.
 func (*ProveFixRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{399}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{403}
 }
 
 func (x *ProveFixRequest) GetRepo() string {
@@ -25088,7 +25322,7 @@ type ProveFixResponse struct {
 
 func (x *ProveFixResponse) Reset() {
 	*x = ProveFixResponse{}
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[400]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[404]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -25100,7 +25334,7 @@ func (x *ProveFixResponse) String() string {
 func (*ProveFixResponse) ProtoMessage() {}
 
 func (x *ProveFixResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[400]
+	mi := &file_tank_agentctl_v1_agentctl_proto_msgTypes[404]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -25113,7 +25347,7 @@ func (x *ProveFixResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProveFixResponse.ProtoReflect.Descriptor instead.
 func (*ProveFixResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{400}
+	return file_tank_agentctl_v1_agentctl_proto_rawDescGZIP(), []int{404}
 }
 
 func (x *ProveFixResponse) GetProven() bool {
@@ -26061,6 +26295,34 @@ var file_tank_agentctl_v1_agentctl_proto_rawDesc = string([]byte{
 	0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x18, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x62,
 	0x6f, 0x6f, 0x6b, 0x73, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x63, 0x75, 0x72, 0x72, 0x69, 0x6e,
 	0x67, 0x52, 0x04, 0x72, 0x75, 0x6c, 0x65, 0x12, 0x18, 0x0a, 0x07, 0x6f, 0x75, 0x74, 0x63, 0x6f,
+	0x6d, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x6f, 0x75, 0x74, 0x63, 0x6f, 0x6d,
+	0x65, 0x22, 0x17, 0x0a, 0x15, 0x42, 0x6f, 0x6f, 0x6b, 0x73, 0x4c, 0x69, 0x73, 0x74, 0x47, 0x6f,
+	0x61, 0x6c, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x22, 0x74, 0x0a, 0x16, 0x42, 0x6f,
+	0x6f, 0x6b, 0x73, 0x4c, 0x69, 0x73, 0x74, 0x47, 0x6f, 0x61, 0x6c, 0x73, 0x52, 0x65, 0x73, 0x70,
+	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x29, 0x0a, 0x05, 0x67, 0x6f, 0x61, 0x6c, 0x73, 0x18, 0x01, 0x20,
+	0x03, 0x28, 0x0b, 0x32, 0x13, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x62, 0x6f, 0x6f, 0x6b, 0x73,
+	0x2e, 0x76, 0x31, 0x2e, 0x47, 0x6f, 0x61, 0x6c, 0x52, 0x05, 0x67, 0x6f, 0x61, 0x6c, 0x73, 0x12,
+	0x2f, 0x0a, 0x08, 0x61, 0x72, 0x63, 0x68, 0x69, 0x76, 0x65, 0x64, 0x18, 0x02, 0x20, 0x03, 0x28,
+	0x0b, 0x32, 0x13, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x62, 0x6f, 0x6f, 0x6b, 0x73, 0x2e, 0x76,
+	0x31, 0x2e, 0x47, 0x6f, 0x61, 0x6c, 0x52, 0x08, 0x61, 0x72, 0x63, 0x68, 0x69, 0x76, 0x65, 0x64,
+	0x22, 0xd3, 0x01, 0x0a, 0x13, 0x42, 0x6f, 0x6f, 0x6b, 0x73, 0x53, 0x65, 0x74, 0x47, 0x6f, 0x61,
+	0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x12, 0x0a, 0x04, 0x6e, 0x61, 0x6d, 0x65,
+	0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x12, 0x16, 0x0a, 0x06,
+	0x6d, 0x65, 0x74, 0x72, 0x69, 0x63, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x06, 0x6d, 0x65,
+	0x74, 0x72, 0x69, 0x63, 0x12, 0x21, 0x0a, 0x0c, 0x74, 0x61, 0x72, 0x67, 0x65, 0x74, 0x5f, 0x63,
+	0x65, 0x6e, 0x74, 0x73, 0x18, 0x03, 0x20, 0x01, 0x28, 0x03, 0x52, 0x0b, 0x74, 0x61, 0x72, 0x67,
+	0x65, 0x74, 0x43, 0x65, 0x6e, 0x74, 0x73, 0x12, 0x1b, 0x0a, 0x09, 0x73, 0x74, 0x61, 0x72, 0x74,
+	0x73, 0x5f, 0x6f, 0x6e, 0x18, 0x04, 0x20, 0x01, 0x28, 0x09, 0x52, 0x08, 0x73, 0x74, 0x61, 0x72,
+	0x74, 0x73, 0x4f, 0x6e, 0x12, 0x17, 0x0a, 0x07, 0x65, 0x6e, 0x64, 0x73, 0x5f, 0x6f, 0x6e, 0x18,
+	0x05, 0x20, 0x01, 0x28, 0x09, 0x52, 0x06, 0x65, 0x6e, 0x64, 0x73, 0x4f, 0x6e, 0x12, 0x23, 0x0a,
+	0x0d, 0x63, 0x75, 0x73, 0x74, 0x6f, 0x6d, 0x65, 0x72, 0x5f, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x06,
+	0x20, 0x01, 0x28, 0x09, 0x52, 0x0c, 0x63, 0x75, 0x73, 0x74, 0x6f, 0x6d, 0x65, 0x72, 0x4e, 0x61,
+	0x6d, 0x65, 0x12, 0x12, 0x0a, 0x04, 0x6e, 0x6f, 0x74, 0x65, 0x18, 0x07, 0x20, 0x01, 0x28, 0x09,
+	0x52, 0x04, 0x6e, 0x6f, 0x74, 0x65, 0x22, 0x59, 0x0a, 0x14, 0x42, 0x6f, 0x6f, 0x6b, 0x73, 0x53,
+	0x65, 0x74, 0x47, 0x6f, 0x61, 0x6c, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x27,
+	0x0a, 0x04, 0x67, 0x6f, 0x61, 0x6c, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x13, 0x2e, 0x74,
+	0x61, 0x6e, 0x6b, 0x2e, 0x62, 0x6f, 0x6f, 0x6b, 0x73, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x6f, 0x61,
+	0x6c, 0x52, 0x04, 0x67, 0x6f, 0x61, 0x6c, 0x12, 0x18, 0x0a, 0x07, 0x6f, 0x75, 0x74, 0x63, 0x6f,
 	0x6d, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x6f, 0x75, 0x74, 0x63, 0x6f, 0x6d,
 	0x65, 0x22, 0xcb, 0x01, 0x0a, 0x19, 0x42, 0x6f, 0x6f, 0x6b, 0x73, 0x52, 0x65, 0x63, 0x6f, 0x72,
 	0x64, 0x50, 0x61, 0x79, 0x6d, 0x65, 0x6e, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12,
@@ -28452,7 +28714,7 @@ var file_tank_agentctl_v1_agentctl_proto_rawDesc = string([]byte{
 	0x03, 0x12, 0x18, 0x0a, 0x14, 0x41, 0x43, 0x54, 0x49, 0x56, 0x49, 0x54, 0x59, 0x5f, 0x4b, 0x49,
 	0x4e, 0x44, 0x5f, 0x54, 0x59, 0x50, 0x49, 0x4e, 0x47, 0x10, 0x04, 0x12, 0x1d, 0x0a, 0x19, 0x41,
 	0x43, 0x54, 0x49, 0x56, 0x49, 0x54, 0x59, 0x5f, 0x4b, 0x49, 0x4e, 0x44, 0x5f, 0x54, 0x41, 0x53,
-	0x4b, 0x5f, 0x51, 0x55, 0x45, 0x55, 0x45, 0x44, 0x10, 0x05, 0x32, 0xc3, 0x43, 0x0a, 0x0d, 0x52,
+	0x4b, 0x5f, 0x51, 0x55, 0x45, 0x55, 0x45, 0x44, 0x10, 0x05, 0x32, 0x87, 0x45, 0x0a, 0x0d, 0x52,
 	0x75, 0x6e, 0x6e, 0x65, 0x72, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x12, 0x60, 0x0a, 0x0d,
 	0x47, 0x65, 0x74, 0x52, 0x75, 0x6e, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x78, 0x74, 0x12, 0x26, 0x2e,
 	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
@@ -28756,827 +29018,839 @@ var file_tank_agentctl_v1_agentctl_proto_rawDesc = string([]byte{
 	0x75, 0x65, 0x73, 0x74, 0x1a, 0x2f, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
 	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x42, 0x6f, 0x6f, 0x6b, 0x73, 0x50, 0x72, 0x6f,
 	0x70, 0x6f, 0x73, 0x65, 0x52, 0x65, 0x63, 0x75, 0x72, 0x72, 0x69, 0x6e, 0x67, 0x52, 0x65, 0x73,
-	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x63, 0x0a, 0x0e, 0x53, 0x6f, 0x63, 0x69, 0x61, 0x6c, 0x41,
-	0x63, 0x63, 0x6f, 0x75, 0x6e, 0x74, 0x73, 0x12, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x6f, 0x63, 0x69, 0x61,
-	0x6c, 0x41, 0x63, 0x63, 0x6f, 0x75, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
+	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x63, 0x0a, 0x0e, 0x42, 0x6f, 0x6f, 0x6b, 0x73, 0x4c, 0x69,
+	0x73, 0x74, 0x47, 0x6f, 0x61, 0x6c, 0x73, 0x12, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
+	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x42, 0x6f, 0x6f, 0x6b, 0x73,
+	0x4c, 0x69, 0x73, 0x74, 0x47, 0x6f, 0x61, 0x6c, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
 	0x1a, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x53, 0x6f, 0x63, 0x69, 0x61, 0x6c, 0x41, 0x63, 0x63, 0x6f, 0x75, 0x6e,
-	0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x69, 0x0a, 0x10, 0x53, 0x6f,
-	0x63, 0x69, 0x61, 0x6c, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x50, 0x6f, 0x73, 0x74, 0x12, 0x29,
+	0x2e, 0x76, 0x31, 0x2e, 0x42, 0x6f, 0x6f, 0x6b, 0x73, 0x4c, 0x69, 0x73, 0x74, 0x47, 0x6f, 0x61,
+	0x6c, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5d, 0x0a, 0x0c, 0x42, 0x6f,
+	0x6f, 0x6b, 0x73, 0x53, 0x65, 0x74, 0x47, 0x6f, 0x61, 0x6c, 0x12, 0x25, 0x2e, 0x74, 0x61, 0x6e,
+	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x42, 0x6f,
+	0x6f, 0x6b, 0x73, 0x53, 0x65, 0x74, 0x47, 0x6f, 0x61, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x74, 0x1a, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
+	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x42, 0x6f, 0x6f, 0x6b, 0x73, 0x53, 0x65, 0x74, 0x47, 0x6f, 0x61,
+	0x6c, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x63, 0x0a, 0x0e, 0x53, 0x6f, 0x63,
+	0x69, 0x61, 0x6c, 0x41, 0x63, 0x63, 0x6f, 0x75, 0x6e, 0x74, 0x73, 0x12, 0x27, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53,
+	0x6f, 0x63, 0x69, 0x61, 0x6c, 0x41, 0x63, 0x63, 0x6f, 0x75, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x1a, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x6f, 0x63, 0x69, 0x61, 0x6c, 0x41, 0x63,
+	0x63, 0x6f, 0x75, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x69,
+	0x0a, 0x10, 0x53, 0x6f, 0x63, 0x69, 0x61, 0x6c, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x50, 0x6f,
+	0x73, 0x74, 0x12, 0x29, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
+	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x6f, 0x63, 0x69, 0x61, 0x6c, 0x43, 0x72, 0x65, 0x61,
+	0x74, 0x65, 0x50, 0x6f, 0x73, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e,
+	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
+	0x2e, 0x53, 0x6f, 0x63, 0x69, 0x61, 0x6c, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x50, 0x6f, 0x73,
+	0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6c, 0x0a, 0x11, 0x53, 0x6f, 0x63,
+	0x69, 0x61, 0x6c, 0x50, 0x75, 0x62, 0x6c, 0x69, 0x73, 0x68, 0x50, 0x6f, 0x73, 0x74, 0x12, 0x2a,
 	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
-	0x31, 0x2e, 0x53, 0x6f, 0x63, 0x69, 0x61, 0x6c, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x50, 0x6f,
-	0x73, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
-	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x6f, 0x63,
-	0x69, 0x61, 0x6c, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x50, 0x6f, 0x73, 0x74, 0x52, 0x65, 0x73,
-	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6c, 0x0a, 0x11, 0x53, 0x6f, 0x63, 0x69, 0x61, 0x6c, 0x50,
-	0x75, 0x62, 0x6c, 0x69, 0x73, 0x68, 0x50, 0x6f, 0x73, 0x74, 0x12, 0x2a, 0x2e, 0x74, 0x61, 0x6e,
+	0x31, 0x2e, 0x53, 0x6f, 0x63, 0x69, 0x61, 0x6c, 0x50, 0x75, 0x62, 0x6c, 0x69, 0x73, 0x68, 0x50,
+	0x6f, 0x73, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2b, 0x2e, 0x74, 0x61, 0x6e,
 	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x6f,
 	0x63, 0x69, 0x61, 0x6c, 0x50, 0x75, 0x62, 0x6c, 0x69, 0x73, 0x68, 0x50, 0x6f, 0x73, 0x74, 0x52,
-	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
-	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x6f, 0x63, 0x69, 0x61, 0x6c,
-	0x50, 0x75, 0x62, 0x6c, 0x69, 0x73, 0x68, 0x50, 0x6f, 0x73, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f,
-	0x6e, 0x73, 0x65, 0x12, 0x60, 0x0a, 0x0d, 0x57, 0x72, 0x69, 0x74, 0x65, 0x55, 0x70, 0x54, 0x68,
-	0x72, 0x65, 0x61, 0x64, 0x12, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x57, 0x72, 0x69, 0x74, 0x65, 0x55, 0x70, 0x54,
-	0x68, 0x72, 0x65, 0x61, 0x64, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x60, 0x0a, 0x0d, 0x57, 0x72, 0x69, 0x74, 0x65,
+	0x55, 0x70, 0x54, 0x68, 0x72, 0x65, 0x61, 0x64, 0x12, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x57, 0x72, 0x69, 0x74,
+	0x65, 0x55, 0x70, 0x54, 0x68, 0x72, 0x65, 0x61, 0x64, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
+	0x1a, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
+	0x2e, 0x76, 0x31, 0x2e, 0x57, 0x72, 0x69, 0x74, 0x65, 0x55, 0x70, 0x54, 0x68, 0x72, 0x65, 0x61,
+	0x64, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x57, 0x0a, 0x0a, 0x52, 0x65, 0x61,
+	0x64, 0x43, 0x61, 0x6e, 0x76, 0x61, 0x73, 0x12, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
+	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x61, 0x64, 0x43,
+	0x61, 0x6e, 0x76, 0x61, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x24, 0x2e, 0x74,
 	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
-	0x57, 0x72, 0x69, 0x74, 0x65, 0x55, 0x70, 0x54, 0x68, 0x72, 0x65, 0x61, 0x64, 0x52, 0x65, 0x73,
-	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x57, 0x0a, 0x0a, 0x52, 0x65, 0x61, 0x64, 0x43, 0x61, 0x6e,
-	0x76, 0x61, 0x73, 0x12, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
-	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x61, 0x64, 0x43, 0x61, 0x6e, 0x76, 0x61,
-	0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
-	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x61, 0x64,
-	0x43, 0x61, 0x6e, 0x76, 0x61, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x60,
-	0x0a, 0x0d, 0x57, 0x72, 0x69, 0x74, 0x65, 0x4f, 0x6e, 0x43, 0x61, 0x6e, 0x76, 0x61, 0x73, 0x12,
-	0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
-	0x76, 0x31, 0x2e, 0x57, 0x72, 0x69, 0x74, 0x65, 0x4f, 0x6e, 0x43, 0x61, 0x6e, 0x76, 0x61, 0x73,
-	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x57, 0x72, 0x69, 0x74, 0x65,
-	0x4f, 0x6e, 0x43, 0x61, 0x6e, 0x76, 0x61, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
-	0x12, 0x54, 0x0a, 0x09, 0x41, 0x73, 0x6b, 0x43, 0x61, 0x6e, 0x76, 0x61, 0x73, 0x12, 0x22, 0x2e,
-	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
-	0x2e, 0x41, 0x73, 0x6b, 0x43, 0x61, 0x6e, 0x76, 0x61, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x1a, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
+	0x52, 0x65, 0x61, 0x64, 0x43, 0x61, 0x6e, 0x76, 0x61, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
+	0x73, 0x65, 0x12, 0x60, 0x0a, 0x0d, 0x57, 0x72, 0x69, 0x74, 0x65, 0x4f, 0x6e, 0x43, 0x61, 0x6e,
+	0x76, 0x61, 0x73, 0x12, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
+	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x57, 0x72, 0x69, 0x74, 0x65, 0x4f, 0x6e, 0x43, 0x61,
+	0x6e, 0x76, 0x61, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x57,
+	0x72, 0x69, 0x74, 0x65, 0x4f, 0x6e, 0x43, 0x61, 0x6e, 0x76, 0x61, 0x73, 0x52, 0x65, 0x73, 0x70,
+	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x54, 0x0a, 0x09, 0x41, 0x73, 0x6b, 0x43, 0x61, 0x6e, 0x76, 0x61,
+	0x73, 0x12, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
 	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x73, 0x6b, 0x43, 0x61, 0x6e, 0x76, 0x61, 0x73, 0x52, 0x65,
-	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x57, 0x0a, 0x0a, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65,
-	0x50, 0x61, 0x67, 0x65, 0x12, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x50, 0x61,
-	0x67, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
-	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x72, 0x65,
-	0x61, 0x74, 0x65, 0x50, 0x61, 0x67, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
-	0x5a, 0x0a, 0x0b, 0x4c, 0x69, 0x73, 0x74, 0x41, 0x70, 0x69, 0x4b, 0x65, 0x79, 0x73, 0x12, 0x24,
+	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
+	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x73, 0x6b, 0x43, 0x61, 0x6e, 0x76,
+	0x61, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x57, 0x0a, 0x0a, 0x43, 0x72,
+	0x65, 0x61, 0x74, 0x65, 0x50, 0x61, 0x67, 0x65, 0x12, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x72, 0x65, 0x61,
+	0x74, 0x65, 0x50, 0x61, 0x67, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x24, 0x2e,
+	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
+	0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x50, 0x61, 0x67, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f,
+	0x6e, 0x73, 0x65, 0x12, 0x5a, 0x0a, 0x0b, 0x4c, 0x69, 0x73, 0x74, 0x41, 0x70, 0x69, 0x4b, 0x65,
+	0x79, 0x73, 0x12, 0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
+	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x41, 0x70, 0x69, 0x4b, 0x65, 0x79,
+	0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x25, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74,
+	0x41, 0x70, 0x69, 0x4b, 0x65, 0x79, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
+	0x5d, 0x0a, 0x0c, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x41, 0x70, 0x69, 0x4b, 0x65, 0x79, 0x12,
+	0x25, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x41, 0x70, 0x69, 0x4b, 0x65, 0x79, 0x52,
+	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
+	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65,
+	0x41, 0x70, 0x69, 0x4b, 0x65, 0x79, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5d,
+	0x0a, 0x0c, 0x52, 0x65, 0x76, 0x6f, 0x6b, 0x65, 0x41, 0x70, 0x69, 0x4b, 0x65, 0x79, 0x12, 0x25,
 	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
-	0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x41, 0x70, 0x69, 0x4b, 0x65, 0x79, 0x73, 0x52, 0x65, 0x71,
-	0x75, 0x65, 0x73, 0x74, 0x1a, 0x25, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x41, 0x70, 0x69, 0x4b,
-	0x65, 0x79, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5d, 0x0a, 0x0c, 0x43,
-	0x72, 0x65, 0x61, 0x74, 0x65, 0x41, 0x70, 0x69, 0x4b, 0x65, 0x79, 0x12, 0x25, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43,
-	0x72, 0x65, 0x61, 0x74, 0x65, 0x41, 0x70, 0x69, 0x4b, 0x65, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65,
-	0x73, 0x74, 0x1a, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
-	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x41, 0x70, 0x69, 0x4b,
-	0x65, 0x79, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5d, 0x0a, 0x0c, 0x52, 0x65,
-	0x76, 0x6f, 0x6b, 0x65, 0x41, 0x70, 0x69, 0x4b, 0x65, 0x79, 0x12, 0x25, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65,
-	0x76, 0x6f, 0x6b, 0x65, 0x41, 0x70, 0x69, 0x4b, 0x65, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x1a, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
-	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x76, 0x6f, 0x6b, 0x65, 0x41, 0x70, 0x69, 0x4b, 0x65,
-	0x79, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x51, 0x0a, 0x08, 0x41, 0x70, 0x69,
-	0x55, 0x73, 0x61, 0x67, 0x65, 0x12, 0x21, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
-	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x70, 0x69, 0x55, 0x73, 0x61, 0x67,
-	0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
-	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x70, 0x69, 0x55,
-	0x73, 0x61, 0x67, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x57, 0x0a, 0x0a,
-	0x4c, 0x69, 0x73, 0x74, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x73, 0x12, 0x23, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69,
-	0x73, 0x74, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
-	0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
-	0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x73, 0x52, 0x65, 0x73,
-	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x54, 0x0a, 0x09, 0x52, 0x65, 0x61, 0x64, 0x42, 0x6f, 0x61,
-	0x72, 0x64, 0x12, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
-	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x61, 0x64, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x52,
-	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
+	0x31, 0x2e, 0x52, 0x65, 0x76, 0x6f, 0x6b, 0x65, 0x41, 0x70, 0x69, 0x4b, 0x65, 0x79, 0x52, 0x65,
+	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
+	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x76, 0x6f, 0x6b, 0x65, 0x41,
+	0x70, 0x69, 0x4b, 0x65, 0x79, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x51, 0x0a,
+	0x08, 0x41, 0x70, 0x69, 0x55, 0x73, 0x61, 0x67, 0x65, 0x12, 0x21, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x70, 0x69,
+	0x55, 0x73, 0x61, 0x67, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x22, 0x2e, 0x74,
+	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
+	0x41, 0x70, 0x69, 0x55, 0x73, 0x61, 0x67, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
+	0x12, 0x57, 0x0a, 0x0a, 0x4c, 0x69, 0x73, 0x74, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x73, 0x12, 0x23,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
+	0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x73, 0x52, 0x65, 0x71, 0x75,
+	0x65, 0x73, 0x74, 0x1a, 0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
+	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x42, 0x6f, 0x61, 0x72, 0x64,
+	0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x54, 0x0a, 0x09, 0x52, 0x65, 0x61,
+	0x64, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x12, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
 	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x61, 0x64, 0x42, 0x6f,
-	0x61, 0x72, 0x64, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5a, 0x0a, 0x0b, 0x44,
-	0x72, 0x61, 0x77, 0x4f, 0x6e, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x12, 0x24, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x72,
-	0x61, 0x77, 0x4f, 0x6e, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
-	0x1a, 0x25, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x44, 0x72, 0x61, 0x77, 0x4f, 0x6e, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x52,
-	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5d, 0x0a, 0x0c, 0x41, 0x72, 0x72, 0x61, 0x6e,
-	0x67, 0x65, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x12, 0x25, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x72, 0x72, 0x61, 0x6e,
-	0x67, 0x65, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x26,
+	0x61, 0x72, 0x64, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x23, 0x2e, 0x74, 0x61, 0x6e,
+	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65,
+	0x61, 0x64, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
+	0x5a, 0x0a, 0x0b, 0x44, 0x72, 0x61, 0x77, 0x4f, 0x6e, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x12, 0x24,
 	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
-	0x31, 0x2e, 0x41, 0x72, 0x72, 0x61, 0x6e, 0x67, 0x65, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x52, 0x65,
-	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x63, 0x0a, 0x0e, 0x57, 0x6f, 0x72, 0x6b, 0x62, 0x65,
-	0x6e, 0x63, 0x68, 0x53, 0x74, 0x65, 0x70, 0x73, 0x12, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
-	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x57, 0x6f, 0x72, 0x6b,
-	0x62, 0x65, 0x6e, 0x63, 0x68, 0x53, 0x74, 0x65, 0x70, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x1a, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
-	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x57, 0x6f, 0x72, 0x6b, 0x62, 0x65, 0x6e, 0x63, 0x68, 0x53, 0x74,
-	0x65, 0x70, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x60, 0x0a, 0x0d, 0x57,
-	0x6f, 0x72, 0x6b, 0x62, 0x65, 0x6e, 0x63, 0x68, 0x53, 0x68, 0x6f, 0x77, 0x12, 0x26, 0x2e, 0x74,
-	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
-	0x57, 0x6f, 0x72, 0x6b, 0x62, 0x65, 0x6e, 0x63, 0x68, 0x53, 0x68, 0x6f, 0x77, 0x52, 0x65, 0x71,
-	0x75, 0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x57, 0x6f, 0x72, 0x6b, 0x62, 0x65, 0x6e, 0x63,
-	0x68, 0x53, 0x68, 0x6f, 0x77, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x54, 0x0a,
-	0x09, 0x50, 0x6f, 0x6c, 0x6c, 0x49, 0x6e, 0x62, 0x6f, 0x78, 0x12, 0x22, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x6f,
-	0x6c, 0x6c, 0x49, 0x6e, 0x62, 0x6f, 0x78, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x23,
-	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
-	0x31, 0x2e, 0x50, 0x6f, 0x6c, 0x6c, 0x49, 0x6e, 0x62, 0x6f, 0x78, 0x52, 0x65, 0x73, 0x70, 0x6f,
-	0x6e, 0x73, 0x65, 0x12, 0x66, 0x0a, 0x0f, 0x4f, 0x70, 0x65, 0x6e, 0x50, 0x75, 0x6c, 0x6c, 0x52,
-	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
-	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4f, 0x70, 0x65, 0x6e, 0x50, 0x75,
-	0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
-	0x1a, 0x29, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x4f, 0x70, 0x65, 0x6e, 0x50, 0x75, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75,
-	0x65, 0x73, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x69, 0x0a, 0x10, 0x43,
-	0x6c, 0x6f, 0x73, 0x65, 0x50, 0x75, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12,
-	0x29, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
-	0x76, 0x31, 0x2e, 0x43, 0x6c, 0x6f, 0x73, 0x65, 0x50, 0x75, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75,
-	0x65, 0x73, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x6c,
-	0x6f, 0x73, 0x65, 0x50, 0x75, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x52, 0x65,
-	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x63, 0x0a, 0x0e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x43, 0x69, 0x57, 0x61, 0x74, 0x63, 0x68, 0x12, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
-	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x71, 0x75,
-	0x65, 0x73, 0x74, 0x43, 0x69, 0x57, 0x61, 0x74, 0x63, 0x68, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x1a, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
-	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x43, 0x69, 0x57, 0x61,
-	0x74, 0x63, 0x68, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5d, 0x0a, 0x0c, 0x47,
-	0x65, 0x74, 0x43, 0x69, 0x46, 0x61, 0x69, 0x6c, 0x75, 0x72, 0x65, 0x12, 0x25, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47,
-	0x65, 0x74, 0x43, 0x69, 0x46, 0x61, 0x69, 0x6c, 0x75, 0x72, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65,
+	0x31, 0x2e, 0x44, 0x72, 0x61, 0x77, 0x4f, 0x6e, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x1a, 0x25, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x72, 0x61, 0x77, 0x4f, 0x6e, 0x42, 0x6f,
+	0x61, 0x72, 0x64, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5d, 0x0a, 0x0c, 0x41,
+	0x72, 0x72, 0x61, 0x6e, 0x67, 0x65, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x12, 0x25, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41,
+	0x72, 0x72, 0x61, 0x6e, 0x67, 0x65, 0x42, 0x6f, 0x61, 0x72, 0x64, 0x52, 0x65, 0x71, 0x75, 0x65,
 	0x73, 0x74, 0x1a, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
-	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x43, 0x69, 0x46, 0x61, 0x69, 0x6c, 0x75,
-	0x72, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x60, 0x0a, 0x0d, 0x52, 0x65,
-	0x6c, 0x65, 0x61, 0x73, 0x65, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x12, 0x26, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52,
-	0x65, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x52, 0x65, 0x71, 0x75,
-	0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
-	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x53, 0x74,
-	0x61, 0x74, 0x75, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x63, 0x0a, 0x0e,
-	0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x44, 0x65, 0x63, 0x69, 0x73, 0x69, 0x6f, 0x6e, 0x12, 0x27,
-	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
-	0x31, 0x2e, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x44, 0x65, 0x63, 0x69, 0x73, 0x69, 0x6f, 0x6e,
-	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x63, 0x6f, 0x72,
-	0x64, 0x44, 0x65, 0x63, 0x69, 0x73, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
-	0x65, 0x12, 0x51, 0x0a, 0x08, 0x52, 0x65, 0x6d, 0x65, 0x6d, 0x62, 0x65, 0x72, 0x12, 0x21, 0x2e,
-	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
-	0x2e, 0x52, 0x65, 0x6d, 0x65, 0x6d, 0x62, 0x65, 0x72, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
-	0x1a, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x6d, 0x65, 0x6d, 0x62, 0x65, 0x72, 0x52, 0x65, 0x73, 0x70,
-	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x75, 0x0a, 0x14, 0x52, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x4d, 0x69,
-	0x67, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x50, 0x72, 0x6f, 0x6f, 0x66, 0x12, 0x2d, 0x2e, 0x74,
+	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x72, 0x72, 0x61, 0x6e, 0x67, 0x65, 0x42, 0x6f, 0x61,
+	0x72, 0x64, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x63, 0x0a, 0x0e, 0x57, 0x6f,
+	0x72, 0x6b, 0x62, 0x65, 0x6e, 0x63, 0x68, 0x53, 0x74, 0x65, 0x70, 0x73, 0x12, 0x27, 0x2e, 0x74,
 	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
-	0x52, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x4d, 0x69, 0x67, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x50,
-	0x72, 0x6f, 0x6f, 0x66, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2e, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52,
-	0x65, 0x70, 0x6f, 0x72, 0x74, 0x4d, 0x69, 0x67, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x50, 0x72,
-	0x6f, 0x6f, 0x66, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f, 0x0a, 0x12, 0x41,
-	0x73, 0x6b, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x44, 0x61, 0x74, 0x61, 0x62, 0x61, 0x73,
-	0x65, 0x12, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
-	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x73, 0x6b, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x44,
-	0x61, 0x74, 0x61, 0x62, 0x61, 0x73, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c,
+	0x57, 0x6f, 0x72, 0x6b, 0x62, 0x65, 0x6e, 0x63, 0x68, 0x53, 0x74, 0x65, 0x70, 0x73, 0x52, 0x65,
+	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
+	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x57, 0x6f, 0x72, 0x6b, 0x62, 0x65, 0x6e,
+	0x63, 0x68, 0x53, 0x74, 0x65, 0x70, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
+	0x60, 0x0a, 0x0d, 0x57, 0x6f, 0x72, 0x6b, 0x62, 0x65, 0x6e, 0x63, 0x68, 0x53, 0x68, 0x6f, 0x77,
+	0x12, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
+	0x2e, 0x76, 0x31, 0x2e, 0x57, 0x6f, 0x72, 0x6b, 0x62, 0x65, 0x6e, 0x63, 0x68, 0x53, 0x68, 0x6f,
+	0x77, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x57, 0x6f, 0x72, 0x6b,
+	0x62, 0x65, 0x6e, 0x63, 0x68, 0x53, 0x68, 0x6f, 0x77, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
+	0x65, 0x12, 0x54, 0x0a, 0x09, 0x50, 0x6f, 0x6c, 0x6c, 0x49, 0x6e, 0x62, 0x6f, 0x78, 0x12, 0x22,
 	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
-	0x31, 0x2e, 0x41, 0x73, 0x6b, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x44, 0x61, 0x74, 0x61,
-	0x62, 0x61, 0x73, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x78, 0x0a, 0x15,
-	0x50, 0x72, 0x6f, 0x76, 0x65, 0x4d, 0x69, 0x67, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x4f, 0x6e,
-	0x43, 0x6c, 0x6f, 0x6e, 0x65, 0x12, 0x2e, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
-	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x6f, 0x76, 0x65, 0x4d, 0x69,
-	0x67, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x4f, 0x6e, 0x43, 0x6c, 0x6f, 0x6e, 0x65, 0x52, 0x65,
-	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2f, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
-	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x6f, 0x76, 0x65, 0x4d, 0x69,
-	0x67, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x4f, 0x6e, 0x43, 0x6c, 0x6f, 0x6e, 0x65, 0x52, 0x65,
-	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x51, 0x0a, 0x08, 0x50, 0x72, 0x6f, 0x76, 0x65, 0x46,
-	0x69, 0x78, 0x12, 0x21, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
-	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x6f, 0x76, 0x65, 0x46, 0x69, 0x78, 0x52, 0x65,
-	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
-	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x6f, 0x76, 0x65, 0x46, 0x69,
-	0x78, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5f, 0x0a, 0x0c, 0x53, 0x74, 0x72,
-	0x65, 0x61, 0x6d, 0x45, 0x76, 0x65, 0x6e, 0x74, 0x73, 0x12, 0x25, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
-	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x72,
-	0x65, 0x61, 0x6d, 0x45, 0x76, 0x65, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
-	0x1a, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x45, 0x76, 0x65, 0x6e, 0x74, 0x73,
-	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x28, 0x01, 0x12, 0x66, 0x0a, 0x0f, 0x53, 0x65,
-	0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72, 0x65, 0x50, 0x75, 0x74, 0x12, 0x28, 0x2e,
+	0x31, 0x2e, 0x50, 0x6f, 0x6c, 0x6c, 0x49, 0x6e, 0x62, 0x6f, 0x78, 0x52, 0x65, 0x71, 0x75, 0x65,
+	0x73, 0x74, 0x1a, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
+	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x6f, 0x6c, 0x6c, 0x49, 0x6e, 0x62, 0x6f, 0x78, 0x52,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x66, 0x0a, 0x0f, 0x4f, 0x70, 0x65, 0x6e, 0x50,
+	0x75, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x28, 0x2e, 0x74, 0x61, 0x6e,
+	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4f, 0x70,
+	0x65, 0x6e, 0x50, 0x75, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x1a, 0x29, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4f, 0x70, 0x65, 0x6e, 0x50, 0x75, 0x6c, 0x6c,
+	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
+	0x69, 0x0a, 0x10, 0x43, 0x6c, 0x6f, 0x73, 0x65, 0x50, 0x75, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75,
+	0x65, 0x73, 0x74, 0x12, 0x29, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
+	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x6c, 0x6f, 0x73, 0x65, 0x50, 0x75, 0x6c, 0x6c,
+	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2a,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
+	0x31, 0x2e, 0x43, 0x6c, 0x6f, 0x73, 0x65, 0x50, 0x75, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65,
+	0x73, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x63, 0x0a, 0x0e, 0x52, 0x65,
+	0x71, 0x75, 0x65, 0x73, 0x74, 0x43, 0x69, 0x57, 0x61, 0x74, 0x63, 0x68, 0x12, 0x27, 0x2e, 0x74,
+	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
+	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x43, 0x69, 0x57, 0x61, 0x74, 0x63, 0x68, 0x52, 0x65,
+	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
+	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
+	0x43, 0x69, 0x57, 0x61, 0x74, 0x63, 0x68, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
+	0x5d, 0x0a, 0x0c, 0x47, 0x65, 0x74, 0x43, 0x69, 0x46, 0x61, 0x69, 0x6c, 0x75, 0x72, 0x65, 0x12,
+	0x25, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x43, 0x69, 0x46, 0x61, 0x69, 0x6c, 0x75, 0x72, 0x65, 0x52,
+	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
+	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x43, 0x69, 0x46,
+	0x61, 0x69, 0x6c, 0x75, 0x72, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x60,
+	0x0a, 0x0d, 0x52, 0x65, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x12,
+	0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x52, 0x65, 0x6c, 0x65, 0x61, 0x73, 0x65, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73,
+	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
+	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x6c, 0x65, 0x61,
+	0x73, 0x65, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
+	0x12, 0x63, 0x0a, 0x0e, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x44, 0x65, 0x63, 0x69, 0x73, 0x69,
+	0x6f, 0x6e, 0x12, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
+	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x44, 0x65, 0x63, 0x69,
+	0x73, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x28, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52,
+	0x65, 0x63, 0x6f, 0x72, 0x64, 0x44, 0x65, 0x63, 0x69, 0x73, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73,
+	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x51, 0x0a, 0x08, 0x52, 0x65, 0x6d, 0x65, 0x6d, 0x62, 0x65,
+	0x72, 0x12, 0x21, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
+	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x6d, 0x65, 0x6d, 0x62, 0x65, 0x72, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x1a, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x6d, 0x65, 0x6d, 0x62, 0x65, 0x72,
+	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x75, 0x0a, 0x14, 0x52, 0x65, 0x70, 0x6f,
+	0x72, 0x74, 0x4d, 0x69, 0x67, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x50, 0x72, 0x6f, 0x6f, 0x66,
+	0x12, 0x2d, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
+	0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x4d, 0x69, 0x67, 0x72, 0x61, 0x74,
+	0x69, 0x6f, 0x6e, 0x50, 0x72, 0x6f, 0x6f, 0x66, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
+	0x2e, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x52, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x4d, 0x69, 0x67, 0x72, 0x61, 0x74, 0x69,
+	0x6f, 0x6e, 0x50, 0x72, 0x6f, 0x6f, 0x66, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
+	0x6f, 0x0a, 0x12, 0x41, 0x73, 0x6b, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x44, 0x61, 0x74,
+	0x61, 0x62, 0x61, 0x73, 0x65, 0x12, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
+	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x73, 0x6b, 0x50, 0x72, 0x6f, 0x64,
+	0x75, 0x63, 0x74, 0x44, 0x61, 0x74, 0x61, 0x62, 0x61, 0x73, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65,
+	0x73, 0x74, 0x1a, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
+	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x73, 0x6b, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74,
+	0x44, 0x61, 0x74, 0x61, 0x62, 0x61, 0x73, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
+	0x12, 0x78, 0x0a, 0x15, 0x50, 0x72, 0x6f, 0x76, 0x65, 0x4d, 0x69, 0x67, 0x72, 0x61, 0x74, 0x69,
+	0x6f, 0x6e, 0x4f, 0x6e, 0x43, 0x6c, 0x6f, 0x6e, 0x65, 0x12, 0x2e, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x6f,
+	0x76, 0x65, 0x4d, 0x69, 0x67, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x4f, 0x6e, 0x43, 0x6c, 0x6f,
+	0x6e, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2f, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x6f,
+	0x76, 0x65, 0x4d, 0x69, 0x67, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x4f, 0x6e, 0x43, 0x6c, 0x6f,
+	0x6e, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x51, 0x0a, 0x08, 0x50, 0x72,
+	0x6f, 0x76, 0x65, 0x46, 0x69, 0x78, 0x12, 0x21, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
+	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x6f, 0x76, 0x65, 0x46,
+	0x69, 0x78, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x6f,
+	0x76, 0x65, 0x46, 0x69, 0x78, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5f, 0x0a,
+	0x0c, 0x53, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x45, 0x76, 0x65, 0x6e, 0x74, 0x73, 0x12, 0x25, 0x2e,
 	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
-	0x2e, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72, 0x65, 0x50, 0x75, 0x74,
-	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x29, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x73, 0x73, 0x69,
-	0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72, 0x65, 0x50, 0x75, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
-	0x73, 0x65, 0x12, 0x69, 0x0a, 0x10, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f,
-	0x72, 0x65, 0x4c, 0x69, 0x73, 0x74, 0x12, 0x29, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
-	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f,
-	0x6e, 0x53, 0x74, 0x6f, 0x72, 0x65, 0x4c, 0x69, 0x73, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x1a, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
+	0x2e, 0x53, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x45, 0x76, 0x65, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x1a, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x72, 0x65, 0x61, 0x6d, 0x45, 0x76,
+	0x65, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x28, 0x01, 0x12, 0x66,
+	0x0a, 0x0f, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72, 0x65, 0x50, 0x75,
+	0x74, 0x12, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
 	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72,
-	0x65, 0x4c, 0x69, 0x73, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x81, 0x01,
-	0x0a, 0x18, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72, 0x65, 0x4c, 0x69,
-	0x73, 0x74, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x73, 0x12, 0x31, 0x2e, 0x74, 0x61, 0x6e,
+	0x65, 0x50, 0x75, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x29, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53,
+	0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72, 0x65, 0x50, 0x75, 0x74, 0x52, 0x65,
+	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x69, 0x0a, 0x10, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f,
+	0x6e, 0x53, 0x74, 0x6f, 0x72, 0x65, 0x4c, 0x69, 0x73, 0x74, 0x12, 0x29, 0x2e, 0x74, 0x61, 0x6e,
 	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65,
-	0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72, 0x65, 0x4c, 0x69, 0x73, 0x74, 0x53, 0x65,
-	0x73, 0x73, 0x69, 0x6f, 0x6e, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x32, 0x2e,
-	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
-	0x2e, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72, 0x65, 0x4c, 0x69, 0x73,
-	0x74, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
-	0x65, 0x12, 0x7e, 0x0a, 0x17, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72,
-	0x65, 0x4c, 0x69, 0x73, 0x74, 0x53, 0x75, 0x62, 0x6b, 0x65, 0x79, 0x73, 0x12, 0x30, 0x2e, 0x74,
-	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
-	0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72, 0x65, 0x4c, 0x69, 0x73, 0x74,
-	0x53, 0x75, 0x62, 0x6b, 0x65, 0x79, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x31,
+	0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72, 0x65, 0x4c, 0x69, 0x73, 0x74, 0x52, 0x65,
+	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
+	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e,
+	0x53, 0x74, 0x6f, 0x72, 0x65, 0x4c, 0x69, 0x73, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
+	0x65, 0x12, 0x81, 0x01, 0x0a, 0x18, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f,
+	0x72, 0x65, 0x4c, 0x69, 0x73, 0x74, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x73, 0x12, 0x31,
 	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
 	0x31, 0x2e, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72, 0x65, 0x4c, 0x69,
-	0x73, 0x74, 0x53, 0x75, 0x62, 0x6b, 0x65, 0x79, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
-	0x65, 0x12, 0x6f, 0x0a, 0x12, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72,
-	0x65, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x12, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x73, 0x73, 0x69,
-	0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72, 0x65, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x52, 0x65, 0x71,
-	0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53,
-	0x74, 0x6f, 0x72, 0x65, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
-	0x73, 0x65, 0x12, 0x5a, 0x0a, 0x0b, 0x50, 0x75, 0x62, 0x6c, 0x69, 0x73, 0x68, 0x50, 0x61, 0x67,
-	0x65, 0x12, 0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
-	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x75, 0x62, 0x6c, 0x69, 0x73, 0x68, 0x50, 0x61, 0x67, 0x65,
-	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x25, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x75, 0x62, 0x6c, 0x69,
-	0x73, 0x68, 0x50, 0x61, 0x67, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x60,
-	0x0a, 0x0d, 0x50, 0x61, 0x67, 0x65, 0x50, 0x75, 0x62, 0x6c, 0x69, 0x73, 0x68, 0x65, 0x64, 0x12,
-	0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
-	0x76, 0x31, 0x2e, 0x50, 0x61, 0x67, 0x65, 0x50, 0x75, 0x62, 0x6c, 0x69, 0x73, 0x68, 0x65, 0x64,
-	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x61, 0x67, 0x65, 0x50,
-	0x75, 0x62, 0x6c, 0x69, 0x73, 0x68, 0x65, 0x64, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
-	0x32, 0xaa, 0x45, 0x0a, 0x0e, 0x43, 0x6f, 0x6e, 0x74, 0x72, 0x6f, 0x6c, 0x53, 0x65, 0x72, 0x76,
-	0x69, 0x63, 0x65, 0x12, 0x54, 0x0a, 0x09, 0x41, 0x72, 0x65, 0x6e, 0x61, 0x54, 0x75, 0x72, 0x6e,
-	0x12, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x41, 0x72, 0x65, 0x6e, 0x61, 0x54, 0x75, 0x72, 0x6e, 0x52, 0x65, 0x71,
-	0x75, 0x65, 0x73, 0x74, 0x1a, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x73, 0x74, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x74, 0x1a, 0x32, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
+	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72,
+	0x65, 0x4c, 0x69, 0x73, 0x74, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x73, 0x52, 0x65, 0x73,
+	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x7e, 0x0a, 0x17, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e,
+	0x53, 0x74, 0x6f, 0x72, 0x65, 0x4c, 0x69, 0x73, 0x74, 0x53, 0x75, 0x62, 0x6b, 0x65, 0x79, 0x73,
+	0x12, 0x30, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
+	0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72, 0x65,
+	0x4c, 0x69, 0x73, 0x74, 0x53, 0x75, 0x62, 0x6b, 0x65, 0x79, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65,
+	0x73, 0x74, 0x1a, 0x31, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
+	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f,
+	0x72, 0x65, 0x4c, 0x69, 0x73, 0x74, 0x53, 0x75, 0x62, 0x6b, 0x65, 0x79, 0x73, 0x52, 0x65, 0x73,
+	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f, 0x0a, 0x12, 0x53, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e,
+	0x53, 0x74, 0x6f, 0x72, 0x65, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x12, 0x2b, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53,
+	0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72, 0x65, 0x44, 0x65, 0x6c, 0x65, 0x74,
+	0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x73, 0x73,
+	0x69, 0x6f, 0x6e, 0x53, 0x74, 0x6f, 0x72, 0x65, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x52, 0x65,
+	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5a, 0x0a, 0x0b, 0x50, 0x75, 0x62, 0x6c, 0x69, 0x73,
+	0x68, 0x50, 0x61, 0x67, 0x65, 0x12, 0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
+	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x75, 0x62, 0x6c, 0x69, 0x73, 0x68,
+	0x50, 0x61, 0x67, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x25, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50,
+	0x75, 0x62, 0x6c, 0x69, 0x73, 0x68, 0x50, 0x61, 0x67, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
+	0x73, 0x65, 0x12, 0x60, 0x0a, 0x0d, 0x50, 0x61, 0x67, 0x65, 0x50, 0x75, 0x62, 0x6c, 0x69, 0x73,
+	0x68, 0x65, 0x64, 0x12, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
+	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x61, 0x67, 0x65, 0x50, 0x75, 0x62, 0x6c, 0x69,
+	0x73, 0x68, 0x65, 0x64, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50,
+	0x61, 0x67, 0x65, 0x50, 0x75, 0x62, 0x6c, 0x69, 0x73, 0x68, 0x65, 0x64, 0x52, 0x65, 0x73, 0x70,
+	0x6f, 0x6e, 0x73, 0x65, 0x32, 0xaa, 0x45, 0x0a, 0x0e, 0x43, 0x6f, 0x6e, 0x74, 0x72, 0x6f, 0x6c,
+	0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x12, 0x54, 0x0a, 0x09, 0x41, 0x72, 0x65, 0x6e, 0x61,
+	0x54, 0x75, 0x72, 0x6e, 0x12, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
 	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x72, 0x65, 0x6e, 0x61, 0x54, 0x75, 0x72,
-	0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x63, 0x0a, 0x0e, 0x4c, 0x69, 0x73,
-	0x74, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x73, 0x12, 0x27, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c,
-	0x69, 0x73, 0x74, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x73, 0x52, 0x65, 0x71,
-	0x75, 0x65, 0x73, 0x74, 0x1a, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x72, 0x65, 0x6e,
+	0x61, 0x54, 0x75, 0x72, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x63, 0x0a,
+	0x0e, 0x4c, 0x69, 0x73, 0x74, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x73, 0x12,
+	0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c,
+	0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74,
+	0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
+	0x73, 0x65, 0x12, 0x5d, 0x0a, 0x0c, 0x50, 0x75, 0x74, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61,
+	0x69, 0x6c, 0x12, 0x25, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
+	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x75, 0x74, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61,
+	0x69, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x75, 0x74,
+	0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
+	0x65, 0x12, 0x6f, 0x0a, 0x12, 0x4c, 0x69, 0x73, 0x74, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77,
+	0x53, 0x65, 0x63, 0x72, 0x65, 0x74, 0x73, 0x12, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
+	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x50,
+	0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x53, 0x65, 0x63, 0x72, 0x65, 0x74, 0x73, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x50, 0x72, 0x65, 0x76,
+	0x69, 0x65, 0x77, 0x53, 0x65, 0x63, 0x72, 0x65, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
+	0x73, 0x65, 0x12, 0x69, 0x0a, 0x10, 0x50, 0x75, 0x74, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77,
+	0x53, 0x65, 0x63, 0x72, 0x65, 0x74, 0x12, 0x29, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
+	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x75, 0x74, 0x50, 0x72, 0x65,
+	0x76, 0x69, 0x65, 0x77, 0x53, 0x65, 0x63, 0x72, 0x65, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x74, 0x1a, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
+	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x75, 0x74, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x53,
+	0x65, 0x63, 0x72, 0x65, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x72, 0x0a,
+	0x13, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x53, 0x65,
+	0x63, 0x72, 0x65, 0x74, 0x12, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x50, 0x72,
+	0x65, 0x76, 0x69, 0x65, 0x77, 0x53, 0x65, 0x63, 0x72, 0x65, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65,
+	0x73, 0x74, 0x1a, 0x2d, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
+	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x50, 0x72, 0x65, 0x76,
+	0x69, 0x65, 0x77, 0x53, 0x65, 0x63, 0x72, 0x65, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
+	0x65, 0x12, 0x66, 0x0a, 0x0f, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x47, 0x75, 0x61, 0x72, 0x64,
+	0x72, 0x61, 0x69, 0x6c, 0x12, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x47, 0x75,
+	0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x29,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
+	0x31, 0x2e, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69,
+	0x6c, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x60, 0x0a, 0x0d, 0x52, 0x61, 0x74,
+	0x65, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x12, 0x26, 0x2e, 0x74, 0x61, 0x6e,
+	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x61,
+	0x74, 0x65, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65,
+	0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
+	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x61, 0x74, 0x65, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72,
+	0x61, 0x69, 0x6c, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x78, 0x0a, 0x15, 0x4c,
+	0x69, 0x73, 0x74, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x56, 0x65, 0x72, 0x64,
+	0x69, 0x63, 0x74, 0x73, 0x12, 0x2e, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
 	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x47, 0x75, 0x61, 0x72,
-	0x64, 0x72, 0x61, 0x69, 0x6c, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5d,
-	0x0a, 0x0c, 0x50, 0x75, 0x74, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x12, 0x25,
-	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
-	0x31, 0x2e, 0x50, 0x75, 0x74, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x52, 0x65,
-	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
-	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x75, 0x74, 0x47, 0x75, 0x61, 0x72,
-	0x64, 0x72, 0x61, 0x69, 0x6c, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f, 0x0a,
-	0x12, 0x4c, 0x69, 0x73, 0x74, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x53, 0x65, 0x63, 0x72,
-	0x65, 0x74, 0x73, 0x12, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
-	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x50, 0x72, 0x65, 0x76, 0x69,
-	0x65, 0x77, 0x53, 0x65, 0x63, 0x72, 0x65, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
-	0x1a, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x53,
-	0x65, 0x63, 0x72, 0x65, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x69,
-	0x0a, 0x10, 0x50, 0x75, 0x74, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x53, 0x65, 0x63, 0x72,
-	0x65, 0x74, 0x12, 0x29, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
-	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x75, 0x74, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77,
-	0x53, 0x65, 0x63, 0x72, 0x65, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e,
-	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
-	0x2e, 0x50, 0x75, 0x74, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x53, 0x65, 0x63, 0x72, 0x65,
-	0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x72, 0x0a, 0x13, 0x44, 0x65, 0x6c,
-	0x65, 0x74, 0x65, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x53, 0x65, 0x63, 0x72, 0x65, 0x74,
-	0x12, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65,
-	0x77, 0x53, 0x65, 0x63, 0x72, 0x65, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2d,
-	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
-	0x31, 0x2e, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x53,
-	0x65, 0x63, 0x72, 0x65, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x66, 0x0a,
-	0x0f, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c,
-	0x12, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72,
-	0x61, 0x69, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x29, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x65,
-	0x6c, 0x65, 0x74, 0x65, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x52, 0x65, 0x73,
-	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x60, 0x0a, 0x0d, 0x52, 0x61, 0x74, 0x65, 0x47, 0x75, 0x61,
-	0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x12, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
-	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x61, 0x74, 0x65, 0x47, 0x75,
-	0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x27,
-	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
-	0x31, 0x2e, 0x52, 0x61, 0x74, 0x65, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x52,
-	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x78, 0x0a, 0x15, 0x4c, 0x69, 0x73, 0x74, 0x47,
-	0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x56, 0x65, 0x72, 0x64, 0x69, 0x63, 0x74, 0x73,
-	0x12, 0x2e, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69,
-	0x6c, 0x56, 0x65, 0x72, 0x64, 0x69, 0x63, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
-	0x1a, 0x2f, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69,
-	0x6c, 0x56, 0x65, 0x72, 0x64, 0x69, 0x63, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
-	0x65, 0x12, 0x6c, 0x0a, 0x11, 0x45, 0x78, 0x74, 0x72, 0x61, 0x63, 0x74, 0x47, 0x75, 0x61, 0x72,
-	0x64, 0x72, 0x61, 0x69, 0x6c, 0x73, 0x12, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
+	0x64, 0x72, 0x61, 0x69, 0x6c, 0x56, 0x65, 0x72, 0x64, 0x69, 0x63, 0x74, 0x73, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x1a, 0x2f, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x47, 0x75, 0x61, 0x72,
+	0x64, 0x72, 0x61, 0x69, 0x6c, 0x56, 0x65, 0x72, 0x64, 0x69, 0x63, 0x74, 0x73, 0x52, 0x65, 0x73,
+	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6c, 0x0a, 0x11, 0x45, 0x78, 0x74, 0x72, 0x61, 0x63, 0x74,
+	0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x73, 0x12, 0x2a, 0x2e, 0x74, 0x61, 0x6e,
+	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x45, 0x78,
+	0x74, 0x72, 0x61, 0x63, 0x74, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x73, 0x52,
+	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
 	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x45, 0x78, 0x74, 0x72, 0x61, 0x63,
-	0x74, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65,
-	0x73, 0x74, 0x1a, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
-	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x45, 0x78, 0x74, 0x72, 0x61, 0x63, 0x74, 0x47, 0x75, 0x61,
-	0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
-	0x63, 0x0a, 0x0e, 0x4c, 0x69, 0x73, 0x74, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70,
-	0x73, 0x12, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
-	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41,
-	0x70, 0x70, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x28, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69,
-	0x73, 0x74, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x73, 0x52, 0x65, 0x73, 0x70,
-	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6c, 0x0a, 0x11, 0x47, 0x65, 0x74, 0x4e, 0x65, 0x75, 0x72, 0x61,
-	0x6c, 0x41, 0x70, 0x70, 0x54, 0x6f, 0x6f, 0x6c, 0x73, 0x12, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x74, 0x47, 0x75, 0x61, 0x72, 0x64, 0x72, 0x61, 0x69, 0x6c, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f,
+	0x6e, 0x73, 0x65, 0x12, 0x63, 0x0a, 0x0e, 0x4c, 0x69, 0x73, 0x74, 0x4e, 0x65, 0x75, 0x72, 0x61,
+	0x6c, 0x41, 0x70, 0x70, 0x73, 0x12, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
+	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x4e, 0x65, 0x75,
+	0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x28,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
+	0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x73,
+	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6c, 0x0a, 0x11, 0x47, 0x65, 0x74, 0x4e,
+	0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x54, 0x6f, 0x6f, 0x6c, 0x73, 0x12, 0x2a, 0x2e,
+	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
+	0x2e, 0x47, 0x65, 0x74, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x54, 0x6f, 0x6f,
+	0x6c, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
 	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74,
 	0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x54, 0x6f, 0x6f, 0x6c, 0x73, 0x52, 0x65,
-	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
-	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x4e, 0x65, 0x75, 0x72,
-	0x61, 0x6c, 0x41, 0x70, 0x70, 0x54, 0x6f, 0x6f, 0x6c, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
-	0x73, 0x65, 0x12, 0x6c, 0x0a, 0x11, 0x43, 0x61, 0x6c, 0x6c, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c,
-	0x41, 0x70, 0x70, 0x54, 0x6f, 0x6f, 0x6c, 0x12, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
+	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6c, 0x0a, 0x11, 0x43, 0x61, 0x6c, 0x6c, 0x4e, 0x65,
+	0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x54, 0x6f, 0x6f, 0x6c, 0x12, 0x2a, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43,
+	0x61, 0x6c, 0x6c, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x54, 0x6f, 0x6f, 0x6c,
+	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
 	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x61, 0x6c, 0x6c, 0x4e,
-	0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x54, 0x6f, 0x6f, 0x6c, 0x52, 0x65, 0x71, 0x75,
-	0x65, 0x73, 0x74, 0x1a, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
-	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x61, 0x6c, 0x6c, 0x4e, 0x65, 0x75, 0x72, 0x61,
-	0x6c, 0x41, 0x70, 0x70, 0x54, 0x6f, 0x6f, 0x6c, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
-	0x12, 0x72, 0x0a, 0x13, 0x53, 0x74, 0x61, 0x72, 0x74, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41,
-	0x70, 0x70, 0x4c, 0x6f, 0x67, 0x69, 0x6e, 0x12, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x61, 0x72, 0x74,
-	0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x4c, 0x6f, 0x67, 0x69, 0x6e, 0x52, 0x65,
-	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2d, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
-	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x61, 0x72, 0x74, 0x4e, 0x65,
-	0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x4c, 0x6f, 0x67, 0x69, 0x6e, 0x52, 0x65, 0x73, 0x70,
-	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x78, 0x0a, 0x15, 0x4c, 0x69, 0x73, 0x74, 0x4e, 0x65, 0x75, 0x72,
-	0x61, 0x6c, 0x41, 0x70, 0x70, 0x41, 0x63, 0x63, 0x6f, 0x75, 0x6e, 0x74, 0x73, 0x12, 0x2e, 0x2e,
+	0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x54, 0x6f, 0x6f, 0x6c, 0x52, 0x65, 0x73, 0x70,
+	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x72, 0x0a, 0x13, 0x53, 0x74, 0x61, 0x72, 0x74, 0x4e, 0x65, 0x75,
+	0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x4c, 0x6f, 0x67, 0x69, 0x6e, 0x12, 0x2c, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53,
+	0x74, 0x61, 0x72, 0x74, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x4c, 0x6f, 0x67,
+	0x69, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2d, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x61,
+	0x72, 0x74, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x4c, 0x6f, 0x67, 0x69, 0x6e,
+	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x78, 0x0a, 0x15, 0x4c, 0x69, 0x73, 0x74,
+	0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x41, 0x63, 0x63, 0x6f, 0x75, 0x6e, 0x74,
+	0x73, 0x12, 0x2e, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
+	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41,
+	0x70, 0x70, 0x41, 0x63, 0x63, 0x6f, 0x75, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x74, 0x1a, 0x2f, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
+	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41,
+	0x70, 0x70, 0x41, 0x63, 0x63, 0x6f, 0x75, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
+	0x73, 0x65, 0x12, 0x6f, 0x0a, 0x12, 0x53, 0x69, 0x67, 0x6e, 0x4f, 0x75, 0x74, 0x4f, 0x66, 0x4e,
+	0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x12, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x69, 0x67, 0x6e,
+	0x4f, 0x75, 0x74, 0x4f, 0x66, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x52, 0x65,
+	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
+	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x69, 0x67, 0x6e, 0x4f, 0x75, 0x74,
+	0x4f, 0x66, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x52, 0x65, 0x73, 0x70, 0x6f,
+	0x6e, 0x73, 0x65, 0x12, 0x75, 0x0a, 0x14, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61,
+	0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x12, 0x2d, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c,
+	0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69,
+	0x6f, 0x6e, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2e, 0x2e, 0x74, 0x61, 0x6e,
+	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69,
+	0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f,
+	0x6e, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f, 0x0a, 0x12, 0x47, 0x65,
+	0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e,
+	0x12, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
+	0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e,
+	0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e,
 	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
-	0x2e, 0x4c, 0x69, 0x73, 0x74, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x41, 0x63,
-	0x63, 0x6f, 0x75, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2f, 0x2e,
-	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
-	0x2e, 0x4c, 0x69, 0x73, 0x74, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x41, 0x63,
-	0x63, 0x6f, 0x75, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f,
-	0x0a, 0x12, 0x53, 0x69, 0x67, 0x6e, 0x4f, 0x75, 0x74, 0x4f, 0x66, 0x4e, 0x65, 0x75, 0x72, 0x61,
-	0x6c, 0x41, 0x70, 0x70, 0x12, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x69, 0x67, 0x6e, 0x4f, 0x75, 0x74, 0x4f,
-	0x66, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x1a, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
-	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x69, 0x67, 0x6e, 0x4f, 0x75, 0x74, 0x4f, 0x66, 0x4e, 0x65,
-	0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x70, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
-	0x75, 0x0a, 0x14, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e,
-	0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x12, 0x2d, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x49,
-	0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x52,
-	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2e, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
-	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e,
-	0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x52, 0x65,
-	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f, 0x0a, 0x12, 0x47, 0x65, 0x74, 0x49, 0x6e, 0x66,
-	0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x2b, 0x2e, 0x74,
-	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
-	0x47, 0x65, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69,
-	0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
-	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74,
-	0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52,
-	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x78, 0x0a, 0x15, 0x43, 0x72, 0x65, 0x61, 0x74,
-	0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e,
-	0x12, 0x2e, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43,
-	0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
-	0x1a, 0x2f, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43,
-	0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
-	0x65, 0x12, 0x78, 0x0a, 0x15, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61,
-	0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x2e, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x55, 0x70,
-	0x64, 0x61, 0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74,
-	0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2f, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x55, 0x70,
-	0x64, 0x61, 0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74,
-	0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x78, 0x0a, 0x15, 0x44,
-	0x65, 0x6c, 0x65, 0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63,
+	0x2e, 0x47, 0x65, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74,
+	0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x78, 0x0a, 0x15, 0x43,
+	0x72, 0x65, 0x61, 0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63,
 	0x74, 0x69, 0x6f, 0x6e, 0x12, 0x2e, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x49, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x49, 0x6e,
 	0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71,
 	0x75, 0x65, 0x73, 0x74, 0x1a, 0x2f, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x49, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x49, 0x6e,
 	0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73,
-	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x72, 0x0a, 0x13, 0x54, 0x65, 0x73, 0x74, 0x49, 0x6e, 0x66,
-	0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x2c, 0x2e, 0x74,
-	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
-	0x54, 0x65, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74,
-	0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2d, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x54, 0x65,
-	0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f,
-	0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f, 0x0a, 0x12, 0x47, 0x65, 0x74,
-	0x49, 0x6e, 0x66, 0x72, 0x61, 0x53, 0x65, 0x74, 0x75, 0x70, 0x47, 0x75, 0x69, 0x64, 0x65, 0x12,
-	0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
-	0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x53, 0x65, 0x74, 0x75, 0x70,
-	0x47, 0x75, 0x69, 0x64, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e, 0x74,
-	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
-	0x47, 0x65, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x53, 0x65, 0x74, 0x75, 0x70, 0x47, 0x75, 0x69,
-	0x64, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x60, 0x0a, 0x0d, 0x4c, 0x69,
-	0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x55, 0x73, 0x65, 0x73, 0x12, 0x26, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c,
-	0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x55, 0x73, 0x65, 0x73, 0x52, 0x65, 0x71, 0x75,
-	0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
-	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61,
-	0x55, 0x73, 0x65, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6c, 0x0a, 0x11,
-	0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x75, 0x6e, 0x62, 0x6f, 0x6f, 0x6b,
-	0x73, 0x12, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
-	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x75,
-	0x6e, 0x62, 0x6f, 0x6f, 0x6b, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2b, 0x2e,
-	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
-	0x2e, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x75, 0x6e, 0x62, 0x6f, 0x6f,
-	0x6b, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x66, 0x0a, 0x0f, 0x50, 0x75,
-	0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x75, 0x6e, 0x62, 0x6f, 0x6f, 0x6b, 0x12, 0x28, 0x2e,
-	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
-	0x2e, 0x50, 0x75, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x75, 0x6e, 0x62, 0x6f, 0x6f, 0x6b,
-	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x29, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x75, 0x74, 0x49, 0x6e,
-	0x66, 0x72, 0x61, 0x52, 0x75, 0x6e, 0x62, 0x6f, 0x6f, 0x6b, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
-	0x73, 0x65, 0x12, 0x6f, 0x0a, 0x12, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x49, 0x6e, 0x66, 0x72,
-	0x61, 0x52, 0x75, 0x6e, 0x62, 0x6f, 0x6f, 0x6b, 0x12, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x78, 0x0a, 0x15, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x49,
+	0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x2e,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
+	0x31, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e,
+	0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2f,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
+	0x31, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e,
+	0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
+	0x78, 0x0a, 0x15, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f,
+	0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x2e, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
 	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x65, 0x6c, 0x65,
-	0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x75, 0x6e, 0x62, 0x6f, 0x6f, 0x6b, 0x52, 0x65,
-	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
-	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x49,
-	0x6e, 0x66, 0x72, 0x61, 0x52, 0x75, 0x6e, 0x62, 0x6f, 0x6f, 0x6b, 0x52, 0x65, 0x73, 0x70, 0x6f,
-	0x6e, 0x73, 0x65, 0x12, 0x8a, 0x01, 0x0a, 0x1b, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72,
-	0x61, 0x57, 0x6f, 0x72, 0x6b, 0x66, 0x6c, 0x6f, 0x77, 0x43, 0x61, 0x6e, 0x64, 0x69, 0x64, 0x61,
-	0x74, 0x65, 0x73, 0x12, 0x34, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
-	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61,
-	0x57, 0x6f, 0x72, 0x6b, 0x66, 0x6c, 0x6f, 0x77, 0x43, 0x61, 0x6e, 0x64, 0x69, 0x64, 0x61, 0x74,
-	0x65, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x35, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
-	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73,
-	0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x57, 0x6f, 0x72, 0x6b, 0x66, 0x6c, 0x6f, 0x77, 0x43, 0x61,
-	0x6e, 0x64, 0x69, 0x64, 0x61, 0x74, 0x65, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
-	0x12, 0x66, 0x0a, 0x0f, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x65, 0x6c,
-	0x61, 0x79, 0x73, 0x12, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
-	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61,
-	0x52, 0x65, 0x6c, 0x61, 0x79, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x29, 0x2e,
-	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
-	0x2e, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x65, 0x6c, 0x61, 0x79, 0x73,
-	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x69, 0x0a, 0x10, 0x43, 0x72, 0x65, 0x61,
-	0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x65, 0x6c, 0x61, 0x79, 0x12, 0x29, 0x2e, 0x74,
+	0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f,
+	0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2f, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x65, 0x6c, 0x65,
+	0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f,
+	0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x72, 0x0a, 0x13, 0x54, 0x65, 0x73,
+	0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e,
+	0x12, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
+	0x2e, 0x76, 0x31, 0x2e, 0x54, 0x65, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e,
+	0x6e, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2d,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
+	0x31, 0x2e, 0x54, 0x65, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x43, 0x6f, 0x6e, 0x6e, 0x65,
+	0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f, 0x0a,
+	0x12, 0x47, 0x65, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x53, 0x65, 0x74, 0x75, 0x70, 0x47, 0x75,
+	0x69, 0x64, 0x65, 0x12, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
+	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x53,
+	0x65, 0x74, 0x75, 0x70, 0x47, 0x75, 0x69, 0x64, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
+	0x1a, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
+	0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x53, 0x65, 0x74, 0x75,
+	0x70, 0x47, 0x75, 0x69, 0x64, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x60,
+	0x0a, 0x0d, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x55, 0x73, 0x65, 0x73, 0x12,
+	0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x55, 0x73, 0x65, 0x73,
+	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
+	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x49,
+	0x6e, 0x66, 0x72, 0x61, 0x55, 0x73, 0x65, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
+	0x12, 0x6c, 0x0a, 0x11, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x75, 0x6e,
+	0x62, 0x6f, 0x6f, 0x6b, 0x73, 0x12, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
+	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66,
+	0x72, 0x61, 0x52, 0x75, 0x6e, 0x62, 0x6f, 0x6f, 0x6b, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x74, 0x1a, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
+	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x75,
+	0x6e, 0x62, 0x6f, 0x6f, 0x6b, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x66,
+	0x0a, 0x0f, 0x50, 0x75, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x75, 0x6e, 0x62, 0x6f, 0x6f,
+	0x6b, 0x12, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
+	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x75, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x75, 0x6e,
+	0x62, 0x6f, 0x6f, 0x6b, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x29, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50,
+	0x75, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x75, 0x6e, 0x62, 0x6f, 0x6f, 0x6b, 0x52, 0x65,
+	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f, 0x0a, 0x12, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65,
+	0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x75, 0x6e, 0x62, 0x6f, 0x6f, 0x6b, 0x12, 0x2b, 0x2e, 0x74,
 	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
+	0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x75, 0x6e, 0x62, 0x6f,
+	0x6f, 0x6b, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x65, 0x6c,
+	0x65, 0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x75, 0x6e, 0x62, 0x6f, 0x6f, 0x6b, 0x52,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x8a, 0x01, 0x0a, 0x1b, 0x4c, 0x69, 0x73, 0x74,
+	0x49, 0x6e, 0x66, 0x72, 0x61, 0x57, 0x6f, 0x72, 0x6b, 0x66, 0x6c, 0x6f, 0x77, 0x43, 0x61, 0x6e,
+	0x64, 0x69, 0x64, 0x61, 0x74, 0x65, 0x73, 0x12, 0x34, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
+	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x49,
+	0x6e, 0x66, 0x72, 0x61, 0x57, 0x6f, 0x72, 0x6b, 0x66, 0x6c, 0x6f, 0x77, 0x43, 0x61, 0x6e, 0x64,
+	0x69, 0x64, 0x61, 0x74, 0x65, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x35, 0x2e,
+	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
+	0x2e, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x57, 0x6f, 0x72, 0x6b, 0x66, 0x6c,
+	0x6f, 0x77, 0x43, 0x61, 0x6e, 0x64, 0x69, 0x64, 0x61, 0x74, 0x65, 0x73, 0x52, 0x65, 0x73, 0x70,
+	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x66, 0x0a, 0x0f, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72,
+	0x61, 0x52, 0x65, 0x6c, 0x61, 0x79, 0x73, 0x12, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
+	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x49,
+	0x6e, 0x66, 0x72, 0x61, 0x52, 0x65, 0x6c, 0x61, 0x79, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x74, 0x1a, 0x29, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
+	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x65,
+	0x6c, 0x61, 0x79, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x69, 0x0a, 0x10,
 	0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x65, 0x6c, 0x61, 0x79,
-	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74,
-	0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x65, 0x6c, 0x61, 0x79, 0x52, 0x65, 0x73, 0x70, 0x6f,
-	0x6e, 0x73, 0x65, 0x12, 0x69, 0x0a, 0x10, 0x52, 0x65, 0x76, 0x6f, 0x6b, 0x65, 0x49, 0x6e, 0x66,
-	0x72, 0x61, 0x52, 0x65, 0x6c, 0x61, 0x79, 0x12, 0x29, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x76, 0x6f, 0x6b,
-	0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x65, 0x6c, 0x61, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65,
-	0x73, 0x74, 0x1a, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
-	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x76, 0x6f, 0x6b, 0x65, 0x49, 0x6e, 0x66, 0x72,
-	0x61, 0x52, 0x65, 0x6c, 0x61, 0x79, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x51,
-	0x0a, 0x08, 0x53, 0x74, 0x61, 0x72, 0x74, 0x52, 0x75, 0x6e, 0x12, 0x21, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74,
-	0x61, 0x72, 0x74, 0x52, 0x75, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x22, 0x2e,
-	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
-	0x2e, 0x53, 0x74, 0x61, 0x72, 0x74, 0x52, 0x75, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
-	0x65, 0x12, 0x57, 0x0a, 0x0a, 0x50, 0x72, 0x65, 0x70, 0x61, 0x72, 0x65, 0x52, 0x75, 0x6e, 0x12,
-	0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
-	0x76, 0x31, 0x2e, 0x50, 0x72, 0x65, 0x70, 0x61, 0x72, 0x65, 0x52, 0x75, 0x6e, 0x52, 0x65, 0x71,
-	0x75, 0x65, 0x73, 0x74, 0x1a, 0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x65, 0x70, 0x61, 0x72, 0x65, 0x52,
-	0x75, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6c, 0x0a, 0x11, 0x43, 0x61,
-	0x6e, 0x63, 0x65, 0x6c, 0x50, 0x72, 0x65, 0x70, 0x61, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x12,
-	0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
-	0x76, 0x31, 0x2e, 0x43, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x50, 0x72, 0x65, 0x70, 0x61, 0x72, 0x61,
-	0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2b, 0x2e, 0x74, 0x61,
+	0x12, 0x29, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
+	0x2e, 0x76, 0x31, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52,
+	0x65, 0x6c, 0x61, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e, 0x74, 0x61,
 	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43,
-	0x61, 0x6e, 0x63, 0x65, 0x6c, 0x50, 0x72, 0x65, 0x70, 0x61, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e,
-	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x57, 0x0a, 0x0a, 0x53, 0x74, 0x61, 0x67,
-	0x65, 0x52, 0x65, 0x70, 0x6c, 0x79, 0x12, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
-	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x61, 0x67, 0x65, 0x52,
-	0x65, 0x70, 0x6c, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x24, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53,
-	0x74, 0x61, 0x67, 0x65, 0x52, 0x65, 0x70, 0x6c, 0x79, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
-	0x65, 0x12, 0x57, 0x0a, 0x0a, 0x4f, 0x70, 0x65, 0x6e, 0x54, 0x68, 0x72, 0x65, 0x61, 0x64, 0x12,
-	0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
-	0x76, 0x31, 0x2e, 0x4f, 0x70, 0x65, 0x6e, 0x54, 0x68, 0x72, 0x65, 0x61, 0x64, 0x52, 0x65, 0x71,
-	0x75, 0x65, 0x73, 0x74, 0x1a, 0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4f, 0x70, 0x65, 0x6e, 0x54, 0x68, 0x72, 0x65,
-	0x61, 0x64, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x7b, 0x0a, 0x16, 0x52, 0x65,
-	0x66, 0x72, 0x65, 0x73, 0x68, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x4b, 0x6e, 0x6f, 0x77, 0x6c,
-	0x65, 0x64, 0x67, 0x65, 0x12, 0x2f, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x66, 0x72, 0x65, 0x73, 0x68, 0x4e,
-	0x65, 0x75, 0x72, 0x61, 0x6c, 0x4b, 0x6e, 0x6f, 0x77, 0x6c, 0x65, 0x64, 0x67, 0x65, 0x52, 0x65,
-	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x30, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
-	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x66, 0x72, 0x65, 0x73, 0x68,
-	0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x4b, 0x6e, 0x6f, 0x77, 0x6c, 0x65, 0x64, 0x67, 0x65, 0x52,
-	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x4b, 0x0a, 0x06, 0x47, 0x65, 0x74, 0x52, 0x75,
-	0x6e, 0x12, 0x1f, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
-	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x52, 0x75, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65,
-	0x73, 0x74, 0x1a, 0x20, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
-	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x52, 0x75, 0x6e, 0x52, 0x65, 0x73, 0x70,
-	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5d, 0x0a, 0x0c, 0x47, 0x65, 0x74, 0x52, 0x75, 0x6e, 0x52, 0x65,
-	0x70, 0x6c, 0x61, 0x79, 0x12, 0x25, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x52, 0x75, 0x6e, 0x52, 0x65,
-	0x70, 0x6c, 0x61, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x26, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47,
-	0x65, 0x74, 0x52, 0x75, 0x6e, 0x52, 0x65, 0x70, 0x6c, 0x61, 0x79, 0x52, 0x65, 0x73, 0x70, 0x6f,
-	0x6e, 0x73, 0x65, 0x12, 0x51, 0x0a, 0x08, 0x4c, 0x69, 0x73, 0x74, 0x52, 0x75, 0x6e, 0x73, 0x12,
-	0x21, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
-	0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x52, 0x75, 0x6e, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65,
-	0x73, 0x74, 0x1a, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
-	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x52, 0x75, 0x6e, 0x73, 0x52, 0x65,
-	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x57, 0x0a, 0x0a, 0x44, 0x65, 0x63, 0x69, 0x64, 0x65,
-	0x47, 0x61, 0x74, 0x65, 0x12, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x65, 0x63, 0x69, 0x64, 0x65, 0x47, 0x61,
-	0x74, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
-	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x65, 0x63,
-	0x69, 0x64, 0x65, 0x47, 0x61, 0x74, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
-	0x51, 0x0a, 0x08, 0x53, 0x74, 0x65, 0x65, 0x72, 0x52, 0x75, 0x6e, 0x12, 0x21, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53,
-	0x74, 0x65, 0x65, 0x72, 0x52, 0x75, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x22,
+	0x72, 0x65, 0x61, 0x74, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x65, 0x6c, 0x61, 0x79, 0x52,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x69, 0x0a, 0x10, 0x52, 0x65, 0x76, 0x6f, 0x6b,
+	0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x65, 0x6c, 0x61, 0x79, 0x12, 0x29, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52,
+	0x65, 0x76, 0x6f, 0x6b, 0x65, 0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x65, 0x6c, 0x61, 0x79, 0x52,
+	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
+	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x76, 0x6f, 0x6b, 0x65,
+	0x49, 0x6e, 0x66, 0x72, 0x61, 0x52, 0x65, 0x6c, 0x61, 0x79, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
+	0x73, 0x65, 0x12, 0x51, 0x0a, 0x08, 0x53, 0x74, 0x61, 0x72, 0x74, 0x52, 0x75, 0x6e, 0x12, 0x21,
 	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
-	0x31, 0x2e, 0x53, 0x74, 0x65, 0x65, 0x72, 0x52, 0x75, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
-	0x73, 0x65, 0x12, 0x54, 0x0a, 0x09, 0x43, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x52, 0x75, 0x6e, 0x12,
-	0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
-	0x76, 0x31, 0x2e, 0x43, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x52, 0x75, 0x6e, 0x52, 0x65, 0x71, 0x75,
-	0x65, 0x73, 0x74, 0x1a, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
-	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x52, 0x75, 0x6e,
-	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x60, 0x0a, 0x0d, 0x4c, 0x69, 0x73, 0x74,
-	0x52, 0x75, 0x6e, 0x45, 0x76, 0x65, 0x6e, 0x74, 0x73, 0x12, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
-	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73,
-	0x74, 0x52, 0x75, 0x6e, 0x45, 0x76, 0x65, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
-	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x52, 0x75, 0x6e, 0x45, 0x76, 0x65, 0x6e,
-	0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6c, 0x0a, 0x11, 0x43, 0x72,
-	0x65, 0x61, 0x74, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x52, 0x65, 0x70, 0x6f, 0x12,
-	0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
-	0x76, 0x31, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74,
-	0x52, 0x65, 0x70, 0x6f, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2b, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43,
-	0x72, 0x65, 0x61, 0x74, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x52, 0x65, 0x70, 0x6f,
-	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f, 0x0a, 0x12, 0x43, 0x6f, 0x6d, 0x6d,
-	0x69, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x46, 0x69, 0x6c, 0x65, 0x73, 0x12, 0x2b,
-	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
-	0x31, 0x2e, 0x43, 0x6f, 0x6d, 0x6d, 0x69, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x46,
-	0x69, 0x6c, 0x65, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43,
-	0x6f, 0x6d, 0x6d, 0x69, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x46, 0x69, 0x6c, 0x65,
-	0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f, 0x0a, 0x12, 0x53, 0x65, 0x74,
-	0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x52, 0x65, 0x70, 0x6c, 0x69, 0x63, 0x61, 0x73, 0x12,
+	0x31, 0x2e, 0x53, 0x74, 0x61, 0x72, 0x74, 0x52, 0x75, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x74, 0x1a, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
+	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x61, 0x72, 0x74, 0x52, 0x75, 0x6e, 0x52, 0x65, 0x73,
+	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x57, 0x0a, 0x0a, 0x50, 0x72, 0x65, 0x70, 0x61, 0x72, 0x65,
+	0x52, 0x75, 0x6e, 0x12, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
+	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x65, 0x70, 0x61, 0x72, 0x65, 0x52, 0x75,
+	0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x65, 0x70,
+	0x61, 0x72, 0x65, 0x52, 0x75, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6c,
+	0x0a, 0x11, 0x43, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x50, 0x72, 0x65, 0x70, 0x61, 0x72, 0x61, 0x74,
+	0x69, 0x6f, 0x6e, 0x12, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
+	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x50, 0x72, 0x65,
+	0x70, 0x61, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
 	0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
-	0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x52, 0x65, 0x70,
-	0x6c, 0x69, 0x63, 0x61, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e, 0x74,
-	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
-	0x53, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x52, 0x65, 0x70, 0x6c, 0x69, 0x63,
-	0x61, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f, 0x0a, 0x12, 0x52, 0x65,
-	0x67, 0x69, 0x73, 0x74, 0x65, 0x72, 0x44, 0x65, 0x70, 0x6c, 0x6f, 0x79, 0x6d, 0x65, 0x6e, 0x74,
-	0x12, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x67, 0x69, 0x73, 0x74, 0x65, 0x72, 0x44, 0x65, 0x70, 0x6c,
-	0x6f, 0x79, 0x6d, 0x65, 0x6e, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e,
+	0x76, 0x31, 0x2e, 0x43, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x50, 0x72, 0x65, 0x70, 0x61, 0x72, 0x61,
+	0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x57, 0x0a, 0x0a,
+	0x53, 0x74, 0x61, 0x67, 0x65, 0x52, 0x65, 0x70, 0x6c, 0x79, 0x12, 0x23, 0x2e, 0x74, 0x61, 0x6e,
+	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74,
+	0x61, 0x67, 0x65, 0x52, 0x65, 0x70, 0x6c, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
+	0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x53, 0x74, 0x61, 0x67, 0x65, 0x52, 0x65, 0x70, 0x6c, 0x79, 0x52, 0x65, 0x73,
+	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x57, 0x0a, 0x0a, 0x4f, 0x70, 0x65, 0x6e, 0x54, 0x68, 0x72,
+	0x65, 0x61, 0x64, 0x12, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
+	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4f, 0x70, 0x65, 0x6e, 0x54, 0x68, 0x72, 0x65, 0x61,
+	0x64, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4f, 0x70, 0x65, 0x6e,
+	0x54, 0x68, 0x72, 0x65, 0x61, 0x64, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x7b,
+	0x0a, 0x16, 0x52, 0x65, 0x66, 0x72, 0x65, 0x73, 0x68, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x4b,
+	0x6e, 0x6f, 0x77, 0x6c, 0x65, 0x64, 0x67, 0x65, 0x12, 0x2f, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x66, 0x72,
+	0x65, 0x73, 0x68, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x4b, 0x6e, 0x6f, 0x77, 0x6c, 0x65, 0x64,
+	0x67, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x30, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x66,
+	0x72, 0x65, 0x73, 0x68, 0x4e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x4b, 0x6e, 0x6f, 0x77, 0x6c, 0x65,
+	0x64, 0x67, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x4b, 0x0a, 0x06, 0x47,
+	0x65, 0x74, 0x52, 0x75, 0x6e, 0x12, 0x1f, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
+	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x52, 0x75, 0x6e, 0x52,
+	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x20, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
+	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x52, 0x75, 0x6e,
+	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5d, 0x0a, 0x0c, 0x47, 0x65, 0x74, 0x52,
+	0x75, 0x6e, 0x52, 0x65, 0x70, 0x6c, 0x61, 0x79, 0x12, 0x25, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x52,
+	0x75, 0x6e, 0x52, 0x65, 0x70, 0x6c, 0x61, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
+	0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x52, 0x75, 0x6e, 0x52, 0x65, 0x70, 0x6c, 0x61, 0x79, 0x52,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x51, 0x0a, 0x08, 0x4c, 0x69, 0x73, 0x74, 0x52,
+	0x75, 0x6e, 0x73, 0x12, 0x21, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
+	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x52, 0x75, 0x6e, 0x73, 0x52,
+	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
+	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x52, 0x75,
+	0x6e, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x57, 0x0a, 0x0a, 0x44, 0x65,
+	0x63, 0x69, 0x64, 0x65, 0x47, 0x61, 0x74, 0x65, 0x12, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x65, 0x63, 0x69,
+	0x64, 0x65, 0x47, 0x61, 0x74, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x24, 0x2e,
 	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
-	0x2e, 0x52, 0x65, 0x67, 0x69, 0x73, 0x74, 0x65, 0x72, 0x44, 0x65, 0x70, 0x6c, 0x6f, 0x79, 0x6d,
-	0x65, 0x6e, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x60, 0x0a, 0x0d, 0x47,
-	0x65, 0x74, 0x44, 0x65, 0x70, 0x6c, 0x6f, 0x79, 0x6d, 0x65, 0x6e, 0x74, 0x12, 0x26, 0x2e, 0x74,
-	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
-	0x47, 0x65, 0x74, 0x44, 0x65, 0x70, 0x6c, 0x6f, 0x79, 0x6d, 0x65, 0x6e, 0x74, 0x52, 0x65, 0x71,
-	0x75, 0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x44, 0x65, 0x70, 0x6c, 0x6f,
-	0x79, 0x6d, 0x65, 0x6e, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x66, 0x0a,
-	0x0f, 0x47, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x74, 0x61, 0x74, 0x65,
-	0x12, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x74,
-	0x61, 0x74, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x29, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65,
-	0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x74, 0x61, 0x74, 0x65, 0x52, 0x65, 0x73,
-	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x69, 0x0a, 0x10, 0x43, 0x68, 0x65, 0x63, 0x6b, 0x50, 0x72,
-	0x6f, 0x64, 0x75, 0x63, 0x74, 0x50, 0x61, 0x67, 0x65, 0x12, 0x29, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
-	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x68, 0x65,
-	0x63, 0x6b, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x50, 0x61, 0x67, 0x65, 0x52, 0x65, 0x71,
-	0x75, 0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x68, 0x65, 0x63, 0x6b, 0x50, 0x72, 0x6f,
-	0x64, 0x75, 0x63, 0x74, 0x50, 0x61, 0x67, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
-	0x12, 0x63, 0x0a, 0x0e, 0x47, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70,
-	0x65, 0x63, 0x12, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
-	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74,
-	0x53, 0x70, 0x65, 0x63, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x28, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47,
-	0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x52, 0x65, 0x73,
-	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x72, 0x0a, 0x13, 0x41, 0x70, 0x70, 0x72, 0x6f, 0x76, 0x65,
-	0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x42, 0x75, 0x69, 0x6c, 0x64, 0x12, 0x2c, 0x2e, 0x74,
-	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
-	0x41, 0x70, 0x70, 0x72, 0x6f, 0x76, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x42, 0x75,
-	0x69, 0x6c, 0x64, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2d, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x70,
-	0x70, 0x72, 0x6f, 0x76, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x42, 0x75, 0x69, 0x6c,
-	0x64, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x63, 0x0a, 0x0e, 0x4f, 0x70, 0x65,
-	0x72, 0x61, 0x74, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x12, 0x27, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4f,
-	0x70, 0x65, 0x72, 0x61, 0x74, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x52, 0x65, 0x71,
-	0x75, 0x65, 0x73, 0x74, 0x1a, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x65, 0x50,
-	0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f,
-	0x0a, 0x12, 0x4c, 0x69, 0x73, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x43, 0x68, 0x61,
-	0x6e, 0x67, 0x65, 0x73, 0x12, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x50, 0x72, 0x6f, 0x64,
-	0x75, 0x63, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x2e, 0x44, 0x65, 0x63, 0x69, 0x64, 0x65, 0x47, 0x61, 0x74, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f,
+	0x6e, 0x73, 0x65, 0x12, 0x51, 0x0a, 0x08, 0x53, 0x74, 0x65, 0x65, 0x72, 0x52, 0x75, 0x6e, 0x12,
+	0x21, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x53, 0x74, 0x65, 0x65, 0x72, 0x52, 0x75, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65,
+	0x73, 0x74, 0x1a, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
+	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x65, 0x65, 0x72, 0x52, 0x75, 0x6e, 0x52, 0x65,
+	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x54, 0x0a, 0x09, 0x43, 0x61, 0x6e, 0x63, 0x65, 0x6c,
+	0x52, 0x75, 0x6e, 0x12, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
+	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x52, 0x75, 0x6e,
+	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
+	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x61, 0x6e, 0x63, 0x65,
+	0x6c, 0x52, 0x75, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x60, 0x0a, 0x0d,
+	0x4c, 0x69, 0x73, 0x74, 0x52, 0x75, 0x6e, 0x45, 0x76, 0x65, 0x6e, 0x74, 0x73, 0x12, 0x26, 0x2e,
+	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
+	0x2e, 0x4c, 0x69, 0x73, 0x74, 0x52, 0x75, 0x6e, 0x45, 0x76, 0x65, 0x6e, 0x74, 0x73, 0x52, 0x65,
+	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
+	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x52, 0x75, 0x6e,
+	0x45, 0x76, 0x65, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6c,
+	0x0a, 0x11, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x52,
+	0x65, 0x70, 0x6f, 0x12, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
+	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x50, 0x72, 0x6f,
+	0x64, 0x75, 0x63, 0x74, 0x52, 0x65, 0x70, 0x6f, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
+	0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74,
+	0x52, 0x65, 0x70, 0x6f, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f, 0x0a, 0x12,
+	0x43, 0x6f, 0x6d, 0x6d, 0x69, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x46, 0x69, 0x6c,
+	0x65, 0x73, 0x12, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
+	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x6f, 0x6d, 0x6d, 0x69, 0x74, 0x50, 0x72, 0x6f, 0x64,
+	0x75, 0x63, 0x74, 0x46, 0x69, 0x6c, 0x65, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
+	0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x43, 0x6f, 0x6d, 0x6d, 0x69, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74,
+	0x46, 0x69, 0x6c, 0x65, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f, 0x0a,
+	0x12, 0x53, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x52, 0x65, 0x70, 0x6c, 0x69,
+	0x63, 0x61, 0x73, 0x12, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
+	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63,
+	0x74, 0x52, 0x65, 0x70, 0x6c, 0x69, 0x63, 0x61, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
+	0x1a, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
+	0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x52, 0x65,
+	0x70, 0x6c, 0x69, 0x63, 0x61, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f,
+	0x0a, 0x12, 0x52, 0x65, 0x67, 0x69, 0x73, 0x74, 0x65, 0x72, 0x44, 0x65, 0x70, 0x6c, 0x6f, 0x79,
+	0x6d, 0x65, 0x6e, 0x74, 0x12, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x67, 0x69, 0x73, 0x74, 0x65, 0x72,
+	0x44, 0x65, 0x70, 0x6c, 0x6f, 0x79, 0x6d, 0x65, 0x6e, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
 	0x74, 0x1a, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
-	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74,
-	0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
-	0x66, 0x0a, 0x0f, 0x52, 0x6f, 0x6c, 0x6c, 0x62, 0x61, 0x63, 0x6b, 0x50, 0x72, 0x6f, 0x64, 0x75,
-	0x63, 0x74, 0x12, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
-	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x6f, 0x6c, 0x6c, 0x62, 0x61, 0x63, 0x6b, 0x50, 0x72,
-	0x6f, 0x64, 0x75, 0x63, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x29, 0x2e, 0x74,
-	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
-	0x52, 0x6f, 0x6c, 0x6c, 0x62, 0x61, 0x63, 0x6b, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x52,
-	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6c, 0x0a, 0x11, 0x55, 0x70, 0x64, 0x61, 0x74,
-	0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x12, 0x2a, 0x2e, 0x74,
+	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x67, 0x69, 0x73, 0x74, 0x65, 0x72, 0x44, 0x65, 0x70,
+	0x6c, 0x6f, 0x79, 0x6d, 0x65, 0x6e, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
+	0x60, 0x0a, 0x0d, 0x47, 0x65, 0x74, 0x44, 0x65, 0x70, 0x6c, 0x6f, 0x79, 0x6d, 0x65, 0x6e, 0x74,
+	0x12, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
+	0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x44, 0x65, 0x70, 0x6c, 0x6f, 0x79, 0x6d, 0x65, 0x6e,
+	0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x44,
+	0x65, 0x70, 0x6c, 0x6f, 0x79, 0x6d, 0x65, 0x6e, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
+	0x65, 0x12, 0x66, 0x0a, 0x0f, 0x47, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53,
+	0x74, 0x61, 0x74, 0x65, 0x12, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75,
+	0x63, 0x74, 0x53, 0x74, 0x61, 0x74, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x29,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
+	0x31, 0x2e, 0x47, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x74, 0x61, 0x74,
+	0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x69, 0x0a, 0x10, 0x43, 0x68, 0x65,
+	0x63, 0x6b, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x50, 0x61, 0x67, 0x65, 0x12, 0x29, 0x2e,
+	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
+	0x2e, 0x43, 0x68, 0x65, 0x63, 0x6b, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x50, 0x61, 0x67,
+	0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x68, 0x65, 0x63,
+	0x6b, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x50, 0x61, 0x67, 0x65, 0x52, 0x65, 0x73, 0x70,
+	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x63, 0x0a, 0x0e, 0x47, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75,
+	0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x12, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
+	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x50, 0x72, 0x6f,
+	0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
+	0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65,
+	0x63, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x72, 0x0a, 0x13, 0x41, 0x70, 0x70,
+	0x72, 0x6f, 0x76, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x42, 0x75, 0x69, 0x6c, 0x64,
+	0x12, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
+	0x2e, 0x76, 0x31, 0x2e, 0x41, 0x70, 0x70, 0x72, 0x6f, 0x76, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75,
+	0x63, 0x74, 0x42, 0x75, 0x69, 0x6c, 0x64, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2d,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
+	0x31, 0x2e, 0x41, 0x70, 0x70, 0x72, 0x6f, 0x76, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74,
+	0x42, 0x75, 0x69, 0x6c, 0x64, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x63, 0x0a,
+	0x0e, 0x4f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x12,
+	0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x4f, 0x70, 0x65, 0x72, 0x61, 0x74, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63,
+	0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4f, 0x70, 0x65, 0x72,
+	0x61, 0x74, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
+	0x73, 0x65, 0x12, 0x6f, 0x0a, 0x12, 0x4c, 0x69, 0x73, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63,
+	0x74, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x73, 0x12, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74,
+	0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x73, 0x52, 0x65,
+	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
+	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x50, 0x72, 0x6f,
+	0x64, 0x75, 0x63, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f,
+	0x6e, 0x73, 0x65, 0x12, 0x66, 0x0a, 0x0f, 0x52, 0x6f, 0x6c, 0x6c, 0x62, 0x61, 0x63, 0x6b, 0x50,
+	0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x12, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
+	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x6f, 0x6c, 0x6c, 0x62, 0x61,
+	0x63, 0x6b, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
+	0x1a, 0x29, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
+	0x2e, 0x76, 0x31, 0x2e, 0x52, 0x6f, 0x6c, 0x6c, 0x62, 0x61, 0x63, 0x6b, 0x50, 0x72, 0x6f, 0x64,
+	0x75, 0x63, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6c, 0x0a, 0x11, 0x55,
+	0x70, 0x64, 0x61, 0x74, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65, 0x63,
+	0x12, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
+	0x2e, 0x76, 0x31, 0x2e, 0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63,
+	0x74, 0x53, 0x70, 0x65, 0x63, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2b, 0x2e, 0x74,
 	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
 	0x55, 0x70, 0x64, 0x61, 0x74, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65,
-	0x63, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
-	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x55, 0x70, 0x64, 0x61,
-	0x74, 0x65, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x52, 0x65, 0x73,
-	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f, 0x0a, 0x12, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77,
-	0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x12, 0x2b, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50,
-	0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65,
-	0x63, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
-	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x65, 0x76,
-	0x69, 0x65, 0x77, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x52, 0x65,
-	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x69, 0x0a, 0x10, 0x41, 0x70, 0x70, 0x6c, 0x79, 0x50,
-	0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x12, 0x29, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x70,
-	0x70, 0x6c, 0x79, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x52, 0x65,
-	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
-	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x70, 0x70, 0x6c, 0x79, 0x50, 0x72,
-	0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
-	0x65, 0x12, 0x6f, 0x0a, 0x12, 0x47, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53,
-	0x70, 0x65, 0x63, 0x54, 0x65, 0x78, 0x74, 0x12, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x50, 0x72,
-	0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x54, 0x65, 0x78, 0x74, 0x52, 0x65, 0x71,
-	0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75,
-	0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x54, 0x65, 0x78, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
-	0x73, 0x65, 0x12, 0x60, 0x0a, 0x0d, 0x45, 0x78, 0x70, 0x6f, 0x72, 0x74, 0x50, 0x72, 0x6f, 0x64,
-	0x75, 0x63, 0x74, 0x12, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
-	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x45, 0x78, 0x70, 0x6f, 0x72, 0x74, 0x50, 0x72, 0x6f,
-	0x64, 0x75, 0x63, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x45,
-	0x78, 0x70, 0x6f, 0x72, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x52, 0x65, 0x73, 0x70,
-	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x69, 0x0a, 0x10, 0x53, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75,
-	0x63, 0x74, 0x53, 0x65, 0x63, 0x72, 0x65, 0x74, 0x12, 0x29, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
-	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x50,
-	0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x65, 0x63, 0x72, 0x65, 0x74, 0x52, 0x65, 0x71, 0x75,
-	0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
-	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63,
-	0x74, 0x53, 0x65, 0x63, 0x72, 0x65, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
-	0x75, 0x0a, 0x14, 0x53, 0x65, 0x74, 0x55, 0x70, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x57,
-	0x6f, 0x72, 0x6b, 0x66, 0x6c, 0x6f, 0x77, 0x12, 0x2d, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x55, 0x70,
-	0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x57, 0x6f, 0x72, 0x6b, 0x66, 0x6c, 0x6f, 0x77, 0x52,
-	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2e, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
-	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x55, 0x70, 0x50,
-	0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x57, 0x6f, 0x72, 0x6b, 0x66, 0x6c, 0x6f, 0x77, 0x52, 0x65,
-	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x51, 0x0a, 0x08, 0x52, 0x65, 0x61, 0x64, 0x52, 0x65,
-	0x70, 0x6f, 0x12, 0x21, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
-	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x61, 0x64, 0x52, 0x65, 0x70, 0x6f, 0x52, 0x65,
-	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
-	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x61, 0x64, 0x52, 0x65, 0x70,
-	0x6f, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5d, 0x0a, 0x0c, 0x42, 0x75, 0x69,
-	0x6c, 0x64, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x12, 0x25, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
-	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x42, 0x75, 0x69,
-	0x6c, 0x64, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
-	0x1a, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x42, 0x75, 0x69, 0x6c, 0x64, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77,
-	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x75, 0x0a, 0x14, 0x4f, 0x70, 0x65, 0x6e,
-	0x53, 0x65, 0x74, 0x75, 0x70, 0x50, 0x75, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
-	0x12, 0x2d, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x4f, 0x70, 0x65, 0x6e, 0x53, 0x65, 0x74, 0x75, 0x70, 0x50, 0x75, 0x6c,
-	0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
-	0x2e, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
-	0x76, 0x31, 0x2e, 0x4f, 0x70, 0x65, 0x6e, 0x53, 0x65, 0x74, 0x75, 0x70, 0x50, 0x75, 0x6c, 0x6c,
-	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
-	0x60, 0x0a, 0x0d, 0x52, 0x65, 0x61, 0x64, 0x45, 0x6c, 0x65, 0x6d, 0x65, 0x6e, 0x74, 0x41, 0x74,
-	0x12, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x61, 0x64, 0x45, 0x6c, 0x65, 0x6d, 0x65, 0x6e, 0x74, 0x41,
-	0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
-	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x61, 0x64,
-	0x45, 0x6c, 0x65, 0x6d, 0x65, 0x6e, 0x74, 0x41, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
-	0x65, 0x12, 0x5a, 0x0a, 0x0b, 0x4d, 0x65, 0x72, 0x67, 0x65, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65,
-	0x12, 0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x4d, 0x65, 0x72, 0x67, 0x65, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x52,
-	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x25, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
-	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4d, 0x65, 0x72, 0x67, 0x65, 0x43,
-	0x68, 0x61, 0x6e, 0x67, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x66, 0x0a,
-	0x0f, 0x42, 0x69, 0x6e, 0x64, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x52, 0x65, 0x70, 0x6f,
-	0x12, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x42, 0x69, 0x6e, 0x64, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x52,
-	0x65, 0x70, 0x6f, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x29, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x42, 0x69,
-	0x6e, 0x64, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x52, 0x65, 0x70, 0x6f, 0x52, 0x65, 0x73,
-	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6c, 0x0a, 0x11, 0x55, 0x6e, 0x62, 0x69, 0x6e, 0x64, 0x43,
-	0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x52, 0x65, 0x70, 0x6f, 0x12, 0x2a, 0x2e, 0x74, 0x61, 0x6e,
+	0x63, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f, 0x0a, 0x12, 0x50, 0x72, 0x65,
+	0x76, 0x69, 0x65, 0x77, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x12,
+	0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63,
+	0x74, 0x53, 0x70, 0x65, 0x63, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e, 0x74,
+	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
+	0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70,
+	0x65, 0x63, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x69, 0x0a, 0x10, 0x41, 0x70,
+	0x70, 0x6c, 0x79, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x12, 0x29,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
+	0x31, 0x2e, 0x41, 0x70, 0x70, 0x6c, 0x79, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70,
+	0x65, 0x63, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x70, 0x70,
+	0x6c, 0x79, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x52, 0x65, 0x73,
+	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6f, 0x0a, 0x12, 0x47, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64,
+	0x75, 0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x54, 0x65, 0x78, 0x74, 0x12, 0x2b, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47,
+	0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x54, 0x65, 0x78,
+	0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
+	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x50,
+	0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x70, 0x65, 0x63, 0x54, 0x65, 0x78, 0x74, 0x52, 0x65,
+	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x60, 0x0a, 0x0d, 0x45, 0x78, 0x70, 0x6f, 0x72, 0x74,
+	0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x12, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
+	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x45, 0x78, 0x70, 0x6f, 0x72,
+	0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
+	0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x45, 0x78, 0x70, 0x6f, 0x72, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74,
+	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x69, 0x0a, 0x10, 0x53, 0x65, 0x74, 0x50,
+	0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x65, 0x63, 0x72, 0x65, 0x74, 0x12, 0x29, 0x2e, 0x74,
+	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
+	0x53, 0x65, 0x74, 0x50, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x65, 0x63, 0x72, 0x65, 0x74,
+	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
+	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x50, 0x72,
+	0x6f, 0x64, 0x75, 0x63, 0x74, 0x53, 0x65, 0x63, 0x72, 0x65, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f,
+	0x6e, 0x73, 0x65, 0x12, 0x75, 0x0a, 0x14, 0x53, 0x65, 0x74, 0x55, 0x70, 0x50, 0x72, 0x65, 0x76,
+	0x69, 0x65, 0x77, 0x57, 0x6f, 0x72, 0x6b, 0x66, 0x6c, 0x6f, 0x77, 0x12, 0x2d, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53,
+	0x65, 0x74, 0x55, 0x70, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x57, 0x6f, 0x72, 0x6b, 0x66,
+	0x6c, 0x6f, 0x77, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2e, 0x2e, 0x74, 0x61, 0x6e,
+	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65,
+	0x74, 0x55, 0x70, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x57, 0x6f, 0x72, 0x6b, 0x66, 0x6c,
+	0x6f, 0x77, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x51, 0x0a, 0x08, 0x52, 0x65,
+	0x61, 0x64, 0x52, 0x65, 0x70, 0x6f, 0x12, 0x21, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
+	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x61, 0x64, 0x52, 0x65,
+	0x70, 0x6f, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x61,
+	0x64, 0x52, 0x65, 0x70, 0x6f, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5d, 0x0a,
+	0x0c, 0x42, 0x75, 0x69, 0x6c, 0x64, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x12, 0x25, 0x2e,
+	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
+	0x2e, 0x42, 0x75, 0x69, 0x6c, 0x64, 0x50, 0x72, 0x65, 0x76, 0x69, 0x65, 0x77, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x1a, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x42, 0x75, 0x69, 0x6c, 0x64, 0x50, 0x72, 0x65,
+	0x76, 0x69, 0x65, 0x77, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x75, 0x0a, 0x14,
+	0x4f, 0x70, 0x65, 0x6e, 0x53, 0x65, 0x74, 0x75, 0x70, 0x50, 0x75, 0x6c, 0x6c, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x12, 0x2d, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4f, 0x70, 0x65, 0x6e, 0x53, 0x65, 0x74, 0x75,
+	0x70, 0x50, 0x75, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x52, 0x65, 0x71, 0x75,
+	0x65, 0x73, 0x74, 0x1a, 0x2e, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
+	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4f, 0x70, 0x65, 0x6e, 0x53, 0x65, 0x74, 0x75, 0x70,
+	0x50, 0x75, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f,
+	0x6e, 0x73, 0x65, 0x12, 0x60, 0x0a, 0x0d, 0x52, 0x65, 0x61, 0x64, 0x45, 0x6c, 0x65, 0x6d, 0x65,
+	0x6e, 0x74, 0x41, 0x74, 0x12, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x61, 0x64, 0x45, 0x6c, 0x65, 0x6d,
+	0x65, 0x6e, 0x74, 0x41, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x27, 0x2e, 0x74,
+	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
+	0x52, 0x65, 0x61, 0x64, 0x45, 0x6c, 0x65, 0x6d, 0x65, 0x6e, 0x74, 0x41, 0x74, 0x52, 0x65, 0x73,
+	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5a, 0x0a, 0x0b, 0x4d, 0x65, 0x72, 0x67, 0x65, 0x43, 0x68,
+	0x61, 0x6e, 0x67, 0x65, 0x12, 0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4d, 0x65, 0x72, 0x67, 0x65, 0x43, 0x68, 0x61,
+	0x6e, 0x67, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x25, 0x2e, 0x74, 0x61, 0x6e,
+	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4d, 0x65,
+	0x72, 0x67, 0x65, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
+	0x65, 0x12, 0x66, 0x0a, 0x0f, 0x42, 0x69, 0x6e, 0x64, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c,
+	0x52, 0x65, 0x70, 0x6f, 0x12, 0x28, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x42, 0x69, 0x6e, 0x64, 0x43, 0x68, 0x61, 0x6e,
+	0x6e, 0x65, 0x6c, 0x52, 0x65, 0x70, 0x6f, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x29,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
+	0x31, 0x2e, 0x42, 0x69, 0x6e, 0x64, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x52, 0x65, 0x70,
+	0x6f, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x6c, 0x0a, 0x11, 0x55, 0x6e, 0x62,
+	0x69, 0x6e, 0x64, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x52, 0x65, 0x70, 0x6f, 0x12, 0x2a,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
+	0x31, 0x2e, 0x55, 0x6e, 0x62, 0x69, 0x6e, 0x64, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x52,
+	0x65, 0x70, 0x6f, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2b, 0x2e, 0x74, 0x61, 0x6e,
 	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x55, 0x6e,
 	0x62, 0x69, 0x6e, 0x64, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x52, 0x65, 0x70, 0x6f, 0x52,
-	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
-	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x55, 0x6e, 0x62, 0x69, 0x6e, 0x64,
-	0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x52, 0x65, 0x70, 0x6f, 0x52, 0x65, 0x73, 0x70, 0x6f,
-	0x6e, 0x73, 0x65, 0x12, 0x75, 0x0a, 0x14, 0x53, 0x65, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65,
-	0x6c, 0x52, 0x65, 0x70, 0x6f, 0x41, 0x63, 0x63, 0x65, 0x73, 0x73, 0x12, 0x2d, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53,
-	0x65, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x52, 0x65, 0x70, 0x6f, 0x41, 0x63, 0x63,
-	0x65, 0x73, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2e, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65,
-	0x74, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x52, 0x65, 0x70, 0x6f, 0x41, 0x63, 0x63, 0x65,
-	0x73, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x81, 0x01, 0x0a, 0x18, 0x43,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x75, 0x0a, 0x14, 0x53, 0x65, 0x74, 0x43, 0x68,
+	0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x52, 0x65, 0x70, 0x6f, 0x41, 0x63, 0x63, 0x65, 0x73, 0x73, 0x12,
+	0x2d, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x52, 0x65, 0x70,
+	0x6f, 0x41, 0x63, 0x63, 0x65, 0x73, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x2e,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
+	0x31, 0x2e, 0x53, 0x65, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x52, 0x65, 0x70, 0x6f,
+	0x41, 0x63, 0x63, 0x65, 0x73, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x81,
+	0x01, 0x0a, 0x18, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x47, 0x69, 0x74, 0x48, 0x75, 0x62, 0x43,
+	0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x53, 0x74, 0x61, 0x74, 0x65, 0x12, 0x31, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43,
 	0x72, 0x65, 0x61, 0x74, 0x65, 0x47, 0x69, 0x74, 0x48, 0x75, 0x62, 0x43, 0x6f, 0x6e, 0x6e, 0x65,
-	0x63, 0x74, 0x53, 0x74, 0x61, 0x74, 0x65, 0x12, 0x31, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74,
-	0x65, 0x47, 0x69, 0x74, 0x48, 0x75, 0x62, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63, 0x74, 0x53, 0x74,
-	0x61, 0x74, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x32, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x43, 0x72,
-	0x65, 0x61, 0x74, 0x65, 0x47, 0x69, 0x74, 0x48, 0x75, 0x62, 0x43, 0x6f, 0x6e, 0x6e, 0x65, 0x63,
-	0x74, 0x53, 0x74, 0x61, 0x74, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x7e,
-	0x0a, 0x17, 0x53, 0x65, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x41, 0x67, 0x65, 0x6e,
-	0x74, 0x53, 0x65, 0x74, 0x74, 0x69, 0x6e, 0x67, 0x73, 0x12, 0x30, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
-	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74,
-	0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x41, 0x67, 0x65, 0x6e, 0x74, 0x53, 0x65, 0x74, 0x74,
-	0x69, 0x6e, 0x67, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x31, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53,
-	0x65, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x41, 0x67, 0x65, 0x6e, 0x74, 0x53, 0x65,
-	0x74, 0x74, 0x69, 0x6e, 0x67, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x7e,
-	0x0a, 0x17, 0x53, 0x65, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x41, 0x67,
-	0x65, 0x6e, 0x74, 0x50, 0x6f, 0x6c, 0x69, 0x63, 0x79, 0x12, 0x30, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
-	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74,
-	0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x41, 0x67, 0x65, 0x6e, 0x74, 0x50, 0x6f,
-	0x6c, 0x69, 0x63, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x31, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53,
-	0x65, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x41, 0x67, 0x65, 0x6e, 0x74,
-	0x50, 0x6f, 0x6c, 0x69, 0x63, 0x79, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x84,
-	0x01, 0x0a, 0x19, 0x4c, 0x69, 0x73, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65,
-	0x52, 0x65, 0x70, 0x6f, 0x44, 0x65, 0x6c, 0x69, 0x76, 0x65, 0x72, 0x79, 0x12, 0x32, 0x2e, 0x74,
-	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
-	0x4c, 0x69, 0x73, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x52, 0x65, 0x70,
-	0x6f, 0x44, 0x65, 0x6c, 0x69, 0x76, 0x65, 0x72, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
-	0x1a, 0x33, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63,
-	0x65, 0x52, 0x65, 0x70, 0x6f, 0x44, 0x65, 0x6c, 0x69, 0x76, 0x65, 0x72, 0x79, 0x52, 0x65, 0x73,
-	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x81, 0x01, 0x0a, 0x18, 0x53, 0x65, 0x74, 0x57, 0x6f, 0x72,
-	0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x52, 0x65, 0x70, 0x6f, 0x44, 0x65, 0x6c, 0x69, 0x76, 0x65,
-	0x72, 0x79, 0x12, 0x31, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
-	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61,
-	0x63, 0x65, 0x52, 0x65, 0x70, 0x6f, 0x44, 0x65, 0x6c, 0x69, 0x76, 0x65, 0x72, 0x79, 0x52, 0x65,
-	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x32, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
-	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x57, 0x6f, 0x72, 0x6b,
-	0x73, 0x70, 0x61, 0x63, 0x65, 0x52, 0x65, 0x70, 0x6f, 0x44, 0x65, 0x6c, 0x69, 0x76, 0x65, 0x72,
-	0x79, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x8a, 0x01, 0x0a, 0x1b, 0x53, 0x65,
-	0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x44, 0x65, 0x6c, 0x69, 0x76, 0x65,
-	0x72, 0x79, 0x44, 0x65, 0x66, 0x61, 0x75, 0x6c, 0x74, 0x12, 0x34, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
-	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74,
-	0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x44, 0x65, 0x6c, 0x69, 0x76, 0x65, 0x72,
-	0x79, 0x44, 0x65, 0x66, 0x61, 0x75, 0x6c, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
-	0x35, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
-	0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x44,
-	0x65, 0x6c, 0x69, 0x76, 0x65, 0x72, 0x79, 0x44, 0x65, 0x66, 0x61, 0x75, 0x6c, 0x74, 0x52, 0x65,
-	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x7e, 0x0a, 0x17, 0x53, 0x65, 0x74, 0x57, 0x6f, 0x72,
-	0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x41, 0x75, 0x74, 0x6f, 0x44, 0x65, 0x66, 0x61, 0x75, 0x6c,
-	0x74, 0x12, 0x30, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
-	0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63,
-	0x65, 0x41, 0x75, 0x74, 0x6f, 0x44, 0x65, 0x66, 0x61, 0x75, 0x6c, 0x74, 0x52, 0x65, 0x71, 0x75,
-	0x65, 0x73, 0x74, 0x1a, 0x31, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
-	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70,
-	0x61, 0x63, 0x65, 0x41, 0x75, 0x74, 0x6f, 0x44, 0x65, 0x66, 0x61, 0x75, 0x6c, 0x74, 0x52, 0x65,
-	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x87, 0x01, 0x0a, 0x1a, 0x4c, 0x69, 0x73, 0x74, 0x57,
-	0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x50, 0x72, 0x65, 0x64, 0x69, 0x63, 0x74, 0x65,
-	0x64, 0x57, 0x6f, 0x72, 0x6b, 0x12, 0x33, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
-	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x57, 0x6f, 0x72,
-	0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x50, 0x72, 0x65, 0x64, 0x69, 0x63, 0x74, 0x65, 0x64, 0x57,
-	0x6f, 0x72, 0x6b, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x34, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69,
-	0x73, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x50, 0x72, 0x65, 0x64, 0x69,
-	0x63, 0x74, 0x65, 0x64, 0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
-	0x12, 0x90, 0x01, 0x0a, 0x1d, 0x44, 0x69, 0x73, 0x6d, 0x69, 0x73, 0x73, 0x57, 0x6f, 0x72, 0x6b,
-	0x73, 0x70, 0x61, 0x63, 0x65, 0x50, 0x72, 0x65, 0x64, 0x69, 0x63, 0x74, 0x65, 0x64, 0x57, 0x6f,
-	0x72, 0x6b, 0x12, 0x36, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
-	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x69, 0x73, 0x6d, 0x69, 0x73, 0x73, 0x57, 0x6f, 0x72,
-	0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x50, 0x72, 0x65, 0x64, 0x69, 0x63, 0x74, 0x65, 0x64, 0x57,
-	0x6f, 0x72, 0x6b, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x37, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x69,
-	0x73, 0x6d, 0x69, 0x73, 0x73, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x50, 0x72,
-	0x65, 0x64, 0x69, 0x63, 0x74, 0x65, 0x64, 0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65, 0x73, 0x70, 0x6f,
-	0x6e, 0x73, 0x65, 0x12, 0x87, 0x01, 0x0a, 0x1a, 0x54, 0x61, 0x6b, 0x65, 0x57, 0x6f, 0x72, 0x6b,
-	0x73, 0x70, 0x61, 0x63, 0x65, 0x50, 0x72, 0x65, 0x64, 0x69, 0x63, 0x74, 0x65, 0x64, 0x57, 0x6f,
-	0x72, 0x6b, 0x12, 0x33, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63,
-	0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x54, 0x61, 0x6b, 0x65, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70,
-	0x61, 0x63, 0x65, 0x50, 0x72, 0x65, 0x64, 0x69, 0x63, 0x74, 0x65, 0x64, 0x57, 0x6f, 0x72, 0x6b,
-	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x34, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x54, 0x61, 0x6b, 0x65, 0x57,
-	0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x50, 0x72, 0x65, 0x64, 0x69, 0x63, 0x74, 0x65,
-	0x64, 0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x32, 0x66, 0x0a,
-	0x0b, 0x57, 0x61, 0x72, 0x6d, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x12, 0x57, 0x0a, 0x0a,
-	0x41, 0x77, 0x61, 0x69, 0x74, 0x43, 0x6c, 0x61, 0x69, 0x6d, 0x12, 0x23, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x77,
-	0x61, 0x69, 0x74, 0x43, 0x6c, 0x61, 0x69, 0x6d, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
-	0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
-	0x76, 0x31, 0x2e, 0x41, 0x77, 0x61, 0x69, 0x74, 0x43, 0x6c, 0x61, 0x69, 0x6d, 0x52, 0x65, 0x73,
-	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x32, 0x70, 0x0a, 0x0f, 0x41, 0x63, 0x74, 0x69, 0x76, 0x69, 0x74,
-	0x79, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x12, 0x5d, 0x0a, 0x0c, 0x4e, 0x6f, 0x74, 0x65,
-	0x41, 0x63, 0x74, 0x69, 0x76, 0x69, 0x74, 0x79, 0x12, 0x25, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
-	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4e, 0x6f, 0x74, 0x65,
-	0x41, 0x63, 0x74, 0x69, 0x76, 0x69, 0x74, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
-	0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
-	0x76, 0x31, 0x2e, 0x4e, 0x6f, 0x74, 0x65, 0x41, 0x63, 0x74, 0x69, 0x76, 0x69, 0x74, 0x79, 0x52,
-	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x42, 0xe0, 0x01, 0x0a, 0x14, 0x63, 0x6f, 0x6d, 0x2e,
+	0x63, 0x74, 0x53, 0x74, 0x61, 0x74, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x32,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
+	0x31, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x47, 0x69, 0x74, 0x48, 0x75, 0x62, 0x43, 0x6f,
+	0x6e, 0x6e, 0x65, 0x63, 0x74, 0x53, 0x74, 0x61, 0x74, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
+	0x73, 0x65, 0x12, 0x7e, 0x0a, 0x17, 0x53, 0x65, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c,
+	0x41, 0x67, 0x65, 0x6e, 0x74, 0x53, 0x65, 0x74, 0x74, 0x69, 0x6e, 0x67, 0x73, 0x12, 0x30, 0x2e,
 	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
-	0x42, 0x0d, 0x41, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x50, 0x72, 0x6f, 0x74, 0x6f, 0x50,
-	0x01, 0x5a, 0x57, 0x67, 0x69, 0x74, 0x68, 0x75, 0x62, 0x2e, 0x63, 0x6f, 0x6d, 0x2f, 0x74, 0x61,
-	0x63, 0x74, 0x69, 0x63, 0x61, 0x6c, 0x2d, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x2d, 0x6e, 0x65, 0x75,
-	0x72, 0x61, 0x6c, 0x2d, 0x6b, 0x6e, 0x6f, 0x77, 0x6c, 0x65, 0x64, 0x67, 0x65, 0x2f, 0x63, 0x6f,
-	0x6e, 0x74, 0x72, 0x61, 0x63, 0x74, 0x73, 0x2f, 0x67, 0x65, 0x6e, 0x2f, 0x67, 0x6f, 0x2f, 0x74,
-	0x61, 0x6e, 0x6b, 0x2f, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2f, 0x76, 0x31, 0x3b,
-	0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x76, 0x31, 0xa2, 0x02, 0x03, 0x54, 0x41, 0x58,
-	0xaa, 0x02, 0x10, 0x54, 0x61, 0x6e, 0x6b, 0x2e, 0x41, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
-	0x2e, 0x56, 0x31, 0xca, 0x02, 0x10, 0x54, 0x61, 0x6e, 0x6b, 0x5c, 0x41, 0x67, 0x65, 0x6e, 0x74,
-	0x63, 0x74, 0x6c, 0x5c, 0x56, 0x31, 0xe2, 0x02, 0x1c, 0x54, 0x61, 0x6e, 0x6b, 0x5c, 0x41, 0x67,
-	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x5c, 0x56, 0x31, 0x5c, 0x47, 0x50, 0x42, 0x4d, 0x65, 0x74,
-	0x61, 0x64, 0x61, 0x74, 0x61, 0xea, 0x02, 0x12, 0x54, 0x61, 0x6e, 0x6b, 0x3a, 0x3a, 0x41, 0x67,
-	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x3a, 0x3a, 0x56, 0x31, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74,
-	0x6f, 0x33,
+	0x2e, 0x53, 0x65, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x41, 0x67, 0x65, 0x6e, 0x74,
+	0x53, 0x65, 0x74, 0x74, 0x69, 0x6e, 0x67, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
+	0x31, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x6e, 0x65, 0x6c, 0x41, 0x67, 0x65,
+	0x6e, 0x74, 0x53, 0x65, 0x74, 0x74, 0x69, 0x6e, 0x67, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
+	0x73, 0x65, 0x12, 0x7e, 0x0a, 0x17, 0x53, 0x65, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61,
+	0x63, 0x65, 0x41, 0x67, 0x65, 0x6e, 0x74, 0x50, 0x6f, 0x6c, 0x69, 0x63, 0x79, 0x12, 0x30, 0x2e,
+	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
+	0x2e, 0x53, 0x65, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x41, 0x67, 0x65,
+	0x6e, 0x74, 0x50, 0x6f, 0x6c, 0x69, 0x63, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
+	0x31, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e,
+	0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x41,
+	0x67, 0x65, 0x6e, 0x74, 0x50, 0x6f, 0x6c, 0x69, 0x63, 0x79, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
+	0x73, 0x65, 0x12, 0x84, 0x01, 0x0a, 0x19, 0x4c, 0x69, 0x73, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73,
+	0x70, 0x61, 0x63, 0x65, 0x52, 0x65, 0x70, 0x6f, 0x44, 0x65, 0x6c, 0x69, 0x76, 0x65, 0x72, 0x79,
+	0x12, 0x32, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
+	0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63,
+	0x65, 0x52, 0x65, 0x70, 0x6f, 0x44, 0x65, 0x6c, 0x69, 0x76, 0x65, 0x72, 0x79, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x1a, 0x33, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x57, 0x6f, 0x72, 0x6b,
+	0x73, 0x70, 0x61, 0x63, 0x65, 0x52, 0x65, 0x70, 0x6f, 0x44, 0x65, 0x6c, 0x69, 0x76, 0x65, 0x72,
+	0x79, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x81, 0x01, 0x0a, 0x18, 0x53, 0x65,
+	0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x52, 0x65, 0x70, 0x6f, 0x44, 0x65,
+	0x6c, 0x69, 0x76, 0x65, 0x72, 0x79, 0x12, 0x31, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
+	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x57, 0x6f, 0x72,
+	0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x52, 0x65, 0x70, 0x6f, 0x44, 0x65, 0x6c, 0x69, 0x76, 0x65,
+	0x72, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x32, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74,
+	0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x52, 0x65, 0x70, 0x6f, 0x44, 0x65, 0x6c,
+	0x69, 0x76, 0x65, 0x72, 0x79, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x8a, 0x01,
+	0x0a, 0x1b, 0x53, 0x65, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x44, 0x65,
+	0x6c, 0x69, 0x76, 0x65, 0x72, 0x79, 0x44, 0x65, 0x66, 0x61, 0x75, 0x6c, 0x74, 0x12, 0x34, 0x2e,
+	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31,
+	0x2e, 0x53, 0x65, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x44, 0x65, 0x6c,
+	0x69, 0x76, 0x65, 0x72, 0x79, 0x44, 0x65, 0x66, 0x61, 0x75, 0x6c, 0x74, 0x52, 0x65, 0x71, 0x75,
+	0x65, 0x73, 0x74, 0x1a, 0x35, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
+	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70,
+	0x61, 0x63, 0x65, 0x44, 0x65, 0x6c, 0x69, 0x76, 0x65, 0x72, 0x79, 0x44, 0x65, 0x66, 0x61, 0x75,
+	0x6c, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x7e, 0x0a, 0x17, 0x53, 0x65,
+	0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x41, 0x75, 0x74, 0x6f, 0x44, 0x65,
+	0x66, 0x61, 0x75, 0x6c, 0x74, 0x12, 0x30, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65,
+	0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x57, 0x6f, 0x72, 0x6b,
+	0x73, 0x70, 0x61, 0x63, 0x65, 0x41, 0x75, 0x74, 0x6f, 0x44, 0x65, 0x66, 0x61, 0x75, 0x6c, 0x74,
+	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x31, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
+	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x57, 0x6f,
+	0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x41, 0x75, 0x74, 0x6f, 0x44, 0x65, 0x66, 0x61, 0x75,
+	0x6c, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x87, 0x01, 0x0a, 0x1a, 0x4c,
+	0x69, 0x73, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x50, 0x72, 0x65, 0x64,
+	0x69, 0x63, 0x74, 0x65, 0x64, 0x57, 0x6f, 0x72, 0x6b, 0x12, 0x33, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73,
+	0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x50, 0x72, 0x65, 0x64, 0x69, 0x63,
+	0x74, 0x65, 0x64, 0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x34,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
+	0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x50,
+	0x72, 0x65, 0x64, 0x69, 0x63, 0x74, 0x65, 0x64, 0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65, 0x73, 0x70,
+	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x90, 0x01, 0x0a, 0x1d, 0x44, 0x69, 0x73, 0x6d, 0x69, 0x73, 0x73,
+	0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x50, 0x72, 0x65, 0x64, 0x69, 0x63, 0x74,
+	0x65, 0x64, 0x57, 0x6f, 0x72, 0x6b, 0x12, 0x36, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
+	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x44, 0x69, 0x73, 0x6d, 0x69, 0x73,
+	0x73, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x50, 0x72, 0x65, 0x64, 0x69, 0x63,
+	0x74, 0x65, 0x64, 0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x37,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
+	0x31, 0x2e, 0x44, 0x69, 0x73, 0x6d, 0x69, 0x73, 0x73, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61,
+	0x63, 0x65, 0x50, 0x72, 0x65, 0x64, 0x69, 0x63, 0x74, 0x65, 0x64, 0x57, 0x6f, 0x72, 0x6b, 0x52,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x87, 0x01, 0x0a, 0x1a, 0x54, 0x61, 0x6b, 0x65,
+	0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x50, 0x72, 0x65, 0x64, 0x69, 0x63, 0x74,
+	0x65, 0x64, 0x57, 0x6f, 0x72, 0x6b, 0x12, 0x33, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67,
+	0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x54, 0x61, 0x6b, 0x65, 0x57, 0x6f,
+	0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x50, 0x72, 0x65, 0x64, 0x69, 0x63, 0x74, 0x65, 0x64,
+	0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x34, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x54,
+	0x61, 0x6b, 0x65, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x50, 0x72, 0x65, 0x64,
+	0x69, 0x63, 0x74, 0x65, 0x64, 0x57, 0x6f, 0x72, 0x6b, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
+	0x65, 0x32, 0x66, 0x0a, 0x0b, 0x57, 0x61, 0x72, 0x6d, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65,
+	0x12, 0x57, 0x0a, 0x0a, 0x41, 0x77, 0x61, 0x69, 0x74, 0x43, 0x6c, 0x61, 0x69, 0x6d, 0x12, 0x23,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76,
+	0x31, 0x2e, 0x41, 0x77, 0x61, 0x69, 0x74, 0x43, 0x6c, 0x61, 0x69, 0x6d, 0x52, 0x65, 0x71, 0x75,
+	0x65, 0x73, 0x74, 0x1a, 0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
+	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x77, 0x61, 0x69, 0x74, 0x43, 0x6c, 0x61, 0x69,
+	0x6d, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x32, 0x70, 0x0a, 0x0f, 0x41, 0x63, 0x74,
+	0x69, 0x76, 0x69, 0x74, 0x79, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65, 0x12, 0x5d, 0x0a, 0x0c,
+	0x4e, 0x6f, 0x74, 0x65, 0x41, 0x63, 0x74, 0x69, 0x76, 0x69, 0x74, 0x79, 0x12, 0x25, 0x2e, 0x74,
+	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e,
+	0x4e, 0x6f, 0x74, 0x65, 0x41, 0x63, 0x74, 0x69, 0x76, 0x69, 0x74, 0x79, 0x52, 0x65, 0x71, 0x75,
+	0x65, 0x73, 0x74, 0x1a, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74,
+	0x63, 0x74, 0x6c, 0x2e, 0x76, 0x31, 0x2e, 0x4e, 0x6f, 0x74, 0x65, 0x41, 0x63, 0x74, 0x69, 0x76,
+	0x69, 0x74, 0x79, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x42, 0xe0, 0x01, 0x0a, 0x14,
+	0x63, 0x6f, 0x6d, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74,
+	0x6c, 0x2e, 0x76, 0x31, 0x42, 0x0d, 0x41, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x50, 0x72,
+	0x6f, 0x74, 0x6f, 0x50, 0x01, 0x5a, 0x57, 0x67, 0x69, 0x74, 0x68, 0x75, 0x62, 0x2e, 0x63, 0x6f,
+	0x6d, 0x2f, 0x74, 0x61, 0x63, 0x74, 0x69, 0x63, 0x61, 0x6c, 0x2d, 0x61, 0x67, 0x65, 0x6e, 0x74,
+	0x2d, 0x6e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x2d, 0x6b, 0x6e, 0x6f, 0x77, 0x6c, 0x65, 0x64, 0x67,
+	0x65, 0x2f, 0x63, 0x6f, 0x6e, 0x74, 0x72, 0x61, 0x63, 0x74, 0x73, 0x2f, 0x67, 0x65, 0x6e, 0x2f,
+	0x67, 0x6f, 0x2f, 0x74, 0x61, 0x6e, 0x6b, 0x2f, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c,
+	0x2f, 0x76, 0x31, 0x3b, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x76, 0x31, 0xa2, 0x02,
+	0x03, 0x54, 0x41, 0x58, 0xaa, 0x02, 0x10, 0x54, 0x61, 0x6e, 0x6b, 0x2e, 0x41, 0x67, 0x65, 0x6e,
+	0x74, 0x63, 0x74, 0x6c, 0x2e, 0x56, 0x31, 0xca, 0x02, 0x10, 0x54, 0x61, 0x6e, 0x6b, 0x5c, 0x41,
+	0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x5c, 0x56, 0x31, 0xe2, 0x02, 0x1c, 0x54, 0x61, 0x6e,
+	0x6b, 0x5c, 0x41, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x5c, 0x56, 0x31, 0x5c, 0x47, 0x50,
+	0x42, 0x4d, 0x65, 0x74, 0x61, 0x64, 0x61, 0x74, 0x61, 0xea, 0x02, 0x12, 0x54, 0x61, 0x6e, 0x6b,
+	0x3a, 0x3a, 0x41, 0x67, 0x65, 0x6e, 0x74, 0x63, 0x74, 0x6c, 0x3a, 0x3a, 0x56, 0x31, 0x62, 0x06,
+	0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 })
 
 var (
@@ -29592,7 +29866,7 @@ func file_tank_agentctl_v1_agentctl_proto_rawDescGZIP() []byte {
 }
 
 var file_tank_agentctl_v1_agentctl_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
-var file_tank_agentctl_v1_agentctl_proto_msgTypes = make([]protoimpl.MessageInfo, 407)
+var file_tank_agentctl_v1_agentctl_proto_msgTypes = make([]protoimpl.MessageInfo, 411)
 var file_tank_agentctl_v1_agentctl_proto_goTypes = []any{
 	(RunPhase)(0),                                 // 0: tank.agentctl.v1.RunPhase
 	(RunEventKind)(0),                             // 1: tank.agentctl.v1.RunEventKind
@@ -29695,429 +29969,434 @@ var file_tank_agentctl_v1_agentctl_proto_goTypes = []any{
 	(*BooksListRecurringResponse)(nil),            // 98: tank.agentctl.v1.BooksListRecurringResponse
 	(*BooksProposeRecurringRequest)(nil),          // 99: tank.agentctl.v1.BooksProposeRecurringRequest
 	(*BooksProposeRecurringResponse)(nil),         // 100: tank.agentctl.v1.BooksProposeRecurringResponse
-	(*BooksRecordPaymentRequest)(nil),             // 101: tank.agentctl.v1.BooksRecordPaymentRequest
-	(*BooksRecordPaymentResponse)(nil),            // 102: tank.agentctl.v1.BooksRecordPaymentResponse
-	(*BooksReportRequest)(nil),                    // 103: tank.agentctl.v1.BooksReportRequest
-	(*SocialAccountsRequest)(nil),                 // 104: tank.agentctl.v1.SocialAccountsRequest
-	(*SocialAccountsResponse)(nil),                // 105: tank.agentctl.v1.SocialAccountsResponse
-	(*SocialCreatePostRequest)(nil),               // 106: tank.agentctl.v1.SocialCreatePostRequest
-	(*SocialCreatePostResponse)(nil),              // 107: tank.agentctl.v1.SocialCreatePostResponse
-	(*SocialPublishPostRequest)(nil),              // 108: tank.agentctl.v1.SocialPublishPostRequest
-	(*SocialPublishPostResponse)(nil),             // 109: tank.agentctl.v1.SocialPublishPostResponse
-	(*WriteUpThreadRequest)(nil),                  // 110: tank.agentctl.v1.WriteUpThreadRequest
-	(*WriteUpThreadResponse)(nil),                 // 111: tank.agentctl.v1.WriteUpThreadResponse
-	(*ReadCanvasRequest)(nil),                     // 112: tank.agentctl.v1.ReadCanvasRequest
-	(*ListApiKeysRequest)(nil),                    // 113: tank.agentctl.v1.ListApiKeysRequest
-	(*ListApiKeysResponse)(nil),                   // 114: tank.agentctl.v1.ListApiKeysResponse
-	(*CreateApiKeyRequest)(nil),                   // 115: tank.agentctl.v1.CreateApiKeyRequest
-	(*CreateApiKeyResponse)(nil),                  // 116: tank.agentctl.v1.CreateApiKeyResponse
-	(*RevokeApiKeyRequest)(nil),                   // 117: tank.agentctl.v1.RevokeApiKeyRequest
-	(*RevokeApiKeyResponse)(nil),                  // 118: tank.agentctl.v1.RevokeApiKeyResponse
-	(*ApiUsageRequest)(nil),                       // 119: tank.agentctl.v1.ApiUsageRequest
-	(*ApiUsageResponse)(nil),                      // 120: tank.agentctl.v1.ApiUsageResponse
-	(*WriteOnCanvasRequest)(nil),                  // 121: tank.agentctl.v1.WriteOnCanvasRequest
-	(*WriteOnCanvasResponse)(nil),                 // 122: tank.agentctl.v1.WriteOnCanvasResponse
-	(*ReadCanvasResponse)(nil),                    // 123: tank.agentctl.v1.ReadCanvasResponse
-	(*CreatePageRequest)(nil),                     // 124: tank.agentctl.v1.CreatePageRequest
-	(*CreatePageResponse)(nil),                    // 125: tank.agentctl.v1.CreatePageResponse
-	(*AskCanvasRequest)(nil),                      // 126: tank.agentctl.v1.AskCanvasRequest
-	(*AskCanvasResponse)(nil),                     // 127: tank.agentctl.v1.AskCanvasResponse
-	(*BooksReportResponse)(nil),                   // 128: tank.agentctl.v1.BooksReportResponse
-	(*ListBoardsRequest)(nil),                     // 129: tank.agentctl.v1.ListBoardsRequest
-	(*BoardListing)(nil),                          // 130: tank.agentctl.v1.BoardListing
-	(*ListBoardsResponse)(nil),                    // 131: tank.agentctl.v1.ListBoardsResponse
-	(*ReadBoardRequest)(nil),                      // 132: tank.agentctl.v1.ReadBoardRequest
-	(*ReadBoardResponse)(nil),                     // 133: tank.agentctl.v1.ReadBoardResponse
-	(*BoardShape)(nil),                            // 134: tank.agentctl.v1.BoardShape
-	(*AppFrameSpec)(nil),                          // 135: tank.agentctl.v1.AppFrameSpec
-	(*WorkbenchStep)(nil),                         // 136: tank.agentctl.v1.WorkbenchStep
-	(*WorkbenchStepsRequest)(nil),                 // 137: tank.agentctl.v1.WorkbenchStepsRequest
-	(*WorkbenchStepsResponse)(nil),                // 138: tank.agentctl.v1.WorkbenchStepsResponse
-	(*WorkbenchShowRequest)(nil),                  // 139: tank.agentctl.v1.WorkbenchShowRequest
-	(*Explanation)(nil),                           // 140: tank.agentctl.v1.Explanation
-	(*ExplainHop)(nil),                            // 141: tank.agentctl.v1.ExplainHop
-	(*ExplainTable)(nil),                          // 142: tank.agentctl.v1.ExplainTable
-	(*ExplainColumn)(nil),                         // 143: tank.agentctl.v1.ExplainColumn
-	(*ExplainReplay)(nil),                         // 144: tank.agentctl.v1.ExplainReplay
-	(*WorkbenchShowResponse)(nil),                 // 145: tank.agentctl.v1.WorkbenchShowResponse
-	(*DrawOnBoardRequest)(nil),                    // 146: tank.agentctl.v1.DrawOnBoardRequest
-	(*DrawOnBoardResponse)(nil),                   // 147: tank.agentctl.v1.DrawOnBoardResponse
-	(*ArrangeBoardRequest)(nil),                   // 148: tank.agentctl.v1.ArrangeBoardRequest
-	(*ArrangeBoardResponse)(nil),                  // 149: tank.agentctl.v1.ArrangeBoardResponse
-	(*OpenPullRequestRequest)(nil),                // 150: tank.agentctl.v1.OpenPullRequestRequest
-	(*OpenPullRequestResponse)(nil),               // 151: tank.agentctl.v1.OpenPullRequestResponse
-	(*ClosePullRequestRequest)(nil),               // 152: tank.agentctl.v1.ClosePullRequestRequest
-	(*ClosePullRequestResponse)(nil),              // 153: tank.agentctl.v1.ClosePullRequestResponse
-	(*GuardrailRefusal)(nil),                      // 154: tank.agentctl.v1.GuardrailRefusal
-	(*RequestCiWatchRequest)(nil),                 // 155: tank.agentctl.v1.RequestCiWatchRequest
-	(*RequestCiWatchResponse)(nil),                // 156: tank.agentctl.v1.RequestCiWatchResponse
-	(*GetCiFailureRequest)(nil),                   // 157: tank.agentctl.v1.GetCiFailureRequest
-	(*GetCiFailureResponse)(nil),                  // 158: tank.agentctl.v1.GetCiFailureResponse
-	(*ReleaseStatusRequest)(nil),                  // 159: tank.agentctl.v1.ReleaseStatusRequest
-	(*ReleaseStatusResponse)(nil),                 // 160: tank.agentctl.v1.ReleaseStatusResponse
-	(*ReleaseWorkflow)(nil),                       // 161: tank.agentctl.v1.ReleaseWorkflow
-	(*ReleaseJob)(nil),                            // 162: tank.agentctl.v1.ReleaseJob
-	(*ReleasePlatform)(nil),                       // 163: tank.agentctl.v1.ReleasePlatform
-	(*RecordDecisionRequest)(nil),                 // 164: tank.agentctl.v1.RecordDecisionRequest
-	(*RecordDecisionResponse)(nil),                // 165: tank.agentctl.v1.RecordDecisionResponse
-	(*RememberRequest)(nil),                       // 166: tank.agentctl.v1.RememberRequest
-	(*RememberResponse)(nil),                      // 167: tank.agentctl.v1.RememberResponse
-	(*ReportMigrationProofRequest)(nil),           // 168: tank.agentctl.v1.ReportMigrationProofRequest
-	(*ReportMigrationProofResponse)(nil),          // 169: tank.agentctl.v1.ReportMigrationProofResponse
-	(*AskProductDatabaseRequest)(nil),             // 170: tank.agentctl.v1.AskProductDatabaseRequest
-	(*ColumnSummary)(nil),                         // 171: tank.agentctl.v1.ColumnSummary
-	(*AskProductDatabaseResponse)(nil),            // 172: tank.agentctl.v1.AskProductDatabaseResponse
-	(*MigrationFile)(nil),                         // 173: tank.agentctl.v1.MigrationFile
-	(*ProveMigrationOnCloneRequest)(nil),          // 174: tank.agentctl.v1.ProveMigrationOnCloneRequest
-	(*ProveMigrationOnCloneResponse)(nil),         // 175: tank.agentctl.v1.ProveMigrationOnCloneResponse
-	(*Usage)(nil),                                 // 176: tank.agentctl.v1.Usage
-	(*RunEvent)(nil),                              // 177: tank.agentctl.v1.RunEvent
-	(*StreamEventsRequest)(nil),                   // 178: tank.agentctl.v1.StreamEventsRequest
-	(*StreamEventsResponse)(nil),                  // 179: tank.agentctl.v1.StreamEventsResponse
-	(*SessionEntry)(nil),                          // 180: tank.agentctl.v1.SessionEntry
-	(*SessionSummary)(nil),                        // 181: tank.agentctl.v1.SessionSummary
-	(*SessionStorePutRequest)(nil),                // 182: tank.agentctl.v1.SessionStorePutRequest
-	(*SessionStorePutResponse)(nil),               // 183: tank.agentctl.v1.SessionStorePutResponse
-	(*SessionStoreListRequest)(nil),               // 184: tank.agentctl.v1.SessionStoreListRequest
-	(*SessionStoreListResponse)(nil),              // 185: tank.agentctl.v1.SessionStoreListResponse
-	(*SessionStoreListSessionsRequest)(nil),       // 186: tank.agentctl.v1.SessionStoreListSessionsRequest
-	(*SessionStoreListSessionsResponse)(nil),      // 187: tank.agentctl.v1.SessionStoreListSessionsResponse
-	(*SessionStoreListSubkeysRequest)(nil),        // 188: tank.agentctl.v1.SessionStoreListSubkeysRequest
-	(*SessionStoreListSubkeysResponse)(nil),       // 189: tank.agentctl.v1.SessionStoreListSubkeysResponse
-	(*SessionStoreDeleteRequest)(nil),             // 190: tank.agentctl.v1.SessionStoreDeleteRequest
-	(*SessionStoreDeleteResponse)(nil),            // 191: tank.agentctl.v1.SessionStoreDeleteResponse
-	(*InboxItem)(nil),                             // 192: tank.agentctl.v1.InboxItem
-	(*PollInboxRequest)(nil),                      // 193: tank.agentctl.v1.PollInboxRequest
-	(*PollInboxResponse)(nil),                     // 194: tank.agentctl.v1.PollInboxResponse
-	(*AwaitStartRequest)(nil),                     // 195: tank.agentctl.v1.AwaitStartRequest
-	(*AwaitStartResponse)(nil),                    // 196: tank.agentctl.v1.AwaitStartResponse
-	(*StartRunRequest)(nil),                       // 197: tank.agentctl.v1.StartRunRequest
-	(*StartRunResponse)(nil),                      // 198: tank.agentctl.v1.StartRunResponse
-	(*PrepareRunRequest)(nil),                     // 199: tank.agentctl.v1.PrepareRunRequest
-	(*PrepareRunResponse)(nil),                    // 200: tank.agentctl.v1.PrepareRunResponse
-	(*CancelPreparationRequest)(nil),              // 201: tank.agentctl.v1.CancelPreparationRequest
-	(*CancelPreparationResponse)(nil),             // 202: tank.agentctl.v1.CancelPreparationResponse
-	(*StageReplyRequest)(nil),                     // 203: tank.agentctl.v1.StageReplyRequest
-	(*StageReplyResponse)(nil),                    // 204: tank.agentctl.v1.StageReplyResponse
-	(*GetRunRequest)(nil),                         // 205: tank.agentctl.v1.GetRunRequest
-	(*GetRunReplayRequest)(nil),                   // 206: tank.agentctl.v1.GetRunReplayRequest
-	(*GetRunReplayResponse)(nil),                  // 207: tank.agentctl.v1.GetRunReplayResponse
-	(*GetRunResponse)(nil),                        // 208: tank.agentctl.v1.GetRunResponse
-	(*Gate)(nil),                                  // 209: tank.agentctl.v1.Gate
-	(*GateDecision)(nil),                          // 210: tank.agentctl.v1.GateDecision
-	(*ListRunsRequest)(nil),                       // 211: tank.agentctl.v1.ListRunsRequest
-	(*ListRunsResponse)(nil),                      // 212: tank.agentctl.v1.ListRunsResponse
-	(*DecideGateRequest)(nil),                     // 213: tank.agentctl.v1.DecideGateRequest
-	(*DecideGateResponse)(nil),                    // 214: tank.agentctl.v1.DecideGateResponse
-	(*SteerRunRequest)(nil),                       // 215: tank.agentctl.v1.SteerRunRequest
-	(*SteerRunResponse)(nil),                      // 216: tank.agentctl.v1.SteerRunResponse
-	(*CancelRunRequest)(nil),                      // 217: tank.agentctl.v1.CancelRunRequest
-	(*CancelRunResponse)(nil),                     // 218: tank.agentctl.v1.CancelRunResponse
-	(*ListRunEventsRequest)(nil),                  // 219: tank.agentctl.v1.ListRunEventsRequest
-	(*ListRunEventsResponse)(nil),                 // 220: tank.agentctl.v1.ListRunEventsResponse
-	(*RefreshNeuralKnowledgeRequest)(nil),         // 221: tank.agentctl.v1.RefreshNeuralKnowledgeRequest
-	(*RefreshNeuralKnowledgeResponse)(nil),        // 222: tank.agentctl.v1.RefreshNeuralKnowledgeResponse
-	(*OpenThreadRequest)(nil),                     // 223: tank.agentctl.v1.OpenThreadRequest
-	(*OpenThreadResponse)(nil),                    // 224: tank.agentctl.v1.OpenThreadResponse
-	(*SetUpPreviewWorkflowRequest)(nil),           // 225: tank.agentctl.v1.SetUpPreviewWorkflowRequest
-	(*PreviewWorkflowResult)(nil),                 // 226: tank.agentctl.v1.PreviewWorkflowResult
-	(*SetUpPreviewWorkflowResponse)(nil),          // 227: tank.agentctl.v1.SetUpPreviewWorkflowResponse
-	(*RegisterDeploymentRequest)(nil),             // 228: tank.agentctl.v1.RegisterDeploymentRequest
-	(*RegisterDeploymentResponse)(nil),            // 229: tank.agentctl.v1.RegisterDeploymentResponse
-	(*GetDeploymentRequest)(nil),                  // 230: tank.agentctl.v1.GetDeploymentRequest
-	(*ProductProcess)(nil),                        // 231: tank.agentctl.v1.ProductProcess
-	(*ProductParts)(nil),                          // 232: tank.agentctl.v1.ProductParts
-	(*ProductDatabase)(nil),                       // 233: tank.agentctl.v1.ProductDatabase
-	(*ProductSpecChange)(nil),                     // 234: tank.agentctl.v1.ProductSpecChange
-	(*PreviewProductSpecRequest)(nil),             // 235: tank.agentctl.v1.PreviewProductSpecRequest
-	(*PreviewProductSpecResponse)(nil),            // 236: tank.agentctl.v1.PreviewProductSpecResponse
-	(*ApplyProductSpecRequest)(nil),               // 237: tank.agentctl.v1.ApplyProductSpecRequest
-	(*ApplyProductSpecResponse)(nil),              // 238: tank.agentctl.v1.ApplyProductSpecResponse
-	(*GetProductSpecTextRequest)(nil),             // 239: tank.agentctl.v1.GetProductSpecTextRequest
-	(*GetProductSpecTextResponse)(nil),            // 240: tank.agentctl.v1.GetProductSpecTextResponse
-	(*ProductCost)(nil),                           // 241: tank.agentctl.v1.ProductCost
-	(*PendingBuild)(nil),                          // 242: tank.agentctl.v1.PendingBuild
-	(*ProcessState)(nil),                          // 243: tank.agentctl.v1.ProcessState
-	(*JobRun)(nil),                                // 244: tank.agentctl.v1.JobRun
-	(*ProductChange)(nil),                         // 245: tank.agentctl.v1.ProductChange
-	(*ValidateSpecRequest)(nil),                   // 246: tank.agentctl.v1.ValidateSpecRequest
-	(*ValidateSpecResponse)(nil),                  // 247: tank.agentctl.v1.ValidateSpecResponse
-	(*GetProductSpecRequest)(nil),                 // 248: tank.agentctl.v1.GetProductSpecRequest
-	(*GetProductSpecResponse)(nil),                // 249: tank.agentctl.v1.GetProductSpecResponse
-	(*ProductPreview)(nil),                        // 250: tank.agentctl.v1.ProductPreview
-	(*ApproveProductBuildRequest)(nil),            // 251: tank.agentctl.v1.ApproveProductBuildRequest
-	(*ApproveProductBuildResponse)(nil),           // 252: tank.agentctl.v1.ApproveProductBuildResponse
-	(*OperateProductRequest)(nil),                 // 253: tank.agentctl.v1.OperateProductRequest
-	(*OperateProductResponse)(nil),                // 254: tank.agentctl.v1.OperateProductResponse
-	(*ListProductChangesRequest)(nil),             // 255: tank.agentctl.v1.ListProductChangesRequest
-	(*ListProductChangesResponse)(nil),            // 256: tank.agentctl.v1.ListProductChangesResponse
-	(*RollbackProductRequest)(nil),                // 257: tank.agentctl.v1.RollbackProductRequest
-	(*RollbackProductResponse)(nil),               // 258: tank.agentctl.v1.RollbackProductResponse
-	(*SetProductSecretRequest)(nil),               // 259: tank.agentctl.v1.SetProductSecretRequest
-	(*SetProductSecretResponse)(nil),              // 260: tank.agentctl.v1.SetProductSecretResponse
-	(*ExportProductRequest)(nil),                  // 261: tank.agentctl.v1.ExportProductRequest
-	(*ExportProductResponse)(nil),                 // 262: tank.agentctl.v1.ExportProductResponse
-	(*UpdateProductSpecRequest)(nil),              // 263: tank.agentctl.v1.UpdateProductSpecRequest
-	(*UpdateProductSpecResponse)(nil),             // 264: tank.agentctl.v1.UpdateProductSpecResponse
-	(*ProductState)(nil),                          // 265: tank.agentctl.v1.ProductState
-	(*ProductEvent)(nil),                          // 266: tank.agentctl.v1.ProductEvent
-	(*CheckProductPageRequest)(nil),               // 267: tank.agentctl.v1.CheckProductPageRequest
-	(*CheckProductPageResponse)(nil),              // 268: tank.agentctl.v1.CheckProductPageResponse
-	(*GetProductStateRequest)(nil),                // 269: tank.agentctl.v1.GetProductStateRequest
-	(*GetProductStateResponse)(nil),               // 270: tank.agentctl.v1.GetProductStateResponse
-	(*GetDeploymentResponse)(nil),                 // 271: tank.agentctl.v1.GetDeploymentResponse
-	(*SetProductReplicasRequest)(nil),             // 272: tank.agentctl.v1.SetProductReplicasRequest
-	(*SetProductReplicasResponse)(nil),            // 273: tank.agentctl.v1.SetProductReplicasResponse
-	(*CreateProductRepoRequest)(nil),              // 274: tank.agentctl.v1.CreateProductRepoRequest
-	(*CreateProductRepoResponse)(nil),             // 275: tank.agentctl.v1.CreateProductRepoResponse
-	(*CommitProductFilesRequest)(nil),             // 276: tank.agentctl.v1.CommitProductFilesRequest
-	(*CommitProductFilesResponse)(nil),            // 277: tank.agentctl.v1.CommitProductFilesResponse
-	(*BindChannelRepoRequest)(nil),                // 278: tank.agentctl.v1.BindChannelRepoRequest
-	(*BindChannelRepoResponse)(nil),               // 279: tank.agentctl.v1.BindChannelRepoResponse
-	(*UnbindChannelRepoRequest)(nil),              // 280: tank.agentctl.v1.UnbindChannelRepoRequest
-	(*UnbindChannelRepoResponse)(nil),             // 281: tank.agentctl.v1.UnbindChannelRepoResponse
-	(*RepoAccessEntry)(nil),                       // 282: tank.agentctl.v1.RepoAccessEntry
-	(*SetChannelRepoAccessRequest)(nil),           // 283: tank.agentctl.v1.SetChannelRepoAccessRequest
-	(*SetChannelRepoAccessResponse)(nil),          // 284: tank.agentctl.v1.SetChannelRepoAccessResponse
-	(*CreateGitHubConnectStateRequest)(nil),       // 285: tank.agentctl.v1.CreateGitHubConnectStateRequest
-	(*CreateGitHubConnectStateResponse)(nil),      // 286: tank.agentctl.v1.CreateGitHubConnectStateResponse
-	(*SetChannelAgentSettingsRequest)(nil),        // 287: tank.agentctl.v1.SetChannelAgentSettingsRequest
-	(*SetChannelAgentSettingsResponse)(nil),       // 288: tank.agentctl.v1.SetChannelAgentSettingsResponse
-	(*SetWorkspaceAgentPolicyRequest)(nil),        // 289: tank.agentctl.v1.SetWorkspaceAgentPolicyRequest
-	(*SetWorkspaceAgentPolicyResponse)(nil),       // 290: tank.agentctl.v1.SetWorkspaceAgentPolicyResponse
-	(*ListGuardrailsRequest)(nil),                 // 291: tank.agentctl.v1.ListGuardrailsRequest
-	(*ListGuardrailsResponse)(nil),                // 292: tank.agentctl.v1.ListGuardrailsResponse
-	(*PutGuardrailRequest)(nil),                   // 293: tank.agentctl.v1.PutGuardrailRequest
-	(*PutGuardrailResponse)(nil),                  // 294: tank.agentctl.v1.PutGuardrailResponse
-	(*DeleteGuardrailRequest)(nil),                // 295: tank.agentctl.v1.DeleteGuardrailRequest
-	(*DeleteGuardrailResponse)(nil),               // 296: tank.agentctl.v1.DeleteGuardrailResponse
-	(*RateGuardrailRequest)(nil),                  // 297: tank.agentctl.v1.RateGuardrailRequest
-	(*RateGuardrailResponse)(nil),                 // 298: tank.agentctl.v1.RateGuardrailResponse
-	(*ListGuardrailVerdictsRequest)(nil),          // 299: tank.agentctl.v1.ListGuardrailVerdictsRequest
-	(*ListGuardrailVerdictsResponse)(nil),         // 300: tank.agentctl.v1.ListGuardrailVerdictsResponse
-	(*ExtractGuardrailsRequest)(nil),              // 301: tank.agentctl.v1.ExtractGuardrailsRequest
-	(*ExtractGuardrailsResponse)(nil),             // 302: tank.agentctl.v1.ExtractGuardrailsResponse
-	(*ArenaTurnRequest)(nil),                      // 303: tank.agentctl.v1.ArenaTurnRequest
-	(*ArenaTurnResponse)(nil),                     // 304: tank.agentctl.v1.ArenaTurnResponse
-	(*ReadRepoRequest)(nil),                       // 305: tank.agentctl.v1.ReadRepoRequest
-	(*ReadRepoResponse)(nil),                      // 306: tank.agentctl.v1.ReadRepoResponse
-	(*BuildPreviewRequest)(nil),                   // 307: tank.agentctl.v1.BuildPreviewRequest
-	(*BuildPreviewResponse)(nil),                  // 308: tank.agentctl.v1.BuildPreviewResponse
-	(*OpenSetupPullRequestRequest)(nil),           // 309: tank.agentctl.v1.OpenSetupPullRequestRequest
-	(*OpenSetupPullRequestResponse)(nil),          // 310: tank.agentctl.v1.OpenSetupPullRequestResponse
-	(*ReadElementAtRequest)(nil),                  // 311: tank.agentctl.v1.ReadElementAtRequest
-	(*ReadElementAtResponse)(nil),                 // 312: tank.agentctl.v1.ReadElementAtResponse
-	(*MergeChangeRequest)(nil),                    // 313: tank.agentctl.v1.MergeChangeRequest
-	(*MergeChangeResponse)(nil),                   // 314: tank.agentctl.v1.MergeChangeResponse
-	(*InfraConnectionBrief)(nil),                  // 315: tank.agentctl.v1.InfraConnectionBrief
-	(*TestLoginBrief)(nil),                        // 316: tank.agentctl.v1.TestLoginBrief
-	(*TestLoginPage)(nil),                         // 317: tank.agentctl.v1.TestLoginPage
-	(*TestLoginOpenRequest)(nil),                  // 318: tank.agentctl.v1.TestLoginOpenRequest
-	(*TestLoginOpenResponse)(nil),                 // 319: tank.agentctl.v1.TestLoginOpenResponse
-	(*TestLoginActRequest)(nil),                   // 320: tank.agentctl.v1.TestLoginActRequest
-	(*TestLoginActResponse)(nil),                  // 321: tank.agentctl.v1.TestLoginActResponse
-	(*TestLoginCloseRequest)(nil),                 // 322: tank.agentctl.v1.TestLoginCloseRequest
-	(*TestLoginCloseResponse)(nil),                // 323: tank.agentctl.v1.TestLoginCloseResponse
-	(*BrowserRecordStartRequest)(nil),             // 324: tank.agentctl.v1.BrowserRecordStartRequest
-	(*BrowserRecordStartResponse)(nil),            // 325: tank.agentctl.v1.BrowserRecordStartResponse
-	(*BrowserRecordStopRequest)(nil),              // 326: tank.agentctl.v1.BrowserRecordStopRequest
-	(*BrowserRecordStopResponse)(nil),             // 327: tank.agentctl.v1.BrowserRecordStopResponse
-	(*InfraRunRequest)(nil),                       // 328: tank.agentctl.v1.InfraRunRequest
-	(*InfraRunResponse)(nil),                      // 329: tank.agentctl.v1.InfraRunResponse
-	(*InfraHttpRequest)(nil),                      // 330: tank.agentctl.v1.InfraHttpRequest
-	(*InfraHttpResponse)(nil),                     // 331: tank.agentctl.v1.InfraHttpResponse
-	(*InfraCostsRequest)(nil),                     // 332: tank.agentctl.v1.InfraCostsRequest
-	(*InfraCostLine)(nil),                         // 333: tank.agentctl.v1.InfraCostLine
-	(*InfraCostsResponse)(nil),                    // 334: tank.agentctl.v1.InfraCostsResponse
-	(*ListRunbooksRequest)(nil),                   // 335: tank.agentctl.v1.ListRunbooksRequest
-	(*ListRunbooksResponse)(nil),                  // 336: tank.agentctl.v1.ListRunbooksResponse
-	(*RunRunbookRequest)(nil),                     // 337: tank.agentctl.v1.RunRunbookRequest
-	(*RunRunbookResponse)(nil),                    // 338: tank.agentctl.v1.RunRunbookResponse
-	(*ListNeuralAppsRequest)(nil),                 // 339: tank.agentctl.v1.ListNeuralAppsRequest
-	(*ListNeuralAppsResponse)(nil),                // 340: tank.agentctl.v1.ListNeuralAppsResponse
-	(*GetNeuralAppToolsRequest)(nil),              // 341: tank.agentctl.v1.GetNeuralAppToolsRequest
-	(*GetNeuralAppToolsResponse)(nil),             // 342: tank.agentctl.v1.GetNeuralAppToolsResponse
-	(*CallNeuralAppToolRequest)(nil),              // 343: tank.agentctl.v1.CallNeuralAppToolRequest
-	(*CallNeuralAppToolResponse)(nil),             // 344: tank.agentctl.v1.CallNeuralAppToolResponse
-	(*StartNeuralAppLoginRequest)(nil),            // 345: tank.agentctl.v1.StartNeuralAppLoginRequest
-	(*StartNeuralAppLoginResponse)(nil),           // 346: tank.agentctl.v1.StartNeuralAppLoginResponse
-	(*ListNeuralAppAccountsRequest)(nil),          // 347: tank.agentctl.v1.ListNeuralAppAccountsRequest
-	(*ListNeuralAppAccountsResponse)(nil),         // 348: tank.agentctl.v1.ListNeuralAppAccountsResponse
-	(*SignOutOfNeuralAppRequest)(nil),             // 349: tank.agentctl.v1.SignOutOfNeuralAppRequest
-	(*SignOutOfNeuralAppResponse)(nil),            // 350: tank.agentctl.v1.SignOutOfNeuralAppResponse
-	(*ListInfraConnectionsRequest)(nil),           // 351: tank.agentctl.v1.ListInfraConnectionsRequest
-	(*ListInfraConnectionsResponse)(nil),          // 352: tank.agentctl.v1.ListInfraConnectionsResponse
-	(*GetInfraConnectionRequest)(nil),             // 353: tank.agentctl.v1.GetInfraConnectionRequest
-	(*GetInfraConnectionResponse)(nil),            // 354: tank.agentctl.v1.GetInfraConnectionResponse
-	(*CreateInfraConnectionRequest)(nil),          // 355: tank.agentctl.v1.CreateInfraConnectionRequest
-	(*CreateInfraConnectionResponse)(nil),         // 356: tank.agentctl.v1.CreateInfraConnectionResponse
-	(*UpdateInfraConnectionRequest)(nil),          // 357: tank.agentctl.v1.UpdateInfraConnectionRequest
-	(*UpdateInfraConnectionResponse)(nil),         // 358: tank.agentctl.v1.UpdateInfraConnectionResponse
-	(*DeleteInfraConnectionRequest)(nil),          // 359: tank.agentctl.v1.DeleteInfraConnectionRequest
-	(*DeleteInfraConnectionResponse)(nil),         // 360: tank.agentctl.v1.DeleteInfraConnectionResponse
-	(*TestInfraConnectionRequest)(nil),            // 361: tank.agentctl.v1.TestInfraConnectionRequest
-	(*TestInfraConnectionResponse)(nil),           // 362: tank.agentctl.v1.TestInfraConnectionResponse
-	(*GetInfraSetupGuideRequest)(nil),             // 363: tank.agentctl.v1.GetInfraSetupGuideRequest
-	(*GetInfraSetupGuideResponse)(nil),            // 364: tank.agentctl.v1.GetInfraSetupGuideResponse
-	(*ListInfraUsesRequest)(nil),                  // 365: tank.agentctl.v1.ListInfraUsesRequest
-	(*ListInfraUsesResponse)(nil),                 // 366: tank.agentctl.v1.ListInfraUsesResponse
-	(*ListInfraRunbooksRequest)(nil),              // 367: tank.agentctl.v1.ListInfraRunbooksRequest
-	(*ListInfraRunbooksResponse)(nil),             // 368: tank.agentctl.v1.ListInfraRunbooksResponse
-	(*PutInfraRunbookRequest)(nil),                // 369: tank.agentctl.v1.PutInfraRunbookRequest
-	(*PutInfraRunbookResponse)(nil),               // 370: tank.agentctl.v1.PutInfraRunbookResponse
-	(*DeleteInfraRunbookRequest)(nil),             // 371: tank.agentctl.v1.DeleteInfraRunbookRequest
-	(*DeleteInfraRunbookResponse)(nil),            // 372: tank.agentctl.v1.DeleteInfraRunbookResponse
-	(*ListInfraWorkflowCandidatesRequest)(nil),    // 373: tank.agentctl.v1.ListInfraWorkflowCandidatesRequest
-	(*ListInfraWorkflowCandidatesResponse)(nil),   // 374: tank.agentctl.v1.ListInfraWorkflowCandidatesResponse
-	(*ListInfraRelaysRequest)(nil),                // 375: tank.agentctl.v1.ListInfraRelaysRequest
-	(*ListInfraRelaysResponse)(nil),               // 376: tank.agentctl.v1.ListInfraRelaysResponse
-	(*CreateInfraRelayRequest)(nil),               // 377: tank.agentctl.v1.CreateInfraRelayRequest
-	(*CreateInfraRelayResponse)(nil),              // 378: tank.agentctl.v1.CreateInfraRelayResponse
-	(*RevokeInfraRelayRequest)(nil),               // 379: tank.agentctl.v1.RevokeInfraRelayRequest
-	(*RevokeInfraRelayResponse)(nil),              // 380: tank.agentctl.v1.RevokeInfraRelayResponse
-	(*ListWorkspaceRepoDeliveryRequest)(nil),      // 381: tank.agentctl.v1.ListWorkspaceRepoDeliveryRequest
-	(*ListWorkspaceRepoDeliveryResponse)(nil),     // 382: tank.agentctl.v1.ListWorkspaceRepoDeliveryResponse
-	(*SetWorkspaceRepoDeliveryRequest)(nil),       // 383: tank.agentctl.v1.SetWorkspaceRepoDeliveryRequest
-	(*SetWorkspaceRepoDeliveryResponse)(nil),      // 384: tank.agentctl.v1.SetWorkspaceRepoDeliveryResponse
-	(*SetWorkspaceDeliveryDefaultRequest)(nil),    // 385: tank.agentctl.v1.SetWorkspaceDeliveryDefaultRequest
-	(*SetWorkspaceDeliveryDefaultResponse)(nil),   // 386: tank.agentctl.v1.SetWorkspaceDeliveryDefaultResponse
-	(*SetWorkspaceAutoDefaultRequest)(nil),        // 387: tank.agentctl.v1.SetWorkspaceAutoDefaultRequest
-	(*SetWorkspaceAutoDefaultResponse)(nil),       // 388: tank.agentctl.v1.SetWorkspaceAutoDefaultResponse
-	(*ListWorkspacePredictedWorkRequest)(nil),     // 389: tank.agentctl.v1.ListWorkspacePredictedWorkRequest
-	(*ListWorkspacePredictedWorkResponse)(nil),    // 390: tank.agentctl.v1.ListWorkspacePredictedWorkResponse
-	(*DismissWorkspacePredictedWorkRequest)(nil),  // 391: tank.agentctl.v1.DismissWorkspacePredictedWorkRequest
-	(*DismissWorkspacePredictedWorkResponse)(nil), // 392: tank.agentctl.v1.DismissWorkspacePredictedWorkResponse
-	(*TakeWorkspacePredictedWorkRequest)(nil),     // 393: tank.agentctl.v1.TakeWorkspacePredictedWorkRequest
-	(*TakeWorkspacePredictedWorkResponse)(nil),    // 394: tank.agentctl.v1.TakeWorkspacePredictedWorkResponse
-	(*PublishPageRequest)(nil),                    // 395: tank.agentctl.v1.PublishPageRequest
-	(*PageFile)(nil),                              // 396: tank.agentctl.v1.PageFile
-	(*PublishPageResponse)(nil),                   // 397: tank.agentctl.v1.PublishPageResponse
-	(*PagePublishedRequest)(nil),                  // 398: tank.agentctl.v1.PagePublishedRequest
-	(*PagePublishedResponse)(nil),                 // 399: tank.agentctl.v1.PagePublishedResponse
-	(*AwaitClaimRequest)(nil),                     // 400: tank.agentctl.v1.AwaitClaimRequest
-	(*AwaitClaimResponse)(nil),                    // 401: tank.agentctl.v1.AwaitClaimResponse
-	(*NoteActivityRequest)(nil),                   // 402: tank.agentctl.v1.NoteActivityRequest
-	(*NoteActivityResponse)(nil),                  // 403: tank.agentctl.v1.NoteActivityResponse
-	(*ProveFixRequest)(nil),                       // 404: tank.agentctl.v1.ProveFixRequest
-	(*ProveFixResponse)(nil),                      // 405: tank.agentctl.v1.ProveFixResponse
-	nil,                                           // 406: tank.agentctl.v1.DrawOnBoardRequest.BaseRevsEntry
-	nil,                                           // 407: tank.agentctl.v1.ArrangeBoardRequest.BaseRevsEntry
-	nil,                                           // 408: tank.agentctl.v1.InfraHttpRequest.QueryEntry
-	nil,                                           // 409: tank.agentctl.v1.RunRunbookRequest.InputsEntry
-	nil,                                           // 410: tank.agentctl.v1.PublishPageResponse.UploadFieldsEntry
-	nil,                                           // 411: tank.agentctl.v1.AwaitClaimResponse.EnvEntry
-	(*timestamppb.Timestamp)(nil),                 // 412: google.protobuf.Timestamp
-	(*v1.PlanStep)(nil),                           // 413: tank.blocks.v1.PlanStep
-	(*v11.TreadPlan)(nil),                         // 414: tank.agent.v1.TreadPlan
-	(*v12.Guardrail)(nil),                         // 415: tank.guardrails.v1.Guardrail
-	(*v1.Blocks)(nil),                             // 416: tank.blocks.v1.Blocks
-	(v1.GateKind)(0),                              // 417: tank.blocks.v1.GateKind
-	(*v11.TreadPlanItem)(nil),                     // 418: tank.agent.v1.TreadPlanItem
-	(v1.StepStatus)(0),                            // 419: tank.blocks.v1.StepStatus
-	(*v13.CashSummary)(nil),                       // 420: tank.books.v1.CashSummary
-	(*v13.Invoice)(nil),                           // 421: tank.books.v1.Invoice
-	(*v13.Customer)(nil),                          // 422: tank.books.v1.Customer
-	(*v13.InvoiceLine)(nil),                       // 423: tank.books.v1.InvoiceLine
-	(*v13.Expense)(nil),                           // 424: tank.books.v1.Expense
-	(*v13.Recurring)(nil),                         // 425: tank.books.v1.Recurring
-	(*v14.Account)(nil),                           // 426: tank.social.v1.Account
-	(v14.Platform)(0),                             // 427: tank.social.v1.Platform
-	(*v14.Post)(nil),                              // 428: tank.social.v1.Post
-	(*v15.ApiKey)(nil),                            // 429: tank.neural.v1.ApiKey
-	(*v15.GetApiUsageResponse)(nil),               // 430: tank.neural.v1.GetApiUsageResponse
-	(*v16.Canvas)(nil),                            // 431: tank.canvas.v1.Canvas
-	(*v16.Answer)(nil),                            // 432: tank.canvas.v1.Answer
-	(*v13.Report)(nil),                            // 433: tank.books.v1.Report
-	(*v17.Board)(nil),                             // 434: tank.board.v1.Board
-	(*v1.Check)(nil),                              // 435: tank.blocks.v1.Check
-	(*structpb.Struct)(nil),                       // 436: google.protobuf.Struct
-	(v18.PreparationState)(0),                     // 437: tank.workspace.v1.PreparationState
-	(*v11.Run)(nil),                               // 438: tank.agent.v1.Run
-	(*v17.RunReplay)(nil),                         // 439: tank.board.v1.RunReplay
-	(*v11.TreadSettings)(nil),                     // 440: tank.agent.v1.TreadSettings
-	(v12.GuardrailScope)(0),                       // 441: tank.guardrails.v1.GuardrailScope
-	(v12.GuardrailKind)(0),                        // 442: tank.guardrails.v1.GuardrailKind
-	(*v12.Rating)(nil),                            // 443: tank.guardrails.v1.Rating
-	(*v12.Verdict)(nil),                           // 444: tank.guardrails.v1.Verdict
-	(v19.Provider)(0),                             // 445: tank.infra.v1.Provider
-	(*v19.Runbook)(nil),                           // 446: tank.infra.v1.Runbook
-	(*v110.ListAppsRequest)(nil),                  // 447: tank.apps.v1.ListAppsRequest
-	(*v110.ListAppsResponse)(nil),                 // 448: tank.apps.v1.ListAppsResponse
-	(*v110.GetToolsRequest)(nil),                  // 449: tank.apps.v1.GetToolsRequest
-	(*v110.GetToolsResponse)(nil),                 // 450: tank.apps.v1.GetToolsResponse
-	(*v110.CallToolRequest)(nil),                  // 451: tank.apps.v1.CallToolRequest
-	(*v110.CallToolResponse)(nil),                 // 452: tank.apps.v1.CallToolResponse
-	(*v110.AppAccount)(nil),                       // 453: tank.apps.v1.AppAccount
-	(*v19.ListConnectionsRequest)(nil),            // 454: tank.infra.v1.ListConnectionsRequest
-	(*v19.ListConnectionsResponse)(nil),           // 455: tank.infra.v1.ListConnectionsResponse
-	(*v19.GetConnectionRequest)(nil),              // 456: tank.infra.v1.GetConnectionRequest
-	(*v19.GetConnectionResponse)(nil),             // 457: tank.infra.v1.GetConnectionResponse
-	(*v19.CreateConnectionRequest)(nil),           // 458: tank.infra.v1.CreateConnectionRequest
-	(*v19.CreateConnectionResponse)(nil),          // 459: tank.infra.v1.CreateConnectionResponse
-	(*v19.UpdateConnectionRequest)(nil),           // 460: tank.infra.v1.UpdateConnectionRequest
-	(*v19.UpdateConnectionResponse)(nil),          // 461: tank.infra.v1.UpdateConnectionResponse
-	(*v19.DeleteConnectionRequest)(nil),           // 462: tank.infra.v1.DeleteConnectionRequest
-	(*v19.DeleteConnectionResponse)(nil),          // 463: tank.infra.v1.DeleteConnectionResponse
-	(*v19.TestConnectionRequest)(nil),             // 464: tank.infra.v1.TestConnectionRequest
-	(*v19.TestConnectionResponse)(nil),            // 465: tank.infra.v1.TestConnectionResponse
-	(*v19.GetSetupGuideRequest)(nil),              // 466: tank.infra.v1.GetSetupGuideRequest
-	(*v19.GetSetupGuideResponse)(nil),             // 467: tank.infra.v1.GetSetupGuideResponse
-	(*v19.ListUsesRequest)(nil),                   // 468: tank.infra.v1.ListUsesRequest
-	(*v19.ListUsesResponse)(nil),                  // 469: tank.infra.v1.ListUsesResponse
-	(*v19.ListRunbooksRequest)(nil),               // 470: tank.infra.v1.ListRunbooksRequest
-	(*v19.ListRunbooksResponse)(nil),              // 471: tank.infra.v1.ListRunbooksResponse
-	(*v19.PutRunbookRequest)(nil),                 // 472: tank.infra.v1.PutRunbookRequest
-	(*v19.PutRunbookResponse)(nil),                // 473: tank.infra.v1.PutRunbookResponse
-	(*v19.DeleteRunbookRequest)(nil),              // 474: tank.infra.v1.DeleteRunbookRequest
-	(*v19.DeleteRunbookResponse)(nil),             // 475: tank.infra.v1.DeleteRunbookResponse
-	(*v19.ListWorkflowCandidatesRequest)(nil),     // 476: tank.infra.v1.ListWorkflowCandidatesRequest
-	(*v19.ListWorkflowCandidatesResponse)(nil),    // 477: tank.infra.v1.ListWorkflowCandidatesResponse
-	(*v19.ListRelaysRequest)(nil),                 // 478: tank.infra.v1.ListRelaysRequest
-	(*v19.ListRelaysResponse)(nil),                // 479: tank.infra.v1.ListRelaysResponse
-	(*v19.CreateRelayRequest)(nil),                // 480: tank.infra.v1.CreateRelayRequest
-	(*v19.CreateRelayResponse)(nil),               // 481: tank.infra.v1.CreateRelayResponse
-	(*v19.RevokeRelayRequest)(nil),                // 482: tank.infra.v1.RevokeRelayRequest
-	(*v19.RevokeRelayResponse)(nil),               // 483: tank.infra.v1.RevokeRelayResponse
-	(*v11.ListRepoDeliveryRequest)(nil),           // 484: tank.agent.v1.ListRepoDeliveryRequest
-	(*v11.ListRepoDeliveryResponse)(nil),          // 485: tank.agent.v1.ListRepoDeliveryResponse
-	(*v11.SetRepoDeliveryRequest)(nil),            // 486: tank.agent.v1.SetRepoDeliveryRequest
-	(*v11.SetRepoDeliveryResponse)(nil),           // 487: tank.agent.v1.SetRepoDeliveryResponse
-	(*v11.SetWorkspaceDeliveryRequest)(nil),       // 488: tank.agent.v1.SetWorkspaceDeliveryRequest
-	(*v11.SetWorkspaceDeliveryResponse)(nil),      // 489: tank.agent.v1.SetWorkspaceDeliveryResponse
-	(*v11.SetWorkspaceAutoRequest)(nil),           // 490: tank.agent.v1.SetWorkspaceAutoRequest
-	(*v11.SetWorkspaceAutoResponse)(nil),          // 491: tank.agent.v1.SetWorkspaceAutoResponse
-	(*v11.ListPredictedWorkRequest)(nil),          // 492: tank.agent.v1.ListPredictedWorkRequest
-	(*v11.ListPredictedWorkResponse)(nil),         // 493: tank.agent.v1.ListPredictedWorkResponse
-	(*v11.DismissPredictedWorkRequest)(nil),       // 494: tank.agent.v1.DismissPredictedWorkRequest
-	(*v11.TakePredictedWorkRequest)(nil),          // 495: tank.agent.v1.TakePredictedWorkRequest
-	(*v11.TakePredictedWorkResponse)(nil),         // 496: tank.agent.v1.TakePredictedWorkResponse
+	(*BooksListGoalsRequest)(nil),                 // 101: tank.agentctl.v1.BooksListGoalsRequest
+	(*BooksListGoalsResponse)(nil),                // 102: tank.agentctl.v1.BooksListGoalsResponse
+	(*BooksSetGoalRequest)(nil),                   // 103: tank.agentctl.v1.BooksSetGoalRequest
+	(*BooksSetGoalResponse)(nil),                  // 104: tank.agentctl.v1.BooksSetGoalResponse
+	(*BooksRecordPaymentRequest)(nil),             // 105: tank.agentctl.v1.BooksRecordPaymentRequest
+	(*BooksRecordPaymentResponse)(nil),            // 106: tank.agentctl.v1.BooksRecordPaymentResponse
+	(*BooksReportRequest)(nil),                    // 107: tank.agentctl.v1.BooksReportRequest
+	(*SocialAccountsRequest)(nil),                 // 108: tank.agentctl.v1.SocialAccountsRequest
+	(*SocialAccountsResponse)(nil),                // 109: tank.agentctl.v1.SocialAccountsResponse
+	(*SocialCreatePostRequest)(nil),               // 110: tank.agentctl.v1.SocialCreatePostRequest
+	(*SocialCreatePostResponse)(nil),              // 111: tank.agentctl.v1.SocialCreatePostResponse
+	(*SocialPublishPostRequest)(nil),              // 112: tank.agentctl.v1.SocialPublishPostRequest
+	(*SocialPublishPostResponse)(nil),             // 113: tank.agentctl.v1.SocialPublishPostResponse
+	(*WriteUpThreadRequest)(nil),                  // 114: tank.agentctl.v1.WriteUpThreadRequest
+	(*WriteUpThreadResponse)(nil),                 // 115: tank.agentctl.v1.WriteUpThreadResponse
+	(*ReadCanvasRequest)(nil),                     // 116: tank.agentctl.v1.ReadCanvasRequest
+	(*ListApiKeysRequest)(nil),                    // 117: tank.agentctl.v1.ListApiKeysRequest
+	(*ListApiKeysResponse)(nil),                   // 118: tank.agentctl.v1.ListApiKeysResponse
+	(*CreateApiKeyRequest)(nil),                   // 119: tank.agentctl.v1.CreateApiKeyRequest
+	(*CreateApiKeyResponse)(nil),                  // 120: tank.agentctl.v1.CreateApiKeyResponse
+	(*RevokeApiKeyRequest)(nil),                   // 121: tank.agentctl.v1.RevokeApiKeyRequest
+	(*RevokeApiKeyResponse)(nil),                  // 122: tank.agentctl.v1.RevokeApiKeyResponse
+	(*ApiUsageRequest)(nil),                       // 123: tank.agentctl.v1.ApiUsageRequest
+	(*ApiUsageResponse)(nil),                      // 124: tank.agentctl.v1.ApiUsageResponse
+	(*WriteOnCanvasRequest)(nil),                  // 125: tank.agentctl.v1.WriteOnCanvasRequest
+	(*WriteOnCanvasResponse)(nil),                 // 126: tank.agentctl.v1.WriteOnCanvasResponse
+	(*ReadCanvasResponse)(nil),                    // 127: tank.agentctl.v1.ReadCanvasResponse
+	(*CreatePageRequest)(nil),                     // 128: tank.agentctl.v1.CreatePageRequest
+	(*CreatePageResponse)(nil),                    // 129: tank.agentctl.v1.CreatePageResponse
+	(*AskCanvasRequest)(nil),                      // 130: tank.agentctl.v1.AskCanvasRequest
+	(*AskCanvasResponse)(nil),                     // 131: tank.agentctl.v1.AskCanvasResponse
+	(*BooksReportResponse)(nil),                   // 132: tank.agentctl.v1.BooksReportResponse
+	(*ListBoardsRequest)(nil),                     // 133: tank.agentctl.v1.ListBoardsRequest
+	(*BoardListing)(nil),                          // 134: tank.agentctl.v1.BoardListing
+	(*ListBoardsResponse)(nil),                    // 135: tank.agentctl.v1.ListBoardsResponse
+	(*ReadBoardRequest)(nil),                      // 136: tank.agentctl.v1.ReadBoardRequest
+	(*ReadBoardResponse)(nil),                     // 137: tank.agentctl.v1.ReadBoardResponse
+	(*BoardShape)(nil),                            // 138: tank.agentctl.v1.BoardShape
+	(*AppFrameSpec)(nil),                          // 139: tank.agentctl.v1.AppFrameSpec
+	(*WorkbenchStep)(nil),                         // 140: tank.agentctl.v1.WorkbenchStep
+	(*WorkbenchStepsRequest)(nil),                 // 141: tank.agentctl.v1.WorkbenchStepsRequest
+	(*WorkbenchStepsResponse)(nil),                // 142: tank.agentctl.v1.WorkbenchStepsResponse
+	(*WorkbenchShowRequest)(nil),                  // 143: tank.agentctl.v1.WorkbenchShowRequest
+	(*Explanation)(nil),                           // 144: tank.agentctl.v1.Explanation
+	(*ExplainHop)(nil),                            // 145: tank.agentctl.v1.ExplainHop
+	(*ExplainTable)(nil),                          // 146: tank.agentctl.v1.ExplainTable
+	(*ExplainColumn)(nil),                         // 147: tank.agentctl.v1.ExplainColumn
+	(*ExplainReplay)(nil),                         // 148: tank.agentctl.v1.ExplainReplay
+	(*WorkbenchShowResponse)(nil),                 // 149: tank.agentctl.v1.WorkbenchShowResponse
+	(*DrawOnBoardRequest)(nil),                    // 150: tank.agentctl.v1.DrawOnBoardRequest
+	(*DrawOnBoardResponse)(nil),                   // 151: tank.agentctl.v1.DrawOnBoardResponse
+	(*ArrangeBoardRequest)(nil),                   // 152: tank.agentctl.v1.ArrangeBoardRequest
+	(*ArrangeBoardResponse)(nil),                  // 153: tank.agentctl.v1.ArrangeBoardResponse
+	(*OpenPullRequestRequest)(nil),                // 154: tank.agentctl.v1.OpenPullRequestRequest
+	(*OpenPullRequestResponse)(nil),               // 155: tank.agentctl.v1.OpenPullRequestResponse
+	(*ClosePullRequestRequest)(nil),               // 156: tank.agentctl.v1.ClosePullRequestRequest
+	(*ClosePullRequestResponse)(nil),              // 157: tank.agentctl.v1.ClosePullRequestResponse
+	(*GuardrailRefusal)(nil),                      // 158: tank.agentctl.v1.GuardrailRefusal
+	(*RequestCiWatchRequest)(nil),                 // 159: tank.agentctl.v1.RequestCiWatchRequest
+	(*RequestCiWatchResponse)(nil),                // 160: tank.agentctl.v1.RequestCiWatchResponse
+	(*GetCiFailureRequest)(nil),                   // 161: tank.agentctl.v1.GetCiFailureRequest
+	(*GetCiFailureResponse)(nil),                  // 162: tank.agentctl.v1.GetCiFailureResponse
+	(*ReleaseStatusRequest)(nil),                  // 163: tank.agentctl.v1.ReleaseStatusRequest
+	(*ReleaseStatusResponse)(nil),                 // 164: tank.agentctl.v1.ReleaseStatusResponse
+	(*ReleaseWorkflow)(nil),                       // 165: tank.agentctl.v1.ReleaseWorkflow
+	(*ReleaseJob)(nil),                            // 166: tank.agentctl.v1.ReleaseJob
+	(*ReleasePlatform)(nil),                       // 167: tank.agentctl.v1.ReleasePlatform
+	(*RecordDecisionRequest)(nil),                 // 168: tank.agentctl.v1.RecordDecisionRequest
+	(*RecordDecisionResponse)(nil),                // 169: tank.agentctl.v1.RecordDecisionResponse
+	(*RememberRequest)(nil),                       // 170: tank.agentctl.v1.RememberRequest
+	(*RememberResponse)(nil),                      // 171: tank.agentctl.v1.RememberResponse
+	(*ReportMigrationProofRequest)(nil),           // 172: tank.agentctl.v1.ReportMigrationProofRequest
+	(*ReportMigrationProofResponse)(nil),          // 173: tank.agentctl.v1.ReportMigrationProofResponse
+	(*AskProductDatabaseRequest)(nil),             // 174: tank.agentctl.v1.AskProductDatabaseRequest
+	(*ColumnSummary)(nil),                         // 175: tank.agentctl.v1.ColumnSummary
+	(*AskProductDatabaseResponse)(nil),            // 176: tank.agentctl.v1.AskProductDatabaseResponse
+	(*MigrationFile)(nil),                         // 177: tank.agentctl.v1.MigrationFile
+	(*ProveMigrationOnCloneRequest)(nil),          // 178: tank.agentctl.v1.ProveMigrationOnCloneRequest
+	(*ProveMigrationOnCloneResponse)(nil),         // 179: tank.agentctl.v1.ProveMigrationOnCloneResponse
+	(*Usage)(nil),                                 // 180: tank.agentctl.v1.Usage
+	(*RunEvent)(nil),                              // 181: tank.agentctl.v1.RunEvent
+	(*StreamEventsRequest)(nil),                   // 182: tank.agentctl.v1.StreamEventsRequest
+	(*StreamEventsResponse)(nil),                  // 183: tank.agentctl.v1.StreamEventsResponse
+	(*SessionEntry)(nil),                          // 184: tank.agentctl.v1.SessionEntry
+	(*SessionSummary)(nil),                        // 185: tank.agentctl.v1.SessionSummary
+	(*SessionStorePutRequest)(nil),                // 186: tank.agentctl.v1.SessionStorePutRequest
+	(*SessionStorePutResponse)(nil),               // 187: tank.agentctl.v1.SessionStorePutResponse
+	(*SessionStoreListRequest)(nil),               // 188: tank.agentctl.v1.SessionStoreListRequest
+	(*SessionStoreListResponse)(nil),              // 189: tank.agentctl.v1.SessionStoreListResponse
+	(*SessionStoreListSessionsRequest)(nil),       // 190: tank.agentctl.v1.SessionStoreListSessionsRequest
+	(*SessionStoreListSessionsResponse)(nil),      // 191: tank.agentctl.v1.SessionStoreListSessionsResponse
+	(*SessionStoreListSubkeysRequest)(nil),        // 192: tank.agentctl.v1.SessionStoreListSubkeysRequest
+	(*SessionStoreListSubkeysResponse)(nil),       // 193: tank.agentctl.v1.SessionStoreListSubkeysResponse
+	(*SessionStoreDeleteRequest)(nil),             // 194: tank.agentctl.v1.SessionStoreDeleteRequest
+	(*SessionStoreDeleteResponse)(nil),            // 195: tank.agentctl.v1.SessionStoreDeleteResponse
+	(*InboxItem)(nil),                             // 196: tank.agentctl.v1.InboxItem
+	(*PollInboxRequest)(nil),                      // 197: tank.agentctl.v1.PollInboxRequest
+	(*PollInboxResponse)(nil),                     // 198: tank.agentctl.v1.PollInboxResponse
+	(*AwaitStartRequest)(nil),                     // 199: tank.agentctl.v1.AwaitStartRequest
+	(*AwaitStartResponse)(nil),                    // 200: tank.agentctl.v1.AwaitStartResponse
+	(*StartRunRequest)(nil),                       // 201: tank.agentctl.v1.StartRunRequest
+	(*StartRunResponse)(nil),                      // 202: tank.agentctl.v1.StartRunResponse
+	(*PrepareRunRequest)(nil),                     // 203: tank.agentctl.v1.PrepareRunRequest
+	(*PrepareRunResponse)(nil),                    // 204: tank.agentctl.v1.PrepareRunResponse
+	(*CancelPreparationRequest)(nil),              // 205: tank.agentctl.v1.CancelPreparationRequest
+	(*CancelPreparationResponse)(nil),             // 206: tank.agentctl.v1.CancelPreparationResponse
+	(*StageReplyRequest)(nil),                     // 207: tank.agentctl.v1.StageReplyRequest
+	(*StageReplyResponse)(nil),                    // 208: tank.agentctl.v1.StageReplyResponse
+	(*GetRunRequest)(nil),                         // 209: tank.agentctl.v1.GetRunRequest
+	(*GetRunReplayRequest)(nil),                   // 210: tank.agentctl.v1.GetRunReplayRequest
+	(*GetRunReplayResponse)(nil),                  // 211: tank.agentctl.v1.GetRunReplayResponse
+	(*GetRunResponse)(nil),                        // 212: tank.agentctl.v1.GetRunResponse
+	(*Gate)(nil),                                  // 213: tank.agentctl.v1.Gate
+	(*GateDecision)(nil),                          // 214: tank.agentctl.v1.GateDecision
+	(*ListRunsRequest)(nil),                       // 215: tank.agentctl.v1.ListRunsRequest
+	(*ListRunsResponse)(nil),                      // 216: tank.agentctl.v1.ListRunsResponse
+	(*DecideGateRequest)(nil),                     // 217: tank.agentctl.v1.DecideGateRequest
+	(*DecideGateResponse)(nil),                    // 218: tank.agentctl.v1.DecideGateResponse
+	(*SteerRunRequest)(nil),                       // 219: tank.agentctl.v1.SteerRunRequest
+	(*SteerRunResponse)(nil),                      // 220: tank.agentctl.v1.SteerRunResponse
+	(*CancelRunRequest)(nil),                      // 221: tank.agentctl.v1.CancelRunRequest
+	(*CancelRunResponse)(nil),                     // 222: tank.agentctl.v1.CancelRunResponse
+	(*ListRunEventsRequest)(nil),                  // 223: tank.agentctl.v1.ListRunEventsRequest
+	(*ListRunEventsResponse)(nil),                 // 224: tank.agentctl.v1.ListRunEventsResponse
+	(*RefreshNeuralKnowledgeRequest)(nil),         // 225: tank.agentctl.v1.RefreshNeuralKnowledgeRequest
+	(*RefreshNeuralKnowledgeResponse)(nil),        // 226: tank.agentctl.v1.RefreshNeuralKnowledgeResponse
+	(*OpenThreadRequest)(nil),                     // 227: tank.agentctl.v1.OpenThreadRequest
+	(*OpenThreadResponse)(nil),                    // 228: tank.agentctl.v1.OpenThreadResponse
+	(*SetUpPreviewWorkflowRequest)(nil),           // 229: tank.agentctl.v1.SetUpPreviewWorkflowRequest
+	(*PreviewWorkflowResult)(nil),                 // 230: tank.agentctl.v1.PreviewWorkflowResult
+	(*SetUpPreviewWorkflowResponse)(nil),          // 231: tank.agentctl.v1.SetUpPreviewWorkflowResponse
+	(*RegisterDeploymentRequest)(nil),             // 232: tank.agentctl.v1.RegisterDeploymentRequest
+	(*RegisterDeploymentResponse)(nil),            // 233: tank.agentctl.v1.RegisterDeploymentResponse
+	(*GetDeploymentRequest)(nil),                  // 234: tank.agentctl.v1.GetDeploymentRequest
+	(*ProductProcess)(nil),                        // 235: tank.agentctl.v1.ProductProcess
+	(*ProductParts)(nil),                          // 236: tank.agentctl.v1.ProductParts
+	(*ProductDatabase)(nil),                       // 237: tank.agentctl.v1.ProductDatabase
+	(*ProductSpecChange)(nil),                     // 238: tank.agentctl.v1.ProductSpecChange
+	(*PreviewProductSpecRequest)(nil),             // 239: tank.agentctl.v1.PreviewProductSpecRequest
+	(*PreviewProductSpecResponse)(nil),            // 240: tank.agentctl.v1.PreviewProductSpecResponse
+	(*ApplyProductSpecRequest)(nil),               // 241: tank.agentctl.v1.ApplyProductSpecRequest
+	(*ApplyProductSpecResponse)(nil),              // 242: tank.agentctl.v1.ApplyProductSpecResponse
+	(*GetProductSpecTextRequest)(nil),             // 243: tank.agentctl.v1.GetProductSpecTextRequest
+	(*GetProductSpecTextResponse)(nil),            // 244: tank.agentctl.v1.GetProductSpecTextResponse
+	(*ProductCost)(nil),                           // 245: tank.agentctl.v1.ProductCost
+	(*PendingBuild)(nil),                          // 246: tank.agentctl.v1.PendingBuild
+	(*ProcessState)(nil),                          // 247: tank.agentctl.v1.ProcessState
+	(*JobRun)(nil),                                // 248: tank.agentctl.v1.JobRun
+	(*ProductChange)(nil),                         // 249: tank.agentctl.v1.ProductChange
+	(*ValidateSpecRequest)(nil),                   // 250: tank.agentctl.v1.ValidateSpecRequest
+	(*ValidateSpecResponse)(nil),                  // 251: tank.agentctl.v1.ValidateSpecResponse
+	(*GetProductSpecRequest)(nil),                 // 252: tank.agentctl.v1.GetProductSpecRequest
+	(*GetProductSpecResponse)(nil),                // 253: tank.agentctl.v1.GetProductSpecResponse
+	(*ProductPreview)(nil),                        // 254: tank.agentctl.v1.ProductPreview
+	(*ApproveProductBuildRequest)(nil),            // 255: tank.agentctl.v1.ApproveProductBuildRequest
+	(*ApproveProductBuildResponse)(nil),           // 256: tank.agentctl.v1.ApproveProductBuildResponse
+	(*OperateProductRequest)(nil),                 // 257: tank.agentctl.v1.OperateProductRequest
+	(*OperateProductResponse)(nil),                // 258: tank.agentctl.v1.OperateProductResponse
+	(*ListProductChangesRequest)(nil),             // 259: tank.agentctl.v1.ListProductChangesRequest
+	(*ListProductChangesResponse)(nil),            // 260: tank.agentctl.v1.ListProductChangesResponse
+	(*RollbackProductRequest)(nil),                // 261: tank.agentctl.v1.RollbackProductRequest
+	(*RollbackProductResponse)(nil),               // 262: tank.agentctl.v1.RollbackProductResponse
+	(*SetProductSecretRequest)(nil),               // 263: tank.agentctl.v1.SetProductSecretRequest
+	(*SetProductSecretResponse)(nil),              // 264: tank.agentctl.v1.SetProductSecretResponse
+	(*ExportProductRequest)(nil),                  // 265: tank.agentctl.v1.ExportProductRequest
+	(*ExportProductResponse)(nil),                 // 266: tank.agentctl.v1.ExportProductResponse
+	(*UpdateProductSpecRequest)(nil),              // 267: tank.agentctl.v1.UpdateProductSpecRequest
+	(*UpdateProductSpecResponse)(nil),             // 268: tank.agentctl.v1.UpdateProductSpecResponse
+	(*ProductState)(nil),                          // 269: tank.agentctl.v1.ProductState
+	(*ProductEvent)(nil),                          // 270: tank.agentctl.v1.ProductEvent
+	(*CheckProductPageRequest)(nil),               // 271: tank.agentctl.v1.CheckProductPageRequest
+	(*CheckProductPageResponse)(nil),              // 272: tank.agentctl.v1.CheckProductPageResponse
+	(*GetProductStateRequest)(nil),                // 273: tank.agentctl.v1.GetProductStateRequest
+	(*GetProductStateResponse)(nil),               // 274: tank.agentctl.v1.GetProductStateResponse
+	(*GetDeploymentResponse)(nil),                 // 275: tank.agentctl.v1.GetDeploymentResponse
+	(*SetProductReplicasRequest)(nil),             // 276: tank.agentctl.v1.SetProductReplicasRequest
+	(*SetProductReplicasResponse)(nil),            // 277: tank.agentctl.v1.SetProductReplicasResponse
+	(*CreateProductRepoRequest)(nil),              // 278: tank.agentctl.v1.CreateProductRepoRequest
+	(*CreateProductRepoResponse)(nil),             // 279: tank.agentctl.v1.CreateProductRepoResponse
+	(*CommitProductFilesRequest)(nil),             // 280: tank.agentctl.v1.CommitProductFilesRequest
+	(*CommitProductFilesResponse)(nil),            // 281: tank.agentctl.v1.CommitProductFilesResponse
+	(*BindChannelRepoRequest)(nil),                // 282: tank.agentctl.v1.BindChannelRepoRequest
+	(*BindChannelRepoResponse)(nil),               // 283: tank.agentctl.v1.BindChannelRepoResponse
+	(*UnbindChannelRepoRequest)(nil),              // 284: tank.agentctl.v1.UnbindChannelRepoRequest
+	(*UnbindChannelRepoResponse)(nil),             // 285: tank.agentctl.v1.UnbindChannelRepoResponse
+	(*RepoAccessEntry)(nil),                       // 286: tank.agentctl.v1.RepoAccessEntry
+	(*SetChannelRepoAccessRequest)(nil),           // 287: tank.agentctl.v1.SetChannelRepoAccessRequest
+	(*SetChannelRepoAccessResponse)(nil),          // 288: tank.agentctl.v1.SetChannelRepoAccessResponse
+	(*CreateGitHubConnectStateRequest)(nil),       // 289: tank.agentctl.v1.CreateGitHubConnectStateRequest
+	(*CreateGitHubConnectStateResponse)(nil),      // 290: tank.agentctl.v1.CreateGitHubConnectStateResponse
+	(*SetChannelAgentSettingsRequest)(nil),        // 291: tank.agentctl.v1.SetChannelAgentSettingsRequest
+	(*SetChannelAgentSettingsResponse)(nil),       // 292: tank.agentctl.v1.SetChannelAgentSettingsResponse
+	(*SetWorkspaceAgentPolicyRequest)(nil),        // 293: tank.agentctl.v1.SetWorkspaceAgentPolicyRequest
+	(*SetWorkspaceAgentPolicyResponse)(nil),       // 294: tank.agentctl.v1.SetWorkspaceAgentPolicyResponse
+	(*ListGuardrailsRequest)(nil),                 // 295: tank.agentctl.v1.ListGuardrailsRequest
+	(*ListGuardrailsResponse)(nil),                // 296: tank.agentctl.v1.ListGuardrailsResponse
+	(*PutGuardrailRequest)(nil),                   // 297: tank.agentctl.v1.PutGuardrailRequest
+	(*PutGuardrailResponse)(nil),                  // 298: tank.agentctl.v1.PutGuardrailResponse
+	(*DeleteGuardrailRequest)(nil),                // 299: tank.agentctl.v1.DeleteGuardrailRequest
+	(*DeleteGuardrailResponse)(nil),               // 300: tank.agentctl.v1.DeleteGuardrailResponse
+	(*RateGuardrailRequest)(nil),                  // 301: tank.agentctl.v1.RateGuardrailRequest
+	(*RateGuardrailResponse)(nil),                 // 302: tank.agentctl.v1.RateGuardrailResponse
+	(*ListGuardrailVerdictsRequest)(nil),          // 303: tank.agentctl.v1.ListGuardrailVerdictsRequest
+	(*ListGuardrailVerdictsResponse)(nil),         // 304: tank.agentctl.v1.ListGuardrailVerdictsResponse
+	(*ExtractGuardrailsRequest)(nil),              // 305: tank.agentctl.v1.ExtractGuardrailsRequest
+	(*ExtractGuardrailsResponse)(nil),             // 306: tank.agentctl.v1.ExtractGuardrailsResponse
+	(*ArenaTurnRequest)(nil),                      // 307: tank.agentctl.v1.ArenaTurnRequest
+	(*ArenaTurnResponse)(nil),                     // 308: tank.agentctl.v1.ArenaTurnResponse
+	(*ReadRepoRequest)(nil),                       // 309: tank.agentctl.v1.ReadRepoRequest
+	(*ReadRepoResponse)(nil),                      // 310: tank.agentctl.v1.ReadRepoResponse
+	(*BuildPreviewRequest)(nil),                   // 311: tank.agentctl.v1.BuildPreviewRequest
+	(*BuildPreviewResponse)(nil),                  // 312: tank.agentctl.v1.BuildPreviewResponse
+	(*OpenSetupPullRequestRequest)(nil),           // 313: tank.agentctl.v1.OpenSetupPullRequestRequest
+	(*OpenSetupPullRequestResponse)(nil),          // 314: tank.agentctl.v1.OpenSetupPullRequestResponse
+	(*ReadElementAtRequest)(nil),                  // 315: tank.agentctl.v1.ReadElementAtRequest
+	(*ReadElementAtResponse)(nil),                 // 316: tank.agentctl.v1.ReadElementAtResponse
+	(*MergeChangeRequest)(nil),                    // 317: tank.agentctl.v1.MergeChangeRequest
+	(*MergeChangeResponse)(nil),                   // 318: tank.agentctl.v1.MergeChangeResponse
+	(*InfraConnectionBrief)(nil),                  // 319: tank.agentctl.v1.InfraConnectionBrief
+	(*TestLoginBrief)(nil),                        // 320: tank.agentctl.v1.TestLoginBrief
+	(*TestLoginPage)(nil),                         // 321: tank.agentctl.v1.TestLoginPage
+	(*TestLoginOpenRequest)(nil),                  // 322: tank.agentctl.v1.TestLoginOpenRequest
+	(*TestLoginOpenResponse)(nil),                 // 323: tank.agentctl.v1.TestLoginOpenResponse
+	(*TestLoginActRequest)(nil),                   // 324: tank.agentctl.v1.TestLoginActRequest
+	(*TestLoginActResponse)(nil),                  // 325: tank.agentctl.v1.TestLoginActResponse
+	(*TestLoginCloseRequest)(nil),                 // 326: tank.agentctl.v1.TestLoginCloseRequest
+	(*TestLoginCloseResponse)(nil),                // 327: tank.agentctl.v1.TestLoginCloseResponse
+	(*BrowserRecordStartRequest)(nil),             // 328: tank.agentctl.v1.BrowserRecordStartRequest
+	(*BrowserRecordStartResponse)(nil),            // 329: tank.agentctl.v1.BrowserRecordStartResponse
+	(*BrowserRecordStopRequest)(nil),              // 330: tank.agentctl.v1.BrowserRecordStopRequest
+	(*BrowserRecordStopResponse)(nil),             // 331: tank.agentctl.v1.BrowserRecordStopResponse
+	(*InfraRunRequest)(nil),                       // 332: tank.agentctl.v1.InfraRunRequest
+	(*InfraRunResponse)(nil),                      // 333: tank.agentctl.v1.InfraRunResponse
+	(*InfraHttpRequest)(nil),                      // 334: tank.agentctl.v1.InfraHttpRequest
+	(*InfraHttpResponse)(nil),                     // 335: tank.agentctl.v1.InfraHttpResponse
+	(*InfraCostsRequest)(nil),                     // 336: tank.agentctl.v1.InfraCostsRequest
+	(*InfraCostLine)(nil),                         // 337: tank.agentctl.v1.InfraCostLine
+	(*InfraCostsResponse)(nil),                    // 338: tank.agentctl.v1.InfraCostsResponse
+	(*ListRunbooksRequest)(nil),                   // 339: tank.agentctl.v1.ListRunbooksRequest
+	(*ListRunbooksResponse)(nil),                  // 340: tank.agentctl.v1.ListRunbooksResponse
+	(*RunRunbookRequest)(nil),                     // 341: tank.agentctl.v1.RunRunbookRequest
+	(*RunRunbookResponse)(nil),                    // 342: tank.agentctl.v1.RunRunbookResponse
+	(*ListNeuralAppsRequest)(nil),                 // 343: tank.agentctl.v1.ListNeuralAppsRequest
+	(*ListNeuralAppsResponse)(nil),                // 344: tank.agentctl.v1.ListNeuralAppsResponse
+	(*GetNeuralAppToolsRequest)(nil),              // 345: tank.agentctl.v1.GetNeuralAppToolsRequest
+	(*GetNeuralAppToolsResponse)(nil),             // 346: tank.agentctl.v1.GetNeuralAppToolsResponse
+	(*CallNeuralAppToolRequest)(nil),              // 347: tank.agentctl.v1.CallNeuralAppToolRequest
+	(*CallNeuralAppToolResponse)(nil),             // 348: tank.agentctl.v1.CallNeuralAppToolResponse
+	(*StartNeuralAppLoginRequest)(nil),            // 349: tank.agentctl.v1.StartNeuralAppLoginRequest
+	(*StartNeuralAppLoginResponse)(nil),           // 350: tank.agentctl.v1.StartNeuralAppLoginResponse
+	(*ListNeuralAppAccountsRequest)(nil),          // 351: tank.agentctl.v1.ListNeuralAppAccountsRequest
+	(*ListNeuralAppAccountsResponse)(nil),         // 352: tank.agentctl.v1.ListNeuralAppAccountsResponse
+	(*SignOutOfNeuralAppRequest)(nil),             // 353: tank.agentctl.v1.SignOutOfNeuralAppRequest
+	(*SignOutOfNeuralAppResponse)(nil),            // 354: tank.agentctl.v1.SignOutOfNeuralAppResponse
+	(*ListInfraConnectionsRequest)(nil),           // 355: tank.agentctl.v1.ListInfraConnectionsRequest
+	(*ListInfraConnectionsResponse)(nil),          // 356: tank.agentctl.v1.ListInfraConnectionsResponse
+	(*GetInfraConnectionRequest)(nil),             // 357: tank.agentctl.v1.GetInfraConnectionRequest
+	(*GetInfraConnectionResponse)(nil),            // 358: tank.agentctl.v1.GetInfraConnectionResponse
+	(*CreateInfraConnectionRequest)(nil),          // 359: tank.agentctl.v1.CreateInfraConnectionRequest
+	(*CreateInfraConnectionResponse)(nil),         // 360: tank.agentctl.v1.CreateInfraConnectionResponse
+	(*UpdateInfraConnectionRequest)(nil),          // 361: tank.agentctl.v1.UpdateInfraConnectionRequest
+	(*UpdateInfraConnectionResponse)(nil),         // 362: tank.agentctl.v1.UpdateInfraConnectionResponse
+	(*DeleteInfraConnectionRequest)(nil),          // 363: tank.agentctl.v1.DeleteInfraConnectionRequest
+	(*DeleteInfraConnectionResponse)(nil),         // 364: tank.agentctl.v1.DeleteInfraConnectionResponse
+	(*TestInfraConnectionRequest)(nil),            // 365: tank.agentctl.v1.TestInfraConnectionRequest
+	(*TestInfraConnectionResponse)(nil),           // 366: tank.agentctl.v1.TestInfraConnectionResponse
+	(*GetInfraSetupGuideRequest)(nil),             // 367: tank.agentctl.v1.GetInfraSetupGuideRequest
+	(*GetInfraSetupGuideResponse)(nil),            // 368: tank.agentctl.v1.GetInfraSetupGuideResponse
+	(*ListInfraUsesRequest)(nil),                  // 369: tank.agentctl.v1.ListInfraUsesRequest
+	(*ListInfraUsesResponse)(nil),                 // 370: tank.agentctl.v1.ListInfraUsesResponse
+	(*ListInfraRunbooksRequest)(nil),              // 371: tank.agentctl.v1.ListInfraRunbooksRequest
+	(*ListInfraRunbooksResponse)(nil),             // 372: tank.agentctl.v1.ListInfraRunbooksResponse
+	(*PutInfraRunbookRequest)(nil),                // 373: tank.agentctl.v1.PutInfraRunbookRequest
+	(*PutInfraRunbookResponse)(nil),               // 374: tank.agentctl.v1.PutInfraRunbookResponse
+	(*DeleteInfraRunbookRequest)(nil),             // 375: tank.agentctl.v1.DeleteInfraRunbookRequest
+	(*DeleteInfraRunbookResponse)(nil),            // 376: tank.agentctl.v1.DeleteInfraRunbookResponse
+	(*ListInfraWorkflowCandidatesRequest)(nil),    // 377: tank.agentctl.v1.ListInfraWorkflowCandidatesRequest
+	(*ListInfraWorkflowCandidatesResponse)(nil),   // 378: tank.agentctl.v1.ListInfraWorkflowCandidatesResponse
+	(*ListInfraRelaysRequest)(nil),                // 379: tank.agentctl.v1.ListInfraRelaysRequest
+	(*ListInfraRelaysResponse)(nil),               // 380: tank.agentctl.v1.ListInfraRelaysResponse
+	(*CreateInfraRelayRequest)(nil),               // 381: tank.agentctl.v1.CreateInfraRelayRequest
+	(*CreateInfraRelayResponse)(nil),              // 382: tank.agentctl.v1.CreateInfraRelayResponse
+	(*RevokeInfraRelayRequest)(nil),               // 383: tank.agentctl.v1.RevokeInfraRelayRequest
+	(*RevokeInfraRelayResponse)(nil),              // 384: tank.agentctl.v1.RevokeInfraRelayResponse
+	(*ListWorkspaceRepoDeliveryRequest)(nil),      // 385: tank.agentctl.v1.ListWorkspaceRepoDeliveryRequest
+	(*ListWorkspaceRepoDeliveryResponse)(nil),     // 386: tank.agentctl.v1.ListWorkspaceRepoDeliveryResponse
+	(*SetWorkspaceRepoDeliveryRequest)(nil),       // 387: tank.agentctl.v1.SetWorkspaceRepoDeliveryRequest
+	(*SetWorkspaceRepoDeliveryResponse)(nil),      // 388: tank.agentctl.v1.SetWorkspaceRepoDeliveryResponse
+	(*SetWorkspaceDeliveryDefaultRequest)(nil),    // 389: tank.agentctl.v1.SetWorkspaceDeliveryDefaultRequest
+	(*SetWorkspaceDeliveryDefaultResponse)(nil),   // 390: tank.agentctl.v1.SetWorkspaceDeliveryDefaultResponse
+	(*SetWorkspaceAutoDefaultRequest)(nil),        // 391: tank.agentctl.v1.SetWorkspaceAutoDefaultRequest
+	(*SetWorkspaceAutoDefaultResponse)(nil),       // 392: tank.agentctl.v1.SetWorkspaceAutoDefaultResponse
+	(*ListWorkspacePredictedWorkRequest)(nil),     // 393: tank.agentctl.v1.ListWorkspacePredictedWorkRequest
+	(*ListWorkspacePredictedWorkResponse)(nil),    // 394: tank.agentctl.v1.ListWorkspacePredictedWorkResponse
+	(*DismissWorkspacePredictedWorkRequest)(nil),  // 395: tank.agentctl.v1.DismissWorkspacePredictedWorkRequest
+	(*DismissWorkspacePredictedWorkResponse)(nil), // 396: tank.agentctl.v1.DismissWorkspacePredictedWorkResponse
+	(*TakeWorkspacePredictedWorkRequest)(nil),     // 397: tank.agentctl.v1.TakeWorkspacePredictedWorkRequest
+	(*TakeWorkspacePredictedWorkResponse)(nil),    // 398: tank.agentctl.v1.TakeWorkspacePredictedWorkResponse
+	(*PublishPageRequest)(nil),                    // 399: tank.agentctl.v1.PublishPageRequest
+	(*PageFile)(nil),                              // 400: tank.agentctl.v1.PageFile
+	(*PublishPageResponse)(nil),                   // 401: tank.agentctl.v1.PublishPageResponse
+	(*PagePublishedRequest)(nil),                  // 402: tank.agentctl.v1.PagePublishedRequest
+	(*PagePublishedResponse)(nil),                 // 403: tank.agentctl.v1.PagePublishedResponse
+	(*AwaitClaimRequest)(nil),                     // 404: tank.agentctl.v1.AwaitClaimRequest
+	(*AwaitClaimResponse)(nil),                    // 405: tank.agentctl.v1.AwaitClaimResponse
+	(*NoteActivityRequest)(nil),                   // 406: tank.agentctl.v1.NoteActivityRequest
+	(*NoteActivityResponse)(nil),                  // 407: tank.agentctl.v1.NoteActivityResponse
+	(*ProveFixRequest)(nil),                       // 408: tank.agentctl.v1.ProveFixRequest
+	(*ProveFixResponse)(nil),                      // 409: tank.agentctl.v1.ProveFixResponse
+	nil,                                           // 410: tank.agentctl.v1.DrawOnBoardRequest.BaseRevsEntry
+	nil,                                           // 411: tank.agentctl.v1.ArrangeBoardRequest.BaseRevsEntry
+	nil,                                           // 412: tank.agentctl.v1.InfraHttpRequest.QueryEntry
+	nil,                                           // 413: tank.agentctl.v1.RunRunbookRequest.InputsEntry
+	nil,                                           // 414: tank.agentctl.v1.PublishPageResponse.UploadFieldsEntry
+	nil,                                           // 415: tank.agentctl.v1.AwaitClaimResponse.EnvEntry
+	(*timestamppb.Timestamp)(nil),                 // 416: google.protobuf.Timestamp
+	(*v1.PlanStep)(nil),                           // 417: tank.blocks.v1.PlanStep
+	(*v11.TreadPlan)(nil),                         // 418: tank.agent.v1.TreadPlan
+	(*v12.Guardrail)(nil),                         // 419: tank.guardrails.v1.Guardrail
+	(*v1.Blocks)(nil),                             // 420: tank.blocks.v1.Blocks
+	(v1.GateKind)(0),                              // 421: tank.blocks.v1.GateKind
+	(*v11.TreadPlanItem)(nil),                     // 422: tank.agent.v1.TreadPlanItem
+	(v1.StepStatus)(0),                            // 423: tank.blocks.v1.StepStatus
+	(*v13.CashSummary)(nil),                       // 424: tank.books.v1.CashSummary
+	(*v13.Invoice)(nil),                           // 425: tank.books.v1.Invoice
+	(*v13.Customer)(nil),                          // 426: tank.books.v1.Customer
+	(*v13.InvoiceLine)(nil),                       // 427: tank.books.v1.InvoiceLine
+	(*v13.Expense)(nil),                           // 428: tank.books.v1.Expense
+	(*v13.Recurring)(nil),                         // 429: tank.books.v1.Recurring
+	(*v13.Goal)(nil),                              // 430: tank.books.v1.Goal
+	(*v14.Account)(nil),                           // 431: tank.social.v1.Account
+	(v14.Platform)(0),                             // 432: tank.social.v1.Platform
+	(*v14.Post)(nil),                              // 433: tank.social.v1.Post
+	(*v15.ApiKey)(nil),                            // 434: tank.neural.v1.ApiKey
+	(*v15.GetApiUsageResponse)(nil),               // 435: tank.neural.v1.GetApiUsageResponse
+	(*v16.Canvas)(nil),                            // 436: tank.canvas.v1.Canvas
+	(*v16.Answer)(nil),                            // 437: tank.canvas.v1.Answer
+	(*v13.Report)(nil),                            // 438: tank.books.v1.Report
+	(*v17.Board)(nil),                             // 439: tank.board.v1.Board
+	(*v1.Check)(nil),                              // 440: tank.blocks.v1.Check
+	(*structpb.Struct)(nil),                       // 441: google.protobuf.Struct
+	(v18.PreparationState)(0),                     // 442: tank.workspace.v1.PreparationState
+	(*v11.Run)(nil),                               // 443: tank.agent.v1.Run
+	(*v17.RunReplay)(nil),                         // 444: tank.board.v1.RunReplay
+	(*v11.TreadSettings)(nil),                     // 445: tank.agent.v1.TreadSettings
+	(v12.GuardrailScope)(0),                       // 446: tank.guardrails.v1.GuardrailScope
+	(v12.GuardrailKind)(0),                        // 447: tank.guardrails.v1.GuardrailKind
+	(*v12.Rating)(nil),                            // 448: tank.guardrails.v1.Rating
+	(*v12.Verdict)(nil),                           // 449: tank.guardrails.v1.Verdict
+	(v19.Provider)(0),                             // 450: tank.infra.v1.Provider
+	(*v19.Runbook)(nil),                           // 451: tank.infra.v1.Runbook
+	(*v110.ListAppsRequest)(nil),                  // 452: tank.apps.v1.ListAppsRequest
+	(*v110.ListAppsResponse)(nil),                 // 453: tank.apps.v1.ListAppsResponse
+	(*v110.GetToolsRequest)(nil),                  // 454: tank.apps.v1.GetToolsRequest
+	(*v110.GetToolsResponse)(nil),                 // 455: tank.apps.v1.GetToolsResponse
+	(*v110.CallToolRequest)(nil),                  // 456: tank.apps.v1.CallToolRequest
+	(*v110.CallToolResponse)(nil),                 // 457: tank.apps.v1.CallToolResponse
+	(*v110.AppAccount)(nil),                       // 458: tank.apps.v1.AppAccount
+	(*v19.ListConnectionsRequest)(nil),            // 459: tank.infra.v1.ListConnectionsRequest
+	(*v19.ListConnectionsResponse)(nil),           // 460: tank.infra.v1.ListConnectionsResponse
+	(*v19.GetConnectionRequest)(nil),              // 461: tank.infra.v1.GetConnectionRequest
+	(*v19.GetConnectionResponse)(nil),             // 462: tank.infra.v1.GetConnectionResponse
+	(*v19.CreateConnectionRequest)(nil),           // 463: tank.infra.v1.CreateConnectionRequest
+	(*v19.CreateConnectionResponse)(nil),          // 464: tank.infra.v1.CreateConnectionResponse
+	(*v19.UpdateConnectionRequest)(nil),           // 465: tank.infra.v1.UpdateConnectionRequest
+	(*v19.UpdateConnectionResponse)(nil),          // 466: tank.infra.v1.UpdateConnectionResponse
+	(*v19.DeleteConnectionRequest)(nil),           // 467: tank.infra.v1.DeleteConnectionRequest
+	(*v19.DeleteConnectionResponse)(nil),          // 468: tank.infra.v1.DeleteConnectionResponse
+	(*v19.TestConnectionRequest)(nil),             // 469: tank.infra.v1.TestConnectionRequest
+	(*v19.TestConnectionResponse)(nil),            // 470: tank.infra.v1.TestConnectionResponse
+	(*v19.GetSetupGuideRequest)(nil),              // 471: tank.infra.v1.GetSetupGuideRequest
+	(*v19.GetSetupGuideResponse)(nil),             // 472: tank.infra.v1.GetSetupGuideResponse
+	(*v19.ListUsesRequest)(nil),                   // 473: tank.infra.v1.ListUsesRequest
+	(*v19.ListUsesResponse)(nil),                  // 474: tank.infra.v1.ListUsesResponse
+	(*v19.ListRunbooksRequest)(nil),               // 475: tank.infra.v1.ListRunbooksRequest
+	(*v19.ListRunbooksResponse)(nil),              // 476: tank.infra.v1.ListRunbooksResponse
+	(*v19.PutRunbookRequest)(nil),                 // 477: tank.infra.v1.PutRunbookRequest
+	(*v19.PutRunbookResponse)(nil),                // 478: tank.infra.v1.PutRunbookResponse
+	(*v19.DeleteRunbookRequest)(nil),              // 479: tank.infra.v1.DeleteRunbookRequest
+	(*v19.DeleteRunbookResponse)(nil),             // 480: tank.infra.v1.DeleteRunbookResponse
+	(*v19.ListWorkflowCandidatesRequest)(nil),     // 481: tank.infra.v1.ListWorkflowCandidatesRequest
+	(*v19.ListWorkflowCandidatesResponse)(nil),    // 482: tank.infra.v1.ListWorkflowCandidatesResponse
+	(*v19.ListRelaysRequest)(nil),                 // 483: tank.infra.v1.ListRelaysRequest
+	(*v19.ListRelaysResponse)(nil),                // 484: tank.infra.v1.ListRelaysResponse
+	(*v19.CreateRelayRequest)(nil),                // 485: tank.infra.v1.CreateRelayRequest
+	(*v19.CreateRelayResponse)(nil),               // 486: tank.infra.v1.CreateRelayResponse
+	(*v19.RevokeRelayRequest)(nil),                // 487: tank.infra.v1.RevokeRelayRequest
+	(*v19.RevokeRelayResponse)(nil),               // 488: tank.infra.v1.RevokeRelayResponse
+	(*v11.ListRepoDeliveryRequest)(nil),           // 489: tank.agent.v1.ListRepoDeliveryRequest
+	(*v11.ListRepoDeliveryResponse)(nil),          // 490: tank.agent.v1.ListRepoDeliveryResponse
+	(*v11.SetRepoDeliveryRequest)(nil),            // 491: tank.agent.v1.SetRepoDeliveryRequest
+	(*v11.SetRepoDeliveryResponse)(nil),           // 492: tank.agent.v1.SetRepoDeliveryResponse
+	(*v11.SetWorkspaceDeliveryRequest)(nil),       // 493: tank.agent.v1.SetWorkspaceDeliveryRequest
+	(*v11.SetWorkspaceDeliveryResponse)(nil),      // 494: tank.agent.v1.SetWorkspaceDeliveryResponse
+	(*v11.SetWorkspaceAutoRequest)(nil),           // 495: tank.agent.v1.SetWorkspaceAutoRequest
+	(*v11.SetWorkspaceAutoResponse)(nil),          // 496: tank.agent.v1.SetWorkspaceAutoResponse
+	(*v11.ListPredictedWorkRequest)(nil),          // 497: tank.agent.v1.ListPredictedWorkRequest
+	(*v11.ListPredictedWorkResponse)(nil),         // 498: tank.agent.v1.ListPredictedWorkResponse
+	(*v11.DismissPredictedWorkRequest)(nil),       // 499: tank.agent.v1.DismissPredictedWorkRequest
+	(*v11.TakePredictedWorkRequest)(nil),          // 500: tank.agent.v1.TakePredictedWorkRequest
+	(*v11.TakePredictedWorkResponse)(nil),         // 501: tank.agent.v1.TakePredictedWorkResponse
 }
 var file_tank_agentctl_v1_agentctl_proto_depIdxs = []int32{
-	412, // 0: tank.agentctl.v1.ThreadMessage.created_at:type_name -> google.protobuf.Timestamp
+	416, // 0: tank.agentctl.v1.ThreadMessage.created_at:type_name -> google.protobuf.Timestamp
 	5,   // 1: tank.agentctl.v1.ThreadMessage.attachments:type_name -> tank.agentctl.v1.Attachment
-	413, // 2: tank.agentctl.v1.ApprovedPlan.steps:type_name -> tank.blocks.v1.PlanStep
-	412, // 3: tank.agentctl.v1.ApprovedPlan.approved_at:type_name -> google.protobuf.Timestamp
+	417, // 2: tank.agentctl.v1.ApprovedPlan.steps:type_name -> tank.blocks.v1.PlanStep
+	416, // 3: tank.agentctl.v1.ApprovedPlan.approved_at:type_name -> google.protobuf.Timestamp
 	0,   // 4: tank.agentctl.v1.RunContext.phase:type_name -> tank.agentctl.v1.RunPhase
 	6,   // 5: tank.agentctl.v1.RunContext.thread_excerpt:type_name -> tank.agentctl.v1.ThreadMessage
 	7,   // 6: tank.agentctl.v1.RunContext.policy:type_name -> tank.agentctl.v1.PolicySummary
 	8,   // 7: tank.agentctl.v1.RunContext.approved_plan:type_name -> tank.agentctl.v1.ApprovedPlan
 	5,   // 8: tank.agentctl.v1.RunContext.attachments:type_name -> tank.agentctl.v1.Attachment
 	41,  // 9: tank.agentctl.v1.RunContext.repo_access:type_name -> tank.agentctl.v1.RepoAccess
-	414, // 10: tank.agentctl.v1.RunContext.tread_plan:type_name -> tank.agent.v1.TreadPlan
+	418, // 10: tank.agentctl.v1.RunContext.tread_plan:type_name -> tank.agent.v1.TreadPlan
 	18,  // 11: tank.agentctl.v1.RunContext.team:type_name -> tank.agentctl.v1.TeamContext
 	31,  // 12: tank.agentctl.v1.RunContext.handoff:type_name -> tank.agentctl.v1.Handoff
 	30,  // 13: tank.agentctl.v1.RunContext.envelope_left:type_name -> tank.agentctl.v1.Envelope
-	415, // 14: tank.agentctl.v1.RunContext.guardrails:type_name -> tank.guardrails.v1.Guardrail
-	315, // 15: tank.agentctl.v1.RunContext.infra_connections:type_name -> tank.agentctl.v1.InfraConnectionBrief
-	316, // 16: tank.agentctl.v1.RunContext.test_logins:type_name -> tank.agentctl.v1.TestLoginBrief
+	419, // 14: tank.agentctl.v1.RunContext.guardrails:type_name -> tank.guardrails.v1.Guardrail
+	319, // 15: tank.agentctl.v1.RunContext.infra_connections:type_name -> tank.agentctl.v1.InfraConnectionBrief
+	320, // 16: tank.agentctl.v1.RunContext.test_logins:type_name -> tank.agentctl.v1.TestLoginBrief
 	10,  // 17: tank.agentctl.v1.RunContext.preview_env:type_name -> tank.agentctl.v1.PreviewSecretEnv
-	412, // 18: tank.agentctl.v1.PreviewSecret.updated_at:type_name -> google.protobuf.Timestamp
+	416, // 18: tank.agentctl.v1.PreviewSecret.updated_at:type_name -> google.protobuf.Timestamp
 	11,  // 19: tank.agentctl.v1.ListPreviewSecretsResponse.secrets:type_name -> tank.agentctl.v1.PreviewSecret
 	11,  // 20: tank.agentctl.v1.PutPreviewSecretRequest.secret:type_name -> tank.agentctl.v1.PreviewSecret
 	11,  // 21: tank.agentctl.v1.PutPreviewSecretResponse.secret:type_name -> tank.agentctl.v1.PreviewSecret
 	29,  // 22: tank.agentctl.v1.TeamContext.members:type_name -> tank.agentctl.v1.TeamMember
 	19,  // 23: tank.agentctl.v1.HeldClaim.item:type_name -> tank.agentctl.v1.ClaimItem
-	412, // 24: tank.agentctl.v1.HeldClaim.since:type_name -> google.protobuf.Timestamp
+	416, // 24: tank.agentctl.v1.HeldClaim.since:type_name -> google.protobuf.Timestamp
 	19,  // 25: tank.agentctl.v1.ClaimRequest.items:type_name -> tank.agentctl.v1.ClaimItem
 	19,  // 26: tank.agentctl.v1.ClaimResponse.granted:type_name -> tank.agentctl.v1.ClaimItem
 	20,  // 27: tank.agentctl.v1.ClaimResponse.held:type_name -> tank.agentctl.v1.HeldClaim
@@ -30130,557 +30409,564 @@ var file_tank_agentctl_v1_agentctl_proto_depIdxs = []int32{
 	30,  // 34: tank.agentctl.v1.Handoff.envelope:type_name -> tank.agentctl.v1.Envelope
 	30,  // 35: tank.agentctl.v1.HandoffStatus.envelope:type_name -> tank.agentctl.v1.Envelope
 	31,  // 36: tank.agentctl.v1.HandoffStatus.handoff:type_name -> tank.agentctl.v1.Handoff
-	412, // 37: tank.agentctl.v1.HandoffStatus.deadline:type_name -> google.protobuf.Timestamp
+	416, // 37: tank.agentctl.v1.HandoffStatus.deadline:type_name -> google.protobuf.Timestamp
 	30,  // 38: tank.agentctl.v1.DelegateRequest.envelope:type_name -> tank.agentctl.v1.Envelope
 	30,  // 39: tank.agentctl.v1.DelegateResponse.envelope:type_name -> tank.agentctl.v1.Envelope
 	30,  // 40: tank.agentctl.v1.DelegateResponse.envelope_left:type_name -> tank.agentctl.v1.Envelope
 	32,  // 41: tank.agentctl.v1.ListHandoffsResponse.handoffs:type_name -> tank.agentctl.v1.HandoffStatus
 	30,  // 42: tank.agentctl.v1.ListHandoffsResponse.envelope_left:type_name -> tank.agentctl.v1.Envelope
 	9,   // 43: tank.agentctl.v1.GetRunContextResponse.context:type_name -> tank.agentctl.v1.RunContext
-	412, // 44: tank.agentctl.v1.GetGitCredentialResponse.expires_at:type_name -> google.protobuf.Timestamp
-	413, // 45: tank.agentctl.v1.PostPlanRequest.steps:type_name -> tank.blocks.v1.PlanStep
+	416, // 44: tank.agentctl.v1.GetGitCredentialResponse.expires_at:type_name -> google.protobuf.Timestamp
+	417, // 45: tank.agentctl.v1.PostPlanRequest.steps:type_name -> tank.blocks.v1.PlanStep
 	5,   // 46: tank.agentctl.v1.GetAttachmentResponse.attachment:type_name -> tank.agentctl.v1.Attachment
-	416, // 47: tank.agentctl.v1.UpdateCardRequest.blocks:type_name -> tank.blocks.v1.Blocks
-	417, // 48: tank.agentctl.v1.AskForApprovalRequest.kind:type_name -> tank.blocks.v1.GateKind
-	418, // 49: tank.agentctl.v1.UpdateTreadPlanRequest.items:type_name -> tank.agent.v1.TreadPlanItem
-	414, // 50: tank.agentctl.v1.UpdateTreadPlanResponse.plan:type_name -> tank.agent.v1.TreadPlan
+	420, // 47: tank.agentctl.v1.UpdateCardRequest.blocks:type_name -> tank.blocks.v1.Blocks
+	421, // 48: tank.agentctl.v1.AskForApprovalRequest.kind:type_name -> tank.blocks.v1.GateKind
+	422, // 49: tank.agentctl.v1.UpdateTreadPlanRequest.items:type_name -> tank.agent.v1.TreadPlanItem
+	418, // 50: tank.agentctl.v1.UpdateTreadPlanResponse.plan:type_name -> tank.agent.v1.TreadPlan
 	67,  // 51: tank.agentctl.v1.UpdatePlanStepsRequest.steps:type_name -> tank.agentctl.v1.PlanStepUpdate
-	419, // 52: tank.agentctl.v1.PlanStepUpdate.status:type_name -> tank.blocks.v1.StepStatus
-	154, // 53: tank.agentctl.v1.ReportCompletionResponse.unmet:type_name -> tank.agentctl.v1.GuardrailRefusal
-	265, // 54: tank.agentctl.v1.ReadProductResponse.state:type_name -> tank.agentctl.v1.ProductState
+	423, // 52: tank.agentctl.v1.PlanStepUpdate.status:type_name -> tank.blocks.v1.StepStatus
+	158, // 53: tank.agentctl.v1.ReportCompletionResponse.unmet:type_name -> tank.agentctl.v1.GuardrailRefusal
+	269, // 54: tank.agentctl.v1.ReadProductResponse.state:type_name -> tank.agentctl.v1.ProductState
 	6,   // 55: tank.agentctl.v1.ReadThreadResponse.messages:type_name -> tank.agentctl.v1.ThreadMessage
 	78,  // 56: tank.agentctl.v1.BoardResearchResponse.hits:type_name -> tank.agentctl.v1.ResearchHit
 	80,  // 57: tank.agentctl.v1.CommitFilesRequest.files:type_name -> tank.agentctl.v1.RepoFile
-	420, // 58: tank.agentctl.v1.BooksSummaryResponse.summary:type_name -> tank.books.v1.CashSummary
-	421, // 59: tank.agentctl.v1.BooksSummaryResponse.open_invoices:type_name -> tank.books.v1.Invoice
-	422, // 60: tank.agentctl.v1.BooksSummaryResponse.customers:type_name -> tank.books.v1.Customer
-	423, // 61: tank.agentctl.v1.BooksCreateInvoiceRequest.lines:type_name -> tank.books.v1.InvoiceLine
-	421, // 62: tank.agentctl.v1.BooksCreateInvoiceResponse.invoice:type_name -> tank.books.v1.Invoice
-	424, // 63: tank.agentctl.v1.BooksRecordExpenseResponse.expense:type_name -> tank.books.v1.Expense
-	424, // 64: tank.agentctl.v1.BooksListExpensesResponse.expenses:type_name -> tank.books.v1.Expense
-	425, // 65: tank.agentctl.v1.BooksListRecurringResponse.rules:type_name -> tank.books.v1.Recurring
-	425, // 66: tank.agentctl.v1.BooksListRecurringResponse.proposals:type_name -> tank.books.v1.Recurring
-	425, // 67: tank.agentctl.v1.BooksListRecurringResponse.tank:type_name -> tank.books.v1.Recurring
-	425, // 68: tank.agentctl.v1.BooksProposeRecurringResponse.rule:type_name -> tank.books.v1.Recurring
-	421, // 69: tank.agentctl.v1.BooksRecordPaymentResponse.invoice:type_name -> tank.books.v1.Invoice
-	426, // 70: tank.agentctl.v1.SocialAccountsResponse.accounts:type_name -> tank.social.v1.Account
-	427, // 71: tank.agentctl.v1.SocialCreatePostRequest.platform:type_name -> tank.social.v1.Platform
-	428, // 72: tank.agentctl.v1.SocialCreatePostResponse.post:type_name -> tank.social.v1.Post
-	428, // 73: tank.agentctl.v1.SocialPublishPostResponse.post:type_name -> tank.social.v1.Post
-	429, // 74: tank.agentctl.v1.ListApiKeysResponse.keys:type_name -> tank.neural.v1.ApiKey
-	429, // 75: tank.agentctl.v1.CreateApiKeyResponse.created:type_name -> tank.neural.v1.ApiKey
-	429, // 76: tank.agentctl.v1.RevokeApiKeyResponse.revoking:type_name -> tank.neural.v1.ApiKey
-	430, // 77: tank.agentctl.v1.ApiUsageResponse.usage:type_name -> tank.neural.v1.GetApiUsageResponse
-	429, // 78: tank.agentctl.v1.ApiUsageResponse.keys:type_name -> tank.neural.v1.ApiKey
-	431, // 79: tank.agentctl.v1.ReadCanvasResponse.canvas:type_name -> tank.canvas.v1.Canvas
-	432, // 80: tank.agentctl.v1.AskCanvasResponse.answers:type_name -> tank.canvas.v1.Answer
-	433, // 81: tank.agentctl.v1.BooksReportResponse.report:type_name -> tank.books.v1.Report
-	130, // 82: tank.agentctl.v1.ListBoardsResponse.boards:type_name -> tank.agentctl.v1.BoardListing
-	434, // 83: tank.agentctl.v1.ReadBoardResponse.board:type_name -> tank.board.v1.Board
-	135, // 84: tank.agentctl.v1.BoardShape.app:type_name -> tank.agentctl.v1.AppFrameSpec
-	136, // 85: tank.agentctl.v1.WorkbenchStepsRequest.steps:type_name -> tank.agentctl.v1.WorkbenchStep
-	135, // 86: tank.agentctl.v1.WorkbenchShowRequest.app:type_name -> tank.agentctl.v1.AppFrameSpec
-	140, // 87: tank.agentctl.v1.WorkbenchShowRequest.explain:type_name -> tank.agentctl.v1.Explanation
-	141, // 88: tank.agentctl.v1.Explanation.flow:type_name -> tank.agentctl.v1.ExplainHop
-	142, // 89: tank.agentctl.v1.Explanation.tables:type_name -> tank.agentctl.v1.ExplainTable
-	144, // 90: tank.agentctl.v1.Explanation.replay:type_name -> tank.agentctl.v1.ExplainReplay
-	143, // 91: tank.agentctl.v1.ExplainTable.columns:type_name -> tank.agentctl.v1.ExplainColumn
-	134, // 92: tank.agentctl.v1.DrawOnBoardRequest.shapes:type_name -> tank.agentctl.v1.BoardShape
-	406, // 93: tank.agentctl.v1.DrawOnBoardRequest.base_revs:type_name -> tank.agentctl.v1.DrawOnBoardRequest.BaseRevsEntry
-	407, // 94: tank.agentctl.v1.ArrangeBoardRequest.base_revs:type_name -> tank.agentctl.v1.ArrangeBoardRequest.BaseRevsEntry
-	154, // 95: tank.agentctl.v1.OpenPullRequestResponse.refused:type_name -> tank.agentctl.v1.GuardrailRefusal
-	154, // 96: tank.agentctl.v1.ClosePullRequestResponse.refused:type_name -> tank.agentctl.v1.GuardrailRefusal
-	435, // 97: tank.agentctl.v1.GetCiFailureResponse.checks:type_name -> tank.blocks.v1.Check
-	412, // 98: tank.agentctl.v1.ReleaseStatusResponse.merged_at:type_name -> google.protobuf.Timestamp
-	161, // 99: tank.agentctl.v1.ReleaseStatusResponse.workflows:type_name -> tank.agentctl.v1.ReleaseWorkflow
-	163, // 100: tank.agentctl.v1.ReleaseStatusResponse.platforms:type_name -> tank.agentctl.v1.ReleasePlatform
-	412, // 101: tank.agentctl.v1.ReleaseWorkflow.started_at:type_name -> google.protobuf.Timestamp
-	412, // 102: tank.agentctl.v1.ReleaseWorkflow.completed_at:type_name -> google.protobuf.Timestamp
-	162, // 103: tank.agentctl.v1.ReleaseWorkflow.jobs:type_name -> tank.agentctl.v1.ReleaseJob
-	412, // 104: tank.agentctl.v1.ReleaseJob.completed_at:type_name -> google.protobuf.Timestamp
-	412, // 105: tank.agentctl.v1.ReleasePlatform.published_at:type_name -> google.protobuf.Timestamp
-	171, // 106: tank.agentctl.v1.AskProductDatabaseResponse.columns:type_name -> tank.agentctl.v1.ColumnSummary
-	173, // 107: tank.agentctl.v1.ProveMigrationOnCloneRequest.files:type_name -> tank.agentctl.v1.MigrationFile
-	412, // 108: tank.agentctl.v1.RunEvent.at:type_name -> google.protobuf.Timestamp
-	1,   // 109: tank.agentctl.v1.RunEvent.kind:type_name -> tank.agentctl.v1.RunEventKind
-	436, // 110: tank.agentctl.v1.RunEvent.tool_input:type_name -> google.protobuf.Struct
-	176, // 111: tank.agentctl.v1.RunEvent.usage:type_name -> tank.agentctl.v1.Usage
-	177, // 112: tank.agentctl.v1.StreamEventsRequest.event:type_name -> tank.agentctl.v1.RunEvent
-	412, // 113: tank.agentctl.v1.SessionEntry.created_at:type_name -> google.protobuf.Timestamp
-	436, // 114: tank.agentctl.v1.SessionSummary.data:type_name -> google.protobuf.Struct
-	180, // 115: tank.agentctl.v1.SessionStorePutRequest.entries:type_name -> tank.agentctl.v1.SessionEntry
-	181, // 116: tank.agentctl.v1.SessionStorePutRequest.summary:type_name -> tank.agentctl.v1.SessionSummary
-	180, // 117: tank.agentctl.v1.SessionStoreListResponse.entries:type_name -> tank.agentctl.v1.SessionEntry
-	181, // 118: tank.agentctl.v1.SessionStoreListSessionsResponse.sessions:type_name -> tank.agentctl.v1.SessionSummary
-	2,   // 119: tank.agentctl.v1.InboxItem.kind:type_name -> tank.agentctl.v1.InboxKind
-	412, // 120: tank.agentctl.v1.InboxItem.at:type_name -> google.protobuf.Timestamp
-	32,  // 121: tank.agentctl.v1.InboxItem.handoff:type_name -> tank.agentctl.v1.HandoffStatus
-	192, // 122: tank.agentctl.v1.PollInboxResponse.items:type_name -> tank.agentctl.v1.InboxItem
-	437, // 123: tank.agentctl.v1.AwaitStartResponse.state:type_name -> tank.workspace.v1.PreparationState
-	9,   // 124: tank.agentctl.v1.AwaitStartResponse.context:type_name -> tank.agentctl.v1.RunContext
-	438, // 125: tank.agentctl.v1.StartRunResponse.run:type_name -> tank.agent.v1.Run
-	437, // 126: tank.agentctl.v1.PrepareRunResponse.state:type_name -> tank.workspace.v1.PreparationState
-	412, // 127: tank.agentctl.v1.PrepareRunResponse.expires_at:type_name -> google.protobuf.Timestamp
-	437, // 128: tank.agentctl.v1.CancelPreparationRequest.reason:type_name -> tank.workspace.v1.PreparationState
-	437, // 129: tank.agentctl.v1.CancelPreparationResponse.state:type_name -> tank.workspace.v1.PreparationState
-	439, // 130: tank.agentctl.v1.GetRunReplayResponse.replay:type_name -> tank.board.v1.RunReplay
-	438, // 131: tank.agentctl.v1.GetRunResponse.run:type_name -> tank.agent.v1.Run
-	209, // 132: tank.agentctl.v1.GetRunResponse.gates:type_name -> tank.agentctl.v1.Gate
-	417, // 133: tank.agentctl.v1.Gate.kind:type_name -> tank.blocks.v1.GateKind
-	412, // 134: tank.agentctl.v1.Gate.expires_at:type_name -> google.protobuf.Timestamp
-	210, // 135: tank.agentctl.v1.Gate.decisions:type_name -> tank.agentctl.v1.GateDecision
-	412, // 136: tank.agentctl.v1.GateDecision.at:type_name -> google.protobuf.Timestamp
-	438, // 137: tank.agentctl.v1.ListRunsResponse.runs:type_name -> tank.agent.v1.Run
-	209, // 138: tank.agentctl.v1.DecideGateResponse.gate:type_name -> tank.agentctl.v1.Gate
-	177, // 139: tank.agentctl.v1.ListRunEventsResponse.events:type_name -> tank.agentctl.v1.RunEvent
-	226, // 140: tank.agentctl.v1.SetUpPreviewWorkflowResponse.results:type_name -> tank.agentctl.v1.PreviewWorkflowResult
-	233, // 141: tank.agentctl.v1.ProductParts.databases:type_name -> tank.agentctl.v1.ProductDatabase
-	234, // 142: tank.agentctl.v1.PreviewProductSpecRequest.change:type_name -> tank.agentctl.v1.ProductSpecChange
-	241, // 143: tank.agentctl.v1.PreviewProductSpecResponse.before:type_name -> tank.agentctl.v1.ProductCost
-	241, // 144: tank.agentctl.v1.PreviewProductSpecResponse.after:type_name -> tank.agentctl.v1.ProductCost
-	234, // 145: tank.agentctl.v1.ApplyProductSpecRequest.change:type_name -> tank.agentctl.v1.ProductSpecChange
-	241, // 146: tank.agentctl.v1.ApplyProductSpecResponse.estimate:type_name -> tank.agentctl.v1.ProductCost
-	241, // 147: tank.agentctl.v1.PendingBuild.estimate:type_name -> tank.agentctl.v1.ProductCost
-	231, // 148: tank.agentctl.v1.PendingBuild.processes:type_name -> tank.agentctl.v1.ProductProcess
-	241, // 149: tank.agentctl.v1.ValidateSpecResponse.estimate:type_name -> tank.agentctl.v1.ProductCost
-	231, // 150: tank.agentctl.v1.ValidateSpecResponse.processes:type_name -> tank.agentctl.v1.ProductProcess
-	231, // 151: tank.agentctl.v1.GetProductSpecResponse.processes:type_name -> tank.agentctl.v1.ProductProcess
-	241, // 152: tank.agentctl.v1.GetProductSpecResponse.estimate:type_name -> tank.agentctl.v1.ProductCost
-	242, // 153: tank.agentctl.v1.GetProductSpecResponse.pending:type_name -> tank.agentctl.v1.PendingBuild
-	244, // 154: tank.agentctl.v1.GetProductSpecResponse.runs:type_name -> tank.agentctl.v1.JobRun
-	250, // 155: tank.agentctl.v1.GetProductSpecResponse.previews:type_name -> tank.agentctl.v1.ProductPreview
-	232, // 156: tank.agentctl.v1.GetProductSpecResponse.parts:type_name -> tank.agentctl.v1.ProductParts
-	245, // 157: tank.agentctl.v1.ListProductChangesResponse.changes:type_name -> tank.agentctl.v1.ProductChange
-	241, // 158: tank.agentctl.v1.RollbackProductResponse.estimate:type_name -> tank.agentctl.v1.ProductCost
-	241, // 159: tank.agentctl.v1.UpdateProductSpecResponse.estimate:type_name -> tank.agentctl.v1.ProductCost
-	266, // 160: tank.agentctl.v1.ProductState.events:type_name -> tank.agentctl.v1.ProductEvent
-	243, // 161: tank.agentctl.v1.ProductState.processes:type_name -> tank.agentctl.v1.ProcessState
-	74,  // 162: tank.agentctl.v1.CheckProductPageResponse.check:type_name -> tank.agentctl.v1.CheckLiveResponse
-	265, // 163: tank.agentctl.v1.GetProductStateResponse.state:type_name -> tank.agentctl.v1.ProductState
-	80,  // 164: tank.agentctl.v1.CommitProductFilesRequest.files:type_name -> tank.agentctl.v1.RepoFile
-	282, // 165: tank.agentctl.v1.SetChannelRepoAccessRequest.entries:type_name -> tank.agentctl.v1.RepoAccessEntry
-	282, // 166: tank.agentctl.v1.SetChannelRepoAccessResponse.entries:type_name -> tank.agentctl.v1.RepoAccessEntry
-	412, // 167: tank.agentctl.v1.CreateGitHubConnectStateResponse.expires_at:type_name -> google.protobuf.Timestamp
-	440, // 168: tank.agentctl.v1.SetChannelAgentSettingsRequest.settings:type_name -> tank.agent.v1.TreadSettings
-	440, // 169: tank.agentctl.v1.SetChannelAgentSettingsResponse.settings:type_name -> tank.agent.v1.TreadSettings
-	415, // 170: tank.agentctl.v1.ListGuardrailsResponse.guardrails:type_name -> tank.guardrails.v1.Guardrail
-	415, // 171: tank.agentctl.v1.PutGuardrailRequest.guardrail:type_name -> tank.guardrails.v1.Guardrail
-	415, // 172: tank.agentctl.v1.PutGuardrailResponse.guardrail:type_name -> tank.guardrails.v1.Guardrail
-	441, // 173: tank.agentctl.v1.RateGuardrailRequest.scope:type_name -> tank.guardrails.v1.GuardrailScope
-	442, // 174: tank.agentctl.v1.RateGuardrailRequest.kind:type_name -> tank.guardrails.v1.GuardrailKind
-	436, // 175: tank.agentctl.v1.RateGuardrailRequest.params:type_name -> google.protobuf.Struct
-	443, // 176: tank.agentctl.v1.RateGuardrailResponse.rating:type_name -> tank.guardrails.v1.Rating
-	444, // 177: tank.agentctl.v1.ListGuardrailVerdictsResponse.verdicts:type_name -> tank.guardrails.v1.Verdict
-	415, // 178: tank.agentctl.v1.ExtractGuardrailsResponse.proposals:type_name -> tank.guardrails.v1.Guardrail
-	445, // 179: tank.agentctl.v1.InfraConnectionBrief.provider:type_name -> tank.infra.v1.Provider
-	317, // 180: tank.agentctl.v1.TestLoginOpenResponse.page:type_name -> tank.agentctl.v1.TestLoginPage
-	317, // 181: tank.agentctl.v1.TestLoginActResponse.page:type_name -> tank.agentctl.v1.TestLoginPage
-	408, // 182: tank.agentctl.v1.InfraHttpRequest.query:type_name -> tank.agentctl.v1.InfraHttpRequest.QueryEntry
-	333, // 183: tank.agentctl.v1.InfraCostsResponse.lines:type_name -> tank.agentctl.v1.InfraCostLine
-	446, // 184: tank.agentctl.v1.ListRunbooksResponse.runbooks:type_name -> tank.infra.v1.Runbook
-	409, // 185: tank.agentctl.v1.RunRunbookRequest.inputs:type_name -> tank.agentctl.v1.RunRunbookRequest.InputsEntry
-	447, // 186: tank.agentctl.v1.ListNeuralAppsRequest.request:type_name -> tank.apps.v1.ListAppsRequest
-	448, // 187: tank.agentctl.v1.ListNeuralAppsResponse.response:type_name -> tank.apps.v1.ListAppsResponse
-	449, // 188: tank.agentctl.v1.GetNeuralAppToolsRequest.request:type_name -> tank.apps.v1.GetToolsRequest
-	450, // 189: tank.agentctl.v1.GetNeuralAppToolsResponse.response:type_name -> tank.apps.v1.GetToolsResponse
-	451, // 190: tank.agentctl.v1.CallNeuralAppToolRequest.request:type_name -> tank.apps.v1.CallToolRequest
-	452, // 191: tank.agentctl.v1.CallNeuralAppToolResponse.response:type_name -> tank.apps.v1.CallToolResponse
-	453, // 192: tank.agentctl.v1.ListNeuralAppAccountsResponse.accounts:type_name -> tank.apps.v1.AppAccount
-	454, // 193: tank.agentctl.v1.ListInfraConnectionsRequest.request:type_name -> tank.infra.v1.ListConnectionsRequest
-	455, // 194: tank.agentctl.v1.ListInfraConnectionsResponse.response:type_name -> tank.infra.v1.ListConnectionsResponse
-	456, // 195: tank.agentctl.v1.GetInfraConnectionRequest.request:type_name -> tank.infra.v1.GetConnectionRequest
-	457, // 196: tank.agentctl.v1.GetInfraConnectionResponse.response:type_name -> tank.infra.v1.GetConnectionResponse
-	458, // 197: tank.agentctl.v1.CreateInfraConnectionRequest.request:type_name -> tank.infra.v1.CreateConnectionRequest
-	459, // 198: tank.agentctl.v1.CreateInfraConnectionResponse.response:type_name -> tank.infra.v1.CreateConnectionResponse
-	460, // 199: tank.agentctl.v1.UpdateInfraConnectionRequest.request:type_name -> tank.infra.v1.UpdateConnectionRequest
-	461, // 200: tank.agentctl.v1.UpdateInfraConnectionResponse.response:type_name -> tank.infra.v1.UpdateConnectionResponse
-	462, // 201: tank.agentctl.v1.DeleteInfraConnectionRequest.request:type_name -> tank.infra.v1.DeleteConnectionRequest
-	463, // 202: tank.agentctl.v1.DeleteInfraConnectionResponse.response:type_name -> tank.infra.v1.DeleteConnectionResponse
-	464, // 203: tank.agentctl.v1.TestInfraConnectionRequest.request:type_name -> tank.infra.v1.TestConnectionRequest
-	465, // 204: tank.agentctl.v1.TestInfraConnectionResponse.response:type_name -> tank.infra.v1.TestConnectionResponse
-	466, // 205: tank.agentctl.v1.GetInfraSetupGuideRequest.request:type_name -> tank.infra.v1.GetSetupGuideRequest
-	467, // 206: tank.agentctl.v1.GetInfraSetupGuideResponse.response:type_name -> tank.infra.v1.GetSetupGuideResponse
-	468, // 207: tank.agentctl.v1.ListInfraUsesRequest.request:type_name -> tank.infra.v1.ListUsesRequest
-	469, // 208: tank.agentctl.v1.ListInfraUsesResponse.response:type_name -> tank.infra.v1.ListUsesResponse
-	470, // 209: tank.agentctl.v1.ListInfraRunbooksRequest.request:type_name -> tank.infra.v1.ListRunbooksRequest
-	471, // 210: tank.agentctl.v1.ListInfraRunbooksResponse.response:type_name -> tank.infra.v1.ListRunbooksResponse
-	472, // 211: tank.agentctl.v1.PutInfraRunbookRequest.request:type_name -> tank.infra.v1.PutRunbookRequest
-	473, // 212: tank.agentctl.v1.PutInfraRunbookResponse.response:type_name -> tank.infra.v1.PutRunbookResponse
-	474, // 213: tank.agentctl.v1.DeleteInfraRunbookRequest.request:type_name -> tank.infra.v1.DeleteRunbookRequest
-	475, // 214: tank.agentctl.v1.DeleteInfraRunbookResponse.response:type_name -> tank.infra.v1.DeleteRunbookResponse
-	476, // 215: tank.agentctl.v1.ListInfraWorkflowCandidatesRequest.request:type_name -> tank.infra.v1.ListWorkflowCandidatesRequest
-	477, // 216: tank.agentctl.v1.ListInfraWorkflowCandidatesResponse.response:type_name -> tank.infra.v1.ListWorkflowCandidatesResponse
-	478, // 217: tank.agentctl.v1.ListInfraRelaysRequest.request:type_name -> tank.infra.v1.ListRelaysRequest
-	479, // 218: tank.agentctl.v1.ListInfraRelaysResponse.response:type_name -> tank.infra.v1.ListRelaysResponse
-	480, // 219: tank.agentctl.v1.CreateInfraRelayRequest.request:type_name -> tank.infra.v1.CreateRelayRequest
-	481, // 220: tank.agentctl.v1.CreateInfraRelayResponse.response:type_name -> tank.infra.v1.CreateRelayResponse
-	482, // 221: tank.agentctl.v1.RevokeInfraRelayRequest.request:type_name -> tank.infra.v1.RevokeRelayRequest
-	483, // 222: tank.agentctl.v1.RevokeInfraRelayResponse.response:type_name -> tank.infra.v1.RevokeRelayResponse
-	484, // 223: tank.agentctl.v1.ListWorkspaceRepoDeliveryRequest.request:type_name -> tank.agent.v1.ListRepoDeliveryRequest
-	485, // 224: tank.agentctl.v1.ListWorkspaceRepoDeliveryResponse.response:type_name -> tank.agent.v1.ListRepoDeliveryResponse
-	486, // 225: tank.agentctl.v1.SetWorkspaceRepoDeliveryRequest.request:type_name -> tank.agent.v1.SetRepoDeliveryRequest
-	487, // 226: tank.agentctl.v1.SetWorkspaceRepoDeliveryResponse.response:type_name -> tank.agent.v1.SetRepoDeliveryResponse
-	488, // 227: tank.agentctl.v1.SetWorkspaceDeliveryDefaultRequest.request:type_name -> tank.agent.v1.SetWorkspaceDeliveryRequest
-	489, // 228: tank.agentctl.v1.SetWorkspaceDeliveryDefaultResponse.response:type_name -> tank.agent.v1.SetWorkspaceDeliveryResponse
-	490, // 229: tank.agentctl.v1.SetWorkspaceAutoDefaultRequest.request:type_name -> tank.agent.v1.SetWorkspaceAutoRequest
-	491, // 230: tank.agentctl.v1.SetWorkspaceAutoDefaultResponse.response:type_name -> tank.agent.v1.SetWorkspaceAutoResponse
-	492, // 231: tank.agentctl.v1.ListWorkspacePredictedWorkRequest.request:type_name -> tank.agent.v1.ListPredictedWorkRequest
-	493, // 232: tank.agentctl.v1.ListWorkspacePredictedWorkResponse.response:type_name -> tank.agent.v1.ListPredictedWorkResponse
-	494, // 233: tank.agentctl.v1.DismissWorkspacePredictedWorkRequest.request:type_name -> tank.agent.v1.DismissPredictedWorkRequest
-	495, // 234: tank.agentctl.v1.TakeWorkspacePredictedWorkRequest.request:type_name -> tank.agent.v1.TakePredictedWorkRequest
-	496, // 235: tank.agentctl.v1.TakeWorkspacePredictedWorkResponse.response:type_name -> tank.agent.v1.TakePredictedWorkResponse
-	396, // 236: tank.agentctl.v1.PublishPageRequest.files:type_name -> tank.agentctl.v1.PageFile
-	410, // 237: tank.agentctl.v1.PublishPageResponse.upload_fields:type_name -> tank.agentctl.v1.PublishPageResponse.UploadFieldsEntry
-	3,   // 238: tank.agentctl.v1.AwaitClaimResponse.state:type_name -> tank.agentctl.v1.WarmState
-	411, // 239: tank.agentctl.v1.AwaitClaimResponse.env:type_name -> tank.agentctl.v1.AwaitClaimResponse.EnvEntry
-	4,   // 240: tank.agentctl.v1.NoteActivityRequest.kind:type_name -> tank.agentctl.v1.ActivityKind
-	39,  // 241: tank.agentctl.v1.RunnerService.GetRunContext:input_type -> tank.agentctl.v1.GetRunContextRequest
-	195, // 242: tank.agentctl.v1.RunnerService.AwaitStart:input_type -> tank.agentctl.v1.AwaitStartRequest
-	42,  // 243: tank.agentctl.v1.RunnerService.GetGitCredential:input_type -> tank.agentctl.v1.GetGitCredentialRequest
-	44,  // 244: tank.agentctl.v1.RunnerService.PushBranch:input_type -> tank.agentctl.v1.PushBranchRequest
-	46,  // 245: tank.agentctl.v1.RunnerService.PostToThread:input_type -> tank.agentctl.v1.PostToThreadRequest
-	48,  // 246: tank.agentctl.v1.RunnerService.RequestAgentTask:input_type -> tank.agentctl.v1.RequestAgentTaskRequest
-	52,  // 247: tank.agentctl.v1.RunnerService.AttachArtifact:input_type -> tank.agentctl.v1.AttachArtifactRequest
-	54,  // 248: tank.agentctl.v1.RunnerService.GetAttachment:input_type -> tank.agentctl.v1.GetAttachmentRequest
-	50,  // 249: tank.agentctl.v1.RunnerService.PostPlan:input_type -> tank.agentctl.v1.PostPlanRequest
-	56,  // 250: tank.agentctl.v1.RunnerService.UpdateCard:input_type -> tank.agentctl.v1.UpdateCardRequest
-	58,  // 251: tank.agentctl.v1.RunnerService.AskForApproval:input_type -> tank.agentctl.v1.AskForApprovalRequest
-	60,  // 252: tank.agentctl.v1.RunnerService.AskQuestion:input_type -> tank.agentctl.v1.AskQuestionRequest
-	62,  // 253: tank.agentctl.v1.RunnerService.ReportStatus:input_type -> tank.agentctl.v1.ReportStatusRequest
-	66,  // 254: tank.agentctl.v1.RunnerService.UpdatePlanSteps:input_type -> tank.agentctl.v1.UpdatePlanStepsRequest
-	64,  // 255: tank.agentctl.v1.RunnerService.UpdateTreadPlan:input_type -> tank.agentctl.v1.UpdateTreadPlanRequest
-	69,  // 256: tank.agentctl.v1.RunnerService.ReportCompletion:input_type -> tank.agentctl.v1.ReportCompletionRequest
-	33,  // 257: tank.agentctl.v1.RunnerService.Delegate:input_type -> tank.agentctl.v1.DelegateRequest
-	35,  // 258: tank.agentctl.v1.RunnerService.AcceptHandoff:input_type -> tank.agentctl.v1.AcceptHandoffRequest
-	37,  // 259: tank.agentctl.v1.RunnerService.ListHandoffs:input_type -> tank.agentctl.v1.ListHandoffsRequest
-	21,  // 260: tank.agentctl.v1.RunnerService.Claim:input_type -> tank.agentctl.v1.ClaimRequest
-	23,  // 261: tank.agentctl.v1.RunnerService.ReleaseClaims:input_type -> tank.agentctl.v1.ReleaseClaimsRequest
-	25,  // 262: tank.agentctl.v1.RunnerService.CheckClaim:input_type -> tank.agentctl.v1.CheckClaimRequest
-	27,  // 263: tank.agentctl.v1.RunnerService.ListClaims:input_type -> tank.agentctl.v1.ListClaimsRequest
-	73,  // 264: tank.agentctl.v1.RunnerService.CheckLive:input_type -> tank.agentctl.v1.CheckLiveRequest
-	328, // 265: tank.agentctl.v1.RunnerService.InfraRun:input_type -> tank.agentctl.v1.InfraRunRequest
-	330, // 266: tank.agentctl.v1.RunnerService.InfraHttp:input_type -> tank.agentctl.v1.InfraHttpRequest
-	332, // 267: tank.agentctl.v1.RunnerService.InfraCosts:input_type -> tank.agentctl.v1.InfraCostsRequest
-	335, // 268: tank.agentctl.v1.RunnerService.ListRunbooks:input_type -> tank.agentctl.v1.ListRunbooksRequest
-	337, // 269: tank.agentctl.v1.RunnerService.RunRunbook:input_type -> tank.agentctl.v1.RunRunbookRequest
-	318, // 270: tank.agentctl.v1.RunnerService.TestLoginOpen:input_type -> tank.agentctl.v1.TestLoginOpenRequest
-	320, // 271: tank.agentctl.v1.RunnerService.TestLoginAct:input_type -> tank.agentctl.v1.TestLoginActRequest
-	322, // 272: tank.agentctl.v1.RunnerService.TestLoginClose:input_type -> tank.agentctl.v1.TestLoginCloseRequest
-	324, // 273: tank.agentctl.v1.RunnerService.BrowserRecordStart:input_type -> tank.agentctl.v1.BrowserRecordStartRequest
-	326, // 274: tank.agentctl.v1.RunnerService.BrowserRecordStop:input_type -> tank.agentctl.v1.BrowserRecordStopRequest
-	71,  // 275: tank.agentctl.v1.RunnerService.ReadProduct:input_type -> tank.agentctl.v1.ReadProductRequest
-	246, // 276: tank.agentctl.v1.RunnerService.ValidateSpec:input_type -> tank.agentctl.v1.ValidateSpecRequest
-	75,  // 277: tank.agentctl.v1.RunnerService.ReadThread:input_type -> tank.agentctl.v1.ReadThreadRequest
-	77,  // 278: tank.agentctl.v1.RunnerService.BoardResearch:input_type -> tank.agentctl.v1.BoardResearchRequest
-	81,  // 279: tank.agentctl.v1.RunnerService.CommitFiles:input_type -> tank.agentctl.v1.CommitFilesRequest
-	83,  // 280: tank.agentctl.v1.RunnerService.SetBrand:input_type -> tank.agentctl.v1.SetBrandRequest
-	85,  // 281: tank.agentctl.v1.RunnerService.SetLanding:input_type -> tank.agentctl.v1.SetLandingRequest
-	87,  // 282: tank.agentctl.v1.RunnerService.RecordFinding:input_type -> tank.agentctl.v1.RecordFindingRequest
-	89,  // 283: tank.agentctl.v1.RunnerService.BooksSummary:input_type -> tank.agentctl.v1.BooksSummaryRequest
-	91,  // 284: tank.agentctl.v1.RunnerService.BooksCreateInvoice:input_type -> tank.agentctl.v1.BooksCreateInvoiceRequest
-	93,  // 285: tank.agentctl.v1.RunnerService.BooksRecordExpense:input_type -> tank.agentctl.v1.BooksRecordExpenseRequest
-	101, // 286: tank.agentctl.v1.RunnerService.BooksRecordPayment:input_type -> tank.agentctl.v1.BooksRecordPaymentRequest
-	95,  // 287: tank.agentctl.v1.RunnerService.BooksListExpenses:input_type -> tank.agentctl.v1.BooksListExpensesRequest
-	103, // 288: tank.agentctl.v1.RunnerService.BooksReport:input_type -> tank.agentctl.v1.BooksReportRequest
-	97,  // 289: tank.agentctl.v1.RunnerService.BooksListRecurring:input_type -> tank.agentctl.v1.BooksListRecurringRequest
-	99,  // 290: tank.agentctl.v1.RunnerService.BooksProposeRecurring:input_type -> tank.agentctl.v1.BooksProposeRecurringRequest
-	104, // 291: tank.agentctl.v1.RunnerService.SocialAccounts:input_type -> tank.agentctl.v1.SocialAccountsRequest
-	106, // 292: tank.agentctl.v1.RunnerService.SocialCreatePost:input_type -> tank.agentctl.v1.SocialCreatePostRequest
-	108, // 293: tank.agentctl.v1.RunnerService.SocialPublishPost:input_type -> tank.agentctl.v1.SocialPublishPostRequest
-	110, // 294: tank.agentctl.v1.RunnerService.WriteUpThread:input_type -> tank.agentctl.v1.WriteUpThreadRequest
-	112, // 295: tank.agentctl.v1.RunnerService.ReadCanvas:input_type -> tank.agentctl.v1.ReadCanvasRequest
-	121, // 296: tank.agentctl.v1.RunnerService.WriteOnCanvas:input_type -> tank.agentctl.v1.WriteOnCanvasRequest
-	126, // 297: tank.agentctl.v1.RunnerService.AskCanvas:input_type -> tank.agentctl.v1.AskCanvasRequest
-	124, // 298: tank.agentctl.v1.RunnerService.CreatePage:input_type -> tank.agentctl.v1.CreatePageRequest
-	113, // 299: tank.agentctl.v1.RunnerService.ListApiKeys:input_type -> tank.agentctl.v1.ListApiKeysRequest
-	115, // 300: tank.agentctl.v1.RunnerService.CreateApiKey:input_type -> tank.agentctl.v1.CreateApiKeyRequest
-	117, // 301: tank.agentctl.v1.RunnerService.RevokeApiKey:input_type -> tank.agentctl.v1.RevokeApiKeyRequest
-	119, // 302: tank.agentctl.v1.RunnerService.ApiUsage:input_type -> tank.agentctl.v1.ApiUsageRequest
-	129, // 303: tank.agentctl.v1.RunnerService.ListBoards:input_type -> tank.agentctl.v1.ListBoardsRequest
-	132, // 304: tank.agentctl.v1.RunnerService.ReadBoard:input_type -> tank.agentctl.v1.ReadBoardRequest
-	146, // 305: tank.agentctl.v1.RunnerService.DrawOnBoard:input_type -> tank.agentctl.v1.DrawOnBoardRequest
-	148, // 306: tank.agentctl.v1.RunnerService.ArrangeBoard:input_type -> tank.agentctl.v1.ArrangeBoardRequest
-	137, // 307: tank.agentctl.v1.RunnerService.WorkbenchSteps:input_type -> tank.agentctl.v1.WorkbenchStepsRequest
-	139, // 308: tank.agentctl.v1.RunnerService.WorkbenchShow:input_type -> tank.agentctl.v1.WorkbenchShowRequest
-	193, // 309: tank.agentctl.v1.RunnerService.PollInbox:input_type -> tank.agentctl.v1.PollInboxRequest
-	150, // 310: tank.agentctl.v1.RunnerService.OpenPullRequest:input_type -> tank.agentctl.v1.OpenPullRequestRequest
-	152, // 311: tank.agentctl.v1.RunnerService.ClosePullRequest:input_type -> tank.agentctl.v1.ClosePullRequestRequest
-	155, // 312: tank.agentctl.v1.RunnerService.RequestCiWatch:input_type -> tank.agentctl.v1.RequestCiWatchRequest
-	157, // 313: tank.agentctl.v1.RunnerService.GetCiFailure:input_type -> tank.agentctl.v1.GetCiFailureRequest
-	159, // 314: tank.agentctl.v1.RunnerService.ReleaseStatus:input_type -> tank.agentctl.v1.ReleaseStatusRequest
-	164, // 315: tank.agentctl.v1.RunnerService.RecordDecision:input_type -> tank.agentctl.v1.RecordDecisionRequest
-	166, // 316: tank.agentctl.v1.RunnerService.Remember:input_type -> tank.agentctl.v1.RememberRequest
-	168, // 317: tank.agentctl.v1.RunnerService.ReportMigrationProof:input_type -> tank.agentctl.v1.ReportMigrationProofRequest
-	170, // 318: tank.agentctl.v1.RunnerService.AskProductDatabase:input_type -> tank.agentctl.v1.AskProductDatabaseRequest
-	174, // 319: tank.agentctl.v1.RunnerService.ProveMigrationOnClone:input_type -> tank.agentctl.v1.ProveMigrationOnCloneRequest
-	404, // 320: tank.agentctl.v1.RunnerService.ProveFix:input_type -> tank.agentctl.v1.ProveFixRequest
-	178, // 321: tank.agentctl.v1.RunnerService.StreamEvents:input_type -> tank.agentctl.v1.StreamEventsRequest
-	182, // 322: tank.agentctl.v1.RunnerService.SessionStorePut:input_type -> tank.agentctl.v1.SessionStorePutRequest
-	184, // 323: tank.agentctl.v1.RunnerService.SessionStoreList:input_type -> tank.agentctl.v1.SessionStoreListRequest
-	186, // 324: tank.agentctl.v1.RunnerService.SessionStoreListSessions:input_type -> tank.agentctl.v1.SessionStoreListSessionsRequest
-	188, // 325: tank.agentctl.v1.RunnerService.SessionStoreListSubkeys:input_type -> tank.agentctl.v1.SessionStoreListSubkeysRequest
-	190, // 326: tank.agentctl.v1.RunnerService.SessionStoreDelete:input_type -> tank.agentctl.v1.SessionStoreDeleteRequest
-	395, // 327: tank.agentctl.v1.RunnerService.PublishPage:input_type -> tank.agentctl.v1.PublishPageRequest
-	398, // 328: tank.agentctl.v1.RunnerService.PagePublished:input_type -> tank.agentctl.v1.PagePublishedRequest
-	303, // 329: tank.agentctl.v1.ControlService.ArenaTurn:input_type -> tank.agentctl.v1.ArenaTurnRequest
-	291, // 330: tank.agentctl.v1.ControlService.ListGuardrails:input_type -> tank.agentctl.v1.ListGuardrailsRequest
-	293, // 331: tank.agentctl.v1.ControlService.PutGuardrail:input_type -> tank.agentctl.v1.PutGuardrailRequest
-	12,  // 332: tank.agentctl.v1.ControlService.ListPreviewSecrets:input_type -> tank.agentctl.v1.ListPreviewSecretsRequest
-	14,  // 333: tank.agentctl.v1.ControlService.PutPreviewSecret:input_type -> tank.agentctl.v1.PutPreviewSecretRequest
-	16,  // 334: tank.agentctl.v1.ControlService.DeletePreviewSecret:input_type -> tank.agentctl.v1.DeletePreviewSecretRequest
-	295, // 335: tank.agentctl.v1.ControlService.DeleteGuardrail:input_type -> tank.agentctl.v1.DeleteGuardrailRequest
-	297, // 336: tank.agentctl.v1.ControlService.RateGuardrail:input_type -> tank.agentctl.v1.RateGuardrailRequest
-	299, // 337: tank.agentctl.v1.ControlService.ListGuardrailVerdicts:input_type -> tank.agentctl.v1.ListGuardrailVerdictsRequest
-	301, // 338: tank.agentctl.v1.ControlService.ExtractGuardrails:input_type -> tank.agentctl.v1.ExtractGuardrailsRequest
-	339, // 339: tank.agentctl.v1.ControlService.ListNeuralApps:input_type -> tank.agentctl.v1.ListNeuralAppsRequest
-	341, // 340: tank.agentctl.v1.ControlService.GetNeuralAppTools:input_type -> tank.agentctl.v1.GetNeuralAppToolsRequest
-	343, // 341: tank.agentctl.v1.ControlService.CallNeuralAppTool:input_type -> tank.agentctl.v1.CallNeuralAppToolRequest
-	345, // 342: tank.agentctl.v1.ControlService.StartNeuralAppLogin:input_type -> tank.agentctl.v1.StartNeuralAppLoginRequest
-	347, // 343: tank.agentctl.v1.ControlService.ListNeuralAppAccounts:input_type -> tank.agentctl.v1.ListNeuralAppAccountsRequest
-	349, // 344: tank.agentctl.v1.ControlService.SignOutOfNeuralApp:input_type -> tank.agentctl.v1.SignOutOfNeuralAppRequest
-	351, // 345: tank.agentctl.v1.ControlService.ListInfraConnections:input_type -> tank.agentctl.v1.ListInfraConnectionsRequest
-	353, // 346: tank.agentctl.v1.ControlService.GetInfraConnection:input_type -> tank.agentctl.v1.GetInfraConnectionRequest
-	355, // 347: tank.agentctl.v1.ControlService.CreateInfraConnection:input_type -> tank.agentctl.v1.CreateInfraConnectionRequest
-	357, // 348: tank.agentctl.v1.ControlService.UpdateInfraConnection:input_type -> tank.agentctl.v1.UpdateInfraConnectionRequest
-	359, // 349: tank.agentctl.v1.ControlService.DeleteInfraConnection:input_type -> tank.agentctl.v1.DeleteInfraConnectionRequest
-	361, // 350: tank.agentctl.v1.ControlService.TestInfraConnection:input_type -> tank.agentctl.v1.TestInfraConnectionRequest
-	363, // 351: tank.agentctl.v1.ControlService.GetInfraSetupGuide:input_type -> tank.agentctl.v1.GetInfraSetupGuideRequest
-	365, // 352: tank.agentctl.v1.ControlService.ListInfraUses:input_type -> tank.agentctl.v1.ListInfraUsesRequest
-	367, // 353: tank.agentctl.v1.ControlService.ListInfraRunbooks:input_type -> tank.agentctl.v1.ListInfraRunbooksRequest
-	369, // 354: tank.agentctl.v1.ControlService.PutInfraRunbook:input_type -> tank.agentctl.v1.PutInfraRunbookRequest
-	371, // 355: tank.agentctl.v1.ControlService.DeleteInfraRunbook:input_type -> tank.agentctl.v1.DeleteInfraRunbookRequest
-	373, // 356: tank.agentctl.v1.ControlService.ListInfraWorkflowCandidates:input_type -> tank.agentctl.v1.ListInfraWorkflowCandidatesRequest
-	375, // 357: tank.agentctl.v1.ControlService.ListInfraRelays:input_type -> tank.agentctl.v1.ListInfraRelaysRequest
-	377, // 358: tank.agentctl.v1.ControlService.CreateInfraRelay:input_type -> tank.agentctl.v1.CreateInfraRelayRequest
-	379, // 359: tank.agentctl.v1.ControlService.RevokeInfraRelay:input_type -> tank.agentctl.v1.RevokeInfraRelayRequest
-	197, // 360: tank.agentctl.v1.ControlService.StartRun:input_type -> tank.agentctl.v1.StartRunRequest
-	199, // 361: tank.agentctl.v1.ControlService.PrepareRun:input_type -> tank.agentctl.v1.PrepareRunRequest
-	201, // 362: tank.agentctl.v1.ControlService.CancelPreparation:input_type -> tank.agentctl.v1.CancelPreparationRequest
-	203, // 363: tank.agentctl.v1.ControlService.StageReply:input_type -> tank.agentctl.v1.StageReplyRequest
-	223, // 364: tank.agentctl.v1.ControlService.OpenThread:input_type -> tank.agentctl.v1.OpenThreadRequest
-	221, // 365: tank.agentctl.v1.ControlService.RefreshNeuralKnowledge:input_type -> tank.agentctl.v1.RefreshNeuralKnowledgeRequest
-	205, // 366: tank.agentctl.v1.ControlService.GetRun:input_type -> tank.agentctl.v1.GetRunRequest
-	206, // 367: tank.agentctl.v1.ControlService.GetRunReplay:input_type -> tank.agentctl.v1.GetRunReplayRequest
-	211, // 368: tank.agentctl.v1.ControlService.ListRuns:input_type -> tank.agentctl.v1.ListRunsRequest
-	213, // 369: tank.agentctl.v1.ControlService.DecideGate:input_type -> tank.agentctl.v1.DecideGateRequest
-	215, // 370: tank.agentctl.v1.ControlService.SteerRun:input_type -> tank.agentctl.v1.SteerRunRequest
-	217, // 371: tank.agentctl.v1.ControlService.CancelRun:input_type -> tank.agentctl.v1.CancelRunRequest
-	219, // 372: tank.agentctl.v1.ControlService.ListRunEvents:input_type -> tank.agentctl.v1.ListRunEventsRequest
-	274, // 373: tank.agentctl.v1.ControlService.CreateProductRepo:input_type -> tank.agentctl.v1.CreateProductRepoRequest
-	276, // 374: tank.agentctl.v1.ControlService.CommitProductFiles:input_type -> tank.agentctl.v1.CommitProductFilesRequest
-	272, // 375: tank.agentctl.v1.ControlService.SetProductReplicas:input_type -> tank.agentctl.v1.SetProductReplicasRequest
-	228, // 376: tank.agentctl.v1.ControlService.RegisterDeployment:input_type -> tank.agentctl.v1.RegisterDeploymentRequest
-	230, // 377: tank.agentctl.v1.ControlService.GetDeployment:input_type -> tank.agentctl.v1.GetDeploymentRequest
-	269, // 378: tank.agentctl.v1.ControlService.GetProductState:input_type -> tank.agentctl.v1.GetProductStateRequest
-	267, // 379: tank.agentctl.v1.ControlService.CheckProductPage:input_type -> tank.agentctl.v1.CheckProductPageRequest
-	248, // 380: tank.agentctl.v1.ControlService.GetProductSpec:input_type -> tank.agentctl.v1.GetProductSpecRequest
-	251, // 381: tank.agentctl.v1.ControlService.ApproveProductBuild:input_type -> tank.agentctl.v1.ApproveProductBuildRequest
-	253, // 382: tank.agentctl.v1.ControlService.OperateProduct:input_type -> tank.agentctl.v1.OperateProductRequest
-	255, // 383: tank.agentctl.v1.ControlService.ListProductChanges:input_type -> tank.agentctl.v1.ListProductChangesRequest
-	257, // 384: tank.agentctl.v1.ControlService.RollbackProduct:input_type -> tank.agentctl.v1.RollbackProductRequest
-	263, // 385: tank.agentctl.v1.ControlService.UpdateProductSpec:input_type -> tank.agentctl.v1.UpdateProductSpecRequest
-	235, // 386: tank.agentctl.v1.ControlService.PreviewProductSpec:input_type -> tank.agentctl.v1.PreviewProductSpecRequest
-	237, // 387: tank.agentctl.v1.ControlService.ApplyProductSpec:input_type -> tank.agentctl.v1.ApplyProductSpecRequest
-	239, // 388: tank.agentctl.v1.ControlService.GetProductSpecText:input_type -> tank.agentctl.v1.GetProductSpecTextRequest
-	261, // 389: tank.agentctl.v1.ControlService.ExportProduct:input_type -> tank.agentctl.v1.ExportProductRequest
-	259, // 390: tank.agentctl.v1.ControlService.SetProductSecret:input_type -> tank.agentctl.v1.SetProductSecretRequest
-	225, // 391: tank.agentctl.v1.ControlService.SetUpPreviewWorkflow:input_type -> tank.agentctl.v1.SetUpPreviewWorkflowRequest
-	305, // 392: tank.agentctl.v1.ControlService.ReadRepo:input_type -> tank.agentctl.v1.ReadRepoRequest
-	307, // 393: tank.agentctl.v1.ControlService.BuildPreview:input_type -> tank.agentctl.v1.BuildPreviewRequest
-	309, // 394: tank.agentctl.v1.ControlService.OpenSetupPullRequest:input_type -> tank.agentctl.v1.OpenSetupPullRequestRequest
-	311, // 395: tank.agentctl.v1.ControlService.ReadElementAt:input_type -> tank.agentctl.v1.ReadElementAtRequest
-	313, // 396: tank.agentctl.v1.ControlService.MergeChange:input_type -> tank.agentctl.v1.MergeChangeRequest
-	278, // 397: tank.agentctl.v1.ControlService.BindChannelRepo:input_type -> tank.agentctl.v1.BindChannelRepoRequest
-	280, // 398: tank.agentctl.v1.ControlService.UnbindChannelRepo:input_type -> tank.agentctl.v1.UnbindChannelRepoRequest
-	283, // 399: tank.agentctl.v1.ControlService.SetChannelRepoAccess:input_type -> tank.agentctl.v1.SetChannelRepoAccessRequest
-	285, // 400: tank.agentctl.v1.ControlService.CreateGitHubConnectState:input_type -> tank.agentctl.v1.CreateGitHubConnectStateRequest
-	287, // 401: tank.agentctl.v1.ControlService.SetChannelAgentSettings:input_type -> tank.agentctl.v1.SetChannelAgentSettingsRequest
-	289, // 402: tank.agentctl.v1.ControlService.SetWorkspaceAgentPolicy:input_type -> tank.agentctl.v1.SetWorkspaceAgentPolicyRequest
-	381, // 403: tank.agentctl.v1.ControlService.ListWorkspaceRepoDelivery:input_type -> tank.agentctl.v1.ListWorkspaceRepoDeliveryRequest
-	383, // 404: tank.agentctl.v1.ControlService.SetWorkspaceRepoDelivery:input_type -> tank.agentctl.v1.SetWorkspaceRepoDeliveryRequest
-	385, // 405: tank.agentctl.v1.ControlService.SetWorkspaceDeliveryDefault:input_type -> tank.agentctl.v1.SetWorkspaceDeliveryDefaultRequest
-	387, // 406: tank.agentctl.v1.ControlService.SetWorkspaceAutoDefault:input_type -> tank.agentctl.v1.SetWorkspaceAutoDefaultRequest
-	389, // 407: tank.agentctl.v1.ControlService.ListWorkspacePredictedWork:input_type -> tank.agentctl.v1.ListWorkspacePredictedWorkRequest
-	391, // 408: tank.agentctl.v1.ControlService.DismissWorkspacePredictedWork:input_type -> tank.agentctl.v1.DismissWorkspacePredictedWorkRequest
-	393, // 409: tank.agentctl.v1.ControlService.TakeWorkspacePredictedWork:input_type -> tank.agentctl.v1.TakeWorkspacePredictedWorkRequest
-	400, // 410: tank.agentctl.v1.WarmService.AwaitClaim:input_type -> tank.agentctl.v1.AwaitClaimRequest
-	402, // 411: tank.agentctl.v1.ActivityService.NoteActivity:input_type -> tank.agentctl.v1.NoteActivityRequest
-	40,  // 412: tank.agentctl.v1.RunnerService.GetRunContext:output_type -> tank.agentctl.v1.GetRunContextResponse
-	196, // 413: tank.agentctl.v1.RunnerService.AwaitStart:output_type -> tank.agentctl.v1.AwaitStartResponse
-	43,  // 414: tank.agentctl.v1.RunnerService.GetGitCredential:output_type -> tank.agentctl.v1.GetGitCredentialResponse
-	45,  // 415: tank.agentctl.v1.RunnerService.PushBranch:output_type -> tank.agentctl.v1.PushBranchResponse
-	47,  // 416: tank.agentctl.v1.RunnerService.PostToThread:output_type -> tank.agentctl.v1.PostToThreadResponse
-	49,  // 417: tank.agentctl.v1.RunnerService.RequestAgentTask:output_type -> tank.agentctl.v1.RequestAgentTaskResponse
-	53,  // 418: tank.agentctl.v1.RunnerService.AttachArtifact:output_type -> tank.agentctl.v1.AttachArtifactResponse
-	55,  // 419: tank.agentctl.v1.RunnerService.GetAttachment:output_type -> tank.agentctl.v1.GetAttachmentResponse
-	51,  // 420: tank.agentctl.v1.RunnerService.PostPlan:output_type -> tank.agentctl.v1.PostPlanResponse
-	57,  // 421: tank.agentctl.v1.RunnerService.UpdateCard:output_type -> tank.agentctl.v1.UpdateCardResponse
-	59,  // 422: tank.agentctl.v1.RunnerService.AskForApproval:output_type -> tank.agentctl.v1.AskForApprovalResponse
-	61,  // 423: tank.agentctl.v1.RunnerService.AskQuestion:output_type -> tank.agentctl.v1.AskQuestionResponse
-	63,  // 424: tank.agentctl.v1.RunnerService.ReportStatus:output_type -> tank.agentctl.v1.ReportStatusResponse
-	68,  // 425: tank.agentctl.v1.RunnerService.UpdatePlanSteps:output_type -> tank.agentctl.v1.UpdatePlanStepsResponse
-	65,  // 426: tank.agentctl.v1.RunnerService.UpdateTreadPlan:output_type -> tank.agentctl.v1.UpdateTreadPlanResponse
-	70,  // 427: tank.agentctl.v1.RunnerService.ReportCompletion:output_type -> tank.agentctl.v1.ReportCompletionResponse
-	34,  // 428: tank.agentctl.v1.RunnerService.Delegate:output_type -> tank.agentctl.v1.DelegateResponse
-	36,  // 429: tank.agentctl.v1.RunnerService.AcceptHandoff:output_type -> tank.agentctl.v1.AcceptHandoffResponse
-	38,  // 430: tank.agentctl.v1.RunnerService.ListHandoffs:output_type -> tank.agentctl.v1.ListHandoffsResponse
-	22,  // 431: tank.agentctl.v1.RunnerService.Claim:output_type -> tank.agentctl.v1.ClaimResponse
-	24,  // 432: tank.agentctl.v1.RunnerService.ReleaseClaims:output_type -> tank.agentctl.v1.ReleaseClaimsResponse
-	26,  // 433: tank.agentctl.v1.RunnerService.CheckClaim:output_type -> tank.agentctl.v1.CheckClaimResponse
-	28,  // 434: tank.agentctl.v1.RunnerService.ListClaims:output_type -> tank.agentctl.v1.ListClaimsResponse
-	74,  // 435: tank.agentctl.v1.RunnerService.CheckLive:output_type -> tank.agentctl.v1.CheckLiveResponse
-	329, // 436: tank.agentctl.v1.RunnerService.InfraRun:output_type -> tank.agentctl.v1.InfraRunResponse
-	331, // 437: tank.agentctl.v1.RunnerService.InfraHttp:output_type -> tank.agentctl.v1.InfraHttpResponse
-	334, // 438: tank.agentctl.v1.RunnerService.InfraCosts:output_type -> tank.agentctl.v1.InfraCostsResponse
-	336, // 439: tank.agentctl.v1.RunnerService.ListRunbooks:output_type -> tank.agentctl.v1.ListRunbooksResponse
-	338, // 440: tank.agentctl.v1.RunnerService.RunRunbook:output_type -> tank.agentctl.v1.RunRunbookResponse
-	319, // 441: tank.agentctl.v1.RunnerService.TestLoginOpen:output_type -> tank.agentctl.v1.TestLoginOpenResponse
-	321, // 442: tank.agentctl.v1.RunnerService.TestLoginAct:output_type -> tank.agentctl.v1.TestLoginActResponse
-	323, // 443: tank.agentctl.v1.RunnerService.TestLoginClose:output_type -> tank.agentctl.v1.TestLoginCloseResponse
-	325, // 444: tank.agentctl.v1.RunnerService.BrowserRecordStart:output_type -> tank.agentctl.v1.BrowserRecordStartResponse
-	327, // 445: tank.agentctl.v1.RunnerService.BrowserRecordStop:output_type -> tank.agentctl.v1.BrowserRecordStopResponse
-	72,  // 446: tank.agentctl.v1.RunnerService.ReadProduct:output_type -> tank.agentctl.v1.ReadProductResponse
-	247, // 447: tank.agentctl.v1.RunnerService.ValidateSpec:output_type -> tank.agentctl.v1.ValidateSpecResponse
-	76,  // 448: tank.agentctl.v1.RunnerService.ReadThread:output_type -> tank.agentctl.v1.ReadThreadResponse
-	79,  // 449: tank.agentctl.v1.RunnerService.BoardResearch:output_type -> tank.agentctl.v1.BoardResearchResponse
-	82,  // 450: tank.agentctl.v1.RunnerService.CommitFiles:output_type -> tank.agentctl.v1.CommitFilesResponse
-	84,  // 451: tank.agentctl.v1.RunnerService.SetBrand:output_type -> tank.agentctl.v1.SetBrandResponse
-	86,  // 452: tank.agentctl.v1.RunnerService.SetLanding:output_type -> tank.agentctl.v1.SetLandingResponse
-	88,  // 453: tank.agentctl.v1.RunnerService.RecordFinding:output_type -> tank.agentctl.v1.RecordFindingResponse
-	90,  // 454: tank.agentctl.v1.RunnerService.BooksSummary:output_type -> tank.agentctl.v1.BooksSummaryResponse
-	92,  // 455: tank.agentctl.v1.RunnerService.BooksCreateInvoice:output_type -> tank.agentctl.v1.BooksCreateInvoiceResponse
-	94,  // 456: tank.agentctl.v1.RunnerService.BooksRecordExpense:output_type -> tank.agentctl.v1.BooksRecordExpenseResponse
-	102, // 457: tank.agentctl.v1.RunnerService.BooksRecordPayment:output_type -> tank.agentctl.v1.BooksRecordPaymentResponse
-	96,  // 458: tank.agentctl.v1.RunnerService.BooksListExpenses:output_type -> tank.agentctl.v1.BooksListExpensesResponse
-	128, // 459: tank.agentctl.v1.RunnerService.BooksReport:output_type -> tank.agentctl.v1.BooksReportResponse
-	98,  // 460: tank.agentctl.v1.RunnerService.BooksListRecurring:output_type -> tank.agentctl.v1.BooksListRecurringResponse
-	100, // 461: tank.agentctl.v1.RunnerService.BooksProposeRecurring:output_type -> tank.agentctl.v1.BooksProposeRecurringResponse
-	105, // 462: tank.agentctl.v1.RunnerService.SocialAccounts:output_type -> tank.agentctl.v1.SocialAccountsResponse
-	107, // 463: tank.agentctl.v1.RunnerService.SocialCreatePost:output_type -> tank.agentctl.v1.SocialCreatePostResponse
-	109, // 464: tank.agentctl.v1.RunnerService.SocialPublishPost:output_type -> tank.agentctl.v1.SocialPublishPostResponse
-	111, // 465: tank.agentctl.v1.RunnerService.WriteUpThread:output_type -> tank.agentctl.v1.WriteUpThreadResponse
-	123, // 466: tank.agentctl.v1.RunnerService.ReadCanvas:output_type -> tank.agentctl.v1.ReadCanvasResponse
-	122, // 467: tank.agentctl.v1.RunnerService.WriteOnCanvas:output_type -> tank.agentctl.v1.WriteOnCanvasResponse
-	127, // 468: tank.agentctl.v1.RunnerService.AskCanvas:output_type -> tank.agentctl.v1.AskCanvasResponse
-	125, // 469: tank.agentctl.v1.RunnerService.CreatePage:output_type -> tank.agentctl.v1.CreatePageResponse
-	114, // 470: tank.agentctl.v1.RunnerService.ListApiKeys:output_type -> tank.agentctl.v1.ListApiKeysResponse
-	116, // 471: tank.agentctl.v1.RunnerService.CreateApiKey:output_type -> tank.agentctl.v1.CreateApiKeyResponse
-	118, // 472: tank.agentctl.v1.RunnerService.RevokeApiKey:output_type -> tank.agentctl.v1.RevokeApiKeyResponse
-	120, // 473: tank.agentctl.v1.RunnerService.ApiUsage:output_type -> tank.agentctl.v1.ApiUsageResponse
-	131, // 474: tank.agentctl.v1.RunnerService.ListBoards:output_type -> tank.agentctl.v1.ListBoardsResponse
-	133, // 475: tank.agentctl.v1.RunnerService.ReadBoard:output_type -> tank.agentctl.v1.ReadBoardResponse
-	147, // 476: tank.agentctl.v1.RunnerService.DrawOnBoard:output_type -> tank.agentctl.v1.DrawOnBoardResponse
-	149, // 477: tank.agentctl.v1.RunnerService.ArrangeBoard:output_type -> tank.agentctl.v1.ArrangeBoardResponse
-	138, // 478: tank.agentctl.v1.RunnerService.WorkbenchSteps:output_type -> tank.agentctl.v1.WorkbenchStepsResponse
-	145, // 479: tank.agentctl.v1.RunnerService.WorkbenchShow:output_type -> tank.agentctl.v1.WorkbenchShowResponse
-	194, // 480: tank.agentctl.v1.RunnerService.PollInbox:output_type -> tank.agentctl.v1.PollInboxResponse
-	151, // 481: tank.agentctl.v1.RunnerService.OpenPullRequest:output_type -> tank.agentctl.v1.OpenPullRequestResponse
-	153, // 482: tank.agentctl.v1.RunnerService.ClosePullRequest:output_type -> tank.agentctl.v1.ClosePullRequestResponse
-	156, // 483: tank.agentctl.v1.RunnerService.RequestCiWatch:output_type -> tank.agentctl.v1.RequestCiWatchResponse
-	158, // 484: tank.agentctl.v1.RunnerService.GetCiFailure:output_type -> tank.agentctl.v1.GetCiFailureResponse
-	160, // 485: tank.agentctl.v1.RunnerService.ReleaseStatus:output_type -> tank.agentctl.v1.ReleaseStatusResponse
-	165, // 486: tank.agentctl.v1.RunnerService.RecordDecision:output_type -> tank.agentctl.v1.RecordDecisionResponse
-	167, // 487: tank.agentctl.v1.RunnerService.Remember:output_type -> tank.agentctl.v1.RememberResponse
-	169, // 488: tank.agentctl.v1.RunnerService.ReportMigrationProof:output_type -> tank.agentctl.v1.ReportMigrationProofResponse
-	172, // 489: tank.agentctl.v1.RunnerService.AskProductDatabase:output_type -> tank.agentctl.v1.AskProductDatabaseResponse
-	175, // 490: tank.agentctl.v1.RunnerService.ProveMigrationOnClone:output_type -> tank.agentctl.v1.ProveMigrationOnCloneResponse
-	405, // 491: tank.agentctl.v1.RunnerService.ProveFix:output_type -> tank.agentctl.v1.ProveFixResponse
-	179, // 492: tank.agentctl.v1.RunnerService.StreamEvents:output_type -> tank.agentctl.v1.StreamEventsResponse
-	183, // 493: tank.agentctl.v1.RunnerService.SessionStorePut:output_type -> tank.agentctl.v1.SessionStorePutResponse
-	185, // 494: tank.agentctl.v1.RunnerService.SessionStoreList:output_type -> tank.agentctl.v1.SessionStoreListResponse
-	187, // 495: tank.agentctl.v1.RunnerService.SessionStoreListSessions:output_type -> tank.agentctl.v1.SessionStoreListSessionsResponse
-	189, // 496: tank.agentctl.v1.RunnerService.SessionStoreListSubkeys:output_type -> tank.agentctl.v1.SessionStoreListSubkeysResponse
-	191, // 497: tank.agentctl.v1.RunnerService.SessionStoreDelete:output_type -> tank.agentctl.v1.SessionStoreDeleteResponse
-	397, // 498: tank.agentctl.v1.RunnerService.PublishPage:output_type -> tank.agentctl.v1.PublishPageResponse
-	399, // 499: tank.agentctl.v1.RunnerService.PagePublished:output_type -> tank.agentctl.v1.PagePublishedResponse
-	304, // 500: tank.agentctl.v1.ControlService.ArenaTurn:output_type -> tank.agentctl.v1.ArenaTurnResponse
-	292, // 501: tank.agentctl.v1.ControlService.ListGuardrails:output_type -> tank.agentctl.v1.ListGuardrailsResponse
-	294, // 502: tank.agentctl.v1.ControlService.PutGuardrail:output_type -> tank.agentctl.v1.PutGuardrailResponse
-	13,  // 503: tank.agentctl.v1.ControlService.ListPreviewSecrets:output_type -> tank.agentctl.v1.ListPreviewSecretsResponse
-	15,  // 504: tank.agentctl.v1.ControlService.PutPreviewSecret:output_type -> tank.agentctl.v1.PutPreviewSecretResponse
-	17,  // 505: tank.agentctl.v1.ControlService.DeletePreviewSecret:output_type -> tank.agentctl.v1.DeletePreviewSecretResponse
-	296, // 506: tank.agentctl.v1.ControlService.DeleteGuardrail:output_type -> tank.agentctl.v1.DeleteGuardrailResponse
-	298, // 507: tank.agentctl.v1.ControlService.RateGuardrail:output_type -> tank.agentctl.v1.RateGuardrailResponse
-	300, // 508: tank.agentctl.v1.ControlService.ListGuardrailVerdicts:output_type -> tank.agentctl.v1.ListGuardrailVerdictsResponse
-	302, // 509: tank.agentctl.v1.ControlService.ExtractGuardrails:output_type -> tank.agentctl.v1.ExtractGuardrailsResponse
-	340, // 510: tank.agentctl.v1.ControlService.ListNeuralApps:output_type -> tank.agentctl.v1.ListNeuralAppsResponse
-	342, // 511: tank.agentctl.v1.ControlService.GetNeuralAppTools:output_type -> tank.agentctl.v1.GetNeuralAppToolsResponse
-	344, // 512: tank.agentctl.v1.ControlService.CallNeuralAppTool:output_type -> tank.agentctl.v1.CallNeuralAppToolResponse
-	346, // 513: tank.agentctl.v1.ControlService.StartNeuralAppLogin:output_type -> tank.agentctl.v1.StartNeuralAppLoginResponse
-	348, // 514: tank.agentctl.v1.ControlService.ListNeuralAppAccounts:output_type -> tank.agentctl.v1.ListNeuralAppAccountsResponse
-	350, // 515: tank.agentctl.v1.ControlService.SignOutOfNeuralApp:output_type -> tank.agentctl.v1.SignOutOfNeuralAppResponse
-	352, // 516: tank.agentctl.v1.ControlService.ListInfraConnections:output_type -> tank.agentctl.v1.ListInfraConnectionsResponse
-	354, // 517: tank.agentctl.v1.ControlService.GetInfraConnection:output_type -> tank.agentctl.v1.GetInfraConnectionResponse
-	356, // 518: tank.agentctl.v1.ControlService.CreateInfraConnection:output_type -> tank.agentctl.v1.CreateInfraConnectionResponse
-	358, // 519: tank.agentctl.v1.ControlService.UpdateInfraConnection:output_type -> tank.agentctl.v1.UpdateInfraConnectionResponse
-	360, // 520: tank.agentctl.v1.ControlService.DeleteInfraConnection:output_type -> tank.agentctl.v1.DeleteInfraConnectionResponse
-	362, // 521: tank.agentctl.v1.ControlService.TestInfraConnection:output_type -> tank.agentctl.v1.TestInfraConnectionResponse
-	364, // 522: tank.agentctl.v1.ControlService.GetInfraSetupGuide:output_type -> tank.agentctl.v1.GetInfraSetupGuideResponse
-	366, // 523: tank.agentctl.v1.ControlService.ListInfraUses:output_type -> tank.agentctl.v1.ListInfraUsesResponse
-	368, // 524: tank.agentctl.v1.ControlService.ListInfraRunbooks:output_type -> tank.agentctl.v1.ListInfraRunbooksResponse
-	370, // 525: tank.agentctl.v1.ControlService.PutInfraRunbook:output_type -> tank.agentctl.v1.PutInfraRunbookResponse
-	372, // 526: tank.agentctl.v1.ControlService.DeleteInfraRunbook:output_type -> tank.agentctl.v1.DeleteInfraRunbookResponse
-	374, // 527: tank.agentctl.v1.ControlService.ListInfraWorkflowCandidates:output_type -> tank.agentctl.v1.ListInfraWorkflowCandidatesResponse
-	376, // 528: tank.agentctl.v1.ControlService.ListInfraRelays:output_type -> tank.agentctl.v1.ListInfraRelaysResponse
-	378, // 529: tank.agentctl.v1.ControlService.CreateInfraRelay:output_type -> tank.agentctl.v1.CreateInfraRelayResponse
-	380, // 530: tank.agentctl.v1.ControlService.RevokeInfraRelay:output_type -> tank.agentctl.v1.RevokeInfraRelayResponse
-	198, // 531: tank.agentctl.v1.ControlService.StartRun:output_type -> tank.agentctl.v1.StartRunResponse
-	200, // 532: tank.agentctl.v1.ControlService.PrepareRun:output_type -> tank.agentctl.v1.PrepareRunResponse
-	202, // 533: tank.agentctl.v1.ControlService.CancelPreparation:output_type -> tank.agentctl.v1.CancelPreparationResponse
-	204, // 534: tank.agentctl.v1.ControlService.StageReply:output_type -> tank.agentctl.v1.StageReplyResponse
-	224, // 535: tank.agentctl.v1.ControlService.OpenThread:output_type -> tank.agentctl.v1.OpenThreadResponse
-	222, // 536: tank.agentctl.v1.ControlService.RefreshNeuralKnowledge:output_type -> tank.agentctl.v1.RefreshNeuralKnowledgeResponse
-	208, // 537: tank.agentctl.v1.ControlService.GetRun:output_type -> tank.agentctl.v1.GetRunResponse
-	207, // 538: tank.agentctl.v1.ControlService.GetRunReplay:output_type -> tank.agentctl.v1.GetRunReplayResponse
-	212, // 539: tank.agentctl.v1.ControlService.ListRuns:output_type -> tank.agentctl.v1.ListRunsResponse
-	214, // 540: tank.agentctl.v1.ControlService.DecideGate:output_type -> tank.agentctl.v1.DecideGateResponse
-	216, // 541: tank.agentctl.v1.ControlService.SteerRun:output_type -> tank.agentctl.v1.SteerRunResponse
-	218, // 542: tank.agentctl.v1.ControlService.CancelRun:output_type -> tank.agentctl.v1.CancelRunResponse
-	220, // 543: tank.agentctl.v1.ControlService.ListRunEvents:output_type -> tank.agentctl.v1.ListRunEventsResponse
-	275, // 544: tank.agentctl.v1.ControlService.CreateProductRepo:output_type -> tank.agentctl.v1.CreateProductRepoResponse
-	277, // 545: tank.agentctl.v1.ControlService.CommitProductFiles:output_type -> tank.agentctl.v1.CommitProductFilesResponse
-	273, // 546: tank.agentctl.v1.ControlService.SetProductReplicas:output_type -> tank.agentctl.v1.SetProductReplicasResponse
-	229, // 547: tank.agentctl.v1.ControlService.RegisterDeployment:output_type -> tank.agentctl.v1.RegisterDeploymentResponse
-	271, // 548: tank.agentctl.v1.ControlService.GetDeployment:output_type -> tank.agentctl.v1.GetDeploymentResponse
-	270, // 549: tank.agentctl.v1.ControlService.GetProductState:output_type -> tank.agentctl.v1.GetProductStateResponse
-	268, // 550: tank.agentctl.v1.ControlService.CheckProductPage:output_type -> tank.agentctl.v1.CheckProductPageResponse
-	249, // 551: tank.agentctl.v1.ControlService.GetProductSpec:output_type -> tank.agentctl.v1.GetProductSpecResponse
-	252, // 552: tank.agentctl.v1.ControlService.ApproveProductBuild:output_type -> tank.agentctl.v1.ApproveProductBuildResponse
-	254, // 553: tank.agentctl.v1.ControlService.OperateProduct:output_type -> tank.agentctl.v1.OperateProductResponse
-	256, // 554: tank.agentctl.v1.ControlService.ListProductChanges:output_type -> tank.agentctl.v1.ListProductChangesResponse
-	258, // 555: tank.agentctl.v1.ControlService.RollbackProduct:output_type -> tank.agentctl.v1.RollbackProductResponse
-	264, // 556: tank.agentctl.v1.ControlService.UpdateProductSpec:output_type -> tank.agentctl.v1.UpdateProductSpecResponse
-	236, // 557: tank.agentctl.v1.ControlService.PreviewProductSpec:output_type -> tank.agentctl.v1.PreviewProductSpecResponse
-	238, // 558: tank.agentctl.v1.ControlService.ApplyProductSpec:output_type -> tank.agentctl.v1.ApplyProductSpecResponse
-	240, // 559: tank.agentctl.v1.ControlService.GetProductSpecText:output_type -> tank.agentctl.v1.GetProductSpecTextResponse
-	262, // 560: tank.agentctl.v1.ControlService.ExportProduct:output_type -> tank.agentctl.v1.ExportProductResponse
-	260, // 561: tank.agentctl.v1.ControlService.SetProductSecret:output_type -> tank.agentctl.v1.SetProductSecretResponse
-	227, // 562: tank.agentctl.v1.ControlService.SetUpPreviewWorkflow:output_type -> tank.agentctl.v1.SetUpPreviewWorkflowResponse
-	306, // 563: tank.agentctl.v1.ControlService.ReadRepo:output_type -> tank.agentctl.v1.ReadRepoResponse
-	308, // 564: tank.agentctl.v1.ControlService.BuildPreview:output_type -> tank.agentctl.v1.BuildPreviewResponse
-	310, // 565: tank.agentctl.v1.ControlService.OpenSetupPullRequest:output_type -> tank.agentctl.v1.OpenSetupPullRequestResponse
-	312, // 566: tank.agentctl.v1.ControlService.ReadElementAt:output_type -> tank.agentctl.v1.ReadElementAtResponse
-	314, // 567: tank.agentctl.v1.ControlService.MergeChange:output_type -> tank.agentctl.v1.MergeChangeResponse
-	279, // 568: tank.agentctl.v1.ControlService.BindChannelRepo:output_type -> tank.agentctl.v1.BindChannelRepoResponse
-	281, // 569: tank.agentctl.v1.ControlService.UnbindChannelRepo:output_type -> tank.agentctl.v1.UnbindChannelRepoResponse
-	284, // 570: tank.agentctl.v1.ControlService.SetChannelRepoAccess:output_type -> tank.agentctl.v1.SetChannelRepoAccessResponse
-	286, // 571: tank.agentctl.v1.ControlService.CreateGitHubConnectState:output_type -> tank.agentctl.v1.CreateGitHubConnectStateResponse
-	288, // 572: tank.agentctl.v1.ControlService.SetChannelAgentSettings:output_type -> tank.agentctl.v1.SetChannelAgentSettingsResponse
-	290, // 573: tank.agentctl.v1.ControlService.SetWorkspaceAgentPolicy:output_type -> tank.agentctl.v1.SetWorkspaceAgentPolicyResponse
-	382, // 574: tank.agentctl.v1.ControlService.ListWorkspaceRepoDelivery:output_type -> tank.agentctl.v1.ListWorkspaceRepoDeliveryResponse
-	384, // 575: tank.agentctl.v1.ControlService.SetWorkspaceRepoDelivery:output_type -> tank.agentctl.v1.SetWorkspaceRepoDeliveryResponse
-	386, // 576: tank.agentctl.v1.ControlService.SetWorkspaceDeliveryDefault:output_type -> tank.agentctl.v1.SetWorkspaceDeliveryDefaultResponse
-	388, // 577: tank.agentctl.v1.ControlService.SetWorkspaceAutoDefault:output_type -> tank.agentctl.v1.SetWorkspaceAutoDefaultResponse
-	390, // 578: tank.agentctl.v1.ControlService.ListWorkspacePredictedWork:output_type -> tank.agentctl.v1.ListWorkspacePredictedWorkResponse
-	392, // 579: tank.agentctl.v1.ControlService.DismissWorkspacePredictedWork:output_type -> tank.agentctl.v1.DismissWorkspacePredictedWorkResponse
-	394, // 580: tank.agentctl.v1.ControlService.TakeWorkspacePredictedWork:output_type -> tank.agentctl.v1.TakeWorkspacePredictedWorkResponse
-	401, // 581: tank.agentctl.v1.WarmService.AwaitClaim:output_type -> tank.agentctl.v1.AwaitClaimResponse
-	403, // 582: tank.agentctl.v1.ActivityService.NoteActivity:output_type -> tank.agentctl.v1.NoteActivityResponse
-	412, // [412:583] is the sub-list for method output_type
-	241, // [241:412] is the sub-list for method input_type
-	241, // [241:241] is the sub-list for extension type_name
-	241, // [241:241] is the sub-list for extension extendee
-	0,   // [0:241] is the sub-list for field type_name
+	424, // 58: tank.agentctl.v1.BooksSummaryResponse.summary:type_name -> tank.books.v1.CashSummary
+	425, // 59: tank.agentctl.v1.BooksSummaryResponse.open_invoices:type_name -> tank.books.v1.Invoice
+	426, // 60: tank.agentctl.v1.BooksSummaryResponse.customers:type_name -> tank.books.v1.Customer
+	427, // 61: tank.agentctl.v1.BooksCreateInvoiceRequest.lines:type_name -> tank.books.v1.InvoiceLine
+	425, // 62: tank.agentctl.v1.BooksCreateInvoiceResponse.invoice:type_name -> tank.books.v1.Invoice
+	428, // 63: tank.agentctl.v1.BooksRecordExpenseResponse.expense:type_name -> tank.books.v1.Expense
+	428, // 64: tank.agentctl.v1.BooksListExpensesResponse.expenses:type_name -> tank.books.v1.Expense
+	429, // 65: tank.agentctl.v1.BooksListRecurringResponse.rules:type_name -> tank.books.v1.Recurring
+	429, // 66: tank.agentctl.v1.BooksListRecurringResponse.proposals:type_name -> tank.books.v1.Recurring
+	429, // 67: tank.agentctl.v1.BooksListRecurringResponse.tank:type_name -> tank.books.v1.Recurring
+	429, // 68: tank.agentctl.v1.BooksProposeRecurringResponse.rule:type_name -> tank.books.v1.Recurring
+	430, // 69: tank.agentctl.v1.BooksListGoalsResponse.goals:type_name -> tank.books.v1.Goal
+	430, // 70: tank.agentctl.v1.BooksListGoalsResponse.archived:type_name -> tank.books.v1.Goal
+	430, // 71: tank.agentctl.v1.BooksSetGoalResponse.goal:type_name -> tank.books.v1.Goal
+	425, // 72: tank.agentctl.v1.BooksRecordPaymentResponse.invoice:type_name -> tank.books.v1.Invoice
+	431, // 73: tank.agentctl.v1.SocialAccountsResponse.accounts:type_name -> tank.social.v1.Account
+	432, // 74: tank.agentctl.v1.SocialCreatePostRequest.platform:type_name -> tank.social.v1.Platform
+	433, // 75: tank.agentctl.v1.SocialCreatePostResponse.post:type_name -> tank.social.v1.Post
+	433, // 76: tank.agentctl.v1.SocialPublishPostResponse.post:type_name -> tank.social.v1.Post
+	434, // 77: tank.agentctl.v1.ListApiKeysResponse.keys:type_name -> tank.neural.v1.ApiKey
+	434, // 78: tank.agentctl.v1.CreateApiKeyResponse.created:type_name -> tank.neural.v1.ApiKey
+	434, // 79: tank.agentctl.v1.RevokeApiKeyResponse.revoking:type_name -> tank.neural.v1.ApiKey
+	435, // 80: tank.agentctl.v1.ApiUsageResponse.usage:type_name -> tank.neural.v1.GetApiUsageResponse
+	434, // 81: tank.agentctl.v1.ApiUsageResponse.keys:type_name -> tank.neural.v1.ApiKey
+	436, // 82: tank.agentctl.v1.ReadCanvasResponse.canvas:type_name -> tank.canvas.v1.Canvas
+	437, // 83: tank.agentctl.v1.AskCanvasResponse.answers:type_name -> tank.canvas.v1.Answer
+	438, // 84: tank.agentctl.v1.BooksReportResponse.report:type_name -> tank.books.v1.Report
+	134, // 85: tank.agentctl.v1.ListBoardsResponse.boards:type_name -> tank.agentctl.v1.BoardListing
+	439, // 86: tank.agentctl.v1.ReadBoardResponse.board:type_name -> tank.board.v1.Board
+	139, // 87: tank.agentctl.v1.BoardShape.app:type_name -> tank.agentctl.v1.AppFrameSpec
+	140, // 88: tank.agentctl.v1.WorkbenchStepsRequest.steps:type_name -> tank.agentctl.v1.WorkbenchStep
+	139, // 89: tank.agentctl.v1.WorkbenchShowRequest.app:type_name -> tank.agentctl.v1.AppFrameSpec
+	144, // 90: tank.agentctl.v1.WorkbenchShowRequest.explain:type_name -> tank.agentctl.v1.Explanation
+	145, // 91: tank.agentctl.v1.Explanation.flow:type_name -> tank.agentctl.v1.ExplainHop
+	146, // 92: tank.agentctl.v1.Explanation.tables:type_name -> tank.agentctl.v1.ExplainTable
+	148, // 93: tank.agentctl.v1.Explanation.replay:type_name -> tank.agentctl.v1.ExplainReplay
+	147, // 94: tank.agentctl.v1.ExplainTable.columns:type_name -> tank.agentctl.v1.ExplainColumn
+	138, // 95: tank.agentctl.v1.DrawOnBoardRequest.shapes:type_name -> tank.agentctl.v1.BoardShape
+	410, // 96: tank.agentctl.v1.DrawOnBoardRequest.base_revs:type_name -> tank.agentctl.v1.DrawOnBoardRequest.BaseRevsEntry
+	411, // 97: tank.agentctl.v1.ArrangeBoardRequest.base_revs:type_name -> tank.agentctl.v1.ArrangeBoardRequest.BaseRevsEntry
+	158, // 98: tank.agentctl.v1.OpenPullRequestResponse.refused:type_name -> tank.agentctl.v1.GuardrailRefusal
+	158, // 99: tank.agentctl.v1.ClosePullRequestResponse.refused:type_name -> tank.agentctl.v1.GuardrailRefusal
+	440, // 100: tank.agentctl.v1.GetCiFailureResponse.checks:type_name -> tank.blocks.v1.Check
+	416, // 101: tank.agentctl.v1.ReleaseStatusResponse.merged_at:type_name -> google.protobuf.Timestamp
+	165, // 102: tank.agentctl.v1.ReleaseStatusResponse.workflows:type_name -> tank.agentctl.v1.ReleaseWorkflow
+	167, // 103: tank.agentctl.v1.ReleaseStatusResponse.platforms:type_name -> tank.agentctl.v1.ReleasePlatform
+	416, // 104: tank.agentctl.v1.ReleaseWorkflow.started_at:type_name -> google.protobuf.Timestamp
+	416, // 105: tank.agentctl.v1.ReleaseWorkflow.completed_at:type_name -> google.protobuf.Timestamp
+	166, // 106: tank.agentctl.v1.ReleaseWorkflow.jobs:type_name -> tank.agentctl.v1.ReleaseJob
+	416, // 107: tank.agentctl.v1.ReleaseJob.completed_at:type_name -> google.protobuf.Timestamp
+	416, // 108: tank.agentctl.v1.ReleasePlatform.published_at:type_name -> google.protobuf.Timestamp
+	175, // 109: tank.agentctl.v1.AskProductDatabaseResponse.columns:type_name -> tank.agentctl.v1.ColumnSummary
+	177, // 110: tank.agentctl.v1.ProveMigrationOnCloneRequest.files:type_name -> tank.agentctl.v1.MigrationFile
+	416, // 111: tank.agentctl.v1.RunEvent.at:type_name -> google.protobuf.Timestamp
+	1,   // 112: tank.agentctl.v1.RunEvent.kind:type_name -> tank.agentctl.v1.RunEventKind
+	441, // 113: tank.agentctl.v1.RunEvent.tool_input:type_name -> google.protobuf.Struct
+	180, // 114: tank.agentctl.v1.RunEvent.usage:type_name -> tank.agentctl.v1.Usage
+	181, // 115: tank.agentctl.v1.StreamEventsRequest.event:type_name -> tank.agentctl.v1.RunEvent
+	416, // 116: tank.agentctl.v1.SessionEntry.created_at:type_name -> google.protobuf.Timestamp
+	441, // 117: tank.agentctl.v1.SessionSummary.data:type_name -> google.protobuf.Struct
+	184, // 118: tank.agentctl.v1.SessionStorePutRequest.entries:type_name -> tank.agentctl.v1.SessionEntry
+	185, // 119: tank.agentctl.v1.SessionStorePutRequest.summary:type_name -> tank.agentctl.v1.SessionSummary
+	184, // 120: tank.agentctl.v1.SessionStoreListResponse.entries:type_name -> tank.agentctl.v1.SessionEntry
+	185, // 121: tank.agentctl.v1.SessionStoreListSessionsResponse.sessions:type_name -> tank.agentctl.v1.SessionSummary
+	2,   // 122: tank.agentctl.v1.InboxItem.kind:type_name -> tank.agentctl.v1.InboxKind
+	416, // 123: tank.agentctl.v1.InboxItem.at:type_name -> google.protobuf.Timestamp
+	32,  // 124: tank.agentctl.v1.InboxItem.handoff:type_name -> tank.agentctl.v1.HandoffStatus
+	196, // 125: tank.agentctl.v1.PollInboxResponse.items:type_name -> tank.agentctl.v1.InboxItem
+	442, // 126: tank.agentctl.v1.AwaitStartResponse.state:type_name -> tank.workspace.v1.PreparationState
+	9,   // 127: tank.agentctl.v1.AwaitStartResponse.context:type_name -> tank.agentctl.v1.RunContext
+	443, // 128: tank.agentctl.v1.StartRunResponse.run:type_name -> tank.agent.v1.Run
+	442, // 129: tank.agentctl.v1.PrepareRunResponse.state:type_name -> tank.workspace.v1.PreparationState
+	416, // 130: tank.agentctl.v1.PrepareRunResponse.expires_at:type_name -> google.protobuf.Timestamp
+	442, // 131: tank.agentctl.v1.CancelPreparationRequest.reason:type_name -> tank.workspace.v1.PreparationState
+	442, // 132: tank.agentctl.v1.CancelPreparationResponse.state:type_name -> tank.workspace.v1.PreparationState
+	444, // 133: tank.agentctl.v1.GetRunReplayResponse.replay:type_name -> tank.board.v1.RunReplay
+	443, // 134: tank.agentctl.v1.GetRunResponse.run:type_name -> tank.agent.v1.Run
+	213, // 135: tank.agentctl.v1.GetRunResponse.gates:type_name -> tank.agentctl.v1.Gate
+	421, // 136: tank.agentctl.v1.Gate.kind:type_name -> tank.blocks.v1.GateKind
+	416, // 137: tank.agentctl.v1.Gate.expires_at:type_name -> google.protobuf.Timestamp
+	214, // 138: tank.agentctl.v1.Gate.decisions:type_name -> tank.agentctl.v1.GateDecision
+	416, // 139: tank.agentctl.v1.GateDecision.at:type_name -> google.protobuf.Timestamp
+	443, // 140: tank.agentctl.v1.ListRunsResponse.runs:type_name -> tank.agent.v1.Run
+	213, // 141: tank.agentctl.v1.DecideGateResponse.gate:type_name -> tank.agentctl.v1.Gate
+	181, // 142: tank.agentctl.v1.ListRunEventsResponse.events:type_name -> tank.agentctl.v1.RunEvent
+	230, // 143: tank.agentctl.v1.SetUpPreviewWorkflowResponse.results:type_name -> tank.agentctl.v1.PreviewWorkflowResult
+	237, // 144: tank.agentctl.v1.ProductParts.databases:type_name -> tank.agentctl.v1.ProductDatabase
+	238, // 145: tank.agentctl.v1.PreviewProductSpecRequest.change:type_name -> tank.agentctl.v1.ProductSpecChange
+	245, // 146: tank.agentctl.v1.PreviewProductSpecResponse.before:type_name -> tank.agentctl.v1.ProductCost
+	245, // 147: tank.agentctl.v1.PreviewProductSpecResponse.after:type_name -> tank.agentctl.v1.ProductCost
+	238, // 148: tank.agentctl.v1.ApplyProductSpecRequest.change:type_name -> tank.agentctl.v1.ProductSpecChange
+	245, // 149: tank.agentctl.v1.ApplyProductSpecResponse.estimate:type_name -> tank.agentctl.v1.ProductCost
+	245, // 150: tank.agentctl.v1.PendingBuild.estimate:type_name -> tank.agentctl.v1.ProductCost
+	235, // 151: tank.agentctl.v1.PendingBuild.processes:type_name -> tank.agentctl.v1.ProductProcess
+	245, // 152: tank.agentctl.v1.ValidateSpecResponse.estimate:type_name -> tank.agentctl.v1.ProductCost
+	235, // 153: tank.agentctl.v1.ValidateSpecResponse.processes:type_name -> tank.agentctl.v1.ProductProcess
+	235, // 154: tank.agentctl.v1.GetProductSpecResponse.processes:type_name -> tank.agentctl.v1.ProductProcess
+	245, // 155: tank.agentctl.v1.GetProductSpecResponse.estimate:type_name -> tank.agentctl.v1.ProductCost
+	246, // 156: tank.agentctl.v1.GetProductSpecResponse.pending:type_name -> tank.agentctl.v1.PendingBuild
+	248, // 157: tank.agentctl.v1.GetProductSpecResponse.runs:type_name -> tank.agentctl.v1.JobRun
+	254, // 158: tank.agentctl.v1.GetProductSpecResponse.previews:type_name -> tank.agentctl.v1.ProductPreview
+	236, // 159: tank.agentctl.v1.GetProductSpecResponse.parts:type_name -> tank.agentctl.v1.ProductParts
+	249, // 160: tank.agentctl.v1.ListProductChangesResponse.changes:type_name -> tank.agentctl.v1.ProductChange
+	245, // 161: tank.agentctl.v1.RollbackProductResponse.estimate:type_name -> tank.agentctl.v1.ProductCost
+	245, // 162: tank.agentctl.v1.UpdateProductSpecResponse.estimate:type_name -> tank.agentctl.v1.ProductCost
+	270, // 163: tank.agentctl.v1.ProductState.events:type_name -> tank.agentctl.v1.ProductEvent
+	247, // 164: tank.agentctl.v1.ProductState.processes:type_name -> tank.agentctl.v1.ProcessState
+	74,  // 165: tank.agentctl.v1.CheckProductPageResponse.check:type_name -> tank.agentctl.v1.CheckLiveResponse
+	269, // 166: tank.agentctl.v1.GetProductStateResponse.state:type_name -> tank.agentctl.v1.ProductState
+	80,  // 167: tank.agentctl.v1.CommitProductFilesRequest.files:type_name -> tank.agentctl.v1.RepoFile
+	286, // 168: tank.agentctl.v1.SetChannelRepoAccessRequest.entries:type_name -> tank.agentctl.v1.RepoAccessEntry
+	286, // 169: tank.agentctl.v1.SetChannelRepoAccessResponse.entries:type_name -> tank.agentctl.v1.RepoAccessEntry
+	416, // 170: tank.agentctl.v1.CreateGitHubConnectStateResponse.expires_at:type_name -> google.protobuf.Timestamp
+	445, // 171: tank.agentctl.v1.SetChannelAgentSettingsRequest.settings:type_name -> tank.agent.v1.TreadSettings
+	445, // 172: tank.agentctl.v1.SetChannelAgentSettingsResponse.settings:type_name -> tank.agent.v1.TreadSettings
+	419, // 173: tank.agentctl.v1.ListGuardrailsResponse.guardrails:type_name -> tank.guardrails.v1.Guardrail
+	419, // 174: tank.agentctl.v1.PutGuardrailRequest.guardrail:type_name -> tank.guardrails.v1.Guardrail
+	419, // 175: tank.agentctl.v1.PutGuardrailResponse.guardrail:type_name -> tank.guardrails.v1.Guardrail
+	446, // 176: tank.agentctl.v1.RateGuardrailRequest.scope:type_name -> tank.guardrails.v1.GuardrailScope
+	447, // 177: tank.agentctl.v1.RateGuardrailRequest.kind:type_name -> tank.guardrails.v1.GuardrailKind
+	441, // 178: tank.agentctl.v1.RateGuardrailRequest.params:type_name -> google.protobuf.Struct
+	448, // 179: tank.agentctl.v1.RateGuardrailResponse.rating:type_name -> tank.guardrails.v1.Rating
+	449, // 180: tank.agentctl.v1.ListGuardrailVerdictsResponse.verdicts:type_name -> tank.guardrails.v1.Verdict
+	419, // 181: tank.agentctl.v1.ExtractGuardrailsResponse.proposals:type_name -> tank.guardrails.v1.Guardrail
+	450, // 182: tank.agentctl.v1.InfraConnectionBrief.provider:type_name -> tank.infra.v1.Provider
+	321, // 183: tank.agentctl.v1.TestLoginOpenResponse.page:type_name -> tank.agentctl.v1.TestLoginPage
+	321, // 184: tank.agentctl.v1.TestLoginActResponse.page:type_name -> tank.agentctl.v1.TestLoginPage
+	412, // 185: tank.agentctl.v1.InfraHttpRequest.query:type_name -> tank.agentctl.v1.InfraHttpRequest.QueryEntry
+	337, // 186: tank.agentctl.v1.InfraCostsResponse.lines:type_name -> tank.agentctl.v1.InfraCostLine
+	451, // 187: tank.agentctl.v1.ListRunbooksResponse.runbooks:type_name -> tank.infra.v1.Runbook
+	413, // 188: tank.agentctl.v1.RunRunbookRequest.inputs:type_name -> tank.agentctl.v1.RunRunbookRequest.InputsEntry
+	452, // 189: tank.agentctl.v1.ListNeuralAppsRequest.request:type_name -> tank.apps.v1.ListAppsRequest
+	453, // 190: tank.agentctl.v1.ListNeuralAppsResponse.response:type_name -> tank.apps.v1.ListAppsResponse
+	454, // 191: tank.agentctl.v1.GetNeuralAppToolsRequest.request:type_name -> tank.apps.v1.GetToolsRequest
+	455, // 192: tank.agentctl.v1.GetNeuralAppToolsResponse.response:type_name -> tank.apps.v1.GetToolsResponse
+	456, // 193: tank.agentctl.v1.CallNeuralAppToolRequest.request:type_name -> tank.apps.v1.CallToolRequest
+	457, // 194: tank.agentctl.v1.CallNeuralAppToolResponse.response:type_name -> tank.apps.v1.CallToolResponse
+	458, // 195: tank.agentctl.v1.ListNeuralAppAccountsResponse.accounts:type_name -> tank.apps.v1.AppAccount
+	459, // 196: tank.agentctl.v1.ListInfraConnectionsRequest.request:type_name -> tank.infra.v1.ListConnectionsRequest
+	460, // 197: tank.agentctl.v1.ListInfraConnectionsResponse.response:type_name -> tank.infra.v1.ListConnectionsResponse
+	461, // 198: tank.agentctl.v1.GetInfraConnectionRequest.request:type_name -> tank.infra.v1.GetConnectionRequest
+	462, // 199: tank.agentctl.v1.GetInfraConnectionResponse.response:type_name -> tank.infra.v1.GetConnectionResponse
+	463, // 200: tank.agentctl.v1.CreateInfraConnectionRequest.request:type_name -> tank.infra.v1.CreateConnectionRequest
+	464, // 201: tank.agentctl.v1.CreateInfraConnectionResponse.response:type_name -> tank.infra.v1.CreateConnectionResponse
+	465, // 202: tank.agentctl.v1.UpdateInfraConnectionRequest.request:type_name -> tank.infra.v1.UpdateConnectionRequest
+	466, // 203: tank.agentctl.v1.UpdateInfraConnectionResponse.response:type_name -> tank.infra.v1.UpdateConnectionResponse
+	467, // 204: tank.agentctl.v1.DeleteInfraConnectionRequest.request:type_name -> tank.infra.v1.DeleteConnectionRequest
+	468, // 205: tank.agentctl.v1.DeleteInfraConnectionResponse.response:type_name -> tank.infra.v1.DeleteConnectionResponse
+	469, // 206: tank.agentctl.v1.TestInfraConnectionRequest.request:type_name -> tank.infra.v1.TestConnectionRequest
+	470, // 207: tank.agentctl.v1.TestInfraConnectionResponse.response:type_name -> tank.infra.v1.TestConnectionResponse
+	471, // 208: tank.agentctl.v1.GetInfraSetupGuideRequest.request:type_name -> tank.infra.v1.GetSetupGuideRequest
+	472, // 209: tank.agentctl.v1.GetInfraSetupGuideResponse.response:type_name -> tank.infra.v1.GetSetupGuideResponse
+	473, // 210: tank.agentctl.v1.ListInfraUsesRequest.request:type_name -> tank.infra.v1.ListUsesRequest
+	474, // 211: tank.agentctl.v1.ListInfraUsesResponse.response:type_name -> tank.infra.v1.ListUsesResponse
+	475, // 212: tank.agentctl.v1.ListInfraRunbooksRequest.request:type_name -> tank.infra.v1.ListRunbooksRequest
+	476, // 213: tank.agentctl.v1.ListInfraRunbooksResponse.response:type_name -> tank.infra.v1.ListRunbooksResponse
+	477, // 214: tank.agentctl.v1.PutInfraRunbookRequest.request:type_name -> tank.infra.v1.PutRunbookRequest
+	478, // 215: tank.agentctl.v1.PutInfraRunbookResponse.response:type_name -> tank.infra.v1.PutRunbookResponse
+	479, // 216: tank.agentctl.v1.DeleteInfraRunbookRequest.request:type_name -> tank.infra.v1.DeleteRunbookRequest
+	480, // 217: tank.agentctl.v1.DeleteInfraRunbookResponse.response:type_name -> tank.infra.v1.DeleteRunbookResponse
+	481, // 218: tank.agentctl.v1.ListInfraWorkflowCandidatesRequest.request:type_name -> tank.infra.v1.ListWorkflowCandidatesRequest
+	482, // 219: tank.agentctl.v1.ListInfraWorkflowCandidatesResponse.response:type_name -> tank.infra.v1.ListWorkflowCandidatesResponse
+	483, // 220: tank.agentctl.v1.ListInfraRelaysRequest.request:type_name -> tank.infra.v1.ListRelaysRequest
+	484, // 221: tank.agentctl.v1.ListInfraRelaysResponse.response:type_name -> tank.infra.v1.ListRelaysResponse
+	485, // 222: tank.agentctl.v1.CreateInfraRelayRequest.request:type_name -> tank.infra.v1.CreateRelayRequest
+	486, // 223: tank.agentctl.v1.CreateInfraRelayResponse.response:type_name -> tank.infra.v1.CreateRelayResponse
+	487, // 224: tank.agentctl.v1.RevokeInfraRelayRequest.request:type_name -> tank.infra.v1.RevokeRelayRequest
+	488, // 225: tank.agentctl.v1.RevokeInfraRelayResponse.response:type_name -> tank.infra.v1.RevokeRelayResponse
+	489, // 226: tank.agentctl.v1.ListWorkspaceRepoDeliveryRequest.request:type_name -> tank.agent.v1.ListRepoDeliveryRequest
+	490, // 227: tank.agentctl.v1.ListWorkspaceRepoDeliveryResponse.response:type_name -> tank.agent.v1.ListRepoDeliveryResponse
+	491, // 228: tank.agentctl.v1.SetWorkspaceRepoDeliveryRequest.request:type_name -> tank.agent.v1.SetRepoDeliveryRequest
+	492, // 229: tank.agentctl.v1.SetWorkspaceRepoDeliveryResponse.response:type_name -> tank.agent.v1.SetRepoDeliveryResponse
+	493, // 230: tank.agentctl.v1.SetWorkspaceDeliveryDefaultRequest.request:type_name -> tank.agent.v1.SetWorkspaceDeliveryRequest
+	494, // 231: tank.agentctl.v1.SetWorkspaceDeliveryDefaultResponse.response:type_name -> tank.agent.v1.SetWorkspaceDeliveryResponse
+	495, // 232: tank.agentctl.v1.SetWorkspaceAutoDefaultRequest.request:type_name -> tank.agent.v1.SetWorkspaceAutoRequest
+	496, // 233: tank.agentctl.v1.SetWorkspaceAutoDefaultResponse.response:type_name -> tank.agent.v1.SetWorkspaceAutoResponse
+	497, // 234: tank.agentctl.v1.ListWorkspacePredictedWorkRequest.request:type_name -> tank.agent.v1.ListPredictedWorkRequest
+	498, // 235: tank.agentctl.v1.ListWorkspacePredictedWorkResponse.response:type_name -> tank.agent.v1.ListPredictedWorkResponse
+	499, // 236: tank.agentctl.v1.DismissWorkspacePredictedWorkRequest.request:type_name -> tank.agent.v1.DismissPredictedWorkRequest
+	500, // 237: tank.agentctl.v1.TakeWorkspacePredictedWorkRequest.request:type_name -> tank.agent.v1.TakePredictedWorkRequest
+	501, // 238: tank.agentctl.v1.TakeWorkspacePredictedWorkResponse.response:type_name -> tank.agent.v1.TakePredictedWorkResponse
+	400, // 239: tank.agentctl.v1.PublishPageRequest.files:type_name -> tank.agentctl.v1.PageFile
+	414, // 240: tank.agentctl.v1.PublishPageResponse.upload_fields:type_name -> tank.agentctl.v1.PublishPageResponse.UploadFieldsEntry
+	3,   // 241: tank.agentctl.v1.AwaitClaimResponse.state:type_name -> tank.agentctl.v1.WarmState
+	415, // 242: tank.agentctl.v1.AwaitClaimResponse.env:type_name -> tank.agentctl.v1.AwaitClaimResponse.EnvEntry
+	4,   // 243: tank.agentctl.v1.NoteActivityRequest.kind:type_name -> tank.agentctl.v1.ActivityKind
+	39,  // 244: tank.agentctl.v1.RunnerService.GetRunContext:input_type -> tank.agentctl.v1.GetRunContextRequest
+	199, // 245: tank.agentctl.v1.RunnerService.AwaitStart:input_type -> tank.agentctl.v1.AwaitStartRequest
+	42,  // 246: tank.agentctl.v1.RunnerService.GetGitCredential:input_type -> tank.agentctl.v1.GetGitCredentialRequest
+	44,  // 247: tank.agentctl.v1.RunnerService.PushBranch:input_type -> tank.agentctl.v1.PushBranchRequest
+	46,  // 248: tank.agentctl.v1.RunnerService.PostToThread:input_type -> tank.agentctl.v1.PostToThreadRequest
+	48,  // 249: tank.agentctl.v1.RunnerService.RequestAgentTask:input_type -> tank.agentctl.v1.RequestAgentTaskRequest
+	52,  // 250: tank.agentctl.v1.RunnerService.AttachArtifact:input_type -> tank.agentctl.v1.AttachArtifactRequest
+	54,  // 251: tank.agentctl.v1.RunnerService.GetAttachment:input_type -> tank.agentctl.v1.GetAttachmentRequest
+	50,  // 252: tank.agentctl.v1.RunnerService.PostPlan:input_type -> tank.agentctl.v1.PostPlanRequest
+	56,  // 253: tank.agentctl.v1.RunnerService.UpdateCard:input_type -> tank.agentctl.v1.UpdateCardRequest
+	58,  // 254: tank.agentctl.v1.RunnerService.AskForApproval:input_type -> tank.agentctl.v1.AskForApprovalRequest
+	60,  // 255: tank.agentctl.v1.RunnerService.AskQuestion:input_type -> tank.agentctl.v1.AskQuestionRequest
+	62,  // 256: tank.agentctl.v1.RunnerService.ReportStatus:input_type -> tank.agentctl.v1.ReportStatusRequest
+	66,  // 257: tank.agentctl.v1.RunnerService.UpdatePlanSteps:input_type -> tank.agentctl.v1.UpdatePlanStepsRequest
+	64,  // 258: tank.agentctl.v1.RunnerService.UpdateTreadPlan:input_type -> tank.agentctl.v1.UpdateTreadPlanRequest
+	69,  // 259: tank.agentctl.v1.RunnerService.ReportCompletion:input_type -> tank.agentctl.v1.ReportCompletionRequest
+	33,  // 260: tank.agentctl.v1.RunnerService.Delegate:input_type -> tank.agentctl.v1.DelegateRequest
+	35,  // 261: tank.agentctl.v1.RunnerService.AcceptHandoff:input_type -> tank.agentctl.v1.AcceptHandoffRequest
+	37,  // 262: tank.agentctl.v1.RunnerService.ListHandoffs:input_type -> tank.agentctl.v1.ListHandoffsRequest
+	21,  // 263: tank.agentctl.v1.RunnerService.Claim:input_type -> tank.agentctl.v1.ClaimRequest
+	23,  // 264: tank.agentctl.v1.RunnerService.ReleaseClaims:input_type -> tank.agentctl.v1.ReleaseClaimsRequest
+	25,  // 265: tank.agentctl.v1.RunnerService.CheckClaim:input_type -> tank.agentctl.v1.CheckClaimRequest
+	27,  // 266: tank.agentctl.v1.RunnerService.ListClaims:input_type -> tank.agentctl.v1.ListClaimsRequest
+	73,  // 267: tank.agentctl.v1.RunnerService.CheckLive:input_type -> tank.agentctl.v1.CheckLiveRequest
+	332, // 268: tank.agentctl.v1.RunnerService.InfraRun:input_type -> tank.agentctl.v1.InfraRunRequest
+	334, // 269: tank.agentctl.v1.RunnerService.InfraHttp:input_type -> tank.agentctl.v1.InfraHttpRequest
+	336, // 270: tank.agentctl.v1.RunnerService.InfraCosts:input_type -> tank.agentctl.v1.InfraCostsRequest
+	339, // 271: tank.agentctl.v1.RunnerService.ListRunbooks:input_type -> tank.agentctl.v1.ListRunbooksRequest
+	341, // 272: tank.agentctl.v1.RunnerService.RunRunbook:input_type -> tank.agentctl.v1.RunRunbookRequest
+	322, // 273: tank.agentctl.v1.RunnerService.TestLoginOpen:input_type -> tank.agentctl.v1.TestLoginOpenRequest
+	324, // 274: tank.agentctl.v1.RunnerService.TestLoginAct:input_type -> tank.agentctl.v1.TestLoginActRequest
+	326, // 275: tank.agentctl.v1.RunnerService.TestLoginClose:input_type -> tank.agentctl.v1.TestLoginCloseRequest
+	328, // 276: tank.agentctl.v1.RunnerService.BrowserRecordStart:input_type -> tank.agentctl.v1.BrowserRecordStartRequest
+	330, // 277: tank.agentctl.v1.RunnerService.BrowserRecordStop:input_type -> tank.agentctl.v1.BrowserRecordStopRequest
+	71,  // 278: tank.agentctl.v1.RunnerService.ReadProduct:input_type -> tank.agentctl.v1.ReadProductRequest
+	250, // 279: tank.agentctl.v1.RunnerService.ValidateSpec:input_type -> tank.agentctl.v1.ValidateSpecRequest
+	75,  // 280: tank.agentctl.v1.RunnerService.ReadThread:input_type -> tank.agentctl.v1.ReadThreadRequest
+	77,  // 281: tank.agentctl.v1.RunnerService.BoardResearch:input_type -> tank.agentctl.v1.BoardResearchRequest
+	81,  // 282: tank.agentctl.v1.RunnerService.CommitFiles:input_type -> tank.agentctl.v1.CommitFilesRequest
+	83,  // 283: tank.agentctl.v1.RunnerService.SetBrand:input_type -> tank.agentctl.v1.SetBrandRequest
+	85,  // 284: tank.agentctl.v1.RunnerService.SetLanding:input_type -> tank.agentctl.v1.SetLandingRequest
+	87,  // 285: tank.agentctl.v1.RunnerService.RecordFinding:input_type -> tank.agentctl.v1.RecordFindingRequest
+	89,  // 286: tank.agentctl.v1.RunnerService.BooksSummary:input_type -> tank.agentctl.v1.BooksSummaryRequest
+	91,  // 287: tank.agentctl.v1.RunnerService.BooksCreateInvoice:input_type -> tank.agentctl.v1.BooksCreateInvoiceRequest
+	93,  // 288: tank.agentctl.v1.RunnerService.BooksRecordExpense:input_type -> tank.agentctl.v1.BooksRecordExpenseRequest
+	105, // 289: tank.agentctl.v1.RunnerService.BooksRecordPayment:input_type -> tank.agentctl.v1.BooksRecordPaymentRequest
+	95,  // 290: tank.agentctl.v1.RunnerService.BooksListExpenses:input_type -> tank.agentctl.v1.BooksListExpensesRequest
+	107, // 291: tank.agentctl.v1.RunnerService.BooksReport:input_type -> tank.agentctl.v1.BooksReportRequest
+	97,  // 292: tank.agentctl.v1.RunnerService.BooksListRecurring:input_type -> tank.agentctl.v1.BooksListRecurringRequest
+	99,  // 293: tank.agentctl.v1.RunnerService.BooksProposeRecurring:input_type -> tank.agentctl.v1.BooksProposeRecurringRequest
+	101, // 294: tank.agentctl.v1.RunnerService.BooksListGoals:input_type -> tank.agentctl.v1.BooksListGoalsRequest
+	103, // 295: tank.agentctl.v1.RunnerService.BooksSetGoal:input_type -> tank.agentctl.v1.BooksSetGoalRequest
+	108, // 296: tank.agentctl.v1.RunnerService.SocialAccounts:input_type -> tank.agentctl.v1.SocialAccountsRequest
+	110, // 297: tank.agentctl.v1.RunnerService.SocialCreatePost:input_type -> tank.agentctl.v1.SocialCreatePostRequest
+	112, // 298: tank.agentctl.v1.RunnerService.SocialPublishPost:input_type -> tank.agentctl.v1.SocialPublishPostRequest
+	114, // 299: tank.agentctl.v1.RunnerService.WriteUpThread:input_type -> tank.agentctl.v1.WriteUpThreadRequest
+	116, // 300: tank.agentctl.v1.RunnerService.ReadCanvas:input_type -> tank.agentctl.v1.ReadCanvasRequest
+	125, // 301: tank.agentctl.v1.RunnerService.WriteOnCanvas:input_type -> tank.agentctl.v1.WriteOnCanvasRequest
+	130, // 302: tank.agentctl.v1.RunnerService.AskCanvas:input_type -> tank.agentctl.v1.AskCanvasRequest
+	128, // 303: tank.agentctl.v1.RunnerService.CreatePage:input_type -> tank.agentctl.v1.CreatePageRequest
+	117, // 304: tank.agentctl.v1.RunnerService.ListApiKeys:input_type -> tank.agentctl.v1.ListApiKeysRequest
+	119, // 305: tank.agentctl.v1.RunnerService.CreateApiKey:input_type -> tank.agentctl.v1.CreateApiKeyRequest
+	121, // 306: tank.agentctl.v1.RunnerService.RevokeApiKey:input_type -> tank.agentctl.v1.RevokeApiKeyRequest
+	123, // 307: tank.agentctl.v1.RunnerService.ApiUsage:input_type -> tank.agentctl.v1.ApiUsageRequest
+	133, // 308: tank.agentctl.v1.RunnerService.ListBoards:input_type -> tank.agentctl.v1.ListBoardsRequest
+	136, // 309: tank.agentctl.v1.RunnerService.ReadBoard:input_type -> tank.agentctl.v1.ReadBoardRequest
+	150, // 310: tank.agentctl.v1.RunnerService.DrawOnBoard:input_type -> tank.agentctl.v1.DrawOnBoardRequest
+	152, // 311: tank.agentctl.v1.RunnerService.ArrangeBoard:input_type -> tank.agentctl.v1.ArrangeBoardRequest
+	141, // 312: tank.agentctl.v1.RunnerService.WorkbenchSteps:input_type -> tank.agentctl.v1.WorkbenchStepsRequest
+	143, // 313: tank.agentctl.v1.RunnerService.WorkbenchShow:input_type -> tank.agentctl.v1.WorkbenchShowRequest
+	197, // 314: tank.agentctl.v1.RunnerService.PollInbox:input_type -> tank.agentctl.v1.PollInboxRequest
+	154, // 315: tank.agentctl.v1.RunnerService.OpenPullRequest:input_type -> tank.agentctl.v1.OpenPullRequestRequest
+	156, // 316: tank.agentctl.v1.RunnerService.ClosePullRequest:input_type -> tank.agentctl.v1.ClosePullRequestRequest
+	159, // 317: tank.agentctl.v1.RunnerService.RequestCiWatch:input_type -> tank.agentctl.v1.RequestCiWatchRequest
+	161, // 318: tank.agentctl.v1.RunnerService.GetCiFailure:input_type -> tank.agentctl.v1.GetCiFailureRequest
+	163, // 319: tank.agentctl.v1.RunnerService.ReleaseStatus:input_type -> tank.agentctl.v1.ReleaseStatusRequest
+	168, // 320: tank.agentctl.v1.RunnerService.RecordDecision:input_type -> tank.agentctl.v1.RecordDecisionRequest
+	170, // 321: tank.agentctl.v1.RunnerService.Remember:input_type -> tank.agentctl.v1.RememberRequest
+	172, // 322: tank.agentctl.v1.RunnerService.ReportMigrationProof:input_type -> tank.agentctl.v1.ReportMigrationProofRequest
+	174, // 323: tank.agentctl.v1.RunnerService.AskProductDatabase:input_type -> tank.agentctl.v1.AskProductDatabaseRequest
+	178, // 324: tank.agentctl.v1.RunnerService.ProveMigrationOnClone:input_type -> tank.agentctl.v1.ProveMigrationOnCloneRequest
+	408, // 325: tank.agentctl.v1.RunnerService.ProveFix:input_type -> tank.agentctl.v1.ProveFixRequest
+	182, // 326: tank.agentctl.v1.RunnerService.StreamEvents:input_type -> tank.agentctl.v1.StreamEventsRequest
+	186, // 327: tank.agentctl.v1.RunnerService.SessionStorePut:input_type -> tank.agentctl.v1.SessionStorePutRequest
+	188, // 328: tank.agentctl.v1.RunnerService.SessionStoreList:input_type -> tank.agentctl.v1.SessionStoreListRequest
+	190, // 329: tank.agentctl.v1.RunnerService.SessionStoreListSessions:input_type -> tank.agentctl.v1.SessionStoreListSessionsRequest
+	192, // 330: tank.agentctl.v1.RunnerService.SessionStoreListSubkeys:input_type -> tank.agentctl.v1.SessionStoreListSubkeysRequest
+	194, // 331: tank.agentctl.v1.RunnerService.SessionStoreDelete:input_type -> tank.agentctl.v1.SessionStoreDeleteRequest
+	399, // 332: tank.agentctl.v1.RunnerService.PublishPage:input_type -> tank.agentctl.v1.PublishPageRequest
+	402, // 333: tank.agentctl.v1.RunnerService.PagePublished:input_type -> tank.agentctl.v1.PagePublishedRequest
+	307, // 334: tank.agentctl.v1.ControlService.ArenaTurn:input_type -> tank.agentctl.v1.ArenaTurnRequest
+	295, // 335: tank.agentctl.v1.ControlService.ListGuardrails:input_type -> tank.agentctl.v1.ListGuardrailsRequest
+	297, // 336: tank.agentctl.v1.ControlService.PutGuardrail:input_type -> tank.agentctl.v1.PutGuardrailRequest
+	12,  // 337: tank.agentctl.v1.ControlService.ListPreviewSecrets:input_type -> tank.agentctl.v1.ListPreviewSecretsRequest
+	14,  // 338: tank.agentctl.v1.ControlService.PutPreviewSecret:input_type -> tank.agentctl.v1.PutPreviewSecretRequest
+	16,  // 339: tank.agentctl.v1.ControlService.DeletePreviewSecret:input_type -> tank.agentctl.v1.DeletePreviewSecretRequest
+	299, // 340: tank.agentctl.v1.ControlService.DeleteGuardrail:input_type -> tank.agentctl.v1.DeleteGuardrailRequest
+	301, // 341: tank.agentctl.v1.ControlService.RateGuardrail:input_type -> tank.agentctl.v1.RateGuardrailRequest
+	303, // 342: tank.agentctl.v1.ControlService.ListGuardrailVerdicts:input_type -> tank.agentctl.v1.ListGuardrailVerdictsRequest
+	305, // 343: tank.agentctl.v1.ControlService.ExtractGuardrails:input_type -> tank.agentctl.v1.ExtractGuardrailsRequest
+	343, // 344: tank.agentctl.v1.ControlService.ListNeuralApps:input_type -> tank.agentctl.v1.ListNeuralAppsRequest
+	345, // 345: tank.agentctl.v1.ControlService.GetNeuralAppTools:input_type -> tank.agentctl.v1.GetNeuralAppToolsRequest
+	347, // 346: tank.agentctl.v1.ControlService.CallNeuralAppTool:input_type -> tank.agentctl.v1.CallNeuralAppToolRequest
+	349, // 347: tank.agentctl.v1.ControlService.StartNeuralAppLogin:input_type -> tank.agentctl.v1.StartNeuralAppLoginRequest
+	351, // 348: tank.agentctl.v1.ControlService.ListNeuralAppAccounts:input_type -> tank.agentctl.v1.ListNeuralAppAccountsRequest
+	353, // 349: tank.agentctl.v1.ControlService.SignOutOfNeuralApp:input_type -> tank.agentctl.v1.SignOutOfNeuralAppRequest
+	355, // 350: tank.agentctl.v1.ControlService.ListInfraConnections:input_type -> tank.agentctl.v1.ListInfraConnectionsRequest
+	357, // 351: tank.agentctl.v1.ControlService.GetInfraConnection:input_type -> tank.agentctl.v1.GetInfraConnectionRequest
+	359, // 352: tank.agentctl.v1.ControlService.CreateInfraConnection:input_type -> tank.agentctl.v1.CreateInfraConnectionRequest
+	361, // 353: tank.agentctl.v1.ControlService.UpdateInfraConnection:input_type -> tank.agentctl.v1.UpdateInfraConnectionRequest
+	363, // 354: tank.agentctl.v1.ControlService.DeleteInfraConnection:input_type -> tank.agentctl.v1.DeleteInfraConnectionRequest
+	365, // 355: tank.agentctl.v1.ControlService.TestInfraConnection:input_type -> tank.agentctl.v1.TestInfraConnectionRequest
+	367, // 356: tank.agentctl.v1.ControlService.GetInfraSetupGuide:input_type -> tank.agentctl.v1.GetInfraSetupGuideRequest
+	369, // 357: tank.agentctl.v1.ControlService.ListInfraUses:input_type -> tank.agentctl.v1.ListInfraUsesRequest
+	371, // 358: tank.agentctl.v1.ControlService.ListInfraRunbooks:input_type -> tank.agentctl.v1.ListInfraRunbooksRequest
+	373, // 359: tank.agentctl.v1.ControlService.PutInfraRunbook:input_type -> tank.agentctl.v1.PutInfraRunbookRequest
+	375, // 360: tank.agentctl.v1.ControlService.DeleteInfraRunbook:input_type -> tank.agentctl.v1.DeleteInfraRunbookRequest
+	377, // 361: tank.agentctl.v1.ControlService.ListInfraWorkflowCandidates:input_type -> tank.agentctl.v1.ListInfraWorkflowCandidatesRequest
+	379, // 362: tank.agentctl.v1.ControlService.ListInfraRelays:input_type -> tank.agentctl.v1.ListInfraRelaysRequest
+	381, // 363: tank.agentctl.v1.ControlService.CreateInfraRelay:input_type -> tank.agentctl.v1.CreateInfraRelayRequest
+	383, // 364: tank.agentctl.v1.ControlService.RevokeInfraRelay:input_type -> tank.agentctl.v1.RevokeInfraRelayRequest
+	201, // 365: tank.agentctl.v1.ControlService.StartRun:input_type -> tank.agentctl.v1.StartRunRequest
+	203, // 366: tank.agentctl.v1.ControlService.PrepareRun:input_type -> tank.agentctl.v1.PrepareRunRequest
+	205, // 367: tank.agentctl.v1.ControlService.CancelPreparation:input_type -> tank.agentctl.v1.CancelPreparationRequest
+	207, // 368: tank.agentctl.v1.ControlService.StageReply:input_type -> tank.agentctl.v1.StageReplyRequest
+	227, // 369: tank.agentctl.v1.ControlService.OpenThread:input_type -> tank.agentctl.v1.OpenThreadRequest
+	225, // 370: tank.agentctl.v1.ControlService.RefreshNeuralKnowledge:input_type -> tank.agentctl.v1.RefreshNeuralKnowledgeRequest
+	209, // 371: tank.agentctl.v1.ControlService.GetRun:input_type -> tank.agentctl.v1.GetRunRequest
+	210, // 372: tank.agentctl.v1.ControlService.GetRunReplay:input_type -> tank.agentctl.v1.GetRunReplayRequest
+	215, // 373: tank.agentctl.v1.ControlService.ListRuns:input_type -> tank.agentctl.v1.ListRunsRequest
+	217, // 374: tank.agentctl.v1.ControlService.DecideGate:input_type -> tank.agentctl.v1.DecideGateRequest
+	219, // 375: tank.agentctl.v1.ControlService.SteerRun:input_type -> tank.agentctl.v1.SteerRunRequest
+	221, // 376: tank.agentctl.v1.ControlService.CancelRun:input_type -> tank.agentctl.v1.CancelRunRequest
+	223, // 377: tank.agentctl.v1.ControlService.ListRunEvents:input_type -> tank.agentctl.v1.ListRunEventsRequest
+	278, // 378: tank.agentctl.v1.ControlService.CreateProductRepo:input_type -> tank.agentctl.v1.CreateProductRepoRequest
+	280, // 379: tank.agentctl.v1.ControlService.CommitProductFiles:input_type -> tank.agentctl.v1.CommitProductFilesRequest
+	276, // 380: tank.agentctl.v1.ControlService.SetProductReplicas:input_type -> tank.agentctl.v1.SetProductReplicasRequest
+	232, // 381: tank.agentctl.v1.ControlService.RegisterDeployment:input_type -> tank.agentctl.v1.RegisterDeploymentRequest
+	234, // 382: tank.agentctl.v1.ControlService.GetDeployment:input_type -> tank.agentctl.v1.GetDeploymentRequest
+	273, // 383: tank.agentctl.v1.ControlService.GetProductState:input_type -> tank.agentctl.v1.GetProductStateRequest
+	271, // 384: tank.agentctl.v1.ControlService.CheckProductPage:input_type -> tank.agentctl.v1.CheckProductPageRequest
+	252, // 385: tank.agentctl.v1.ControlService.GetProductSpec:input_type -> tank.agentctl.v1.GetProductSpecRequest
+	255, // 386: tank.agentctl.v1.ControlService.ApproveProductBuild:input_type -> tank.agentctl.v1.ApproveProductBuildRequest
+	257, // 387: tank.agentctl.v1.ControlService.OperateProduct:input_type -> tank.agentctl.v1.OperateProductRequest
+	259, // 388: tank.agentctl.v1.ControlService.ListProductChanges:input_type -> tank.agentctl.v1.ListProductChangesRequest
+	261, // 389: tank.agentctl.v1.ControlService.RollbackProduct:input_type -> tank.agentctl.v1.RollbackProductRequest
+	267, // 390: tank.agentctl.v1.ControlService.UpdateProductSpec:input_type -> tank.agentctl.v1.UpdateProductSpecRequest
+	239, // 391: tank.agentctl.v1.ControlService.PreviewProductSpec:input_type -> tank.agentctl.v1.PreviewProductSpecRequest
+	241, // 392: tank.agentctl.v1.ControlService.ApplyProductSpec:input_type -> tank.agentctl.v1.ApplyProductSpecRequest
+	243, // 393: tank.agentctl.v1.ControlService.GetProductSpecText:input_type -> tank.agentctl.v1.GetProductSpecTextRequest
+	265, // 394: tank.agentctl.v1.ControlService.ExportProduct:input_type -> tank.agentctl.v1.ExportProductRequest
+	263, // 395: tank.agentctl.v1.ControlService.SetProductSecret:input_type -> tank.agentctl.v1.SetProductSecretRequest
+	229, // 396: tank.agentctl.v1.ControlService.SetUpPreviewWorkflow:input_type -> tank.agentctl.v1.SetUpPreviewWorkflowRequest
+	309, // 397: tank.agentctl.v1.ControlService.ReadRepo:input_type -> tank.agentctl.v1.ReadRepoRequest
+	311, // 398: tank.agentctl.v1.ControlService.BuildPreview:input_type -> tank.agentctl.v1.BuildPreviewRequest
+	313, // 399: tank.agentctl.v1.ControlService.OpenSetupPullRequest:input_type -> tank.agentctl.v1.OpenSetupPullRequestRequest
+	315, // 400: tank.agentctl.v1.ControlService.ReadElementAt:input_type -> tank.agentctl.v1.ReadElementAtRequest
+	317, // 401: tank.agentctl.v1.ControlService.MergeChange:input_type -> tank.agentctl.v1.MergeChangeRequest
+	282, // 402: tank.agentctl.v1.ControlService.BindChannelRepo:input_type -> tank.agentctl.v1.BindChannelRepoRequest
+	284, // 403: tank.agentctl.v1.ControlService.UnbindChannelRepo:input_type -> tank.agentctl.v1.UnbindChannelRepoRequest
+	287, // 404: tank.agentctl.v1.ControlService.SetChannelRepoAccess:input_type -> tank.agentctl.v1.SetChannelRepoAccessRequest
+	289, // 405: tank.agentctl.v1.ControlService.CreateGitHubConnectState:input_type -> tank.agentctl.v1.CreateGitHubConnectStateRequest
+	291, // 406: tank.agentctl.v1.ControlService.SetChannelAgentSettings:input_type -> tank.agentctl.v1.SetChannelAgentSettingsRequest
+	293, // 407: tank.agentctl.v1.ControlService.SetWorkspaceAgentPolicy:input_type -> tank.agentctl.v1.SetWorkspaceAgentPolicyRequest
+	385, // 408: tank.agentctl.v1.ControlService.ListWorkspaceRepoDelivery:input_type -> tank.agentctl.v1.ListWorkspaceRepoDeliveryRequest
+	387, // 409: tank.agentctl.v1.ControlService.SetWorkspaceRepoDelivery:input_type -> tank.agentctl.v1.SetWorkspaceRepoDeliveryRequest
+	389, // 410: tank.agentctl.v1.ControlService.SetWorkspaceDeliveryDefault:input_type -> tank.agentctl.v1.SetWorkspaceDeliveryDefaultRequest
+	391, // 411: tank.agentctl.v1.ControlService.SetWorkspaceAutoDefault:input_type -> tank.agentctl.v1.SetWorkspaceAutoDefaultRequest
+	393, // 412: tank.agentctl.v1.ControlService.ListWorkspacePredictedWork:input_type -> tank.agentctl.v1.ListWorkspacePredictedWorkRequest
+	395, // 413: tank.agentctl.v1.ControlService.DismissWorkspacePredictedWork:input_type -> tank.agentctl.v1.DismissWorkspacePredictedWorkRequest
+	397, // 414: tank.agentctl.v1.ControlService.TakeWorkspacePredictedWork:input_type -> tank.agentctl.v1.TakeWorkspacePredictedWorkRequest
+	404, // 415: tank.agentctl.v1.WarmService.AwaitClaim:input_type -> tank.agentctl.v1.AwaitClaimRequest
+	406, // 416: tank.agentctl.v1.ActivityService.NoteActivity:input_type -> tank.agentctl.v1.NoteActivityRequest
+	40,  // 417: tank.agentctl.v1.RunnerService.GetRunContext:output_type -> tank.agentctl.v1.GetRunContextResponse
+	200, // 418: tank.agentctl.v1.RunnerService.AwaitStart:output_type -> tank.agentctl.v1.AwaitStartResponse
+	43,  // 419: tank.agentctl.v1.RunnerService.GetGitCredential:output_type -> tank.agentctl.v1.GetGitCredentialResponse
+	45,  // 420: tank.agentctl.v1.RunnerService.PushBranch:output_type -> tank.agentctl.v1.PushBranchResponse
+	47,  // 421: tank.agentctl.v1.RunnerService.PostToThread:output_type -> tank.agentctl.v1.PostToThreadResponse
+	49,  // 422: tank.agentctl.v1.RunnerService.RequestAgentTask:output_type -> tank.agentctl.v1.RequestAgentTaskResponse
+	53,  // 423: tank.agentctl.v1.RunnerService.AttachArtifact:output_type -> tank.agentctl.v1.AttachArtifactResponse
+	55,  // 424: tank.agentctl.v1.RunnerService.GetAttachment:output_type -> tank.agentctl.v1.GetAttachmentResponse
+	51,  // 425: tank.agentctl.v1.RunnerService.PostPlan:output_type -> tank.agentctl.v1.PostPlanResponse
+	57,  // 426: tank.agentctl.v1.RunnerService.UpdateCard:output_type -> tank.agentctl.v1.UpdateCardResponse
+	59,  // 427: tank.agentctl.v1.RunnerService.AskForApproval:output_type -> tank.agentctl.v1.AskForApprovalResponse
+	61,  // 428: tank.agentctl.v1.RunnerService.AskQuestion:output_type -> tank.agentctl.v1.AskQuestionResponse
+	63,  // 429: tank.agentctl.v1.RunnerService.ReportStatus:output_type -> tank.agentctl.v1.ReportStatusResponse
+	68,  // 430: tank.agentctl.v1.RunnerService.UpdatePlanSteps:output_type -> tank.agentctl.v1.UpdatePlanStepsResponse
+	65,  // 431: tank.agentctl.v1.RunnerService.UpdateTreadPlan:output_type -> tank.agentctl.v1.UpdateTreadPlanResponse
+	70,  // 432: tank.agentctl.v1.RunnerService.ReportCompletion:output_type -> tank.agentctl.v1.ReportCompletionResponse
+	34,  // 433: tank.agentctl.v1.RunnerService.Delegate:output_type -> tank.agentctl.v1.DelegateResponse
+	36,  // 434: tank.agentctl.v1.RunnerService.AcceptHandoff:output_type -> tank.agentctl.v1.AcceptHandoffResponse
+	38,  // 435: tank.agentctl.v1.RunnerService.ListHandoffs:output_type -> tank.agentctl.v1.ListHandoffsResponse
+	22,  // 436: tank.agentctl.v1.RunnerService.Claim:output_type -> tank.agentctl.v1.ClaimResponse
+	24,  // 437: tank.agentctl.v1.RunnerService.ReleaseClaims:output_type -> tank.agentctl.v1.ReleaseClaimsResponse
+	26,  // 438: tank.agentctl.v1.RunnerService.CheckClaim:output_type -> tank.agentctl.v1.CheckClaimResponse
+	28,  // 439: tank.agentctl.v1.RunnerService.ListClaims:output_type -> tank.agentctl.v1.ListClaimsResponse
+	74,  // 440: tank.agentctl.v1.RunnerService.CheckLive:output_type -> tank.agentctl.v1.CheckLiveResponse
+	333, // 441: tank.agentctl.v1.RunnerService.InfraRun:output_type -> tank.agentctl.v1.InfraRunResponse
+	335, // 442: tank.agentctl.v1.RunnerService.InfraHttp:output_type -> tank.agentctl.v1.InfraHttpResponse
+	338, // 443: tank.agentctl.v1.RunnerService.InfraCosts:output_type -> tank.agentctl.v1.InfraCostsResponse
+	340, // 444: tank.agentctl.v1.RunnerService.ListRunbooks:output_type -> tank.agentctl.v1.ListRunbooksResponse
+	342, // 445: tank.agentctl.v1.RunnerService.RunRunbook:output_type -> tank.agentctl.v1.RunRunbookResponse
+	323, // 446: tank.agentctl.v1.RunnerService.TestLoginOpen:output_type -> tank.agentctl.v1.TestLoginOpenResponse
+	325, // 447: tank.agentctl.v1.RunnerService.TestLoginAct:output_type -> tank.agentctl.v1.TestLoginActResponse
+	327, // 448: tank.agentctl.v1.RunnerService.TestLoginClose:output_type -> tank.agentctl.v1.TestLoginCloseResponse
+	329, // 449: tank.agentctl.v1.RunnerService.BrowserRecordStart:output_type -> tank.agentctl.v1.BrowserRecordStartResponse
+	331, // 450: tank.agentctl.v1.RunnerService.BrowserRecordStop:output_type -> tank.agentctl.v1.BrowserRecordStopResponse
+	72,  // 451: tank.agentctl.v1.RunnerService.ReadProduct:output_type -> tank.agentctl.v1.ReadProductResponse
+	251, // 452: tank.agentctl.v1.RunnerService.ValidateSpec:output_type -> tank.agentctl.v1.ValidateSpecResponse
+	76,  // 453: tank.agentctl.v1.RunnerService.ReadThread:output_type -> tank.agentctl.v1.ReadThreadResponse
+	79,  // 454: tank.agentctl.v1.RunnerService.BoardResearch:output_type -> tank.agentctl.v1.BoardResearchResponse
+	82,  // 455: tank.agentctl.v1.RunnerService.CommitFiles:output_type -> tank.agentctl.v1.CommitFilesResponse
+	84,  // 456: tank.agentctl.v1.RunnerService.SetBrand:output_type -> tank.agentctl.v1.SetBrandResponse
+	86,  // 457: tank.agentctl.v1.RunnerService.SetLanding:output_type -> tank.agentctl.v1.SetLandingResponse
+	88,  // 458: tank.agentctl.v1.RunnerService.RecordFinding:output_type -> tank.agentctl.v1.RecordFindingResponse
+	90,  // 459: tank.agentctl.v1.RunnerService.BooksSummary:output_type -> tank.agentctl.v1.BooksSummaryResponse
+	92,  // 460: tank.agentctl.v1.RunnerService.BooksCreateInvoice:output_type -> tank.agentctl.v1.BooksCreateInvoiceResponse
+	94,  // 461: tank.agentctl.v1.RunnerService.BooksRecordExpense:output_type -> tank.agentctl.v1.BooksRecordExpenseResponse
+	106, // 462: tank.agentctl.v1.RunnerService.BooksRecordPayment:output_type -> tank.agentctl.v1.BooksRecordPaymentResponse
+	96,  // 463: tank.agentctl.v1.RunnerService.BooksListExpenses:output_type -> tank.agentctl.v1.BooksListExpensesResponse
+	132, // 464: tank.agentctl.v1.RunnerService.BooksReport:output_type -> tank.agentctl.v1.BooksReportResponse
+	98,  // 465: tank.agentctl.v1.RunnerService.BooksListRecurring:output_type -> tank.agentctl.v1.BooksListRecurringResponse
+	100, // 466: tank.agentctl.v1.RunnerService.BooksProposeRecurring:output_type -> tank.agentctl.v1.BooksProposeRecurringResponse
+	102, // 467: tank.agentctl.v1.RunnerService.BooksListGoals:output_type -> tank.agentctl.v1.BooksListGoalsResponse
+	104, // 468: tank.agentctl.v1.RunnerService.BooksSetGoal:output_type -> tank.agentctl.v1.BooksSetGoalResponse
+	109, // 469: tank.agentctl.v1.RunnerService.SocialAccounts:output_type -> tank.agentctl.v1.SocialAccountsResponse
+	111, // 470: tank.agentctl.v1.RunnerService.SocialCreatePost:output_type -> tank.agentctl.v1.SocialCreatePostResponse
+	113, // 471: tank.agentctl.v1.RunnerService.SocialPublishPost:output_type -> tank.agentctl.v1.SocialPublishPostResponse
+	115, // 472: tank.agentctl.v1.RunnerService.WriteUpThread:output_type -> tank.agentctl.v1.WriteUpThreadResponse
+	127, // 473: tank.agentctl.v1.RunnerService.ReadCanvas:output_type -> tank.agentctl.v1.ReadCanvasResponse
+	126, // 474: tank.agentctl.v1.RunnerService.WriteOnCanvas:output_type -> tank.agentctl.v1.WriteOnCanvasResponse
+	131, // 475: tank.agentctl.v1.RunnerService.AskCanvas:output_type -> tank.agentctl.v1.AskCanvasResponse
+	129, // 476: tank.agentctl.v1.RunnerService.CreatePage:output_type -> tank.agentctl.v1.CreatePageResponse
+	118, // 477: tank.agentctl.v1.RunnerService.ListApiKeys:output_type -> tank.agentctl.v1.ListApiKeysResponse
+	120, // 478: tank.agentctl.v1.RunnerService.CreateApiKey:output_type -> tank.agentctl.v1.CreateApiKeyResponse
+	122, // 479: tank.agentctl.v1.RunnerService.RevokeApiKey:output_type -> tank.agentctl.v1.RevokeApiKeyResponse
+	124, // 480: tank.agentctl.v1.RunnerService.ApiUsage:output_type -> tank.agentctl.v1.ApiUsageResponse
+	135, // 481: tank.agentctl.v1.RunnerService.ListBoards:output_type -> tank.agentctl.v1.ListBoardsResponse
+	137, // 482: tank.agentctl.v1.RunnerService.ReadBoard:output_type -> tank.agentctl.v1.ReadBoardResponse
+	151, // 483: tank.agentctl.v1.RunnerService.DrawOnBoard:output_type -> tank.agentctl.v1.DrawOnBoardResponse
+	153, // 484: tank.agentctl.v1.RunnerService.ArrangeBoard:output_type -> tank.agentctl.v1.ArrangeBoardResponse
+	142, // 485: tank.agentctl.v1.RunnerService.WorkbenchSteps:output_type -> tank.agentctl.v1.WorkbenchStepsResponse
+	149, // 486: tank.agentctl.v1.RunnerService.WorkbenchShow:output_type -> tank.agentctl.v1.WorkbenchShowResponse
+	198, // 487: tank.agentctl.v1.RunnerService.PollInbox:output_type -> tank.agentctl.v1.PollInboxResponse
+	155, // 488: tank.agentctl.v1.RunnerService.OpenPullRequest:output_type -> tank.agentctl.v1.OpenPullRequestResponse
+	157, // 489: tank.agentctl.v1.RunnerService.ClosePullRequest:output_type -> tank.agentctl.v1.ClosePullRequestResponse
+	160, // 490: tank.agentctl.v1.RunnerService.RequestCiWatch:output_type -> tank.agentctl.v1.RequestCiWatchResponse
+	162, // 491: tank.agentctl.v1.RunnerService.GetCiFailure:output_type -> tank.agentctl.v1.GetCiFailureResponse
+	164, // 492: tank.agentctl.v1.RunnerService.ReleaseStatus:output_type -> tank.agentctl.v1.ReleaseStatusResponse
+	169, // 493: tank.agentctl.v1.RunnerService.RecordDecision:output_type -> tank.agentctl.v1.RecordDecisionResponse
+	171, // 494: tank.agentctl.v1.RunnerService.Remember:output_type -> tank.agentctl.v1.RememberResponse
+	173, // 495: tank.agentctl.v1.RunnerService.ReportMigrationProof:output_type -> tank.agentctl.v1.ReportMigrationProofResponse
+	176, // 496: tank.agentctl.v1.RunnerService.AskProductDatabase:output_type -> tank.agentctl.v1.AskProductDatabaseResponse
+	179, // 497: tank.agentctl.v1.RunnerService.ProveMigrationOnClone:output_type -> tank.agentctl.v1.ProveMigrationOnCloneResponse
+	409, // 498: tank.agentctl.v1.RunnerService.ProveFix:output_type -> tank.agentctl.v1.ProveFixResponse
+	183, // 499: tank.agentctl.v1.RunnerService.StreamEvents:output_type -> tank.agentctl.v1.StreamEventsResponse
+	187, // 500: tank.agentctl.v1.RunnerService.SessionStorePut:output_type -> tank.agentctl.v1.SessionStorePutResponse
+	189, // 501: tank.agentctl.v1.RunnerService.SessionStoreList:output_type -> tank.agentctl.v1.SessionStoreListResponse
+	191, // 502: tank.agentctl.v1.RunnerService.SessionStoreListSessions:output_type -> tank.agentctl.v1.SessionStoreListSessionsResponse
+	193, // 503: tank.agentctl.v1.RunnerService.SessionStoreListSubkeys:output_type -> tank.agentctl.v1.SessionStoreListSubkeysResponse
+	195, // 504: tank.agentctl.v1.RunnerService.SessionStoreDelete:output_type -> tank.agentctl.v1.SessionStoreDeleteResponse
+	401, // 505: tank.agentctl.v1.RunnerService.PublishPage:output_type -> tank.agentctl.v1.PublishPageResponse
+	403, // 506: tank.agentctl.v1.RunnerService.PagePublished:output_type -> tank.agentctl.v1.PagePublishedResponse
+	308, // 507: tank.agentctl.v1.ControlService.ArenaTurn:output_type -> tank.agentctl.v1.ArenaTurnResponse
+	296, // 508: tank.agentctl.v1.ControlService.ListGuardrails:output_type -> tank.agentctl.v1.ListGuardrailsResponse
+	298, // 509: tank.agentctl.v1.ControlService.PutGuardrail:output_type -> tank.agentctl.v1.PutGuardrailResponse
+	13,  // 510: tank.agentctl.v1.ControlService.ListPreviewSecrets:output_type -> tank.agentctl.v1.ListPreviewSecretsResponse
+	15,  // 511: tank.agentctl.v1.ControlService.PutPreviewSecret:output_type -> tank.agentctl.v1.PutPreviewSecretResponse
+	17,  // 512: tank.agentctl.v1.ControlService.DeletePreviewSecret:output_type -> tank.agentctl.v1.DeletePreviewSecretResponse
+	300, // 513: tank.agentctl.v1.ControlService.DeleteGuardrail:output_type -> tank.agentctl.v1.DeleteGuardrailResponse
+	302, // 514: tank.agentctl.v1.ControlService.RateGuardrail:output_type -> tank.agentctl.v1.RateGuardrailResponse
+	304, // 515: tank.agentctl.v1.ControlService.ListGuardrailVerdicts:output_type -> tank.agentctl.v1.ListGuardrailVerdictsResponse
+	306, // 516: tank.agentctl.v1.ControlService.ExtractGuardrails:output_type -> tank.agentctl.v1.ExtractGuardrailsResponse
+	344, // 517: tank.agentctl.v1.ControlService.ListNeuralApps:output_type -> tank.agentctl.v1.ListNeuralAppsResponse
+	346, // 518: tank.agentctl.v1.ControlService.GetNeuralAppTools:output_type -> tank.agentctl.v1.GetNeuralAppToolsResponse
+	348, // 519: tank.agentctl.v1.ControlService.CallNeuralAppTool:output_type -> tank.agentctl.v1.CallNeuralAppToolResponse
+	350, // 520: tank.agentctl.v1.ControlService.StartNeuralAppLogin:output_type -> tank.agentctl.v1.StartNeuralAppLoginResponse
+	352, // 521: tank.agentctl.v1.ControlService.ListNeuralAppAccounts:output_type -> tank.agentctl.v1.ListNeuralAppAccountsResponse
+	354, // 522: tank.agentctl.v1.ControlService.SignOutOfNeuralApp:output_type -> tank.agentctl.v1.SignOutOfNeuralAppResponse
+	356, // 523: tank.agentctl.v1.ControlService.ListInfraConnections:output_type -> tank.agentctl.v1.ListInfraConnectionsResponse
+	358, // 524: tank.agentctl.v1.ControlService.GetInfraConnection:output_type -> tank.agentctl.v1.GetInfraConnectionResponse
+	360, // 525: tank.agentctl.v1.ControlService.CreateInfraConnection:output_type -> tank.agentctl.v1.CreateInfraConnectionResponse
+	362, // 526: tank.agentctl.v1.ControlService.UpdateInfraConnection:output_type -> tank.agentctl.v1.UpdateInfraConnectionResponse
+	364, // 527: tank.agentctl.v1.ControlService.DeleteInfraConnection:output_type -> tank.agentctl.v1.DeleteInfraConnectionResponse
+	366, // 528: tank.agentctl.v1.ControlService.TestInfraConnection:output_type -> tank.agentctl.v1.TestInfraConnectionResponse
+	368, // 529: tank.agentctl.v1.ControlService.GetInfraSetupGuide:output_type -> tank.agentctl.v1.GetInfraSetupGuideResponse
+	370, // 530: tank.agentctl.v1.ControlService.ListInfraUses:output_type -> tank.agentctl.v1.ListInfraUsesResponse
+	372, // 531: tank.agentctl.v1.ControlService.ListInfraRunbooks:output_type -> tank.agentctl.v1.ListInfraRunbooksResponse
+	374, // 532: tank.agentctl.v1.ControlService.PutInfraRunbook:output_type -> tank.agentctl.v1.PutInfraRunbookResponse
+	376, // 533: tank.agentctl.v1.ControlService.DeleteInfraRunbook:output_type -> tank.agentctl.v1.DeleteInfraRunbookResponse
+	378, // 534: tank.agentctl.v1.ControlService.ListInfraWorkflowCandidates:output_type -> tank.agentctl.v1.ListInfraWorkflowCandidatesResponse
+	380, // 535: tank.agentctl.v1.ControlService.ListInfraRelays:output_type -> tank.agentctl.v1.ListInfraRelaysResponse
+	382, // 536: tank.agentctl.v1.ControlService.CreateInfraRelay:output_type -> tank.agentctl.v1.CreateInfraRelayResponse
+	384, // 537: tank.agentctl.v1.ControlService.RevokeInfraRelay:output_type -> tank.agentctl.v1.RevokeInfraRelayResponse
+	202, // 538: tank.agentctl.v1.ControlService.StartRun:output_type -> tank.agentctl.v1.StartRunResponse
+	204, // 539: tank.agentctl.v1.ControlService.PrepareRun:output_type -> tank.agentctl.v1.PrepareRunResponse
+	206, // 540: tank.agentctl.v1.ControlService.CancelPreparation:output_type -> tank.agentctl.v1.CancelPreparationResponse
+	208, // 541: tank.agentctl.v1.ControlService.StageReply:output_type -> tank.agentctl.v1.StageReplyResponse
+	228, // 542: tank.agentctl.v1.ControlService.OpenThread:output_type -> tank.agentctl.v1.OpenThreadResponse
+	226, // 543: tank.agentctl.v1.ControlService.RefreshNeuralKnowledge:output_type -> tank.agentctl.v1.RefreshNeuralKnowledgeResponse
+	212, // 544: tank.agentctl.v1.ControlService.GetRun:output_type -> tank.agentctl.v1.GetRunResponse
+	211, // 545: tank.agentctl.v1.ControlService.GetRunReplay:output_type -> tank.agentctl.v1.GetRunReplayResponse
+	216, // 546: tank.agentctl.v1.ControlService.ListRuns:output_type -> tank.agentctl.v1.ListRunsResponse
+	218, // 547: tank.agentctl.v1.ControlService.DecideGate:output_type -> tank.agentctl.v1.DecideGateResponse
+	220, // 548: tank.agentctl.v1.ControlService.SteerRun:output_type -> tank.agentctl.v1.SteerRunResponse
+	222, // 549: tank.agentctl.v1.ControlService.CancelRun:output_type -> tank.agentctl.v1.CancelRunResponse
+	224, // 550: tank.agentctl.v1.ControlService.ListRunEvents:output_type -> tank.agentctl.v1.ListRunEventsResponse
+	279, // 551: tank.agentctl.v1.ControlService.CreateProductRepo:output_type -> tank.agentctl.v1.CreateProductRepoResponse
+	281, // 552: tank.agentctl.v1.ControlService.CommitProductFiles:output_type -> tank.agentctl.v1.CommitProductFilesResponse
+	277, // 553: tank.agentctl.v1.ControlService.SetProductReplicas:output_type -> tank.agentctl.v1.SetProductReplicasResponse
+	233, // 554: tank.agentctl.v1.ControlService.RegisterDeployment:output_type -> tank.agentctl.v1.RegisterDeploymentResponse
+	275, // 555: tank.agentctl.v1.ControlService.GetDeployment:output_type -> tank.agentctl.v1.GetDeploymentResponse
+	274, // 556: tank.agentctl.v1.ControlService.GetProductState:output_type -> tank.agentctl.v1.GetProductStateResponse
+	272, // 557: tank.agentctl.v1.ControlService.CheckProductPage:output_type -> tank.agentctl.v1.CheckProductPageResponse
+	253, // 558: tank.agentctl.v1.ControlService.GetProductSpec:output_type -> tank.agentctl.v1.GetProductSpecResponse
+	256, // 559: tank.agentctl.v1.ControlService.ApproveProductBuild:output_type -> tank.agentctl.v1.ApproveProductBuildResponse
+	258, // 560: tank.agentctl.v1.ControlService.OperateProduct:output_type -> tank.agentctl.v1.OperateProductResponse
+	260, // 561: tank.agentctl.v1.ControlService.ListProductChanges:output_type -> tank.agentctl.v1.ListProductChangesResponse
+	262, // 562: tank.agentctl.v1.ControlService.RollbackProduct:output_type -> tank.agentctl.v1.RollbackProductResponse
+	268, // 563: tank.agentctl.v1.ControlService.UpdateProductSpec:output_type -> tank.agentctl.v1.UpdateProductSpecResponse
+	240, // 564: tank.agentctl.v1.ControlService.PreviewProductSpec:output_type -> tank.agentctl.v1.PreviewProductSpecResponse
+	242, // 565: tank.agentctl.v1.ControlService.ApplyProductSpec:output_type -> tank.agentctl.v1.ApplyProductSpecResponse
+	244, // 566: tank.agentctl.v1.ControlService.GetProductSpecText:output_type -> tank.agentctl.v1.GetProductSpecTextResponse
+	266, // 567: tank.agentctl.v1.ControlService.ExportProduct:output_type -> tank.agentctl.v1.ExportProductResponse
+	264, // 568: tank.agentctl.v1.ControlService.SetProductSecret:output_type -> tank.agentctl.v1.SetProductSecretResponse
+	231, // 569: tank.agentctl.v1.ControlService.SetUpPreviewWorkflow:output_type -> tank.agentctl.v1.SetUpPreviewWorkflowResponse
+	310, // 570: tank.agentctl.v1.ControlService.ReadRepo:output_type -> tank.agentctl.v1.ReadRepoResponse
+	312, // 571: tank.agentctl.v1.ControlService.BuildPreview:output_type -> tank.agentctl.v1.BuildPreviewResponse
+	314, // 572: tank.agentctl.v1.ControlService.OpenSetupPullRequest:output_type -> tank.agentctl.v1.OpenSetupPullRequestResponse
+	316, // 573: tank.agentctl.v1.ControlService.ReadElementAt:output_type -> tank.agentctl.v1.ReadElementAtResponse
+	318, // 574: tank.agentctl.v1.ControlService.MergeChange:output_type -> tank.agentctl.v1.MergeChangeResponse
+	283, // 575: tank.agentctl.v1.ControlService.BindChannelRepo:output_type -> tank.agentctl.v1.BindChannelRepoResponse
+	285, // 576: tank.agentctl.v1.ControlService.UnbindChannelRepo:output_type -> tank.agentctl.v1.UnbindChannelRepoResponse
+	288, // 577: tank.agentctl.v1.ControlService.SetChannelRepoAccess:output_type -> tank.agentctl.v1.SetChannelRepoAccessResponse
+	290, // 578: tank.agentctl.v1.ControlService.CreateGitHubConnectState:output_type -> tank.agentctl.v1.CreateGitHubConnectStateResponse
+	292, // 579: tank.agentctl.v1.ControlService.SetChannelAgentSettings:output_type -> tank.agentctl.v1.SetChannelAgentSettingsResponse
+	294, // 580: tank.agentctl.v1.ControlService.SetWorkspaceAgentPolicy:output_type -> tank.agentctl.v1.SetWorkspaceAgentPolicyResponse
+	386, // 581: tank.agentctl.v1.ControlService.ListWorkspaceRepoDelivery:output_type -> tank.agentctl.v1.ListWorkspaceRepoDeliveryResponse
+	388, // 582: tank.agentctl.v1.ControlService.SetWorkspaceRepoDelivery:output_type -> tank.agentctl.v1.SetWorkspaceRepoDeliveryResponse
+	390, // 583: tank.agentctl.v1.ControlService.SetWorkspaceDeliveryDefault:output_type -> tank.agentctl.v1.SetWorkspaceDeliveryDefaultResponse
+	392, // 584: tank.agentctl.v1.ControlService.SetWorkspaceAutoDefault:output_type -> tank.agentctl.v1.SetWorkspaceAutoDefaultResponse
+	394, // 585: tank.agentctl.v1.ControlService.ListWorkspacePredictedWork:output_type -> tank.agentctl.v1.ListWorkspacePredictedWorkResponse
+	396, // 586: tank.agentctl.v1.ControlService.DismissWorkspacePredictedWork:output_type -> tank.agentctl.v1.DismissWorkspacePredictedWorkResponse
+	398, // 587: tank.agentctl.v1.ControlService.TakeWorkspacePredictedWork:output_type -> tank.agentctl.v1.TakeWorkspacePredictedWorkResponse
+	405, // 588: tank.agentctl.v1.WarmService.AwaitClaim:output_type -> tank.agentctl.v1.AwaitClaimResponse
+	407, // 589: tank.agentctl.v1.ActivityService.NoteActivity:output_type -> tank.agentctl.v1.NoteActivityResponse
+	417, // [417:590] is the sub-list for method output_type
+	244, // [244:417] is the sub-list for method input_type
+	244, // [244:244] is the sub-list for extension type_name
+	244, // [244:244] is the sub-list for extension extendee
+	0,   // [0:244] is the sub-list for field type_name
 }
 
 func init() { file_tank_agentctl_v1_agentctl_proto_init() }
@@ -30688,11 +30974,11 @@ func file_tank_agentctl_v1_agentctl_proto_init() {
 	if File_tank_agentctl_v1_agentctl_proto != nil {
 		return
 	}
-	file_tank_agentctl_v1_agentctl_proto_msgTypes[230].OneofWrappers = []any{
+	file_tank_agentctl_v1_agentctl_proto_msgTypes[234].OneofWrappers = []any{
 		(*PreviewProductSpecRequest_Change)(nil),
 		(*PreviewProductSpecRequest_Text)(nil),
 	}
-	file_tank_agentctl_v1_agentctl_proto_msgTypes[232].OneofWrappers = []any{
+	file_tank_agentctl_v1_agentctl_proto_msgTypes[236].OneofWrappers = []any{
 		(*ApplyProductSpecRequest_Change)(nil),
 		(*ApplyProductSpecRequest_Text)(nil),
 	}
@@ -30702,7 +30988,7 @@ func file_tank_agentctl_v1_agentctl_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tank_agentctl_v1_agentctl_proto_rawDesc), len(file_tank_agentctl_v1_agentctl_proto_rawDesc)),
 			NumEnums:      5,
-			NumMessages:   407,
+			NumMessages:   411,
 			NumExtensions: 0,
 			NumServices:   4,
 		},
