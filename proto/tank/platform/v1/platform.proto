@@ -316,6 +316,7 @@ message AgentRunRow {
   google.protobuf.Timestamp ended_at = 5;
   int64 minutes = 6;
   double cost_usd = 7;
+  repeated string models = 8;                  // the models that answered it, from the usage ledger; empty before it was recorded
 }
 
 message AgentUsage {

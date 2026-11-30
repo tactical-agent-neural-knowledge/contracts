@@ -483,7 +483,7 @@ class DailyCount(_message.Message):
     def __init__(self, day: _Optional[str] = ..., messages: _Optional[int] = ..., active_people: _Optional[int] = ..., agent_runs: _Optional[int] = ..., agent_cost_usd: _Optional[float] = ..., new_people: _Optional[int] = ..., new_workspaces: _Optional[int] = ...) -> None: ...
 
 class AgentRunRow(_message.Message):
-    __slots__ = ("id", "agent_name", "state", "started_at", "ended_at", "minutes", "cost_usd")
+    __slots__ = ("id", "agent_name", "state", "started_at", "ended_at", "minutes", "cost_usd", "models")
     ID_FIELD_NUMBER: _ClassVar[int]
     AGENT_NAME_FIELD_NUMBER: _ClassVar[int]
     STATE_FIELD_NUMBER: _ClassVar[int]
@@ -491,6 +491,7 @@ class AgentRunRow(_message.Message):
     ENDED_AT_FIELD_NUMBER: _ClassVar[int]
     MINUTES_FIELD_NUMBER: _ClassVar[int]
     COST_USD_FIELD_NUMBER: _ClassVar[int]
+    MODELS_FIELD_NUMBER: _ClassVar[int]
     id: str
     agent_name: str
     state: str
@@ -498,7 +499,8 @@ class AgentRunRow(_message.Message):
     ended_at: _timestamp_pb2.Timestamp
     minutes: int
     cost_usd: float
-    def __init__(self, id: _Optional[str] = ..., agent_name: _Optional[str] = ..., state: _Optional[str] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ended_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., minutes: _Optional[int] = ..., cost_usd: _Optional[float] = ...) -> None: ...
+    models: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, id: _Optional[str] = ..., agent_name: _Optional[str] = ..., state: _Optional[str] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ended_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., minutes: _Optional[int] = ..., cost_usd: _Optional[float] = ..., models: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class AgentUsage(_message.Message):
     __slots__ = ("runs_30d", "failed_30d", "minutes_30d", "cost_usd_30d", "cost_usd_month", "billed_cents_month", "cap_cents", "recent", "agents", "neural_saved_raw_usd_month", "neural_saved_customer_usd_month", "rate", "rate_history", "prepaid", "balance_cents", "available_cents", "included_left_cents")
