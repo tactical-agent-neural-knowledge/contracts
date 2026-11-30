@@ -264,6 +264,8 @@ const (
 	// RunnerServiceProveMigrationOnCloneProcedure is the fully-qualified name of the RunnerService's
 	// ProveMigrationOnClone RPC.
 	RunnerServiceProveMigrationOnCloneProcedure = "/tank.agentctl.v1.RunnerService/ProveMigrationOnClone"
+	// RunnerServiceProveFixProcedure is the fully-qualified name of the RunnerService's ProveFix RPC.
+	RunnerServiceProveFixProcedure = "/tank.agentctl.v1.RunnerService/ProveFix"
 	// RunnerServiceStreamEventsProcedure is the fully-qualified name of the RunnerService's
 	// StreamEvents RPC.
 	RunnerServiceStreamEventsProcedure = "/tank.agentctl.v1.RunnerService/StreamEvents"
@@ -643,6 +645,11 @@ type RunnerServiceClient interface {
 	// call is audited.
 	AskProductDatabase(context.Context, *connect.Request[v1.AskProductDatabaseRequest]) (*connect.Response[v1.AskProductDatabaseResponse], error)
 	ProveMigrationOnClone(context.Context, *connect.Request[v1.ProveMigrationOnCloneRequest]) (*connect.Response[v1.ProveMigrationOnCloneResponse], error)
+	// Reproduce first: TANK runs a test command on the pushed branch twice in its own check
+	// job, once with the change's non-test files put back as they are on the base branch
+	// (it must fail) and once as pushed (it must pass), and records both. A bug-fix run's
+	// pull request and completion are refused without a passing proof for its head commit.
+	ProveFix(context.Context, *connect.Request[v1.ProveFixRequest]) (*connect.Response[v1.ProveFixResponse], error)
 	// Client-streaming transcript: assistant_delta, tool_call, tool_result,
 	// permission_request, result, usage. Persisted to agent.run_events.
 	StreamEvents(context.Context) *connect.ClientStreamForClient[v1.StreamEventsRequest, v1.StreamEventsResponse]
@@ -1145,6 +1152,12 @@ func NewRunnerServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(runnerServiceMethods.ByName("ProveMigrationOnClone")),
 			connect.WithClientOptions(opts...),
 		),
+		proveFix: connect.NewClient[v1.ProveFixRequest, v1.ProveFixResponse](
+			httpClient,
+			baseURL+RunnerServiceProveFixProcedure,
+			connect.WithSchema(runnerServiceMethods.ByName("ProveFix")),
+			connect.WithClientOptions(opts...),
+		),
 		streamEvents: connect.NewClient[v1.StreamEventsRequest, v1.StreamEventsResponse](
 			httpClient,
 			baseURL+RunnerServiceStreamEventsProcedure,
@@ -1277,6 +1290,7 @@ type runnerServiceClient struct {
 	reportMigrationProof     *connect.Client[v1.ReportMigrationProofRequest, v1.ReportMigrationProofResponse]
 	askProductDatabase       *connect.Client[v1.AskProductDatabaseRequest, v1.AskProductDatabaseResponse]
 	proveMigrationOnClone    *connect.Client[v1.ProveMigrationOnCloneRequest, v1.ProveMigrationOnCloneResponse]
+	proveFix                 *connect.Client[v1.ProveFixRequest, v1.ProveFixResponse]
 	streamEvents             *connect.Client[v1.StreamEventsRequest, v1.StreamEventsResponse]
 	sessionStorePut          *connect.Client[v1.SessionStorePutRequest, v1.SessionStorePutResponse]
 	sessionStoreList         *connect.Client[v1.SessionStoreListRequest, v1.SessionStoreListResponse]
@@ -1682,6 +1696,11 @@ func (c *runnerServiceClient) ProveMigrationOnClone(ctx context.Context, req *co
 	return c.proveMigrationOnClone.CallUnary(ctx, req)
 }
 
+// ProveFix calls tank.agentctl.v1.RunnerService.ProveFix.
+func (c *runnerServiceClient) ProveFix(ctx context.Context, req *connect.Request[v1.ProveFixRequest]) (*connect.Response[v1.ProveFixResponse], error) {
+	return c.proveFix.CallUnary(ctx, req)
+}
+
 // StreamEvents calls tank.agentctl.v1.RunnerService.StreamEvents.
 func (c *runnerServiceClient) StreamEvents(ctx context.Context) *connect.ClientStreamForClient[v1.StreamEventsRequest, v1.StreamEventsResponse] {
 	return c.streamEvents.CallClientStream(ctx)
@@ -1832,6 +1851,11 @@ type RunnerServiceHandler interface {
 	// call is audited.
 	AskProductDatabase(context.Context, *connect.Request[v1.AskProductDatabaseRequest]) (*connect.Response[v1.AskProductDatabaseResponse], error)
 	ProveMigrationOnClone(context.Context, *connect.Request[v1.ProveMigrationOnCloneRequest]) (*connect.Response[v1.ProveMigrationOnCloneResponse], error)
+	// Reproduce first: TANK runs a test command on the pushed branch twice in its own check
+	// job, once with the change's non-test files put back as they are on the base branch
+	// (it must fail) and once as pushed (it must pass), and records both. A bug-fix run's
+	// pull request and completion are refused without a passing proof for its head commit.
+	ProveFix(context.Context, *connect.Request[v1.ProveFixRequest]) (*connect.Response[v1.ProveFixResponse], error)
 	// Client-streaming transcript: assistant_delta, tool_call, tool_result,
 	// permission_request, result, usage. Persisted to agent.run_events.
 	StreamEvents(context.Context, *connect.ClientStream[v1.StreamEventsRequest]) (*connect.Response[v1.StreamEventsResponse], error)
@@ -2330,6 +2354,12 @@ func NewRunnerServiceHandler(svc RunnerServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(runnerServiceMethods.ByName("ProveMigrationOnClone")),
 		connect.WithHandlerOptions(opts...),
 	)
+	runnerServiceProveFixHandler := connect.NewUnaryHandler(
+		RunnerServiceProveFixProcedure,
+		svc.ProveFix,
+		connect.WithSchema(runnerServiceMethods.ByName("ProveFix")),
+		connect.WithHandlerOptions(opts...),
+	)
 	runnerServiceStreamEventsHandler := connect.NewClientStreamHandler(
 		RunnerServiceStreamEventsProcedure,
 		svc.StreamEvents,
@@ -2538,6 +2568,8 @@ func NewRunnerServiceHandler(svc RunnerServiceHandler, opts ...connect.HandlerOp
 			runnerServiceAskProductDatabaseHandler.ServeHTTP(w, r)
 		case RunnerServiceProveMigrationOnCloneProcedure:
 			runnerServiceProveMigrationOnCloneHandler.ServeHTTP(w, r)
+		case RunnerServiceProveFixProcedure:
+			runnerServiceProveFixHandler.ServeHTTP(w, r)
 		case RunnerServiceStreamEventsProcedure:
 			runnerServiceStreamEventsHandler.ServeHTTP(w, r)
 		case RunnerServiceSessionStorePutProcedure:
@@ -2877,6 +2909,10 @@ func (UnimplementedRunnerServiceHandler) AskProductDatabase(context.Context, *co
 
 func (UnimplementedRunnerServiceHandler) ProveMigrationOnClone(context.Context, *connect.Request[v1.ProveMigrationOnCloneRequest]) (*connect.Response[v1.ProveMigrationOnCloneResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.ProveMigrationOnClone is not implemented"))
+}
+
+func (UnimplementedRunnerServiceHandler) ProveFix(context.Context, *connect.Request[v1.ProveFixRequest]) (*connect.Response[v1.ProveFixResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.ProveFix is not implemented"))
 }
 
 func (UnimplementedRunnerServiceHandler) StreamEvents(context.Context, *connect.ClientStream[v1.StreamEventsRequest]) (*connect.Response[v1.StreamEventsResponse], error) {
