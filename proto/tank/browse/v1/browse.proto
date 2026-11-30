@@ -32,6 +32,27 @@ service BrowseService {
   // Neural's marks on it, and the whole page as tiles when it loads or changes (Capture). Any
   // member of the conversation may watch.
   rpc WatchPage(WatchPageRequest) returns (stream WatchPageResponse);
+  // Search the web from the connect-a-webpage sheet (Robby, 2026-11-30): a list of results to
+  // pick from. Picking one is OpenPage on its url; nothing about the search is stored.
+  rpc SearchWeb(SearchWebRequest) returns (SearchWebResponse);
+}
+
+message SearchWebRequest {
+  string conversation_id = 1;
+  string query = 2;
+  // At most this many results; 0 takes the server's default.
+  int32 limit = 3;
+}
+message SearchWebResponse {
+  repeated SearchResult results = 1;
+}
+// SearchResult is one hit: a public http(s) address the person can open.
+message SearchResult {
+  string title = 1;
+  string url = 2;
+  // The site as a person reads it ("example.com").
+  string display_url = 3;
+  string snippet = 4;
 }
 
 message Page {

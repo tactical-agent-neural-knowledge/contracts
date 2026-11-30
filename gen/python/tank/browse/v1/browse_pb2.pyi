@@ -7,6 +7,34 @@ from typing import ClassVar as _ClassVar, Iterable as _Iterable, Mapping as _Map
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
+class SearchWebRequest(_message.Message):
+    __slots__ = ("conversation_id", "query", "limit")
+    CONVERSATION_ID_FIELD_NUMBER: _ClassVar[int]
+    QUERY_FIELD_NUMBER: _ClassVar[int]
+    LIMIT_FIELD_NUMBER: _ClassVar[int]
+    conversation_id: str
+    query: str
+    limit: int
+    def __init__(self, conversation_id: _Optional[str] = ..., query: _Optional[str] = ..., limit: _Optional[int] = ...) -> None: ...
+
+class SearchWebResponse(_message.Message):
+    __slots__ = ("results",)
+    RESULTS_FIELD_NUMBER: _ClassVar[int]
+    results: _containers.RepeatedCompositeFieldContainer[SearchResult]
+    def __init__(self, results: _Optional[_Iterable[_Union[SearchResult, _Mapping]]] = ...) -> None: ...
+
+class SearchResult(_message.Message):
+    __slots__ = ("title", "url", "display_url", "snippet")
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    URL_FIELD_NUMBER: _ClassVar[int]
+    DISPLAY_URL_FIELD_NUMBER: _ClassVar[int]
+    SNIPPET_FIELD_NUMBER: _ClassVar[int]
+    title: str
+    url: str
+    display_url: str
+    snippet: str
+    def __init__(self, title: _Optional[str] = ..., url: _Optional[str] = ..., display_url: _Optional[str] = ..., snippet: _Optional[str] = ...) -> None: ...
+
 class Page(_message.Message):
     __slots__ = ("id", "conversation_id", "url", "title", "owner_id", "owner_name", "opened_at", "state", "reason", "driver_id", "driver_name", "site_reading", "site_pages")
     ID_FIELD_NUMBER: _ClassVar[int]
