@@ -116,6 +116,13 @@ const (
 	// BooksServiceGetForecastProcedure is the fully-qualified name of the BooksService's GetForecast
 	// RPC.
 	BooksServiceGetForecastProcedure = "/tank.books.v1.BooksService/GetForecast"
+	// BooksServiceListGoalsProcedure is the fully-qualified name of the BooksService's ListGoals RPC.
+	BooksServiceListGoalsProcedure = "/tank.books.v1.BooksService/ListGoals"
+	// BooksServiceUpsertGoalProcedure is the fully-qualified name of the BooksService's UpsertGoal RPC.
+	BooksServiceUpsertGoalProcedure = "/tank.books.v1.BooksService/UpsertGoal"
+	// BooksServiceSetGoalStatusProcedure is the fully-qualified name of the BooksService's
+	// SetGoalStatus RPC.
+	BooksServiceSetGoalStatusProcedure = "/tank.books.v1.BooksService/SetGoalStatus"
 )
 
 // BooksServiceClient is a client for the tank.books.v1.BooksService service.
@@ -149,6 +156,10 @@ type BooksServiceClient interface {
 	UpsertRecurring(context.Context, *connect.Request[v1.UpsertRecurringRequest]) (*connect.Response[v1.UpsertRecurringResponse], error)
 	SetRecurringStatus(context.Context, *connect.Request[v1.SetRecurringStatusRequest]) (*connect.Response[v1.SetRecurringStatusResponse], error)
 	GetForecast(context.Context, *connect.Request[v1.GetForecastRequest]) (*connect.Response[v1.GetForecastResponse], error)
+	// Goals: targets tracked against actuals, separate from forecast rules.
+	ListGoals(context.Context, *connect.Request[v1.ListGoalsRequest]) (*connect.Response[v1.ListGoalsResponse], error)
+	UpsertGoal(context.Context, *connect.Request[v1.UpsertGoalRequest]) (*connect.Response[v1.UpsertGoalResponse], error)
+	SetGoalStatus(context.Context, *connect.Request[v1.SetGoalStatusRequest]) (*connect.Response[v1.SetGoalStatusResponse], error)
 }
 
 // NewBooksServiceClient constructs a client for the tank.books.v1.BooksService service. By default,
@@ -336,6 +347,24 @@ func NewBooksServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			connect.WithSchema(booksServiceMethods.ByName("GetForecast")),
 			connect.WithClientOptions(opts...),
 		),
+		listGoals: connect.NewClient[v1.ListGoalsRequest, v1.ListGoalsResponse](
+			httpClient,
+			baseURL+BooksServiceListGoalsProcedure,
+			connect.WithSchema(booksServiceMethods.ByName("ListGoals")),
+			connect.WithClientOptions(opts...),
+		),
+		upsertGoal: connect.NewClient[v1.UpsertGoalRequest, v1.UpsertGoalResponse](
+			httpClient,
+			baseURL+BooksServiceUpsertGoalProcedure,
+			connect.WithSchema(booksServiceMethods.ByName("UpsertGoal")),
+			connect.WithClientOptions(opts...),
+		),
+		setGoalStatus: connect.NewClient[v1.SetGoalStatusRequest, v1.SetGoalStatusResponse](
+			httpClient,
+			baseURL+BooksServiceSetGoalStatusProcedure,
+			connect.WithSchema(booksServiceMethods.ByName("SetGoalStatus")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -370,6 +399,9 @@ type booksServiceClient struct {
 	upsertRecurring        *connect.Client[v1.UpsertRecurringRequest, v1.UpsertRecurringResponse]
 	setRecurringStatus     *connect.Client[v1.SetRecurringStatusRequest, v1.SetRecurringStatusResponse]
 	getForecast            *connect.Client[v1.GetForecastRequest, v1.GetForecastResponse]
+	listGoals              *connect.Client[v1.ListGoalsRequest, v1.ListGoalsResponse]
+	upsertGoal             *connect.Client[v1.UpsertGoalRequest, v1.UpsertGoalResponse]
+	setGoalStatus          *connect.Client[v1.SetGoalStatusRequest, v1.SetGoalStatusResponse]
 }
 
 // GetSettings calls tank.books.v1.BooksService.GetSettings.
@@ -517,6 +549,21 @@ func (c *booksServiceClient) GetForecast(ctx context.Context, req *connect.Reque
 	return c.getForecast.CallUnary(ctx, req)
 }
 
+// ListGoals calls tank.books.v1.BooksService.ListGoals.
+func (c *booksServiceClient) ListGoals(ctx context.Context, req *connect.Request[v1.ListGoalsRequest]) (*connect.Response[v1.ListGoalsResponse], error) {
+	return c.listGoals.CallUnary(ctx, req)
+}
+
+// UpsertGoal calls tank.books.v1.BooksService.UpsertGoal.
+func (c *booksServiceClient) UpsertGoal(ctx context.Context, req *connect.Request[v1.UpsertGoalRequest]) (*connect.Response[v1.UpsertGoalResponse], error) {
+	return c.upsertGoal.CallUnary(ctx, req)
+}
+
+// SetGoalStatus calls tank.books.v1.BooksService.SetGoalStatus.
+func (c *booksServiceClient) SetGoalStatus(ctx context.Context, req *connect.Request[v1.SetGoalStatusRequest]) (*connect.Response[v1.SetGoalStatusResponse], error) {
+	return c.setGoalStatus.CallUnary(ctx, req)
+}
+
 // BooksServiceHandler is an implementation of the tank.books.v1.BooksService service.
 type BooksServiceHandler interface {
 	GetSettings(context.Context, *connect.Request[v1.GetSettingsRequest]) (*connect.Response[v1.GetSettingsResponse], error)
@@ -548,6 +595,10 @@ type BooksServiceHandler interface {
 	UpsertRecurring(context.Context, *connect.Request[v1.UpsertRecurringRequest]) (*connect.Response[v1.UpsertRecurringResponse], error)
 	SetRecurringStatus(context.Context, *connect.Request[v1.SetRecurringStatusRequest]) (*connect.Response[v1.SetRecurringStatusResponse], error)
 	GetForecast(context.Context, *connect.Request[v1.GetForecastRequest]) (*connect.Response[v1.GetForecastResponse], error)
+	// Goals: targets tracked against actuals, separate from forecast rules.
+	ListGoals(context.Context, *connect.Request[v1.ListGoalsRequest]) (*connect.Response[v1.ListGoalsResponse], error)
+	UpsertGoal(context.Context, *connect.Request[v1.UpsertGoalRequest]) (*connect.Response[v1.UpsertGoalResponse], error)
+	SetGoalStatus(context.Context, *connect.Request[v1.SetGoalStatusRequest]) (*connect.Response[v1.SetGoalStatusResponse], error)
 }
 
 // NewBooksServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -731,6 +782,24 @@ func NewBooksServiceHandler(svc BooksServiceHandler, opts ...connect.HandlerOpti
 		connect.WithSchema(booksServiceMethods.ByName("GetForecast")),
 		connect.WithHandlerOptions(opts...),
 	)
+	booksServiceListGoalsHandler := connect.NewUnaryHandler(
+		BooksServiceListGoalsProcedure,
+		svc.ListGoals,
+		connect.WithSchema(booksServiceMethods.ByName("ListGoals")),
+		connect.WithHandlerOptions(opts...),
+	)
+	booksServiceUpsertGoalHandler := connect.NewUnaryHandler(
+		BooksServiceUpsertGoalProcedure,
+		svc.UpsertGoal,
+		connect.WithSchema(booksServiceMethods.ByName("UpsertGoal")),
+		connect.WithHandlerOptions(opts...),
+	)
+	booksServiceSetGoalStatusHandler := connect.NewUnaryHandler(
+		BooksServiceSetGoalStatusProcedure,
+		svc.SetGoalStatus,
+		connect.WithSchema(booksServiceMethods.ByName("SetGoalStatus")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.books.v1.BooksService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case BooksServiceGetSettingsProcedure:
@@ -791,6 +860,12 @@ func NewBooksServiceHandler(svc BooksServiceHandler, opts ...connect.HandlerOpti
 			booksServiceSetRecurringStatusHandler.ServeHTTP(w, r)
 		case BooksServiceGetForecastProcedure:
 			booksServiceGetForecastHandler.ServeHTTP(w, r)
+		case BooksServiceListGoalsProcedure:
+			booksServiceListGoalsHandler.ServeHTTP(w, r)
+		case BooksServiceUpsertGoalProcedure:
+			booksServiceUpsertGoalHandler.ServeHTTP(w, r)
+		case BooksServiceSetGoalStatusProcedure:
+			booksServiceSetGoalStatusHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -914,4 +989,16 @@ func (UnimplementedBooksServiceHandler) SetRecurringStatus(context.Context, *con
 
 func (UnimplementedBooksServiceHandler) GetForecast(context.Context, *connect.Request[v1.GetForecastRequest]) (*connect.Response[v1.GetForecastResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.books.v1.BooksService.GetForecast is not implemented"))
+}
+
+func (UnimplementedBooksServiceHandler) ListGoals(context.Context, *connect.Request[v1.ListGoalsRequest]) (*connect.Response[v1.ListGoalsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.books.v1.BooksService.ListGoals is not implemented"))
+}
+
+func (UnimplementedBooksServiceHandler) UpsertGoal(context.Context, *connect.Request[v1.UpsertGoalRequest]) (*connect.Response[v1.UpsertGoalResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.books.v1.BooksService.UpsertGoal is not implemented"))
+}
+
+func (UnimplementedBooksServiceHandler) SetGoalStatus(context.Context, *connect.Request[v1.SetGoalStatusRequest]) (*connect.Response[v1.SetGoalStatusResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.books.v1.BooksService.SetGoalStatus is not implemented"))
 }

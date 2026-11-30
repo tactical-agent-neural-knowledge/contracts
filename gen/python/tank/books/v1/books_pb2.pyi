@@ -79,6 +79,30 @@ class RecurringStatus(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     RECURRING_STATUS_PROPOSED: _ClassVar[RecurringStatus]
     RECURRING_STATUS_PAUSED: _ClassVar[RecurringStatus]
     RECURRING_STATUS_DISMISSED: _ClassVar[RecurringStatus]
+
+class GoalMetric(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    GOAL_METRIC_UNSPECIFIED: _ClassVar[GoalMetric]
+    GOAL_METRIC_NET_CASH: _ClassVar[GoalMetric]
+    GOAL_METRIC_CASH_IN: _ClassVar[GoalMetric]
+    GOAL_METRIC_CASH_OUT: _ClassVar[GoalMetric]
+    GOAL_METRIC_CUSTOMER_CASH_IN: _ClassVar[GoalMetric]
+
+class GoalStatus(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    GOAL_STATUS_UNSPECIFIED: _ClassVar[GoalStatus]
+    GOAL_STATUS_ACTIVE: _ClassVar[GoalStatus]
+    GOAL_STATUS_PAUSED: _ClassVar[GoalStatus]
+    GOAL_STATUS_ARCHIVED: _ClassVar[GoalStatus]
+
+class GoalState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    GOAL_STATE_UNSPECIFIED: _ClassVar[GoalState]
+    GOAL_STATE_NOT_STARTED: _ClassVar[GoalState]
+    GOAL_STATE_ON_TRACK: _ClassVar[GoalState]
+    GOAL_STATE_BEHIND: _ClassVar[GoalState]
+    GOAL_STATE_REACHED: _ClassVar[GoalState]
+    GOAL_STATE_MISSED: _ClassVar[GoalState]
 INVOICE_STATUS_UNSPECIFIED: InvoiceStatus
 INVOICE_STATUS_DRAFT: InvoiceStatus
 INVOICE_STATUS_SENT: InvoiceStatus
@@ -122,6 +146,21 @@ RECURRING_STATUS_ACTIVE: RecurringStatus
 RECURRING_STATUS_PROPOSED: RecurringStatus
 RECURRING_STATUS_PAUSED: RecurringStatus
 RECURRING_STATUS_DISMISSED: RecurringStatus
+GOAL_METRIC_UNSPECIFIED: GoalMetric
+GOAL_METRIC_NET_CASH: GoalMetric
+GOAL_METRIC_CASH_IN: GoalMetric
+GOAL_METRIC_CASH_OUT: GoalMetric
+GOAL_METRIC_CUSTOMER_CASH_IN: GoalMetric
+GOAL_STATUS_UNSPECIFIED: GoalStatus
+GOAL_STATUS_ACTIVE: GoalStatus
+GOAL_STATUS_PAUSED: GoalStatus
+GOAL_STATUS_ARCHIVED: GoalStatus
+GOAL_STATE_UNSPECIFIED: GoalState
+GOAL_STATE_NOT_STARTED: GoalState
+GOAL_STATE_ON_TRACK: GoalState
+GOAL_STATE_BEHIND: GoalState
+GOAL_STATE_REACHED: GoalState
+GOAL_STATE_MISSED: GoalState
 
 class Settings(_message.Message):
     __slots__ = ("enabled", "currency", "business_name", "invoice_prefix", "next_invoice_number", "default_due_days", "chase_every_days", "competes_with", "payment_instructions", "stripe_secret_key", "stripe_key_hint", "payments_ready", "fiscal_year_start_month", "timezone", "finance_channel_id")
@@ -1086,6 +1125,102 @@ class SetRecurringStatusResponse(_message.Message):
     RULE_FIELD_NUMBER: _ClassVar[int]
     rule: Recurring
     def __init__(self, rule: _Optional[_Union[Recurring, _Mapping]] = ...) -> None: ...
+
+class Goal(_message.Message):
+    __slots__ = ("id", "name", "metric", "target_cents", "starts_on", "ends_on", "customer_id", "customer_name", "note", "status", "created_by", "created_at", "progress")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    METRIC_FIELD_NUMBER: _ClassVar[int]
+    TARGET_CENTS_FIELD_NUMBER: _ClassVar[int]
+    STARTS_ON_FIELD_NUMBER: _ClassVar[int]
+    ENDS_ON_FIELD_NUMBER: _ClassVar[int]
+    CUSTOMER_ID_FIELD_NUMBER: _ClassVar[int]
+    CUSTOMER_NAME_FIELD_NUMBER: _ClassVar[int]
+    NOTE_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    CREATED_BY_FIELD_NUMBER: _ClassVar[int]
+    CREATED_AT_FIELD_NUMBER: _ClassVar[int]
+    PROGRESS_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    name: str
+    metric: GoalMetric
+    target_cents: int
+    starts_on: _timestamp_pb2.Timestamp
+    ends_on: _timestamp_pb2.Timestamp
+    customer_id: str
+    customer_name: str
+    note: str
+    status: GoalStatus
+    created_by: str
+    created_at: _timestamp_pb2.Timestamp
+    progress: GoalProgress
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., metric: _Optional[_Union[GoalMetric, str]] = ..., target_cents: _Optional[int] = ..., starts_on: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ends_on: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., customer_id: _Optional[str] = ..., customer_name: _Optional[str] = ..., note: _Optional[str] = ..., status: _Optional[_Union[GoalStatus, str]] = ..., created_by: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., progress: _Optional[_Union[GoalProgress, _Mapping]] = ...) -> None: ...
+
+class GoalProgress(_message.Message):
+    __slots__ = ("actual_cents", "remaining_cents", "percent", "pace_cents", "state", "days_left", "days_total")
+    ACTUAL_CENTS_FIELD_NUMBER: _ClassVar[int]
+    REMAINING_CENTS_FIELD_NUMBER: _ClassVar[int]
+    PERCENT_FIELD_NUMBER: _ClassVar[int]
+    PACE_CENTS_FIELD_NUMBER: _ClassVar[int]
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    DAYS_LEFT_FIELD_NUMBER: _ClassVar[int]
+    DAYS_TOTAL_FIELD_NUMBER: _ClassVar[int]
+    actual_cents: int
+    remaining_cents: int
+    percent: int
+    pace_cents: int
+    state: GoalState
+    days_left: int
+    days_total: int
+    def __init__(self, actual_cents: _Optional[int] = ..., remaining_cents: _Optional[int] = ..., percent: _Optional[int] = ..., pace_cents: _Optional[int] = ..., state: _Optional[_Union[GoalState, str]] = ..., days_left: _Optional[int] = ..., days_total: _Optional[int] = ...) -> None: ...
+
+class ListGoalsRequest(_message.Message):
+    __slots__ = ("workspace_id",)
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    def __init__(self, workspace_id: _Optional[str] = ...) -> None: ...
+
+class ListGoalsResponse(_message.Message):
+    __slots__ = ("goals", "archived", "can_edit", "currency")
+    GOALS_FIELD_NUMBER: _ClassVar[int]
+    ARCHIVED_FIELD_NUMBER: _ClassVar[int]
+    CAN_EDIT_FIELD_NUMBER: _ClassVar[int]
+    CURRENCY_FIELD_NUMBER: _ClassVar[int]
+    goals: _containers.RepeatedCompositeFieldContainer[Goal]
+    archived: _containers.RepeatedCompositeFieldContainer[Goal]
+    can_edit: bool
+    currency: str
+    def __init__(self, goals: _Optional[_Iterable[_Union[Goal, _Mapping]]] = ..., archived: _Optional[_Iterable[_Union[Goal, _Mapping]]] = ..., can_edit: bool = ..., currency: _Optional[str] = ...) -> None: ...
+
+class UpsertGoalRequest(_message.Message):
+    __slots__ = ("workspace_id", "goal")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    GOAL_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    goal: Goal
+    def __init__(self, workspace_id: _Optional[str] = ..., goal: _Optional[_Union[Goal, _Mapping]] = ...) -> None: ...
+
+class UpsertGoalResponse(_message.Message):
+    __slots__ = ("goal",)
+    GOAL_FIELD_NUMBER: _ClassVar[int]
+    goal: Goal
+    def __init__(self, goal: _Optional[_Union[Goal, _Mapping]] = ...) -> None: ...
+
+class SetGoalStatusRequest(_message.Message):
+    __slots__ = ("workspace_id", "id", "status")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    ID_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    id: str
+    status: GoalStatus
+    def __init__(self, workspace_id: _Optional[str] = ..., id: _Optional[str] = ..., status: _Optional[_Union[GoalStatus, str]] = ...) -> None: ...
+
+class SetGoalStatusResponse(_message.Message):
+    __slots__ = ("goal",)
+    GOAL_FIELD_NUMBER: _ClassVar[int]
+    goal: Goal
+    def __init__(self, goal: _Optional[_Union[Goal, _Mapping]] = ...) -> None: ...
 
 class ListTransactionsRequest(_message.Message):
     __slots__ = ("workspace_id", "category_id", "start", "end", "basis")
