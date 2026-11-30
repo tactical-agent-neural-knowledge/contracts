@@ -19,3 +19,6 @@ refreshed 2026-11-30 · 0a1e99adecc5
 - `npx --yes @bufbuild/buf lint` — passed (exit 0)
 - `go build ./...` — passed
 - `go vet ./...` — passed
+
+## Learned in runs
+- Consumers of contracts (api, agent-control) vendor it: GOFLAGS=-mod=mod in the sandbox ignores vendor/, so use `go build -mod=vendor`; sdk-ts and agent-runner sync with scripts/sync-contracts.sh needing the full 40-char sha (CONTRACTS_REPO=<local clone> works). (learned 2026-11-30, run 385865649083916002)
