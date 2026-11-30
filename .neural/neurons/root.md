@@ -22,3 +22,4 @@ refreshed 2026-11-30 · 0a1e99adecc5
 
 ## Learned in runs
 - Consumers of contracts (api, agent-control) vendor it: GOFLAGS=-mod=mod in the sandbox ignores vendor/, so use `go build -mod=vendor`; sdk-ts and agent-runner sync with scripts/sync-contracts.sh needing the full 40-char sha (CONTRACTS_REPO=<local clone> works). (learned 2026-11-30, run 385865649083916002)
+- To run api DB-backed tests without pgvector, copy api to /tmp, strip vector(1024), CREATE EXTENSION vector and hnsw lines from internal/store/migrations, start initdb Postgres 17 from /usr/lib/postgresql/17/bin on a port, and set TANK_TEST_DATABASE_URL. (learned 2026-11-30, run 385865649083916002)
