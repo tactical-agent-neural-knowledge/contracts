@@ -182,6 +182,12 @@ const (
 	// RunnerServiceBooksProposeRecurringProcedure is the fully-qualified name of the RunnerService's
 	// BooksProposeRecurring RPC.
 	RunnerServiceBooksProposeRecurringProcedure = "/tank.agentctl.v1.RunnerService/BooksProposeRecurring"
+	// RunnerServiceBooksListGoalsProcedure is the fully-qualified name of the RunnerService's
+	// BooksListGoals RPC.
+	RunnerServiceBooksListGoalsProcedure = "/tank.agentctl.v1.RunnerService/BooksListGoals"
+	// RunnerServiceBooksSetGoalProcedure is the fully-qualified name of the RunnerService's
+	// BooksSetGoal RPC.
+	RunnerServiceBooksSetGoalProcedure = "/tank.agentctl.v1.RunnerService/BooksSetGoal"
 	// RunnerServiceSocialAccountsProcedure is the fully-qualified name of the RunnerService's
 	// SocialAccounts RPC.
 	RunnerServiceSocialAccountsProcedure = "/tank.agentctl.v1.RunnerService/SocialAccounts"
@@ -609,6 +615,8 @@ type RunnerServiceClient interface {
 	BooksReport(context.Context, *connect.Request[v1.BooksReportRequest]) (*connect.Response[v1.BooksReportResponse], error)
 	BooksListRecurring(context.Context, *connect.Request[v1.BooksListRecurringRequest]) (*connect.Response[v1.BooksListRecurringResponse], error)
 	BooksProposeRecurring(context.Context, *connect.Request[v1.BooksProposeRecurringRequest]) (*connect.Response[v1.BooksProposeRecurringResponse], error)
+	BooksListGoals(context.Context, *connect.Request[v1.BooksListGoalsRequest]) (*connect.Response[v1.BooksListGoalsResponse], error)
+	BooksSetGoal(context.Context, *connect.Request[v1.BooksSetGoalRequest]) (*connect.Response[v1.BooksSetGoalResponse], error)
 	SocialAccounts(context.Context, *connect.Request[v1.SocialAccountsRequest]) (*connect.Response[v1.SocialAccountsResponse], error)
 	SocialCreatePost(context.Context, *connect.Request[v1.SocialCreatePostRequest]) (*connect.Response[v1.SocialCreatePostResponse], error)
 	SocialPublishPost(context.Context, *connect.Request[v1.SocialPublishPostRequest]) (*connect.Response[v1.SocialPublishPostResponse], error)
@@ -978,6 +986,18 @@ func NewRunnerServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(runnerServiceMethods.ByName("BooksProposeRecurring")),
 			connect.WithClientOptions(opts...),
 		),
+		booksListGoals: connect.NewClient[v1.BooksListGoalsRequest, v1.BooksListGoalsResponse](
+			httpClient,
+			baseURL+RunnerServiceBooksListGoalsProcedure,
+			connect.WithSchema(runnerServiceMethods.ByName("BooksListGoals")),
+			connect.WithClientOptions(opts...),
+		),
+		booksSetGoal: connect.NewClient[v1.BooksSetGoalRequest, v1.BooksSetGoalResponse](
+			httpClient,
+			baseURL+RunnerServiceBooksSetGoalProcedure,
+			connect.WithSchema(runnerServiceMethods.ByName("BooksSetGoal")),
+			connect.WithClientOptions(opts...),
+		),
 		socialAccounts: connect.NewClient[v1.SocialAccountsRequest, v1.SocialAccountsResponse](
 			httpClient,
 			baseURL+RunnerServiceSocialAccountsProcedure,
@@ -1261,6 +1281,8 @@ type runnerServiceClient struct {
 	booksReport              *connect.Client[v1.BooksReportRequest, v1.BooksReportResponse]
 	booksListRecurring       *connect.Client[v1.BooksListRecurringRequest, v1.BooksListRecurringResponse]
 	booksProposeRecurring    *connect.Client[v1.BooksProposeRecurringRequest, v1.BooksProposeRecurringResponse]
+	booksListGoals           *connect.Client[v1.BooksListGoalsRequest, v1.BooksListGoalsResponse]
+	booksSetGoal             *connect.Client[v1.BooksSetGoalRequest, v1.BooksSetGoalResponse]
 	socialAccounts           *connect.Client[v1.SocialAccountsRequest, v1.SocialAccountsResponse]
 	socialCreatePost         *connect.Client[v1.SocialCreatePostRequest, v1.SocialCreatePostResponse]
 	socialPublishPost        *connect.Client[v1.SocialPublishPostRequest, v1.SocialPublishPostResponse]
@@ -1551,6 +1573,16 @@ func (c *runnerServiceClient) BooksProposeRecurring(ctx context.Context, req *co
 	return c.booksProposeRecurring.CallUnary(ctx, req)
 }
 
+// BooksListGoals calls tank.agentctl.v1.RunnerService.BooksListGoals.
+func (c *runnerServiceClient) BooksListGoals(ctx context.Context, req *connect.Request[v1.BooksListGoalsRequest]) (*connect.Response[v1.BooksListGoalsResponse], error) {
+	return c.booksListGoals.CallUnary(ctx, req)
+}
+
+// BooksSetGoal calls tank.agentctl.v1.RunnerService.BooksSetGoal.
+func (c *runnerServiceClient) BooksSetGoal(ctx context.Context, req *connect.Request[v1.BooksSetGoalRequest]) (*connect.Response[v1.BooksSetGoalResponse], error) {
+	return c.booksSetGoal.CallUnary(ctx, req)
+}
+
 // SocialAccounts calls tank.agentctl.v1.RunnerService.SocialAccounts.
 func (c *runnerServiceClient) SocialAccounts(ctx context.Context, req *connect.Request[v1.SocialAccountsRequest]) (*connect.Response[v1.SocialAccountsResponse], error) {
 	return c.socialAccounts.CallUnary(ctx, req)
@@ -1815,6 +1847,8 @@ type RunnerServiceHandler interface {
 	BooksReport(context.Context, *connect.Request[v1.BooksReportRequest]) (*connect.Response[v1.BooksReportResponse], error)
 	BooksListRecurring(context.Context, *connect.Request[v1.BooksListRecurringRequest]) (*connect.Response[v1.BooksListRecurringResponse], error)
 	BooksProposeRecurring(context.Context, *connect.Request[v1.BooksProposeRecurringRequest]) (*connect.Response[v1.BooksProposeRecurringResponse], error)
+	BooksListGoals(context.Context, *connect.Request[v1.BooksListGoalsRequest]) (*connect.Response[v1.BooksListGoalsResponse], error)
+	BooksSetGoal(context.Context, *connect.Request[v1.BooksSetGoalRequest]) (*connect.Response[v1.BooksSetGoalResponse], error)
 	SocialAccounts(context.Context, *connect.Request[v1.SocialAccountsRequest]) (*connect.Response[v1.SocialAccountsResponse], error)
 	SocialCreatePost(context.Context, *connect.Request[v1.SocialCreatePostRequest]) (*connect.Response[v1.SocialCreatePostResponse], error)
 	SocialPublishPost(context.Context, *connect.Request[v1.SocialPublishPostRequest]) (*connect.Response[v1.SocialPublishPostResponse], error)
@@ -2180,6 +2214,18 @@ func NewRunnerServiceHandler(svc RunnerServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(runnerServiceMethods.ByName("BooksProposeRecurring")),
 		connect.WithHandlerOptions(opts...),
 	)
+	runnerServiceBooksListGoalsHandler := connect.NewUnaryHandler(
+		RunnerServiceBooksListGoalsProcedure,
+		svc.BooksListGoals,
+		connect.WithSchema(runnerServiceMethods.ByName("BooksListGoals")),
+		connect.WithHandlerOptions(opts...),
+	)
+	runnerServiceBooksSetGoalHandler := connect.NewUnaryHandler(
+		RunnerServiceBooksSetGoalProcedure,
+		svc.BooksSetGoal,
+		connect.WithSchema(runnerServiceMethods.ByName("BooksSetGoal")),
+		connect.WithHandlerOptions(opts...),
+	)
 	runnerServiceSocialAccountsHandler := connect.NewUnaryHandler(
 		RunnerServiceSocialAccountsProcedure,
 		svc.SocialAccounts,
@@ -2510,6 +2556,10 @@ func NewRunnerServiceHandler(svc RunnerServiceHandler, opts ...connect.HandlerOp
 			runnerServiceBooksListRecurringHandler.ServeHTTP(w, r)
 		case RunnerServiceBooksProposeRecurringProcedure:
 			runnerServiceBooksProposeRecurringHandler.ServeHTTP(w, r)
+		case RunnerServiceBooksListGoalsProcedure:
+			runnerServiceBooksListGoalsHandler.ServeHTTP(w, r)
+		case RunnerServiceBooksSetGoalProcedure:
+			runnerServiceBooksSetGoalHandler.ServeHTTP(w, r)
 		case RunnerServiceSocialAccountsProcedure:
 			runnerServiceSocialAccountsHandler.ServeHTTP(w, r)
 		case RunnerServiceSocialCreatePostProcedure:
@@ -2793,6 +2843,14 @@ func (UnimplementedRunnerServiceHandler) BooksListRecurring(context.Context, *co
 
 func (UnimplementedRunnerServiceHandler) BooksProposeRecurring(context.Context, *connect.Request[v1.BooksProposeRecurringRequest]) (*connect.Response[v1.BooksProposeRecurringResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.BooksProposeRecurring is not implemented"))
+}
+
+func (UnimplementedRunnerServiceHandler) BooksListGoals(context.Context, *connect.Request[v1.BooksListGoalsRequest]) (*connect.Response[v1.BooksListGoalsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.BooksListGoals is not implemented"))
+}
+
+func (UnimplementedRunnerServiceHandler) BooksSetGoal(context.Context, *connect.Request[v1.BooksSetGoalRequest]) (*connect.Response[v1.BooksSetGoalResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.BooksSetGoal is not implemented"))
 }
 
 func (UnimplementedRunnerServiceHandler) SocialAccounts(context.Context, *connect.Request[v1.SocialAccountsRequest]) (*connect.Response[v1.SocialAccountsResponse], error) {

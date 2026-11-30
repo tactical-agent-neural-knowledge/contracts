@@ -768,6 +768,26 @@ message BooksProposeRecurringResponse {
   tank.books.v1.Recurring rule = 1;
   string outcome = 2;                            // proposed | already_there
 }
+// Forecast goals: a target Books tracks actual cash against. A goal is never a forecast rule
+// and never changes the forecast.
+message BooksListGoalsRequest {}
+message BooksListGoalsResponse {
+  repeated tank.books.v1.Goal goals = 1;         // active and paused, with progress
+  repeated tank.books.v1.Goal archived = 2;
+}
+message BooksSetGoalRequest {
+  string name = 1;                               // "Cache7 at 2x November"
+  string metric = 2;                             // net_cash | cash_in | cash_out | customer_cash_in
+  int64 target_cents = 3;                        // net_cash may be zero (break even) or negative
+  string starts_on = 4;                          // YYYY-MM-DD; empty = today
+  string ends_on = 5;                            // YYYY-MM-DD, inclusive
+  string customer_name = 6;                      // customer_cash_in: found by name, never created
+  string note = 7;
+}
+message BooksSetGoalResponse {
+  tank.books.v1.Goal goal = 1;
+  string outcome = 2;                            // set | already_there
+}
 message BooksRecordPaymentRequest {
   string invoice_number = 1;                     // e.g. INV-0007
   int64 amount_cents = 2;                        // 0 = what is still due
@@ -1469,6 +1489,8 @@ service RunnerService {
   rpc BooksReport(BooksReportRequest) returns (BooksReportResponse);
   rpc BooksListRecurring(BooksListRecurringRequest) returns (BooksListRecurringResponse);
   rpc BooksProposeRecurring(BooksProposeRecurringRequest) returns (BooksProposeRecurringResponse);
+  rpc BooksListGoals(BooksListGoalsRequest) returns (BooksListGoalsResponse);
+  rpc BooksSetGoal(BooksSetGoalRequest) returns (BooksSetGoalResponse);
   rpc SocialAccounts(SocialAccountsRequest) returns (SocialAccountsResponse);
   rpc SocialCreatePost(SocialCreatePostRequest) returns (SocialCreatePostResponse);
   rpc SocialPublishPost(SocialPublishPostRequest) returns (SocialPublishPostResponse);

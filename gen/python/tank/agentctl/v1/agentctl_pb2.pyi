@@ -1164,6 +1164,44 @@ class BooksProposeRecurringResponse(_message.Message):
     outcome: str
     def __init__(self, rule: _Optional[_Union[_books_pb2.Recurring, _Mapping]] = ..., outcome: _Optional[str] = ...) -> None: ...
 
+class BooksListGoalsRequest(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class BooksListGoalsResponse(_message.Message):
+    __slots__ = ("goals", "archived")
+    GOALS_FIELD_NUMBER: _ClassVar[int]
+    ARCHIVED_FIELD_NUMBER: _ClassVar[int]
+    goals: _containers.RepeatedCompositeFieldContainer[_books_pb2.Goal]
+    archived: _containers.RepeatedCompositeFieldContainer[_books_pb2.Goal]
+    def __init__(self, goals: _Optional[_Iterable[_Union[_books_pb2.Goal, _Mapping]]] = ..., archived: _Optional[_Iterable[_Union[_books_pb2.Goal, _Mapping]]] = ...) -> None: ...
+
+class BooksSetGoalRequest(_message.Message):
+    __slots__ = ("name", "metric", "target_cents", "starts_on", "ends_on", "customer_name", "note")
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    METRIC_FIELD_NUMBER: _ClassVar[int]
+    TARGET_CENTS_FIELD_NUMBER: _ClassVar[int]
+    STARTS_ON_FIELD_NUMBER: _ClassVar[int]
+    ENDS_ON_FIELD_NUMBER: _ClassVar[int]
+    CUSTOMER_NAME_FIELD_NUMBER: _ClassVar[int]
+    NOTE_FIELD_NUMBER: _ClassVar[int]
+    name: str
+    metric: str
+    target_cents: int
+    starts_on: str
+    ends_on: str
+    customer_name: str
+    note: str
+    def __init__(self, name: _Optional[str] = ..., metric: _Optional[str] = ..., target_cents: _Optional[int] = ..., starts_on: _Optional[str] = ..., ends_on: _Optional[str] = ..., customer_name: _Optional[str] = ..., note: _Optional[str] = ...) -> None: ...
+
+class BooksSetGoalResponse(_message.Message):
+    __slots__ = ("goal", "outcome")
+    GOAL_FIELD_NUMBER: _ClassVar[int]
+    OUTCOME_FIELD_NUMBER: _ClassVar[int]
+    goal: _books_pb2.Goal
+    outcome: str
+    def __init__(self, goal: _Optional[_Union[_books_pb2.Goal, _Mapping]] = ..., outcome: _Optional[str] = ...) -> None: ...
+
 class BooksRecordPaymentRequest(_message.Message):
     __slots__ = ("invoice_number", "amount_cents", "method", "reference", "evidence_message_id")
     INVOICE_NUMBER_FIELD_NUMBER: _ClassVar[int]
