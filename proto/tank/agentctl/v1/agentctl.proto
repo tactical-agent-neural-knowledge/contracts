@@ -193,6 +193,12 @@ message RunContext {
   // reads a request to a host a preview secret is bound to. Only the certificate; the key
   // lives in the egress pod alone. Empty when preview_env has no http secret.
   string preview_ca_pem = 44;
+  // Reproduce first (2026-11-30): set when the control plane classed the ask as a report
+  // of broken behavior. The text is the control plane's rule for this run, the same for
+  // every engine and model; a runner shows it as it is. The control plane enforces it at
+  // open_pull_request and report_completion whatever the runner does.
+  bool bug_fix = 45;
+  string reproduce_first = 46;
 }
 
 // One preview secret as the app sees it (RunContext.preview_env).
@@ -1501,6 +1507,11 @@ service RunnerService {
   // call is audited.
   rpc AskProductDatabase(AskProductDatabaseRequest) returns (AskProductDatabaseResponse);
   rpc ProveMigrationOnClone(ProveMigrationOnCloneRequest) returns (ProveMigrationOnCloneResponse);
+  // Reproduce first: TANK runs a test command on the pushed branch twice in its own check
+  // job, once with the change's non-test files put back as they are on the base branch
+  // (it must fail) and once as pushed (it must pass), and records both. A bug-fix run's
+  // pull request and completion are refused without a passing proof for its head commit.
+  rpc ProveFix(ProveFixRequest) returns (ProveFixResponse);
 
   // Client-streaming transcript: assistant_delta, tool_call, tool_result,
   // permission_request, result, usage. Persisted to agent.run_events.
@@ -2836,4 +2847,29 @@ message NoteActivityResponse {
 // ActivityService takes activity signals from the api (service token).
 service ActivityService {
   rpc NoteActivity(NoteActivityRequest) returns (NoteActivityResponse);
+}
+
+message ProveFixRequest {
+  // The repository the fix was pushed to; empty is the run's own.
+  string repo = 1;
+  // The branch the runner pushed there; empty is the run's own branch.
+  string branch = 2;
+  // The shell line that runs the test reproducing the reported behavior, from the
+  // repository's root (e.g. "npx jest src/test/layout/neural.matrix.part1of4.test.tsx -t composer").
+  string command = 3;
+  // A short name for what it proves.
+  string name = 4;
+}
+
+message ProveFixResponse {
+  // Both halves held: the test failed without the fix and passed with it.
+  bool proven = 1;
+  string head_sha = 2;
+  string base_sha = 3;
+  int32 red_exit = 4;
+  int32 green_exit = 5;
+  string red_excerpt = 6;
+  string green_excerpt = 7;
+  // What happened, for the agent: why it is not proven and what to do.
+  string message = 8;
 }
