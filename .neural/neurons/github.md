@@ -1,15 +1,16 @@
 # Neurons · .github
 
-refreshed 2026-10-25 · f5d6e925c54b
+refreshed 2026-11-30 · 0a1e99adecc5
 
-- Two workflows: `ci.yml` (lint, breaking, gen-staleness, go build, tsc, publish-ts) and `security.yml` (gitleaks secret scan). Both read as sound on this checkout.
-- `ci.yml`'s breaking check only runs `if: github.event_name == 'pull_request'` and first does `git fetch --no-tags origin main:main` — `actions/checkout` leaves PRs on a detached merge commit with no local `main` ref, so `buf breaking --against ".git#branch=main"` would otherwise fail to resolve the ref.
-- `ci.yml`'s "generated code is current" step now runs `make tools` before `buf generate`: plugins are local (in `.tools/`), so the generators must be installed first. This changed in the 2026-10-24 commit that moved all plugins off `buf.build`.
-- `setup-node@v4` (node 24) was moved to before `buf lint` in `ci.yml` so Node is available when `make tools` runs (it calls `npm install` for `protoc-gen-es`).
-- `ci.yml` calls `buf` directly via `bufbuild/buf-setup-action@v1` for lint and breaking; it calls `make tools && buf generate` for the staleness gate. A change to the Makefile alone is not exercised by the lint/breaking steps — both must be kept in step by hand.
-- `ci.yml` `publish-ts` job only runs `if: github.event_name == 'push'`; it publishes `@tactical-agent-neural-knowledge/contracts` to GitHub Packages as canary on main pushes and semver releases on `v*` tags.
-- `security.yml` runs gitleaks on PRs, pushes to main, and a scheduled full-history scan every Monday 06:17 UTC.
+- One workflow remains: `.github/workflows/ci.yml`, triggered on push to `main` and `v*` tags. `security.yml` is gone; secret scanning runs in TANK (`.tank/checks.yaml`, `neuralsecurity: {scanners: [secrets]}`).
+- The only job, `publish-ts`, runs `if: github.event_name == 'push'` and does not wait for the checks; TANK runs them beside it.
+- `publish-ts` sets the version in `gen/ts`: `0.0.0-canary.<12-char sha>` with dist-tag `canary` on main pushes, and the tag's own version with dist-tag `latest` on `v*` tags.
+- Publishing goes to `https://npm.pkg.github.com` under the `@tactical-agent-neural-knowledge` scope, authenticated with `github.token` (`packages: write`).
+- The checks that used to live in this workflow (buf lint, breaking, stale-gen gate, go build, tsc) are the "check" job in `.tank/checks.yaml`, which posts the "TANK checks" check run; they are not GitHub Actions jobs.
+- A pull request from a fork runs TANK's checks only when its author is an organization member (`.tank/checks.yaml` header).
+- Guardrail [platform:2] refuses any pull request that changes a workflow file or anything under `.github/`, so a change here cannot ship through an agent pull request.
+- `ci.yml`'s `concurrency` group is per ref with `cancel-in-progress: true`, so a newer push to main cancels a publish still running.
 
 ## Verified
 
-- `npx --yes @bufbuild/buf lint` — passed
+- `npx --yes @bufbuild/buf lint` — passed (exit 0), run from the repository root; it lints `proto/`, not the workflow YAML, which no command here parses.

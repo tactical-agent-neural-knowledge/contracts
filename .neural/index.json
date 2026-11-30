@@ -1,16 +1,16 @@
 {
   "generated_by": "TANK Neural Knowledge",
-  "commit": "1670e4e249b5c075ae5296a77908b5ac19d0e1e7",
-  "refreshed_at": "2026-11-23T00:22:18.568Z",
+  "commit": "0a1e99adecc5b773ad732a1c60ef7d5b4ef36704",
+  "refreshed_at": "2026-11-30T00:17:30.986Z",
   "areas": {
     ".": {
       "neurons": ".neural/neurons/root.md",
       "hot": [
         "AGENTS.md",
         "README.md",
+        "CLAUDE.md",
         "Makefile",
         "buf.gen.yaml",
-        "CLAUDE.md",
         "buf.yaml"
       ],
       "files": [
@@ -27,12 +27,10 @@
     ".github": {
       "neurons": ".neural/neurons/github.md",
       "hot": [
-        ".github/workflows/ci.yml",
-        ".github/workflows/security.yml"
+        ".github/workflows/ci.yml"
       ],
       "files": [
-        ".github/workflows/ci.yml",
-        ".github/workflows/security.yml"
+        ".github/workflows/ci.yml"
       ]
     },
     "proto": {
