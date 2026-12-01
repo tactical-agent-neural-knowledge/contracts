@@ -14,6 +14,14 @@ class TaskKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     TASK_KIND_PLACE: _ClassVar[TaskKind]
     TASK_KIND_FEATURE: _ClassVar[TaskKind]
 
+class Show(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    SHOW_UNSPECIFIED: _ClassVar[Show]
+    SHOW_HIDDEN: _ClassVar[Show]
+    SHOW_ON_ASK: _ClassVar[Show]
+    SHOW_ROW: _ClassVar[Show]
+    SHOW_LEAD: _ClassVar[Show]
+
 class Signal(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     SIGNAL_UNSPECIFIED: _ClassVar[Signal]
@@ -57,10 +65,23 @@ class LevelChoice(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     LEVEL_CHOICE_SIMPLER: _ClassVar[LevelChoice]
     LEVEL_CHOICE_STANDARD: _ClassVar[LevelChoice]
     LEVEL_CHOICE_EXPERT: _ClassVar[LevelChoice]
+
+class Involvement(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    INVOLVEMENT_UNSPECIFIED: _ClassVar[Involvement]
+    INVOLVEMENT_OFF: _ClassVar[Involvement]
+    INVOLVEMENT_ASK: _ClassVar[Involvement]
+    INVOLVEMENT_SUGGEST: _ClassVar[Involvement]
+    INVOLVEMENT_LEAD: _ClassVar[Involvement]
 TASK_KIND_UNSPECIFIED: TaskKind
 TASK_KIND_TASK: TaskKind
 TASK_KIND_PLACE: TaskKind
 TASK_KIND_FEATURE: TaskKind
+SHOW_UNSPECIFIED: Show
+SHOW_HIDDEN: Show
+SHOW_ON_ASK: Show
+SHOW_ROW: Show
+SHOW_LEAD: Show
 SIGNAL_UNSPECIFIED: Signal
 SIGNAL_MOVED: Signal
 SIGNAL_DONE: Signal
@@ -90,6 +111,11 @@ LEVEL_CHOICE_AUTO: LevelChoice
 LEVEL_CHOICE_SIMPLER: LevelChoice
 LEVEL_CHOICE_STANDARD: LevelChoice
 LEVEL_CHOICE_EXPERT: LevelChoice
+INVOLVEMENT_UNSPECIFIED: Involvement
+INVOLVEMENT_OFF: Involvement
+INVOLVEMENT_ASK: Involvement
+INVOLVEMENT_SUGGEST: Involvement
+INVOLVEMENT_LEAD: Involvement
 
 class Surface(_message.Message):
     __slots__ = ("page_id", "embed")
@@ -172,22 +198,40 @@ class Task(_message.Message):
     def __init__(self, id: _Optional[str] = ..., title: _Optional[str] = ..., detail: _Optional[str] = ..., kind: _Optional[_Union[TaskKind, str]] = ..., steps: _Optional[int] = ..., learned: bool = ..., path: _Optional[str] = ...) -> None: ...
 
 class ListTasksRequest(_message.Message):
-    __slots__ = ("surface", "limit")
+    __slots__ = ("surface", "limit", "workspace_id")
     SURFACE_FIELD_NUMBER: _ClassVar[int]
     LIMIT_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     surface: Surface
     limit: int
-    def __init__(self, surface: _Optional[_Union[Surface, _Mapping]] = ..., limit: _Optional[int] = ...) -> None: ...
+    workspace_id: str
+    def __init__(self, surface: _Optional[_Union[Surface, _Mapping]] = ..., limit: _Optional[int] = ..., workspace_id: _Optional[str] = ...) -> None: ...
 
 class ListTasksResponse(_message.Message):
-    __slots__ = ("tasks", "reading", "unavailable")
+    __slots__ = ("tasks", "reading", "unavailable", "show", "seen_before", "stall_seconds")
     TASKS_FIELD_NUMBER: _ClassVar[int]
     READING_FIELD_NUMBER: _ClassVar[int]
     UNAVAILABLE_FIELD_NUMBER: _ClassVar[int]
+    SHOW_FIELD_NUMBER: _ClassVar[int]
+    SEEN_BEFORE_FIELD_NUMBER: _ClassVar[int]
+    STALL_SECONDS_FIELD_NUMBER: _ClassVar[int]
     tasks: _containers.RepeatedCompositeFieldContainer[Task]
     reading: bool
     unavailable: str
-    def __init__(self, tasks: _Optional[_Iterable[_Union[Task, _Mapping]]] = ..., reading: bool = ..., unavailable: _Optional[str] = ...) -> None: ...
+    show: Show
+    seen_before: bool
+    stall_seconds: int
+    def __init__(self, tasks: _Optional[_Iterable[_Union[Task, _Mapping]]] = ..., reading: bool = ..., unavailable: _Optional[str] = ..., show: _Optional[_Union[Show, str]] = ..., seen_before: bool = ..., stall_seconds: _Optional[int] = ...) -> None: ...
+
+class MarkSeenRequest(_message.Message):
+    __slots__ = ("surface",)
+    SURFACE_FIELD_NUMBER: _ClassVar[int]
+    surface: Surface
+    def __init__(self, surface: _Optional[_Union[Surface, _Mapping]] = ...) -> None: ...
+
+class MarkSeenResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
 
 class StartGuideRequest(_message.Message):
     __slots__ = ("surface", "task_id", "ask", "drive")
@@ -352,6 +396,92 @@ class SetLevelResponse(_message.Message):
     choice: LevelChoice
     level: Level
     def __init__(self, choice: _Optional[_Union[LevelChoice, str]] = ..., level: _Optional[_Union[Level, str]] = ...) -> None: ...
+
+class Settings(_message.Message):
+    __slots__ = ("involvement", "drive", "effective", "workspace_default", "workspace_off", "level_choice", "level")
+    INVOLVEMENT_FIELD_NUMBER: _ClassVar[int]
+    DRIVE_FIELD_NUMBER: _ClassVar[int]
+    EFFECTIVE_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_DEFAULT_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_OFF_FIELD_NUMBER: _ClassVar[int]
+    LEVEL_CHOICE_FIELD_NUMBER: _ClassVar[int]
+    LEVEL_FIELD_NUMBER: _ClassVar[int]
+    involvement: Involvement
+    drive: bool
+    effective: Involvement
+    workspace_default: Involvement
+    workspace_off: bool
+    level_choice: LevelChoice
+    level: Level
+    def __init__(self, involvement: _Optional[_Union[Involvement, str]] = ..., drive: bool = ..., effective: _Optional[_Union[Involvement, str]] = ..., workspace_default: _Optional[_Union[Involvement, str]] = ..., workspace_off: bool = ..., level_choice: _Optional[_Union[LevelChoice, str]] = ..., level: _Optional[_Union[Level, str]] = ...) -> None: ...
+
+class GetSettingsRequest(_message.Message):
+    __slots__ = ("workspace_id", "embed")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    EMBED_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    embed: Embed
+    def __init__(self, workspace_id: _Optional[str] = ..., embed: _Optional[_Union[Embed, _Mapping]] = ...) -> None: ...
+
+class GetSettingsResponse(_message.Message):
+    __slots__ = ("settings",)
+    SETTINGS_FIELD_NUMBER: _ClassVar[int]
+    settings: Settings
+    def __init__(self, settings: _Optional[_Union[Settings, _Mapping]] = ...) -> None: ...
+
+class SetSettingsRequest(_message.Message):
+    __slots__ = ("workspace_id", "embed", "involvement", "drive")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    EMBED_FIELD_NUMBER: _ClassVar[int]
+    INVOLVEMENT_FIELD_NUMBER: _ClassVar[int]
+    DRIVE_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    embed: Embed
+    involvement: Involvement
+    drive: bool
+    def __init__(self, workspace_id: _Optional[str] = ..., embed: _Optional[_Union[Embed, _Mapping]] = ..., involvement: _Optional[_Union[Involvement, str]] = ..., drive: bool = ...) -> None: ...
+
+class SetSettingsResponse(_message.Message):
+    __slots__ = ("settings",)
+    SETTINGS_FIELD_NUMBER: _ClassVar[int]
+    settings: Settings
+    def __init__(self, settings: _Optional[_Union[Settings, _Mapping]] = ...) -> None: ...
+
+class WorkspaceSettings(_message.Message):
+    __slots__ = ("default_involvement", "off")
+    DEFAULT_INVOLVEMENT_FIELD_NUMBER: _ClassVar[int]
+    OFF_FIELD_NUMBER: _ClassVar[int]
+    default_involvement: Involvement
+    off: bool
+    def __init__(self, default_involvement: _Optional[_Union[Involvement, str]] = ..., off: bool = ...) -> None: ...
+
+class GetWorkspaceSettingsRequest(_message.Message):
+    __slots__ = ("workspace_id",)
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    def __init__(self, workspace_id: _Optional[str] = ...) -> None: ...
+
+class GetWorkspaceSettingsResponse(_message.Message):
+    __slots__ = ("settings",)
+    SETTINGS_FIELD_NUMBER: _ClassVar[int]
+    settings: WorkspaceSettings
+    def __init__(self, settings: _Optional[_Union[WorkspaceSettings, _Mapping]] = ...) -> None: ...
+
+class SetWorkspaceSettingsRequest(_message.Message):
+    __slots__ = ("workspace_id", "default_involvement", "off")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    DEFAULT_INVOLVEMENT_FIELD_NUMBER: _ClassVar[int]
+    OFF_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    default_involvement: Involvement
+    off: bool
+    def __init__(self, workspace_id: _Optional[str] = ..., default_involvement: _Optional[_Union[Involvement, str]] = ..., off: bool = ...) -> None: ...
+
+class SetWorkspaceSettingsResponse(_message.Message):
+    __slots__ = ("settings",)
+    SETTINGS_FIELD_NUMBER: _ClassVar[int]
+    settings: WorkspaceSettings
+    def __init__(self, settings: _Optional[_Union[WorkspaceSettings, _Mapping]] = ...) -> None: ...
 
 class GetMapRequest(_message.Message):
     __slots__ = ("host", "app_id")
