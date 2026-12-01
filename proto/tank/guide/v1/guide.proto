@@ -1,0 +1,429 @@
+syntax = "proto3";
+
+package tank.guide.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/tactical-agent-neural-knowledge/contracts/gen/go/tank/guide/v1;guidev1";
+
+// Guide (Robby, 2026-11-30): Neural onboards anyone to any application, whether or not TANK
+// helped build it. Add a webpage to Neural and it says what can be done there, walks the
+// person through a task one step at a time by pointing at the thing to use, learns from every
+// walk-through, and words each step for the person in front of it.
+//
+// Two surfaces, one service:
+//   - a webpage connected to a Neural conversation (tank.browse.v1): TANK's browser holds the
+//     page, so TANK reads what is on it and rings the step on the picture the person sees;
+//   - an app that embeds Guide through the agentic development kit: the app's own page
+//     reports what is on its screen (names, kinds and boxes; never what was typed) and draws
+//     the ring itself.
+//
+// Rules that hold on both:
+//   - The person does the step. Neural points and explains; it never signs in, saves, submits,
+//     buys, deletes, sends or signs, and the server decides that from the element, not from
+//     the model (Step.yours).
+//   - What is learned about a site (GuideMap) holds no personal data: no typed text, no
+//     address beyond a path with its ids replaced, nobody's name. It is shared by everyone who
+//     is guided on that site.
+//   - What is learned about a person (Level) stays with the person and never enters a map.
+//   - Every model call is TANK Neural's own.
+service GuideService {
+  // What can be done here: a few tasks and places for the surface as it is now. Computed by
+  // the server from the site's read pages, its map and what is on the screen, and kept per
+  // site, so the second person to ask gets it at once.
+  rpc ListTasks(ListTasksRequest) returns (ListTasksResponse);
+  // Start walking through a task: one from ListTasks, or the person's own words.
+  rpc StartGuide(StartGuideRequest) returns (StartGuideResponse);
+  // The walk-through under way on a surface, if any.
+  rpc GetGuide(GetGuideRequest) returns (GetGuideResponse);
+  // The person moved, or said something about the step: done it, stuck, go back, skip, stop.
+  // On a connected webpage the server also moves the guide on by itself when the page changes.
+  rpc Advance(AdvanceRequest) returns (AdvanceResponse);
+  // The walk-through as it moves: every new step, and its end.
+  rpc WatchGuide(WatchGuideRequest) returns (stream WatchGuideResponse);
+  // How Neural words things for this person, and their own choice of it.
+  rpc GetLevel(GetLevelRequest) returns (GetLevelResponse);
+  rpc SetLevel(SetLevelRequest) returns (SetLevelResponse);
+  // What Guide has learned about a site or an app: its tasks, their steps, and how often each
+  // step was reached, finished and stalled on. Counts only.
+  rpc GetMap(GetMapRequest) returns (GetMapResponse);
+  // An embedding app says what it is made of (its screens and what each is for), so its tasks
+  // do not have to be discovered. Called by the app's server with its Neural app credentials.
+  rpc DescribeApp(DescribeAppRequest) returns (DescribeAppResponse);
+}
+
+// Surface is where the person is being guided.
+message Surface {
+  oneof where {
+    // A webpage connected to a Neural conversation (tank.browse.v1.Page.id).
+    string page_id = 1;
+    // An app that embeds Guide.
+    Embed embed = 2;
+  }
+}
+
+// Embed is one visitor on one screen of an app that embeds Guide.
+message Embed {
+  // The published app (tank.yaml neural_app), as tank.ai.v1 names it.
+  string app_id = 1;
+  // The app's own opaque name for its visitor: a random id it keeps for them, never an email
+  // or a name. The server stores only a keyed hash of it. Empty: nothing is kept for them.
+  string visitor = 2;
+  // What is on the visitor's screen now.
+  Outline outline = 3;
+}
+
+// Outline is a screen as an embedding app reports it: what can be used and where. It carries
+// no values: not what a field holds, not what was typed.
+message Outline {
+  // The screen's path. The server drops any query and fragment and replaces ids in the path.
+  string path = 1;
+  string title = 2;
+  // The screen's size in CSS pixels, and how far it is scrolled.
+  int32 width = 3;
+  int32 height = 4;
+  int32 scroll_y = 5;
+  repeated Element elements = 6;
+  // The screen's headings, top to bottom.
+  repeated string headings = 7;
+}
+
+// Element is something on a screen a person could use.
+message Element {
+  // The reporter's own number for it on this outline; Target.ref names it back.
+  int32 ref = 1;
+  // "link", "button", "input", "search", "select", "checkbox", "tab", "menu".
+  string kind = 2;
+  // Its visible or accessible name. Never a field's value.
+  string name = 3;
+  // A link's path on the same app.
+  string href = 4;
+  // Using it submits, saves, pays, deletes, sends or signs.
+  bool commits = 5;
+  // Where it is, in CSS pixels from the top left of the whole screen (not the viewport).
+  double x = 6;
+  double y = 7;
+  double w = 8;
+  double h = 9;
+  bool on_screen = 10;
+  // The app's own stable name for it (data-guide="..."), if it gave one: how a learned step
+  // finds it again after the layout changes.
+  string key = 11;
+}
+
+// Task is something a person can get done on a site or app, or a place in it worth knowing.
+message Task {
+  string id = 1;
+  // "Send an invoice", "Change your password".
+  string title = 2;
+  // One line on what it gets them.
+  string detail = 3;
+  TaskKind kind = 4;
+  // How many steps it has taken people; 0 when nobody has walked it yet.
+  int32 steps = 5;
+  // People have finished this walk-through before, so its steps are known.
+  bool learned = 6;
+  // The task starts on another screen: its path on the same site.
+  string path = 7;
+}
+
+enum TaskKind {
+  TASK_KIND_UNSPECIFIED = 0;
+  // Something to get done, in steps.
+  TASK_KIND_TASK = 1;
+  // Somewhere to go: one step.
+  TASK_KIND_PLACE = 2;
+  // A feature of this screen worth pointing out.
+  TASK_KIND_FEATURE = 3;
+}
+
+message ListTasksRequest {
+  Surface surface = 1;
+  // At most this many; 0 lets the server choose (about five).
+  int32 limit = 2;
+}
+
+message ListTasksResponse {
+  repeated Task tasks = 1;
+  // The site is still being read: more may be offered on the next ask.
+  bool reading = 2;
+  // Nothing can be offered here, with the sentence to show ("I can't guide a page that asks
+  // you to sign in first.").
+  string unavailable = 3;
+}
+
+message StartGuideRequest {
+  Surface surface = 1;
+  oneof what {
+    // A task from ListTasks.
+    string task_id = 2;
+    // The person's own words: "how do I export this as a PDF?".
+    string ask = 3;
+  }
+  // Neural may take the harmless steps itself (opening a menu, following a link, scrolling)
+  // and stops at the first step that is the person's. Off: the person does every step.
+  bool drive = 4;
+}
+
+message StartGuideResponse {
+  Guide guide = 1;
+}
+
+message GetGuideRequest {
+  Surface surface = 1;
+}
+
+message GetGuideResponse {
+  // Absent when no walk-through is under way.
+  Guide guide = 1;
+}
+
+message AdvanceRequest {
+  string guide_id = 1;
+  Signal signal = 2;
+  // What is on the screen now, from an embedding app. A connected webpage leaves it empty:
+  // the server reads the page itself.
+  Outline outline = 3;
+  // With SIGNAL_STUCK, what the person said about it, in their words. Used for this step's
+  // answer and not kept.
+  string say = 4;
+}
+
+enum Signal {
+  SIGNAL_UNSPECIFIED = 0;
+  // The screen changed (an embedding app reports this after each navigation or click).
+  SIGNAL_MOVED = 1;
+  // "I did it": move on even if the server saw no change.
+  SIGNAL_DONE = 2;
+  // "I'm stuck": say the step another way, smaller.
+  SIGNAL_STUCK = 3;
+  // Back to the step before.
+  SIGNAL_BACK = 4;
+  // Leave this step out.
+  SIGNAL_SKIP = 5;
+  // End the walk-through.
+  SIGNAL_STOP = 6;
+}
+
+message AdvanceResponse {
+  Guide guide = 1;
+}
+
+message WatchGuideRequest {
+  Surface surface = 1;
+}
+
+message WatchGuideResponse {
+  // The walk-through as it is now; state says whether it is still going.
+  Guide guide = 1;
+}
+
+// Guide is one walk-through of one task by one person.
+message Guide {
+  string id = 1;
+  string task_id = 2;
+  // The task's title, or the person's ask shortened.
+  string title = 3;
+  GuideState state = 4;
+  // The step to do now. Absent once the walk-through has ended.
+  Step step = 5;
+  // Steps done so far, and how many this task usually has (0 when not known yet).
+  int32 done = 6;
+  int32 total = 7;
+  // How it is being worded for this person.
+  Level level = 8;
+  // The last sentence when it ended: "That's it: the invoice is sent." or why it stopped.
+  string closing = 9;
+  google.protobuf.Timestamp started_at = 10;
+  // The connected webpage it runs on, if it does.
+  string page_id = 11;
+  bool drive = 12;
+}
+
+enum GuideState {
+  GUIDE_STATE_UNSPECIFIED = 0;
+  // Working out the next step.
+  GUIDE_STATE_THINKING = 1;
+  // A step is shown and the person has not done it yet.
+  GUIDE_STATE_WAITING = 2;
+  GUIDE_STATE_DONE = 3;
+  // The person stopped it.
+  GUIDE_STATE_STOPPED = 4;
+  // Neural could not find the way: the closing says so plainly.
+  GUIDE_STATE_LOST = 5;
+}
+
+// Step is one thing for the person to do.
+message Step {
+  // 1 for the first.
+  int32 index = 1;
+  // The sentence, worded for this person: "Tap the blue Send button at the bottom."
+  string say = 2;
+  // Two to five words for the ring: "Send".
+  string label = 3;
+  StepAction action = 4;
+  // What to use. Absent for a step with nothing to point at ("Wait for the page to load.").
+  Target target = 5;
+  // This step submits, saves, pays, deletes, sends or signs. It is always the person's, even
+  // when Neural is driving.
+  bool yours = 6;
+  // For ACTION_TYPE, what belongs in the field, as a description ("your work email"). Never
+  // a value.
+  string enter = 7;
+  // Why this step, for someone who wants to understand and not only follow. May be empty.
+  string why = 8;
+  // People often stall here; the client may offer "Stuck?" straight away.
+  bool hard = 9;
+}
+
+enum StepAction {
+  STEP_ACTION_UNSPECIFIED = 0;
+  STEP_ACTION_TAP = 1;
+  STEP_ACTION_TYPE = 2;
+  STEP_ACTION_CHOOSE = 3;
+  STEP_ACTION_SCROLL = 4;
+  // Only look: this is where it is.
+  STEP_ACTION_LOOK = 5;
+  STEP_ACTION_WAIT = 6;
+}
+
+// Target is the thing a step points at.
+message Target {
+  string name = 1;
+  // An Element kind.
+  string kind = 2;
+  // Its box in CSS pixels from the top left of the whole page or screen, as a Capture's
+  // targets and an Outline's elements are given.
+  double x = 3;
+  double y = 4;
+  double w = 5;
+  double h = 6;
+  bool on_screen = 7;
+  // An embedding app's own number for it on the outline it last sent, and its stable key if
+  // it has one.
+  int32 ref = 8;
+  string key = 9;
+}
+
+// Level is how much a person is assumed to know already, which shapes the words and the size
+// of a step. It never changes what is true, only how it is said.
+enum Level {
+  LEVEL_UNSPECIFIED = 0;
+  // Small steps, everyday words, where things are and what they look like.
+  LEVEL_SIMPLER = 1;
+  LEVEL_STANDARD = 2;
+  // Short, with the proper names and shortcuts.
+  LEVEL_EXPERT = 3;
+}
+
+enum LevelChoice {
+  LEVEL_CHOICE_UNSPECIFIED = 0;
+  // Neural works it out from how the person gets on, and keeps adjusting.
+  LEVEL_CHOICE_AUTO = 1;
+  LEVEL_CHOICE_SIMPLER = 2;
+  LEVEL_CHOICE_STANDARD = 3;
+  LEVEL_CHOICE_EXPERT = 4;
+}
+
+message GetLevelRequest {
+  // Empty for the signed-in person. An embedding app names its visitor.
+  Embed embed = 1;
+}
+
+message GetLevelResponse {
+  LevelChoice choice = 1;
+  // What is in use now.
+  Level level = 2;
+  // Walk-throughs this person has finished.
+  int32 finished = 3;
+}
+
+message SetLevelRequest {
+  LevelChoice choice = 1;
+  Embed embed = 2;
+}
+
+message SetLevelResponse {
+  LevelChoice choice = 1;
+  Level level = 2;
+}
+
+message GetMapRequest {
+  oneof of {
+    // A site, by host: "app.example.com".
+    string host = 1;
+    // An embedding app. Its makers only.
+    string app_id = 2;
+  }
+}
+
+message GetMapResponse {
+  GuideMap map = 1;
+}
+
+// GuideMap is what Guide has learned about one site or app. Counts and wording only: nothing
+// in it came from what a person typed, and no address in it carries a query or an id.
+message GuideMap {
+  string host = 1;
+  string app_id = 2;
+  repeated MapTask tasks = 3;
+  // People guided here, and walk-throughs finished.
+  int32 people = 4;
+  int32 finished = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+message MapTask {
+  Task task = 1;
+  int32 starts = 2;
+  int32 completions = 3;
+  repeated MapStep steps = 4;
+  // Where it came from: "read" (the site's own pages), "declared" (the app said so),
+  // "asked" (a person's words), "learned" (walked through).
+  string source = 5;
+}
+
+message MapStep {
+  int32 index = 1;
+  // The path the step happens on, ids replaced: "/invoices/:id".
+  string path = 2;
+  StepAction action = 3;
+  string target_name = 4;
+  string target_kind = 5;
+  string target_key = 6;
+  bool yours = 7;
+  // How often it was shown, finished, stalled on ("stuck" or a long wait) and left at.
+  int32 reached = 8;
+  int32 finished = 9;
+  int32 stalls = 10;
+  int32 left = 11;
+}
+
+message DescribeAppRequest {
+  string app_id = 1;
+  // The app's screens and what each is for, from its tank.yaml (neural_app.guide) or its
+  // routes.
+  repeated Screen screens = 2;
+  // Tasks its makers want offered, in their words. Guide still learns the steps.
+  repeated DeclaredTask tasks = 3;
+}
+
+message Screen {
+  // "/invoices/:id".
+  string path = 1;
+  string name = 2;
+  string about = 3;
+}
+
+message DeclaredTask {
+  string title = 1;
+  string detail = 2;
+  // The screen it starts on.
+  string path = 3;
+}
+
+message DescribeAppResponse {
+  // How many screens and tasks were taken.
+  int32 screens = 1;
+  int32 tasks = 2;
+}
