@@ -44,6 +44,21 @@ service GuideService {
   // How Neural words things for this person, and their own choice of it.
   rpc GetLevel(GetLevelRequest) returns (GetLevelResponse);
   rpc SetLevel(SetLevelRequest) returns (SetLevelResponse);
+  // How involved Guide gets for this person (Robby, 2026-12-01): their own choice, whether
+  // Guide may take the easy steps, and what is in use now once the workspace's default and its
+  // off switch are counted. One call feeds the whole settings screen, wording level included.
+  rpc GetSettings(GetSettingsRequest) returns (GetSettingsResponse);
+  rpc SetSettings(SetSettingsRequest) returns (SetSettingsResponse);
+  // A workspace's own Guide settings: the default for its members and the off switch for
+  // everyone in it. Admins and owners of the workspace only, for both: the server refuses
+  // anyone else with permission_denied. A member reads what applies to them from GetSettings.
+  rpc GetWorkspaceSettings(GetWorkspaceSettingsRequest) returns (GetWorkspaceSettingsResponse);
+  rpc SetWorkspaceSettings(SetWorkspaceSettingsRequest) returns (SetWorkspaceSettingsResponse);
+  // The person has now used this screen: they started a task from the row, closed the row,
+  // or left the screen after it was shown. The server remembers the screen (its path with ids
+  // replaced, never a query) for this person, and the next ListTasks there answers
+  // seen_before, so the row no longer shows unprompted. Safe to call more than once.
+  rpc MarkSeen(MarkSeenRequest) returns (MarkSeenResponse);
   // What Guide has learned about a site or an app: its tasks, their steps, and how often each
   // step was reached, finished and stalled on. Counts only.
   rpc GetMap(GetMapRequest) returns (GetMapResponse);
@@ -64,7 +79,10 @@ message Surface {
 
 // Embed is one visitor on one screen of an app that embeds Guide.
 message Embed {
-  // The published app (tank.yaml neural_app), as tank.ai.v1 names it.
+  // The published app (tank.yaml neural_app), as tank.ai.v1 names it. "tank" is TANK's own
+  // web and mobile apps guiding a signed-in person on TANK's own screens: the server takes it
+  // from a person's session (any other app id only from the Neural door), the person is the
+  // caller, and visitor stays empty.
   string app_id = 1;
   // The app's own opaque name for its visitor: a random id it keeps for them, never an email
   // or a name. The server stores only a keyed hash of it. Empty: nothing is kept for them.
@@ -141,6 +159,10 @@ message ListTasksRequest {
   Surface surface = 1;
   // At most this many; 0 lets the server choose (about five).
   int32 limit = 2;
+  // The workspace the person is in, which decides how involved Guide is (its default and its
+  // off switch). Empty: the server uses the workspace the surface belongs to when it knows
+  // one (a connected page's conversation), else the person's own choice alone.
+  string workspace_id = 3;
 }
 
 message ListTasksResponse {
@@ -150,7 +172,40 @@ message ListTasksResponse {
   // Nothing can be offered here, with the sentence to show ("I can't guide a page that asks
   // you to sign in first.").
   string unavailable = 3;
+  // What the client does with the tasks, decided by the server from the person's involvement
+  // in use and whether they have used this screen before. Clients follow it and never work
+  // the rule out themselves.
+  Show show = 4;
+  // This person has used this screen before (MarkSeen was called for it).
+  bool seen_before = 5;
+  // Above 0: offer "Stuck?" once the person has done nothing on the screen for this many
+  // seconds (INVOLVEMENT_LEAD). 0: never offer it unasked.
+  int32 stall_seconds = 6;
 }
+
+// Show is what a client does with a ListTasksResponse.
+enum Show {
+  // A server from before involvement existed: show the tasks as the client always has.
+  SHOW_UNSPECIFIED = 0;
+  // Show nothing of Guide here, not even a way to open it. Guide is off for this person or
+  // their workspace, and tasks is empty.
+  SHOW_HIDDEN = 1;
+  // Keep the tasks out of sight until the person opens Guide (the help button, or asking
+  // Neural how to do something).
+  SHOW_ON_ASK = 2;
+  // Show the "What you can do here" row unprompted. Call MarkSeen once the person starts a
+  // task, closes the row or leaves the screen.
+  SHOW_ROW = 3;
+  // Show the row and offer a walk-through of the screen. MarkSeen as for SHOW_ROW.
+  SHOW_LEAD = 4;
+}
+
+message MarkSeenRequest {
+  // The screen: an embed with its outline's path, or a connected page as it is now.
+  Surface surface = 1;
+}
+
+message MarkSeenResponse {}
 
 message StartGuideRequest {
   Surface surface = 1;
@@ -161,7 +216,9 @@ message StartGuideRequest {
     string ask = 3;
   }
   // Neural may take the harmless steps itself (opening a menu, following a link, scrolling)
-  // and stops at the first step that is the person's. Off: the person does every step.
+  // and stops at the first step that is the person's. Off: the person does every step,
+  // unless their own Settings.drive is on, which the server applies to every walk-through
+  // they start without the client passing it here.
   bool drive = 4;
 }
 
@@ -346,6 +403,101 @@ message SetLevelRequest {
 message SetLevelResponse {
   LevelChoice choice = 1;
   Level level = 2;
+}
+
+// Involvement is how much of Guide a person sees without asking for it.
+enum Involvement {
+  // As a person's own choice: follow the workspace's default.
+  INVOLVEMENT_UNSPECIFIED = 0;
+  // Nothing of Guide is shown anywhere.
+  INVOLVEMENT_OFF = 1;
+  // "When I ask": hidden until the person opens it (the help button, or asking Neural how to
+  // do something).
+  INVOLVEMENT_ASK = 2;
+  // The "What you can do here" row appears on screens the person has not used before, then
+  // gets out of the way. What a new person gets when nobody has chosen otherwise.
+  INVOLVEMENT_SUGGEST = 3;
+  // Offers a walk-through on the first visit to a screen, and offers "Stuck?" when the
+  // person stalls.
+  INVOLVEMENT_LEAD = 4;
+}
+
+// Settings is how involved Guide gets for one person. The person's own choices are theirs
+// everywhere; what is in use depends on the workspace they are in.
+message Settings {
+  // The person's own choice. Unspecified: they follow the workspace's default.
+  Involvement involvement = 1;
+  // "Do the easy steps for me": Guide takes the harmless steps of a walk-through itself
+  // (opening a menu, following a link, scrolling) and stops at the first step that is the
+  // person's. It never sends, pays, signs or deletes (Step.yours).
+  bool drive = 2;
+  // What is in use now, never unspecified: OFF when workspace_off, else the person's choice,
+  // else the workspace's default, else SUGGEST. Set by the server only.
+  Involvement effective = 3;
+  // The workspace's default for its members, never unspecified (SUGGEST when the workspace
+  // has not chosen). Set by the server only.
+  Involvement workspace_default = 4;
+  // An admin turned Guide off for the whole workspace. It wins over every choice here: the
+  // client shows the settings disabled with a sentence saying so. Set by the server only.
+  bool workspace_off = 5;
+  // How Guide words things for this person: what GetLevel answers. Changed with SetLevel.
+  // Set by the server only.
+  LevelChoice level_choice = 6;
+  Level level = 7;
+}
+
+message GetSettingsRequest {
+  // The workspace the person is in. Empty: no workspace default or off switch applies, and
+  // effective is the person's own choice, or SUGGEST.
+  string workspace_id = 1;
+  // Empty for the signed-in person. An embedding app names its visitor, as in GetLevel.
+  Embed embed = 2;
+}
+
+message GetSettingsResponse {
+  Settings settings = 1;
+}
+
+message SetSettingsRequest {
+  // The workspace the answer's effective values are worked out for. The choices themselves
+  // are the person's and are not kept per workspace.
+  string workspace_id = 1;
+  Embed embed = 2;
+  // Each is changed only when present, so one can be set without the other. An involvement
+  // present and unspecified goes back to following the workspace's default.
+  optional Involvement involvement = 3;
+  optional bool drive = 4;
+}
+
+message SetSettingsResponse {
+  Settings settings = 1;
+}
+
+// WorkspaceSettings is what a workspace's admins decide about Guide for everyone in it.
+message WorkspaceSettings {
+  // What a member gets until they choose for themselves. Unspecified means SUGGEST.
+  Involvement default_involvement = 1;
+  // Guide is off for everyone in the workspace, whatever they chose.
+  bool off = 2;
+}
+
+message GetWorkspaceSettingsRequest {
+  string workspace_id = 1;
+}
+
+message GetWorkspaceSettingsResponse {
+  WorkspaceSettings settings = 1;
+}
+
+message SetWorkspaceSettingsRequest {
+  string workspace_id = 1;
+  // Each is changed only when present.
+  optional Involvement default_involvement = 2;
+  optional bool off = 3;
+}
+
+message SetWorkspaceSettingsResponse {
+  WorkspaceSettings settings = 1;
 }
 
 message GetMapRequest {

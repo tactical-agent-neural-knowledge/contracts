@@ -47,6 +47,20 @@ const (
 	GuideServiceGetLevelProcedure = "/tank.guide.v1.GuideService/GetLevel"
 	// GuideServiceSetLevelProcedure is the fully-qualified name of the GuideService's SetLevel RPC.
 	GuideServiceSetLevelProcedure = "/tank.guide.v1.GuideService/SetLevel"
+	// GuideServiceGetSettingsProcedure is the fully-qualified name of the GuideService's GetSettings
+	// RPC.
+	GuideServiceGetSettingsProcedure = "/tank.guide.v1.GuideService/GetSettings"
+	// GuideServiceSetSettingsProcedure is the fully-qualified name of the GuideService's SetSettings
+	// RPC.
+	GuideServiceSetSettingsProcedure = "/tank.guide.v1.GuideService/SetSettings"
+	// GuideServiceGetWorkspaceSettingsProcedure is the fully-qualified name of the GuideService's
+	// GetWorkspaceSettings RPC.
+	GuideServiceGetWorkspaceSettingsProcedure = "/tank.guide.v1.GuideService/GetWorkspaceSettings"
+	// GuideServiceSetWorkspaceSettingsProcedure is the fully-qualified name of the GuideService's
+	// SetWorkspaceSettings RPC.
+	GuideServiceSetWorkspaceSettingsProcedure = "/tank.guide.v1.GuideService/SetWorkspaceSettings"
+	// GuideServiceMarkSeenProcedure is the fully-qualified name of the GuideService's MarkSeen RPC.
+	GuideServiceMarkSeenProcedure = "/tank.guide.v1.GuideService/MarkSeen"
 	// GuideServiceGetMapProcedure is the fully-qualified name of the GuideService's GetMap RPC.
 	GuideServiceGetMapProcedure = "/tank.guide.v1.GuideService/GetMap"
 	// GuideServiceDescribeAppProcedure is the fully-qualified name of the GuideService's DescribeApp
@@ -72,6 +86,21 @@ type GuideServiceClient interface {
 	// How Neural words things for this person, and their own choice of it.
 	GetLevel(context.Context, *connect.Request[v1.GetLevelRequest]) (*connect.Response[v1.GetLevelResponse], error)
 	SetLevel(context.Context, *connect.Request[v1.SetLevelRequest]) (*connect.Response[v1.SetLevelResponse], error)
+	// How involved Guide gets for this person (Robby, 2026-12-01): their own choice, whether
+	// Guide may take the easy steps, and what is in use now once the workspace's default and its
+	// off switch are counted. One call feeds the whole settings screen, wording level included.
+	GetSettings(context.Context, *connect.Request[v1.GetSettingsRequest]) (*connect.Response[v1.GetSettingsResponse], error)
+	SetSettings(context.Context, *connect.Request[v1.SetSettingsRequest]) (*connect.Response[v1.SetSettingsResponse], error)
+	// A workspace's own Guide settings: the default for its members and the off switch for
+	// everyone in it. Admins and owners of the workspace only, for both: the server refuses
+	// anyone else with permission_denied. A member reads what applies to them from GetSettings.
+	GetWorkspaceSettings(context.Context, *connect.Request[v1.GetWorkspaceSettingsRequest]) (*connect.Response[v1.GetWorkspaceSettingsResponse], error)
+	SetWorkspaceSettings(context.Context, *connect.Request[v1.SetWorkspaceSettingsRequest]) (*connect.Response[v1.SetWorkspaceSettingsResponse], error)
+	// The person has now used this screen: they started a task from the row, closed the row,
+	// or left the screen after it was shown. The server remembers the screen (its path with ids
+	// replaced, never a query) for this person, and the next ListTasks there answers
+	// seen_before, so the row no longer shows unprompted. Safe to call more than once.
+	MarkSeen(context.Context, *connect.Request[v1.MarkSeenRequest]) (*connect.Response[v1.MarkSeenResponse], error)
 	// What Guide has learned about a site or an app: its tasks, their steps, and how often each
 	// step was reached, finished and stalled on. Counts only.
 	GetMap(context.Context, *connect.Request[v1.GetMapRequest]) (*connect.Response[v1.GetMapResponse], error)
@@ -133,6 +162,36 @@ func NewGuideServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			connect.WithSchema(guideServiceMethods.ByName("SetLevel")),
 			connect.WithClientOptions(opts...),
 		),
+		getSettings: connect.NewClient[v1.GetSettingsRequest, v1.GetSettingsResponse](
+			httpClient,
+			baseURL+GuideServiceGetSettingsProcedure,
+			connect.WithSchema(guideServiceMethods.ByName("GetSettings")),
+			connect.WithClientOptions(opts...),
+		),
+		setSettings: connect.NewClient[v1.SetSettingsRequest, v1.SetSettingsResponse](
+			httpClient,
+			baseURL+GuideServiceSetSettingsProcedure,
+			connect.WithSchema(guideServiceMethods.ByName("SetSettings")),
+			connect.WithClientOptions(opts...),
+		),
+		getWorkspaceSettings: connect.NewClient[v1.GetWorkspaceSettingsRequest, v1.GetWorkspaceSettingsResponse](
+			httpClient,
+			baseURL+GuideServiceGetWorkspaceSettingsProcedure,
+			connect.WithSchema(guideServiceMethods.ByName("GetWorkspaceSettings")),
+			connect.WithClientOptions(opts...),
+		),
+		setWorkspaceSettings: connect.NewClient[v1.SetWorkspaceSettingsRequest, v1.SetWorkspaceSettingsResponse](
+			httpClient,
+			baseURL+GuideServiceSetWorkspaceSettingsProcedure,
+			connect.WithSchema(guideServiceMethods.ByName("SetWorkspaceSettings")),
+			connect.WithClientOptions(opts...),
+		),
+		markSeen: connect.NewClient[v1.MarkSeenRequest, v1.MarkSeenResponse](
+			httpClient,
+			baseURL+GuideServiceMarkSeenProcedure,
+			connect.WithSchema(guideServiceMethods.ByName("MarkSeen")),
+			connect.WithClientOptions(opts...),
+		),
 		getMap: connect.NewClient[v1.GetMapRequest, v1.GetMapResponse](
 			httpClient,
 			baseURL+GuideServiceGetMapProcedure,
@@ -150,15 +209,20 @@ func NewGuideServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 
 // guideServiceClient implements GuideServiceClient.
 type guideServiceClient struct {
-	listTasks   *connect.Client[v1.ListTasksRequest, v1.ListTasksResponse]
-	startGuide  *connect.Client[v1.StartGuideRequest, v1.StartGuideResponse]
-	getGuide    *connect.Client[v1.GetGuideRequest, v1.GetGuideResponse]
-	advance     *connect.Client[v1.AdvanceRequest, v1.AdvanceResponse]
-	watchGuide  *connect.Client[v1.WatchGuideRequest, v1.WatchGuideResponse]
-	getLevel    *connect.Client[v1.GetLevelRequest, v1.GetLevelResponse]
-	setLevel    *connect.Client[v1.SetLevelRequest, v1.SetLevelResponse]
-	getMap      *connect.Client[v1.GetMapRequest, v1.GetMapResponse]
-	describeApp *connect.Client[v1.DescribeAppRequest, v1.DescribeAppResponse]
+	listTasks            *connect.Client[v1.ListTasksRequest, v1.ListTasksResponse]
+	startGuide           *connect.Client[v1.StartGuideRequest, v1.StartGuideResponse]
+	getGuide             *connect.Client[v1.GetGuideRequest, v1.GetGuideResponse]
+	advance              *connect.Client[v1.AdvanceRequest, v1.AdvanceResponse]
+	watchGuide           *connect.Client[v1.WatchGuideRequest, v1.WatchGuideResponse]
+	getLevel             *connect.Client[v1.GetLevelRequest, v1.GetLevelResponse]
+	setLevel             *connect.Client[v1.SetLevelRequest, v1.SetLevelResponse]
+	getSettings          *connect.Client[v1.GetSettingsRequest, v1.GetSettingsResponse]
+	setSettings          *connect.Client[v1.SetSettingsRequest, v1.SetSettingsResponse]
+	getWorkspaceSettings *connect.Client[v1.GetWorkspaceSettingsRequest, v1.GetWorkspaceSettingsResponse]
+	setWorkspaceSettings *connect.Client[v1.SetWorkspaceSettingsRequest, v1.SetWorkspaceSettingsResponse]
+	markSeen             *connect.Client[v1.MarkSeenRequest, v1.MarkSeenResponse]
+	getMap               *connect.Client[v1.GetMapRequest, v1.GetMapResponse]
+	describeApp          *connect.Client[v1.DescribeAppRequest, v1.DescribeAppResponse]
 }
 
 // ListTasks calls tank.guide.v1.GuideService.ListTasks.
@@ -196,6 +260,31 @@ func (c *guideServiceClient) SetLevel(ctx context.Context, req *connect.Request[
 	return c.setLevel.CallUnary(ctx, req)
 }
 
+// GetSettings calls tank.guide.v1.GuideService.GetSettings.
+func (c *guideServiceClient) GetSettings(ctx context.Context, req *connect.Request[v1.GetSettingsRequest]) (*connect.Response[v1.GetSettingsResponse], error) {
+	return c.getSettings.CallUnary(ctx, req)
+}
+
+// SetSettings calls tank.guide.v1.GuideService.SetSettings.
+func (c *guideServiceClient) SetSettings(ctx context.Context, req *connect.Request[v1.SetSettingsRequest]) (*connect.Response[v1.SetSettingsResponse], error) {
+	return c.setSettings.CallUnary(ctx, req)
+}
+
+// GetWorkspaceSettings calls tank.guide.v1.GuideService.GetWorkspaceSettings.
+func (c *guideServiceClient) GetWorkspaceSettings(ctx context.Context, req *connect.Request[v1.GetWorkspaceSettingsRequest]) (*connect.Response[v1.GetWorkspaceSettingsResponse], error) {
+	return c.getWorkspaceSettings.CallUnary(ctx, req)
+}
+
+// SetWorkspaceSettings calls tank.guide.v1.GuideService.SetWorkspaceSettings.
+func (c *guideServiceClient) SetWorkspaceSettings(ctx context.Context, req *connect.Request[v1.SetWorkspaceSettingsRequest]) (*connect.Response[v1.SetWorkspaceSettingsResponse], error) {
+	return c.setWorkspaceSettings.CallUnary(ctx, req)
+}
+
+// MarkSeen calls tank.guide.v1.GuideService.MarkSeen.
+func (c *guideServiceClient) MarkSeen(ctx context.Context, req *connect.Request[v1.MarkSeenRequest]) (*connect.Response[v1.MarkSeenResponse], error) {
+	return c.markSeen.CallUnary(ctx, req)
+}
+
 // GetMap calls tank.guide.v1.GuideService.GetMap.
 func (c *guideServiceClient) GetMap(ctx context.Context, req *connect.Request[v1.GetMapRequest]) (*connect.Response[v1.GetMapResponse], error) {
 	return c.getMap.CallUnary(ctx, req)
@@ -224,6 +313,21 @@ type GuideServiceHandler interface {
 	// How Neural words things for this person, and their own choice of it.
 	GetLevel(context.Context, *connect.Request[v1.GetLevelRequest]) (*connect.Response[v1.GetLevelResponse], error)
 	SetLevel(context.Context, *connect.Request[v1.SetLevelRequest]) (*connect.Response[v1.SetLevelResponse], error)
+	// How involved Guide gets for this person (Robby, 2026-12-01): their own choice, whether
+	// Guide may take the easy steps, and what is in use now once the workspace's default and its
+	// off switch are counted. One call feeds the whole settings screen, wording level included.
+	GetSettings(context.Context, *connect.Request[v1.GetSettingsRequest]) (*connect.Response[v1.GetSettingsResponse], error)
+	SetSettings(context.Context, *connect.Request[v1.SetSettingsRequest]) (*connect.Response[v1.SetSettingsResponse], error)
+	// A workspace's own Guide settings: the default for its members and the off switch for
+	// everyone in it. Admins and owners of the workspace only, for both: the server refuses
+	// anyone else with permission_denied. A member reads what applies to them from GetSettings.
+	GetWorkspaceSettings(context.Context, *connect.Request[v1.GetWorkspaceSettingsRequest]) (*connect.Response[v1.GetWorkspaceSettingsResponse], error)
+	SetWorkspaceSettings(context.Context, *connect.Request[v1.SetWorkspaceSettingsRequest]) (*connect.Response[v1.SetWorkspaceSettingsResponse], error)
+	// The person has now used this screen: they started a task from the row, closed the row,
+	// or left the screen after it was shown. The server remembers the screen (its path with ids
+	// replaced, never a query) for this person, and the next ListTasks there answers
+	// seen_before, so the row no longer shows unprompted. Safe to call more than once.
+	MarkSeen(context.Context, *connect.Request[v1.MarkSeenRequest]) (*connect.Response[v1.MarkSeenResponse], error)
 	// What Guide has learned about a site or an app: its tasks, their steps, and how often each
 	// step was reached, finished and stalled on. Counts only.
 	GetMap(context.Context, *connect.Request[v1.GetMapRequest]) (*connect.Response[v1.GetMapResponse], error)
@@ -281,6 +385,36 @@ func NewGuideServiceHandler(svc GuideServiceHandler, opts ...connect.HandlerOpti
 		connect.WithSchema(guideServiceMethods.ByName("SetLevel")),
 		connect.WithHandlerOptions(opts...),
 	)
+	guideServiceGetSettingsHandler := connect.NewUnaryHandler(
+		GuideServiceGetSettingsProcedure,
+		svc.GetSettings,
+		connect.WithSchema(guideServiceMethods.ByName("GetSettings")),
+		connect.WithHandlerOptions(opts...),
+	)
+	guideServiceSetSettingsHandler := connect.NewUnaryHandler(
+		GuideServiceSetSettingsProcedure,
+		svc.SetSettings,
+		connect.WithSchema(guideServiceMethods.ByName("SetSettings")),
+		connect.WithHandlerOptions(opts...),
+	)
+	guideServiceGetWorkspaceSettingsHandler := connect.NewUnaryHandler(
+		GuideServiceGetWorkspaceSettingsProcedure,
+		svc.GetWorkspaceSettings,
+		connect.WithSchema(guideServiceMethods.ByName("GetWorkspaceSettings")),
+		connect.WithHandlerOptions(opts...),
+	)
+	guideServiceSetWorkspaceSettingsHandler := connect.NewUnaryHandler(
+		GuideServiceSetWorkspaceSettingsProcedure,
+		svc.SetWorkspaceSettings,
+		connect.WithSchema(guideServiceMethods.ByName("SetWorkspaceSettings")),
+		connect.WithHandlerOptions(opts...),
+	)
+	guideServiceMarkSeenHandler := connect.NewUnaryHandler(
+		GuideServiceMarkSeenProcedure,
+		svc.MarkSeen,
+		connect.WithSchema(guideServiceMethods.ByName("MarkSeen")),
+		connect.WithHandlerOptions(opts...),
+	)
 	guideServiceGetMapHandler := connect.NewUnaryHandler(
 		GuideServiceGetMapProcedure,
 		svc.GetMap,
@@ -309,6 +443,16 @@ func NewGuideServiceHandler(svc GuideServiceHandler, opts ...connect.HandlerOpti
 			guideServiceGetLevelHandler.ServeHTTP(w, r)
 		case GuideServiceSetLevelProcedure:
 			guideServiceSetLevelHandler.ServeHTTP(w, r)
+		case GuideServiceGetSettingsProcedure:
+			guideServiceGetSettingsHandler.ServeHTTP(w, r)
+		case GuideServiceSetSettingsProcedure:
+			guideServiceSetSettingsHandler.ServeHTTP(w, r)
+		case GuideServiceGetWorkspaceSettingsProcedure:
+			guideServiceGetWorkspaceSettingsHandler.ServeHTTP(w, r)
+		case GuideServiceSetWorkspaceSettingsProcedure:
+			guideServiceSetWorkspaceSettingsHandler.ServeHTTP(w, r)
+		case GuideServiceMarkSeenProcedure:
+			guideServiceMarkSeenHandler.ServeHTTP(w, r)
 		case GuideServiceGetMapProcedure:
 			guideServiceGetMapHandler.ServeHTTP(w, r)
 		case GuideServiceDescribeAppProcedure:
@@ -348,6 +492,26 @@ func (UnimplementedGuideServiceHandler) GetLevel(context.Context, *connect.Reque
 
 func (UnimplementedGuideServiceHandler) SetLevel(context.Context, *connect.Request[v1.SetLevelRequest]) (*connect.Response[v1.SetLevelResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.guide.v1.GuideService.SetLevel is not implemented"))
+}
+
+func (UnimplementedGuideServiceHandler) GetSettings(context.Context, *connect.Request[v1.GetSettingsRequest]) (*connect.Response[v1.GetSettingsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.guide.v1.GuideService.GetSettings is not implemented"))
+}
+
+func (UnimplementedGuideServiceHandler) SetSettings(context.Context, *connect.Request[v1.SetSettingsRequest]) (*connect.Response[v1.SetSettingsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.guide.v1.GuideService.SetSettings is not implemented"))
+}
+
+func (UnimplementedGuideServiceHandler) GetWorkspaceSettings(context.Context, *connect.Request[v1.GetWorkspaceSettingsRequest]) (*connect.Response[v1.GetWorkspaceSettingsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.guide.v1.GuideService.GetWorkspaceSettings is not implemented"))
+}
+
+func (UnimplementedGuideServiceHandler) SetWorkspaceSettings(context.Context, *connect.Request[v1.SetWorkspaceSettingsRequest]) (*connect.Response[v1.SetWorkspaceSettingsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.guide.v1.GuideService.SetWorkspaceSettings is not implemented"))
+}
+
+func (UnimplementedGuideServiceHandler) MarkSeen(context.Context, *connect.Request[v1.MarkSeenRequest]) (*connect.Response[v1.MarkSeenResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.guide.v1.GuideService.MarkSeen is not implemented"))
 }
 
 func (UnimplementedGuideServiceHandler) GetMap(context.Context, *connect.Request[v1.GetMapRequest]) (*connect.Response[v1.GetMapResponse], error) {
