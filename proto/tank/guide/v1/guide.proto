@@ -409,13 +409,14 @@ message SetLevelResponse {
 enum Involvement {
   // As a person's own choice: follow the workspace's default.
   INVOLVEMENT_UNSPECIFIED = 0;
-  // Nothing of Guide is shown anywhere.
+  // Nothing of Guide is shown anywhere. What everyone gets until they, or their workspace,
+  // choose otherwise: Guide is off until someone turns it on (Robby, 2026-12-01).
   INVOLVEMENT_OFF = 1;
   // "When I ask": hidden until the person opens it (the help button, or asking Neural how to
   // do something).
   INVOLVEMENT_ASK = 2;
   // The "What you can do here" row appears on screens the person has not used before, then
-  // gets out of the way. What a new person gets when nobody has chosen otherwise.
+  // gets out of the way.
   INVOLVEMENT_SUGGEST = 3;
   // Offers a walk-through on the first visit to a screen, and offers "Stuck?" when the
   // person stalls.
@@ -432,9 +433,9 @@ message Settings {
   // person's. It never sends, pays, signs or deletes (Step.yours).
   bool drive = 2;
   // What is in use now, never unspecified: OFF when workspace_off, else the person's choice,
-  // else the workspace's default, else SUGGEST. Set by the server only.
+  // else the workspace's default, else OFF. Set by the server only.
   Involvement effective = 3;
-  // The workspace's default for its members, never unspecified (SUGGEST when the workspace
+  // The workspace's default for its members, never unspecified (OFF when the workspace
   // has not chosen). Set by the server only.
   Involvement workspace_default = 4;
   // An admin turned Guide off for the whole workspace. It wins over every choice here: the
@@ -448,7 +449,7 @@ message Settings {
 
 message GetSettingsRequest {
   // The workspace the person is in. Empty: no workspace default or off switch applies, and
-  // effective is the person's own choice, or SUGGEST.
+  // effective is the person's own choice, or OFF.
   string workspace_id = 1;
   // Empty for the signed-in person. An embedding app names its visitor, as in GetLevel.
   Embed embed = 2;
@@ -475,7 +476,7 @@ message SetSettingsResponse {
 
 // WorkspaceSettings is what a workspace's admins decide about Guide for everyone in it.
 message WorkspaceSettings {
-  // What a member gets until they choose for themselves. Unspecified means SUGGEST.
+  // What a member gets until they choose for themselves. Unspecified means OFF.
   Involvement default_involvement = 1;
   // Guide is off for everyone in the workspace, whatever they chose.
   bool off = 2;
