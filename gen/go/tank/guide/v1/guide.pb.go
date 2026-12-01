@@ -450,13 +450,14 @@ type Involvement int32
 const (
 	// As a person's own choice: follow the workspace's default.
 	Involvement_INVOLVEMENT_UNSPECIFIED Involvement = 0
-	// Nothing of Guide is shown anywhere.
+	// Nothing of Guide is shown anywhere. What everyone gets until they, or their workspace,
+	// choose otherwise: Guide is off until someone turns it on (Robby, 2026-12-01).
 	Involvement_INVOLVEMENT_OFF Involvement = 1
 	// "When I ask": hidden until the person opens it (the help button, or asking Neural how to
 	// do something).
 	Involvement_INVOLVEMENT_ASK Involvement = 2
 	// The "What you can do here" row appears on screens the person has not used before, then
-	// gets out of the way. What a new person gets when nobody has chosen otherwise.
+	// gets out of the way.
 	Involvement_INVOLVEMENT_SUGGEST Involvement = 3
 	// Offers a walk-through on the first visit to a screen, and offers "Stuck?" when the
 	// person stalls.
@@ -2263,9 +2264,9 @@ type Settings struct {
 	// person's. It never sends, pays, signs or deletes (Step.yours).
 	Drive bool `protobuf:"varint,2,opt,name=drive,proto3" json:"drive,omitempty"`
 	// What is in use now, never unspecified: OFF when workspace_off, else the person's choice,
-	// else the workspace's default, else SUGGEST. Set by the server only.
+	// else the workspace's default, else OFF. Set by the server only.
 	Effective Involvement `protobuf:"varint,3,opt,name=effective,proto3,enum=tank.guide.v1.Involvement" json:"effective,omitempty"`
-	// The workspace's default for its members, never unspecified (SUGGEST when the workspace
+	// The workspace's default for its members, never unspecified (OFF when the workspace
 	// has not chosen). Set by the server only.
 	WorkspaceDefault Involvement `protobuf:"varint,4,opt,name=workspace_default,json=workspaceDefault,proto3,enum=tank.guide.v1.Involvement" json:"workspace_default,omitempty"`
 	// An admin turned Guide off for the whole workspace. It wins over every choice here: the
@@ -2361,7 +2362,7 @@ func (x *Settings) GetLevel() Level {
 type GetSettingsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The workspace the person is in. Empty: no workspace default or off switch applies, and
-	// effective is the person's own choice, or SUGGEST.
+	// effective is the person's own choice, or OFF.
 	WorkspaceId string `protobuf:"bytes,1,opt,name=workspace_id,json=workspaceId,proto3" json:"workspace_id,omitempty"`
 	// Empty for the signed-in person. An embedding app names its visitor, as in GetLevel.
 	Embed         *Embed `protobuf:"bytes,2,opt,name=embed,proto3" json:"embed,omitempty"`
@@ -2576,7 +2577,7 @@ func (x *SetSettingsResponse) GetSettings() *Settings {
 // WorkspaceSettings is what a workspace's admins decide about Guide for everyone in it.
 type WorkspaceSettings struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// What a member gets until they choose for themselves. Unspecified means SUGGEST.
+	// What a member gets until they choose for themselves. Unspecified means OFF.
 	DefaultInvolvement Involvement `protobuf:"varint,1,opt,name=default_involvement,json=defaultInvolvement,proto3,enum=tank.guide.v1.Involvement" json:"default_involvement,omitempty"`
 	// Guide is off for everyone in the workspace, whatever they chose.
 	Off           bool `protobuf:"varint,2,opt,name=off,proto3" json:"off,omitempty"`
