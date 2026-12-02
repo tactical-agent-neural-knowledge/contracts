@@ -35,6 +35,7 @@ message ThinkTank {
   google.protobuf.Timestamp ended_at = 9;      // set only once ended
   repeated ThinkTankParticipant participants = 10; // currently connected
   bool locked = 11;                            // host locked the room: nobody new may join
+  Recording recording = 12;                    // the meeting's recording; state NONE when never started
 }
 
 message StartThinkTankRequest {
@@ -107,6 +108,94 @@ message GetEntitlementResponse {
   int64 used_minutes = 4;      // this billing period
 }
 
+// Recording lifecycle of a think tank. Only a recorded meeting is ever transcribed.
+enum RecordingState {
+  RECORDING_STATE_UNSPECIFIED = 0;
+  RECORDING_STATE_NONE = 1;        // never recorded
+  RECORDING_STATE_RECORDING = 2;   // a host started it and the egress is running
+  RECORDING_STATE_PROCESSING = 3;  // stopped; transcript being produced
+  RECORDING_STATE_READY = 4;       // transcript written; task candidates follow
+  RECORDING_STATE_FAILED = 5;      // see failure_reason
+}
+
+message Recording {
+  RecordingState state = 1;
+  string started_by = 2;
+  google.protobuf.Timestamp started_at = 3;
+  google.protobuf.Timestamp stopped_at = 4;   // set once stopped
+  int64 duration_seconds = 5;                 // set once stopped
+  // Set when a step was not run, e.g. the workspace has no agent time left for the
+  // task proposal or the transcript summary. Empty otherwise.
+  string skipped_reason = 6;
+  string failure_reason = 7;                  // set when state is FAILED
+}
+
+message TranscriptSegment {
+  string id = 1;
+  string speaker_user_id = 2; // empty when the speaker could not be matched to a participant
+  string speaker_name = 3;
+  int64 start_ms = 4;         // offset from the start of the recording
+  int64 end_ms = 5;
+  string text = 6;
+}
+
+enum TaskCandidateStatus {
+  TASK_CANDIDATE_STATUS_UNSPECIFIED = 0;
+  TASK_CANDIDATE_STATUS_PROPOSED = 1; // waiting for every attendee to approve
+  TASK_CANDIDATE_STATUS_APPROVED = 2; // every attendee approved; the task is being created
+  TASK_CANDIDATE_STATUS_DECLINED = 3; // any attendee declined; nothing is created
+  TASK_CANDIDATE_STATUS_CREATED = 4;  // a real task exists; task_id is set
+}
+
+enum TaskCandidateDecision {
+  TASK_CANDIDATE_DECISION_UNSPECIFIED = 0;
+  TASK_CANDIDATE_DECISION_APPROVE = 1;
+  TASK_CANDIDATE_DECISION_DECLINE = 2;
+}
+
+message TaskApproval {
+  string user_id = 1;
+  TaskCandidateDecision decision = 2;
+  google.protobuf.Timestamp decided_at = 3;
+}
+
+message TaskCandidate {
+  string id = 1;
+  string think_tank_id = 2;
+  string title = 3;
+  string detail = 4;
+  string source_quote = 5;       // a verbatim substring of the transcript
+  TaskCandidateStatus status = 6;
+  repeated TaskApproval approvals = 7;
+  string task_id = 8;            // set once CREATED
+  repeated string attendee_user_ids = 9; // everyone who was in the meeting; all must approve
+}
+
+message StartRecordingRequest { string think_tank_id = 1; }
+message StartRecordingResponse { Recording recording = 1; }
+
+// Host only. Stopping ends the egress; the transcript is produced after LiveKit reports it.
+message StopRecordingRequest { string think_tank_id = 1; }
+message StopRecordingResponse { Recording recording = 1; }
+
+message GetRecordingRequest { string think_tank_id = 1; }
+message GetRecordingResponse { Recording recording = 1; }
+
+// Attendees of the meeting only; empty until the transcript is READY.
+message ListTranscriptRequest { string think_tank_id = 1; }
+message ListTranscriptResponse { repeated TranscriptSegment segments = 1; }
+
+message ListTaskCandidatesRequest { string think_tank_id = 1; }
+message ListTaskCandidatesResponse { repeated TaskCandidate candidates = 1; }
+
+// Each attendee approves or declines once. Nothing is created until every attendee
+// has approved; a single decline marks the candidate DECLINED.
+message DecideTaskCandidateRequest {
+  string task_candidate_id = 1;
+  TaskCandidateDecision decision = 2;
+}
+message DecideTaskCandidateResponse { TaskCandidate candidate = 1; }
+
 service ThinkTankService {
   rpc StartThinkTank(StartThinkTankRequest) returns (StartThinkTankResponse);
   rpc JoinThinkTank(JoinThinkTankRequest) returns (JoinThinkTankResponse);
@@ -121,4 +210,10 @@ service ThinkTankService {
   rpc SetLocked(SetLockedRequest) returns (SetLockedResponse);
   rpc PromoteHost(PromoteHostRequest) returns (PromoteHostResponse);
   rpc GetEntitlement(GetEntitlementRequest) returns (GetEntitlementResponse);
+  rpc StartRecording(StartRecordingRequest) returns (StartRecordingResponse);
+  rpc StopRecording(StopRecordingRequest) returns (StopRecordingResponse);
+  rpc GetRecording(GetRecordingRequest) returns (GetRecordingResponse);
+  rpc ListTranscript(ListTranscriptRequest) returns (ListTranscriptResponse);
+  rpc ListTaskCandidates(ListTaskCandidatesRequest) returns (ListTaskCandidatesResponse);
+  rpc DecideTaskCandidate(DecideTaskCandidateRequest) returns (DecideTaskCandidateResponse);
 }

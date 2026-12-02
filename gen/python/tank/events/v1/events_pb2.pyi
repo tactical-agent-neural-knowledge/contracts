@@ -403,6 +403,14 @@ class ThinkTankRemoved(_message.Message):
     think_tank: _thinktank_pb2.ThinkTank
     def __init__(self, think_tank: _Optional[_Union[_thinktank_pb2.ThinkTank, _Mapping]] = ...) -> None: ...
 
+class ThinkTankRecordingChanged(_message.Message):
+    __slots__ = ("think_tank", "recording")
+    THINK_TANK_FIELD_NUMBER: _ClassVar[int]
+    RECORDING_FIELD_NUMBER: _ClassVar[int]
+    think_tank: _thinktank_pb2.ThinkTank
+    recording: _thinktank_pb2.Recording
+    def __init__(self, think_tank: _Optional[_Union[_thinktank_pb2.ThinkTank, _Mapping]] = ..., recording: _Optional[_Union[_thinktank_pb2.Recording, _Mapping]] = ...) -> None: ...
+
 class MemberRoleChanged(_message.Message):
     __slots__ = ("member", "previous_role", "actor_id")
     MEMBER_FIELD_NUMBER: _ClassVar[int]
