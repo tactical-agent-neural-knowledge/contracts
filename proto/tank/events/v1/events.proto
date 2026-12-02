@@ -274,6 +274,12 @@ message ThinkTankParticipantsChanged {
 message ThinkTankRemoved {
   tank.thinktank.v1.ThinkTank think_tank = 1;
 }
+// think_tank.recording.changed on the same subjects as think_tank.started: a host
+// started or stopped the recording, or its state moved (PROCESSING, READY, FAILED).
+message ThinkTankRecordingChanged {
+  tank.thinktank.v1.ThinkTank think_tank = 1;
+  tank.thinktank.v1.Recording recording = 2;
+}
 // member.role_changed on evt.{ws}.ws and on the member's user subject.
 message MemberRoleChanged {
   tank.workspace.v1.Member member = 1;

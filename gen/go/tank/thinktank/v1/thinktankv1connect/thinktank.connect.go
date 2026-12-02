@@ -72,6 +72,24 @@ const (
 	// ThinkTankServiceGetEntitlementProcedure is the fully-qualified name of the ThinkTankService's
 	// GetEntitlement RPC.
 	ThinkTankServiceGetEntitlementProcedure = "/tank.thinktank.v1.ThinkTankService/GetEntitlement"
+	// ThinkTankServiceStartRecordingProcedure is the fully-qualified name of the ThinkTankService's
+	// StartRecording RPC.
+	ThinkTankServiceStartRecordingProcedure = "/tank.thinktank.v1.ThinkTankService/StartRecording"
+	// ThinkTankServiceStopRecordingProcedure is the fully-qualified name of the ThinkTankService's
+	// StopRecording RPC.
+	ThinkTankServiceStopRecordingProcedure = "/tank.thinktank.v1.ThinkTankService/StopRecording"
+	// ThinkTankServiceGetRecordingProcedure is the fully-qualified name of the ThinkTankService's
+	// GetRecording RPC.
+	ThinkTankServiceGetRecordingProcedure = "/tank.thinktank.v1.ThinkTankService/GetRecording"
+	// ThinkTankServiceListTranscriptProcedure is the fully-qualified name of the ThinkTankService's
+	// ListTranscript RPC.
+	ThinkTankServiceListTranscriptProcedure = "/tank.thinktank.v1.ThinkTankService/ListTranscript"
+	// ThinkTankServiceListTaskCandidatesProcedure is the fully-qualified name of the ThinkTankService's
+	// ListTaskCandidates RPC.
+	ThinkTankServiceListTaskCandidatesProcedure = "/tank.thinktank.v1.ThinkTankService/ListTaskCandidates"
+	// ThinkTankServiceDecideTaskCandidateProcedure is the fully-qualified name of the
+	// ThinkTankService's DecideTaskCandidate RPC.
+	ThinkTankServiceDecideTaskCandidateProcedure = "/tank.thinktank.v1.ThinkTankService/DecideTaskCandidate"
 )
 
 // ThinkTankServiceClient is a client for the tank.thinktank.v1.ThinkTankService service.
@@ -89,6 +107,12 @@ type ThinkTankServiceClient interface {
 	SetLocked(context.Context, *connect.Request[v1.SetLockedRequest]) (*connect.Response[v1.SetLockedResponse], error)
 	PromoteHost(context.Context, *connect.Request[v1.PromoteHostRequest]) (*connect.Response[v1.PromoteHostResponse], error)
 	GetEntitlement(context.Context, *connect.Request[v1.GetEntitlementRequest]) (*connect.Response[v1.GetEntitlementResponse], error)
+	StartRecording(context.Context, *connect.Request[v1.StartRecordingRequest]) (*connect.Response[v1.StartRecordingResponse], error)
+	StopRecording(context.Context, *connect.Request[v1.StopRecordingRequest]) (*connect.Response[v1.StopRecordingResponse], error)
+	GetRecording(context.Context, *connect.Request[v1.GetRecordingRequest]) (*connect.Response[v1.GetRecordingResponse], error)
+	ListTranscript(context.Context, *connect.Request[v1.ListTranscriptRequest]) (*connect.Response[v1.ListTranscriptResponse], error)
+	ListTaskCandidates(context.Context, *connect.Request[v1.ListTaskCandidatesRequest]) (*connect.Response[v1.ListTaskCandidatesResponse], error)
+	DecideTaskCandidate(context.Context, *connect.Request[v1.DecideTaskCandidateRequest]) (*connect.Response[v1.DecideTaskCandidateResponse], error)
 }
 
 // NewThinkTankServiceClient constructs a client for the tank.thinktank.v1.ThinkTankService service.
@@ -180,6 +204,42 @@ func NewThinkTankServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			connect.WithSchema(thinkTankServiceMethods.ByName("GetEntitlement")),
 			connect.WithClientOptions(opts...),
 		),
+		startRecording: connect.NewClient[v1.StartRecordingRequest, v1.StartRecordingResponse](
+			httpClient,
+			baseURL+ThinkTankServiceStartRecordingProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("StartRecording")),
+			connect.WithClientOptions(opts...),
+		),
+		stopRecording: connect.NewClient[v1.StopRecordingRequest, v1.StopRecordingResponse](
+			httpClient,
+			baseURL+ThinkTankServiceStopRecordingProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("StopRecording")),
+			connect.WithClientOptions(opts...),
+		),
+		getRecording: connect.NewClient[v1.GetRecordingRequest, v1.GetRecordingResponse](
+			httpClient,
+			baseURL+ThinkTankServiceGetRecordingProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("GetRecording")),
+			connect.WithClientOptions(opts...),
+		),
+		listTranscript: connect.NewClient[v1.ListTranscriptRequest, v1.ListTranscriptResponse](
+			httpClient,
+			baseURL+ThinkTankServiceListTranscriptProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("ListTranscript")),
+			connect.WithClientOptions(opts...),
+		),
+		listTaskCandidates: connect.NewClient[v1.ListTaskCandidatesRequest, v1.ListTaskCandidatesResponse](
+			httpClient,
+			baseURL+ThinkTankServiceListTaskCandidatesProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("ListTaskCandidates")),
+			connect.WithClientOptions(opts...),
+		),
+		decideTaskCandidate: connect.NewClient[v1.DecideTaskCandidateRequest, v1.DecideTaskCandidateResponse](
+			httpClient,
+			baseURL+ThinkTankServiceDecideTaskCandidateProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("DecideTaskCandidate")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -198,6 +258,12 @@ type thinkTankServiceClient struct {
 	setLocked            *connect.Client[v1.SetLockedRequest, v1.SetLockedResponse]
 	promoteHost          *connect.Client[v1.PromoteHostRequest, v1.PromoteHostResponse]
 	getEntitlement       *connect.Client[v1.GetEntitlementRequest, v1.GetEntitlementResponse]
+	startRecording       *connect.Client[v1.StartRecordingRequest, v1.StartRecordingResponse]
+	stopRecording        *connect.Client[v1.StopRecordingRequest, v1.StopRecordingResponse]
+	getRecording         *connect.Client[v1.GetRecordingRequest, v1.GetRecordingResponse]
+	listTranscript       *connect.Client[v1.ListTranscriptRequest, v1.ListTranscriptResponse]
+	listTaskCandidates   *connect.Client[v1.ListTaskCandidatesRequest, v1.ListTaskCandidatesResponse]
+	decideTaskCandidate  *connect.Client[v1.DecideTaskCandidateRequest, v1.DecideTaskCandidateResponse]
 }
 
 // StartThinkTank calls tank.thinktank.v1.ThinkTankService.StartThinkTank.
@@ -265,6 +331,36 @@ func (c *thinkTankServiceClient) GetEntitlement(ctx context.Context, req *connec
 	return c.getEntitlement.CallUnary(ctx, req)
 }
 
+// StartRecording calls tank.thinktank.v1.ThinkTankService.StartRecording.
+func (c *thinkTankServiceClient) StartRecording(ctx context.Context, req *connect.Request[v1.StartRecordingRequest]) (*connect.Response[v1.StartRecordingResponse], error) {
+	return c.startRecording.CallUnary(ctx, req)
+}
+
+// StopRecording calls tank.thinktank.v1.ThinkTankService.StopRecording.
+func (c *thinkTankServiceClient) StopRecording(ctx context.Context, req *connect.Request[v1.StopRecordingRequest]) (*connect.Response[v1.StopRecordingResponse], error) {
+	return c.stopRecording.CallUnary(ctx, req)
+}
+
+// GetRecording calls tank.thinktank.v1.ThinkTankService.GetRecording.
+func (c *thinkTankServiceClient) GetRecording(ctx context.Context, req *connect.Request[v1.GetRecordingRequest]) (*connect.Response[v1.GetRecordingResponse], error) {
+	return c.getRecording.CallUnary(ctx, req)
+}
+
+// ListTranscript calls tank.thinktank.v1.ThinkTankService.ListTranscript.
+func (c *thinkTankServiceClient) ListTranscript(ctx context.Context, req *connect.Request[v1.ListTranscriptRequest]) (*connect.Response[v1.ListTranscriptResponse], error) {
+	return c.listTranscript.CallUnary(ctx, req)
+}
+
+// ListTaskCandidates calls tank.thinktank.v1.ThinkTankService.ListTaskCandidates.
+func (c *thinkTankServiceClient) ListTaskCandidates(ctx context.Context, req *connect.Request[v1.ListTaskCandidatesRequest]) (*connect.Response[v1.ListTaskCandidatesResponse], error) {
+	return c.listTaskCandidates.CallUnary(ctx, req)
+}
+
+// DecideTaskCandidate calls tank.thinktank.v1.ThinkTankService.DecideTaskCandidate.
+func (c *thinkTankServiceClient) DecideTaskCandidate(ctx context.Context, req *connect.Request[v1.DecideTaskCandidateRequest]) (*connect.Response[v1.DecideTaskCandidateResponse], error) {
+	return c.decideTaskCandidate.CallUnary(ctx, req)
+}
+
 // ThinkTankServiceHandler is an implementation of the tank.thinktank.v1.ThinkTankService service.
 type ThinkTankServiceHandler interface {
 	StartThinkTank(context.Context, *connect.Request[v1.StartThinkTankRequest]) (*connect.Response[v1.StartThinkTankResponse], error)
@@ -280,6 +376,12 @@ type ThinkTankServiceHandler interface {
 	SetLocked(context.Context, *connect.Request[v1.SetLockedRequest]) (*connect.Response[v1.SetLockedResponse], error)
 	PromoteHost(context.Context, *connect.Request[v1.PromoteHostRequest]) (*connect.Response[v1.PromoteHostResponse], error)
 	GetEntitlement(context.Context, *connect.Request[v1.GetEntitlementRequest]) (*connect.Response[v1.GetEntitlementResponse], error)
+	StartRecording(context.Context, *connect.Request[v1.StartRecordingRequest]) (*connect.Response[v1.StartRecordingResponse], error)
+	StopRecording(context.Context, *connect.Request[v1.StopRecordingRequest]) (*connect.Response[v1.StopRecordingResponse], error)
+	GetRecording(context.Context, *connect.Request[v1.GetRecordingRequest]) (*connect.Response[v1.GetRecordingResponse], error)
+	ListTranscript(context.Context, *connect.Request[v1.ListTranscriptRequest]) (*connect.Response[v1.ListTranscriptResponse], error)
+	ListTaskCandidates(context.Context, *connect.Request[v1.ListTaskCandidatesRequest]) (*connect.Response[v1.ListTaskCandidatesResponse], error)
+	DecideTaskCandidate(context.Context, *connect.Request[v1.DecideTaskCandidateRequest]) (*connect.Response[v1.DecideTaskCandidateResponse], error)
 }
 
 // NewThinkTankServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -367,6 +469,42 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 		connect.WithSchema(thinkTankServiceMethods.ByName("GetEntitlement")),
 		connect.WithHandlerOptions(opts...),
 	)
+	thinkTankServiceStartRecordingHandler := connect.NewUnaryHandler(
+		ThinkTankServiceStartRecordingProcedure,
+		svc.StartRecording,
+		connect.WithSchema(thinkTankServiceMethods.ByName("StartRecording")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceStopRecordingHandler := connect.NewUnaryHandler(
+		ThinkTankServiceStopRecordingProcedure,
+		svc.StopRecording,
+		connect.WithSchema(thinkTankServiceMethods.ByName("StopRecording")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceGetRecordingHandler := connect.NewUnaryHandler(
+		ThinkTankServiceGetRecordingProcedure,
+		svc.GetRecording,
+		connect.WithSchema(thinkTankServiceMethods.ByName("GetRecording")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceListTranscriptHandler := connect.NewUnaryHandler(
+		ThinkTankServiceListTranscriptProcedure,
+		svc.ListTranscript,
+		connect.WithSchema(thinkTankServiceMethods.ByName("ListTranscript")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceListTaskCandidatesHandler := connect.NewUnaryHandler(
+		ThinkTankServiceListTaskCandidatesProcedure,
+		svc.ListTaskCandidates,
+		connect.WithSchema(thinkTankServiceMethods.ByName("ListTaskCandidates")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceDecideTaskCandidateHandler := connect.NewUnaryHandler(
+		ThinkTankServiceDecideTaskCandidateProcedure,
+		svc.DecideTaskCandidate,
+		connect.WithSchema(thinkTankServiceMethods.ByName("DecideTaskCandidate")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.thinktank.v1.ThinkTankService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case ThinkTankServiceStartThinkTankProcedure:
@@ -395,6 +533,18 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 			thinkTankServicePromoteHostHandler.ServeHTTP(w, r)
 		case ThinkTankServiceGetEntitlementProcedure:
 			thinkTankServiceGetEntitlementHandler.ServeHTTP(w, r)
+		case ThinkTankServiceStartRecordingProcedure:
+			thinkTankServiceStartRecordingHandler.ServeHTTP(w, r)
+		case ThinkTankServiceStopRecordingProcedure:
+			thinkTankServiceStopRecordingHandler.ServeHTTP(w, r)
+		case ThinkTankServiceGetRecordingProcedure:
+			thinkTankServiceGetRecordingHandler.ServeHTTP(w, r)
+		case ThinkTankServiceListTranscriptProcedure:
+			thinkTankServiceListTranscriptHandler.ServeHTTP(w, r)
+		case ThinkTankServiceListTaskCandidatesProcedure:
+			thinkTankServiceListTaskCandidatesHandler.ServeHTTP(w, r)
+		case ThinkTankServiceDecideTaskCandidateProcedure:
+			thinkTankServiceDecideTaskCandidateHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -454,4 +604,28 @@ func (UnimplementedThinkTankServiceHandler) PromoteHost(context.Context, *connec
 
 func (UnimplementedThinkTankServiceHandler) GetEntitlement(context.Context, *connect.Request[v1.GetEntitlementRequest]) (*connect.Response[v1.GetEntitlementResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.GetEntitlement is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) StartRecording(context.Context, *connect.Request[v1.StartRecordingRequest]) (*connect.Response[v1.StartRecordingResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.StartRecording is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) StopRecording(context.Context, *connect.Request[v1.StopRecordingRequest]) (*connect.Response[v1.StopRecordingResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.StopRecording is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) GetRecording(context.Context, *connect.Request[v1.GetRecordingRequest]) (*connect.Response[v1.GetRecordingResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.GetRecording is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) ListTranscript(context.Context, *connect.Request[v1.ListTranscriptRequest]) (*connect.Response[v1.ListTranscriptResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.ListTranscript is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) ListTaskCandidates(context.Context, *connect.Request[v1.ListTaskCandidatesRequest]) (*connect.Response[v1.ListTaskCandidatesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.ListTaskCandidates is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) DecideTaskCandidate(context.Context, *connect.Request[v1.DecideTaskCandidateRequest]) (*connect.Response[v1.DecideTaskCandidateResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.DecideTaskCandidate is not implemented"))
 }

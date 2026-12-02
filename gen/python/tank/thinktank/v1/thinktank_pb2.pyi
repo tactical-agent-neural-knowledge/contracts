@@ -12,9 +12,46 @@ class ThinkTankState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     THINK_TANK_STATE_UNSPECIFIED: _ClassVar[ThinkTankState]
     THINK_TANK_STATE_LIVE: _ClassVar[ThinkTankState]
     THINK_TANK_STATE_ENDED: _ClassVar[ThinkTankState]
+
+class RecordingState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    RECORDING_STATE_UNSPECIFIED: _ClassVar[RecordingState]
+    RECORDING_STATE_NONE: _ClassVar[RecordingState]
+    RECORDING_STATE_RECORDING: _ClassVar[RecordingState]
+    RECORDING_STATE_PROCESSING: _ClassVar[RecordingState]
+    RECORDING_STATE_READY: _ClassVar[RecordingState]
+    RECORDING_STATE_FAILED: _ClassVar[RecordingState]
+
+class TaskCandidateStatus(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    TASK_CANDIDATE_STATUS_UNSPECIFIED: _ClassVar[TaskCandidateStatus]
+    TASK_CANDIDATE_STATUS_PROPOSED: _ClassVar[TaskCandidateStatus]
+    TASK_CANDIDATE_STATUS_APPROVED: _ClassVar[TaskCandidateStatus]
+    TASK_CANDIDATE_STATUS_DECLINED: _ClassVar[TaskCandidateStatus]
+    TASK_CANDIDATE_STATUS_CREATED: _ClassVar[TaskCandidateStatus]
+
+class TaskCandidateDecision(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    TASK_CANDIDATE_DECISION_UNSPECIFIED: _ClassVar[TaskCandidateDecision]
+    TASK_CANDIDATE_DECISION_APPROVE: _ClassVar[TaskCandidateDecision]
+    TASK_CANDIDATE_DECISION_DECLINE: _ClassVar[TaskCandidateDecision]
 THINK_TANK_STATE_UNSPECIFIED: ThinkTankState
 THINK_TANK_STATE_LIVE: ThinkTankState
 THINK_TANK_STATE_ENDED: ThinkTankState
+RECORDING_STATE_UNSPECIFIED: RecordingState
+RECORDING_STATE_NONE: RecordingState
+RECORDING_STATE_RECORDING: RecordingState
+RECORDING_STATE_PROCESSING: RecordingState
+RECORDING_STATE_READY: RecordingState
+RECORDING_STATE_FAILED: RecordingState
+TASK_CANDIDATE_STATUS_UNSPECIFIED: TaskCandidateStatus
+TASK_CANDIDATE_STATUS_PROPOSED: TaskCandidateStatus
+TASK_CANDIDATE_STATUS_APPROVED: TaskCandidateStatus
+TASK_CANDIDATE_STATUS_DECLINED: TaskCandidateStatus
+TASK_CANDIDATE_STATUS_CREATED: TaskCandidateStatus
+TASK_CANDIDATE_DECISION_UNSPECIFIED: TaskCandidateDecision
+TASK_CANDIDATE_DECISION_APPROVE: TaskCandidateDecision
+TASK_CANDIDATE_DECISION_DECLINE: TaskCandidateDecision
 
 class ThinkTankParticipant(_message.Message):
     __slots__ = ("user_id", "joined_at", "muted", "video_on", "sharing", "hand_raised", "is_host")
@@ -35,7 +72,7 @@ class ThinkTankParticipant(_message.Message):
     def __init__(self, user_id: _Optional[str] = ..., joined_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., muted: bool = ..., video_on: bool = ..., sharing: bool = ..., hand_raised: bool = ..., is_host: bool = ...) -> None: ...
 
 class ThinkTank(_message.Message):
-    __slots__ = ("id", "workspace_id", "channel_id", "title", "room_name", "started_by", "state", "started_at", "ended_at", "participants", "locked")
+    __slots__ = ("id", "workspace_id", "channel_id", "title", "room_name", "started_by", "state", "started_at", "ended_at", "participants", "locked", "recording")
     ID_FIELD_NUMBER: _ClassVar[int]
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
@@ -47,6 +84,7 @@ class ThinkTank(_message.Message):
     ENDED_AT_FIELD_NUMBER: _ClassVar[int]
     PARTICIPANTS_FIELD_NUMBER: _ClassVar[int]
     LOCKED_FIELD_NUMBER: _ClassVar[int]
+    RECORDING_FIELD_NUMBER: _ClassVar[int]
     id: str
     workspace_id: str
     channel_id: str
@@ -58,7 +96,8 @@ class ThinkTank(_message.Message):
     ended_at: _timestamp_pb2.Timestamp
     participants: _containers.RepeatedCompositeFieldContainer[ThinkTankParticipant]
     locked: bool
-    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., title: _Optional[str] = ..., room_name: _Optional[str] = ..., started_by: _Optional[str] = ..., state: _Optional[_Union[ThinkTankState, str]] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ended_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., participants: _Optional[_Iterable[_Union[ThinkTankParticipant, _Mapping]]] = ..., locked: bool = ...) -> None: ...
+    recording: Recording
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., title: _Optional[str] = ..., room_name: _Optional[str] = ..., started_by: _Optional[str] = ..., state: _Optional[_Union[ThinkTankState, str]] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ended_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., participants: _Optional[_Iterable[_Union[ThinkTankParticipant, _Mapping]]] = ..., locked: bool = ..., recording: _Optional[_Union[Recording, _Mapping]] = ...) -> None: ...
 
 class StartThinkTankRequest(_message.Message):
     __slots__ = ("channel_id", "title", "audio_only")
@@ -245,3 +284,143 @@ class GetEntitlementResponse(_message.Message):
     included_minutes: int
     used_minutes: int
     def __init__(self, enabled: bool = ..., audio_only_free: bool = ..., included_minutes: _Optional[int] = ..., used_minutes: _Optional[int] = ...) -> None: ...
+
+class Recording(_message.Message):
+    __slots__ = ("state", "started_by", "started_at", "stopped_at", "duration_seconds", "skipped_reason", "failure_reason")
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    STARTED_BY_FIELD_NUMBER: _ClassVar[int]
+    STARTED_AT_FIELD_NUMBER: _ClassVar[int]
+    STOPPED_AT_FIELD_NUMBER: _ClassVar[int]
+    DURATION_SECONDS_FIELD_NUMBER: _ClassVar[int]
+    SKIPPED_REASON_FIELD_NUMBER: _ClassVar[int]
+    FAILURE_REASON_FIELD_NUMBER: _ClassVar[int]
+    state: RecordingState
+    started_by: str
+    started_at: _timestamp_pb2.Timestamp
+    stopped_at: _timestamp_pb2.Timestamp
+    duration_seconds: int
+    skipped_reason: str
+    failure_reason: str
+    def __init__(self, state: _Optional[_Union[RecordingState, str]] = ..., started_by: _Optional[str] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., stopped_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., duration_seconds: _Optional[int] = ..., skipped_reason: _Optional[str] = ..., failure_reason: _Optional[str] = ...) -> None: ...
+
+class TranscriptSegment(_message.Message):
+    __slots__ = ("id", "speaker_user_id", "speaker_name", "start_ms", "end_ms", "text")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    SPEAKER_USER_ID_FIELD_NUMBER: _ClassVar[int]
+    SPEAKER_NAME_FIELD_NUMBER: _ClassVar[int]
+    START_MS_FIELD_NUMBER: _ClassVar[int]
+    END_MS_FIELD_NUMBER: _ClassVar[int]
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    speaker_user_id: str
+    speaker_name: str
+    start_ms: int
+    end_ms: int
+    text: str
+    def __init__(self, id: _Optional[str] = ..., speaker_user_id: _Optional[str] = ..., speaker_name: _Optional[str] = ..., start_ms: _Optional[int] = ..., end_ms: _Optional[int] = ..., text: _Optional[str] = ...) -> None: ...
+
+class TaskApproval(_message.Message):
+    __slots__ = ("user_id", "decision", "decided_at")
+    USER_ID_FIELD_NUMBER: _ClassVar[int]
+    DECISION_FIELD_NUMBER: _ClassVar[int]
+    DECIDED_AT_FIELD_NUMBER: _ClassVar[int]
+    user_id: str
+    decision: TaskCandidateDecision
+    decided_at: _timestamp_pb2.Timestamp
+    def __init__(self, user_id: _Optional[str] = ..., decision: _Optional[_Union[TaskCandidateDecision, str]] = ..., decided_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class TaskCandidate(_message.Message):
+    __slots__ = ("id", "think_tank_id", "title", "detail", "source_quote", "status", "approvals", "task_id", "attendee_user_ids")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    DETAIL_FIELD_NUMBER: _ClassVar[int]
+    SOURCE_QUOTE_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    APPROVALS_FIELD_NUMBER: _ClassVar[int]
+    TASK_ID_FIELD_NUMBER: _ClassVar[int]
+    ATTENDEE_USER_IDS_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    think_tank_id: str
+    title: str
+    detail: str
+    source_quote: str
+    status: TaskCandidateStatus
+    approvals: _containers.RepeatedCompositeFieldContainer[TaskApproval]
+    task_id: str
+    attendee_user_ids: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, id: _Optional[str] = ..., think_tank_id: _Optional[str] = ..., title: _Optional[str] = ..., detail: _Optional[str] = ..., source_quote: _Optional[str] = ..., status: _Optional[_Union[TaskCandidateStatus, str]] = ..., approvals: _Optional[_Iterable[_Union[TaskApproval, _Mapping]]] = ..., task_id: _Optional[str] = ..., attendee_user_ids: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class StartRecordingRequest(_message.Message):
+    __slots__ = ("think_tank_id",)
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    def __init__(self, think_tank_id: _Optional[str] = ...) -> None: ...
+
+class StartRecordingResponse(_message.Message):
+    __slots__ = ("recording",)
+    RECORDING_FIELD_NUMBER: _ClassVar[int]
+    recording: Recording
+    def __init__(self, recording: _Optional[_Union[Recording, _Mapping]] = ...) -> None: ...
+
+class StopRecordingRequest(_message.Message):
+    __slots__ = ("think_tank_id",)
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    def __init__(self, think_tank_id: _Optional[str] = ...) -> None: ...
+
+class StopRecordingResponse(_message.Message):
+    __slots__ = ("recording",)
+    RECORDING_FIELD_NUMBER: _ClassVar[int]
+    recording: Recording
+    def __init__(self, recording: _Optional[_Union[Recording, _Mapping]] = ...) -> None: ...
+
+class GetRecordingRequest(_message.Message):
+    __slots__ = ("think_tank_id",)
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    def __init__(self, think_tank_id: _Optional[str] = ...) -> None: ...
+
+class GetRecordingResponse(_message.Message):
+    __slots__ = ("recording",)
+    RECORDING_FIELD_NUMBER: _ClassVar[int]
+    recording: Recording
+    def __init__(self, recording: _Optional[_Union[Recording, _Mapping]] = ...) -> None: ...
+
+class ListTranscriptRequest(_message.Message):
+    __slots__ = ("think_tank_id",)
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    def __init__(self, think_tank_id: _Optional[str] = ...) -> None: ...
+
+class ListTranscriptResponse(_message.Message):
+    __slots__ = ("segments",)
+    SEGMENTS_FIELD_NUMBER: _ClassVar[int]
+    segments: _containers.RepeatedCompositeFieldContainer[TranscriptSegment]
+    def __init__(self, segments: _Optional[_Iterable[_Union[TranscriptSegment, _Mapping]]] = ...) -> None: ...
+
+class ListTaskCandidatesRequest(_message.Message):
+    __slots__ = ("think_tank_id",)
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    def __init__(self, think_tank_id: _Optional[str] = ...) -> None: ...
+
+class ListTaskCandidatesResponse(_message.Message):
+    __slots__ = ("candidates",)
+    CANDIDATES_FIELD_NUMBER: _ClassVar[int]
+    candidates: _containers.RepeatedCompositeFieldContainer[TaskCandidate]
+    def __init__(self, candidates: _Optional[_Iterable[_Union[TaskCandidate, _Mapping]]] = ...) -> None: ...
+
+class DecideTaskCandidateRequest(_message.Message):
+    __slots__ = ("task_candidate_id", "decision")
+    TASK_CANDIDATE_ID_FIELD_NUMBER: _ClassVar[int]
+    DECISION_FIELD_NUMBER: _ClassVar[int]
+    task_candidate_id: str
+    decision: TaskCandidateDecision
+    def __init__(self, task_candidate_id: _Optional[str] = ..., decision: _Optional[_Union[TaskCandidateDecision, str]] = ...) -> None: ...
+
+class DecideTaskCandidateResponse(_message.Message):
+    __slots__ = ("candidate",)
+    CANDIDATE_FIELD_NUMBER: _ClassVar[int]
+    candidate: TaskCandidate
+    def __init__(self, candidate: _Optional[_Union[TaskCandidate, _Mapping]] = ...) -> None: ...
