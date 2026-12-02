@@ -36,12 +36,15 @@ message ThinkTank {
   repeated ThinkTankParticipant participants = 10; // currently connected
   bool locked = 11;                            // host locked the room: nobody new may join
   Recording recording = 12;                    // the meeting's recording; state NONE when never started
+  bool neural_enabled = 13;                    // the host invited Neural into the meeting
+  string scheduled_id = 14;                    // the ScheduledThinkTank this was started from; empty for instant ones
 }
 
 message StartThinkTankRequest {
   string channel_id = 1;
   string title = 2;      // optional; defaults to the conversation name
   bool audio_only = 3;
+  string scheduled_id = 4; // start a ScheduledThinkTank; the rest of its fields come from it
 }
 message StartThinkTankResponse {
   ThinkTank think_tank = 1;
@@ -196,6 +199,32 @@ message DecideTaskCandidateRequest {
 }
 message DecideTaskCandidateResponse { TaskCandidate candidate = 1; }
 
+// Host only. Neural joins (or leaves) the meeting. Turning it on needs agent time.
+message SetNeuralRequest { string think_tank_id = 1; bool enabled = 2; }
+message SetNeuralResponse { ThinkTank think_tank = 1; }
+
+// A think tank planned for later. Everyone in the conversation sees it; the host starts it.
+message ScheduledThinkTank {
+  string id = 1;
+  string workspace_id = 2;
+  string channel_id = 3;
+  string title = 4;
+  string created_by = 5;
+  google.protobuf.Timestamp scheduled_at = 6;
+  string think_tank_id = 7; // set once someone started it
+}
+message ScheduleThinkTankRequest {
+  string channel_id = 1;
+  string title = 2;
+  google.protobuf.Timestamp scheduled_at = 3; // must be in the future
+}
+message ScheduleThinkTankResponse { ScheduledThinkTank scheduled = 1; }
+// Upcoming, not-yet-started think tanks in the workspace the caller can see.
+message ListScheduledThinkTanksRequest { string workspace_id = 1; }
+message ListScheduledThinkTanksResponse { repeated ScheduledThinkTank scheduled = 1; }
+message CancelScheduledThinkTankRequest { string scheduled_id = 1; }
+message CancelScheduledThinkTankResponse {}
+
 service ThinkTankService {
   rpc StartThinkTank(StartThinkTankRequest) returns (StartThinkTankResponse);
   rpc JoinThinkTank(JoinThinkTankRequest) returns (JoinThinkTankResponse);
@@ -216,4 +245,8 @@ service ThinkTankService {
   rpc ListTranscript(ListTranscriptRequest) returns (ListTranscriptResponse);
   rpc ListTaskCandidates(ListTaskCandidatesRequest) returns (ListTaskCandidatesResponse);
   rpc DecideTaskCandidate(DecideTaskCandidateRequest) returns (DecideTaskCandidateResponse);
+  rpc SetNeural(SetNeuralRequest) returns (SetNeuralResponse);
+  rpc ScheduleThinkTank(ScheduleThinkTankRequest) returns (ScheduleThinkTankResponse);
+  rpc ListScheduledThinkTanks(ListScheduledThinkTanksRequest) returns (ListScheduledThinkTanksResponse);
+  rpc CancelScheduledThinkTank(CancelScheduledThinkTankRequest) returns (CancelScheduledThinkTankResponse);
 }

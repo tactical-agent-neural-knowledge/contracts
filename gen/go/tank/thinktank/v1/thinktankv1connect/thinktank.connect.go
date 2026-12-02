@@ -90,6 +90,18 @@ const (
 	// ThinkTankServiceDecideTaskCandidateProcedure is the fully-qualified name of the
 	// ThinkTankService's DecideTaskCandidate RPC.
 	ThinkTankServiceDecideTaskCandidateProcedure = "/tank.thinktank.v1.ThinkTankService/DecideTaskCandidate"
+	// ThinkTankServiceSetNeuralProcedure is the fully-qualified name of the ThinkTankService's
+	// SetNeural RPC.
+	ThinkTankServiceSetNeuralProcedure = "/tank.thinktank.v1.ThinkTankService/SetNeural"
+	// ThinkTankServiceScheduleThinkTankProcedure is the fully-qualified name of the ThinkTankService's
+	// ScheduleThinkTank RPC.
+	ThinkTankServiceScheduleThinkTankProcedure = "/tank.thinktank.v1.ThinkTankService/ScheduleThinkTank"
+	// ThinkTankServiceListScheduledThinkTanksProcedure is the fully-qualified name of the
+	// ThinkTankService's ListScheduledThinkTanks RPC.
+	ThinkTankServiceListScheduledThinkTanksProcedure = "/tank.thinktank.v1.ThinkTankService/ListScheduledThinkTanks"
+	// ThinkTankServiceCancelScheduledThinkTankProcedure is the fully-qualified name of the
+	// ThinkTankService's CancelScheduledThinkTank RPC.
+	ThinkTankServiceCancelScheduledThinkTankProcedure = "/tank.thinktank.v1.ThinkTankService/CancelScheduledThinkTank"
 )
 
 // ThinkTankServiceClient is a client for the tank.thinktank.v1.ThinkTankService service.
@@ -113,6 +125,10 @@ type ThinkTankServiceClient interface {
 	ListTranscript(context.Context, *connect.Request[v1.ListTranscriptRequest]) (*connect.Response[v1.ListTranscriptResponse], error)
 	ListTaskCandidates(context.Context, *connect.Request[v1.ListTaskCandidatesRequest]) (*connect.Response[v1.ListTaskCandidatesResponse], error)
 	DecideTaskCandidate(context.Context, *connect.Request[v1.DecideTaskCandidateRequest]) (*connect.Response[v1.DecideTaskCandidateResponse], error)
+	SetNeural(context.Context, *connect.Request[v1.SetNeuralRequest]) (*connect.Response[v1.SetNeuralResponse], error)
+	ScheduleThinkTank(context.Context, *connect.Request[v1.ScheduleThinkTankRequest]) (*connect.Response[v1.ScheduleThinkTankResponse], error)
+	ListScheduledThinkTanks(context.Context, *connect.Request[v1.ListScheduledThinkTanksRequest]) (*connect.Response[v1.ListScheduledThinkTanksResponse], error)
+	CancelScheduledThinkTank(context.Context, *connect.Request[v1.CancelScheduledThinkTankRequest]) (*connect.Response[v1.CancelScheduledThinkTankResponse], error)
 }
 
 // NewThinkTankServiceClient constructs a client for the tank.thinktank.v1.ThinkTankService service.
@@ -240,30 +256,58 @@ func NewThinkTankServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			connect.WithSchema(thinkTankServiceMethods.ByName("DecideTaskCandidate")),
 			connect.WithClientOptions(opts...),
 		),
+		setNeural: connect.NewClient[v1.SetNeuralRequest, v1.SetNeuralResponse](
+			httpClient,
+			baseURL+ThinkTankServiceSetNeuralProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("SetNeural")),
+			connect.WithClientOptions(opts...),
+		),
+		scheduleThinkTank: connect.NewClient[v1.ScheduleThinkTankRequest, v1.ScheduleThinkTankResponse](
+			httpClient,
+			baseURL+ThinkTankServiceScheduleThinkTankProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("ScheduleThinkTank")),
+			connect.WithClientOptions(opts...),
+		),
+		listScheduledThinkTanks: connect.NewClient[v1.ListScheduledThinkTanksRequest, v1.ListScheduledThinkTanksResponse](
+			httpClient,
+			baseURL+ThinkTankServiceListScheduledThinkTanksProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("ListScheduledThinkTanks")),
+			connect.WithClientOptions(opts...),
+		),
+		cancelScheduledThinkTank: connect.NewClient[v1.CancelScheduledThinkTankRequest, v1.CancelScheduledThinkTankResponse](
+			httpClient,
+			baseURL+ThinkTankServiceCancelScheduledThinkTankProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("CancelScheduledThinkTank")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // thinkTankServiceClient implements ThinkTankServiceClient.
 type thinkTankServiceClient struct {
-	startThinkTank       *connect.Client[v1.StartThinkTankRequest, v1.StartThinkTankResponse]
-	joinThinkTank        *connect.Client[v1.JoinThinkTankRequest, v1.JoinThinkTankResponse]
-	leaveThinkTank       *connect.Client[v1.LeaveThinkTankRequest, v1.LeaveThinkTankResponse]
-	endThinkTank         *connect.Client[v1.EndThinkTankRequest, v1.EndThinkTankResponse]
-	getThinkTank         *connect.Client[v1.GetThinkTankRequest, v1.GetThinkTankResponse]
-	getActiveThinkTank   *connect.Client[v1.GetActiveThinkTankRequest, v1.GetActiveThinkTankResponse]
-	listActiveThinkTanks *connect.Client[v1.ListActiveThinkTanksRequest, v1.ListActiveThinkTanksResponse]
-	setParticipantState  *connect.Client[v1.SetParticipantStateRequest, v1.SetParticipantStateResponse]
-	muteParticipant      *connect.Client[v1.MuteParticipantRequest, v1.MuteParticipantResponse]
-	removeParticipant    *connect.Client[v1.RemoveParticipantRequest, v1.RemoveParticipantResponse]
-	setLocked            *connect.Client[v1.SetLockedRequest, v1.SetLockedResponse]
-	promoteHost          *connect.Client[v1.PromoteHostRequest, v1.PromoteHostResponse]
-	getEntitlement       *connect.Client[v1.GetEntitlementRequest, v1.GetEntitlementResponse]
-	startRecording       *connect.Client[v1.StartRecordingRequest, v1.StartRecordingResponse]
-	stopRecording        *connect.Client[v1.StopRecordingRequest, v1.StopRecordingResponse]
-	getRecording         *connect.Client[v1.GetRecordingRequest, v1.GetRecordingResponse]
-	listTranscript       *connect.Client[v1.ListTranscriptRequest, v1.ListTranscriptResponse]
-	listTaskCandidates   *connect.Client[v1.ListTaskCandidatesRequest, v1.ListTaskCandidatesResponse]
-	decideTaskCandidate  *connect.Client[v1.DecideTaskCandidateRequest, v1.DecideTaskCandidateResponse]
+	startThinkTank           *connect.Client[v1.StartThinkTankRequest, v1.StartThinkTankResponse]
+	joinThinkTank            *connect.Client[v1.JoinThinkTankRequest, v1.JoinThinkTankResponse]
+	leaveThinkTank           *connect.Client[v1.LeaveThinkTankRequest, v1.LeaveThinkTankResponse]
+	endThinkTank             *connect.Client[v1.EndThinkTankRequest, v1.EndThinkTankResponse]
+	getThinkTank             *connect.Client[v1.GetThinkTankRequest, v1.GetThinkTankResponse]
+	getActiveThinkTank       *connect.Client[v1.GetActiveThinkTankRequest, v1.GetActiveThinkTankResponse]
+	listActiveThinkTanks     *connect.Client[v1.ListActiveThinkTanksRequest, v1.ListActiveThinkTanksResponse]
+	setParticipantState      *connect.Client[v1.SetParticipantStateRequest, v1.SetParticipantStateResponse]
+	muteParticipant          *connect.Client[v1.MuteParticipantRequest, v1.MuteParticipantResponse]
+	removeParticipant        *connect.Client[v1.RemoveParticipantRequest, v1.RemoveParticipantResponse]
+	setLocked                *connect.Client[v1.SetLockedRequest, v1.SetLockedResponse]
+	promoteHost              *connect.Client[v1.PromoteHostRequest, v1.PromoteHostResponse]
+	getEntitlement           *connect.Client[v1.GetEntitlementRequest, v1.GetEntitlementResponse]
+	startRecording           *connect.Client[v1.StartRecordingRequest, v1.StartRecordingResponse]
+	stopRecording            *connect.Client[v1.StopRecordingRequest, v1.StopRecordingResponse]
+	getRecording             *connect.Client[v1.GetRecordingRequest, v1.GetRecordingResponse]
+	listTranscript           *connect.Client[v1.ListTranscriptRequest, v1.ListTranscriptResponse]
+	listTaskCandidates       *connect.Client[v1.ListTaskCandidatesRequest, v1.ListTaskCandidatesResponse]
+	decideTaskCandidate      *connect.Client[v1.DecideTaskCandidateRequest, v1.DecideTaskCandidateResponse]
+	setNeural                *connect.Client[v1.SetNeuralRequest, v1.SetNeuralResponse]
+	scheduleThinkTank        *connect.Client[v1.ScheduleThinkTankRequest, v1.ScheduleThinkTankResponse]
+	listScheduledThinkTanks  *connect.Client[v1.ListScheduledThinkTanksRequest, v1.ListScheduledThinkTanksResponse]
+	cancelScheduledThinkTank *connect.Client[v1.CancelScheduledThinkTankRequest, v1.CancelScheduledThinkTankResponse]
 }
 
 // StartThinkTank calls tank.thinktank.v1.ThinkTankService.StartThinkTank.
@@ -361,6 +405,26 @@ func (c *thinkTankServiceClient) DecideTaskCandidate(ctx context.Context, req *c
 	return c.decideTaskCandidate.CallUnary(ctx, req)
 }
 
+// SetNeural calls tank.thinktank.v1.ThinkTankService.SetNeural.
+func (c *thinkTankServiceClient) SetNeural(ctx context.Context, req *connect.Request[v1.SetNeuralRequest]) (*connect.Response[v1.SetNeuralResponse], error) {
+	return c.setNeural.CallUnary(ctx, req)
+}
+
+// ScheduleThinkTank calls tank.thinktank.v1.ThinkTankService.ScheduleThinkTank.
+func (c *thinkTankServiceClient) ScheduleThinkTank(ctx context.Context, req *connect.Request[v1.ScheduleThinkTankRequest]) (*connect.Response[v1.ScheduleThinkTankResponse], error) {
+	return c.scheduleThinkTank.CallUnary(ctx, req)
+}
+
+// ListScheduledThinkTanks calls tank.thinktank.v1.ThinkTankService.ListScheduledThinkTanks.
+func (c *thinkTankServiceClient) ListScheduledThinkTanks(ctx context.Context, req *connect.Request[v1.ListScheduledThinkTanksRequest]) (*connect.Response[v1.ListScheduledThinkTanksResponse], error) {
+	return c.listScheduledThinkTanks.CallUnary(ctx, req)
+}
+
+// CancelScheduledThinkTank calls tank.thinktank.v1.ThinkTankService.CancelScheduledThinkTank.
+func (c *thinkTankServiceClient) CancelScheduledThinkTank(ctx context.Context, req *connect.Request[v1.CancelScheduledThinkTankRequest]) (*connect.Response[v1.CancelScheduledThinkTankResponse], error) {
+	return c.cancelScheduledThinkTank.CallUnary(ctx, req)
+}
+
 // ThinkTankServiceHandler is an implementation of the tank.thinktank.v1.ThinkTankService service.
 type ThinkTankServiceHandler interface {
 	StartThinkTank(context.Context, *connect.Request[v1.StartThinkTankRequest]) (*connect.Response[v1.StartThinkTankResponse], error)
@@ -382,6 +446,10 @@ type ThinkTankServiceHandler interface {
 	ListTranscript(context.Context, *connect.Request[v1.ListTranscriptRequest]) (*connect.Response[v1.ListTranscriptResponse], error)
 	ListTaskCandidates(context.Context, *connect.Request[v1.ListTaskCandidatesRequest]) (*connect.Response[v1.ListTaskCandidatesResponse], error)
 	DecideTaskCandidate(context.Context, *connect.Request[v1.DecideTaskCandidateRequest]) (*connect.Response[v1.DecideTaskCandidateResponse], error)
+	SetNeural(context.Context, *connect.Request[v1.SetNeuralRequest]) (*connect.Response[v1.SetNeuralResponse], error)
+	ScheduleThinkTank(context.Context, *connect.Request[v1.ScheduleThinkTankRequest]) (*connect.Response[v1.ScheduleThinkTankResponse], error)
+	ListScheduledThinkTanks(context.Context, *connect.Request[v1.ListScheduledThinkTanksRequest]) (*connect.Response[v1.ListScheduledThinkTanksResponse], error)
+	CancelScheduledThinkTank(context.Context, *connect.Request[v1.CancelScheduledThinkTankRequest]) (*connect.Response[v1.CancelScheduledThinkTankResponse], error)
 }
 
 // NewThinkTankServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -505,6 +573,30 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 		connect.WithSchema(thinkTankServiceMethods.ByName("DecideTaskCandidate")),
 		connect.WithHandlerOptions(opts...),
 	)
+	thinkTankServiceSetNeuralHandler := connect.NewUnaryHandler(
+		ThinkTankServiceSetNeuralProcedure,
+		svc.SetNeural,
+		connect.WithSchema(thinkTankServiceMethods.ByName("SetNeural")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceScheduleThinkTankHandler := connect.NewUnaryHandler(
+		ThinkTankServiceScheduleThinkTankProcedure,
+		svc.ScheduleThinkTank,
+		connect.WithSchema(thinkTankServiceMethods.ByName("ScheduleThinkTank")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceListScheduledThinkTanksHandler := connect.NewUnaryHandler(
+		ThinkTankServiceListScheduledThinkTanksProcedure,
+		svc.ListScheduledThinkTanks,
+		connect.WithSchema(thinkTankServiceMethods.ByName("ListScheduledThinkTanks")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceCancelScheduledThinkTankHandler := connect.NewUnaryHandler(
+		ThinkTankServiceCancelScheduledThinkTankProcedure,
+		svc.CancelScheduledThinkTank,
+		connect.WithSchema(thinkTankServiceMethods.ByName("CancelScheduledThinkTank")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.thinktank.v1.ThinkTankService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case ThinkTankServiceStartThinkTankProcedure:
@@ -545,6 +637,14 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 			thinkTankServiceListTaskCandidatesHandler.ServeHTTP(w, r)
 		case ThinkTankServiceDecideTaskCandidateProcedure:
 			thinkTankServiceDecideTaskCandidateHandler.ServeHTTP(w, r)
+		case ThinkTankServiceSetNeuralProcedure:
+			thinkTankServiceSetNeuralHandler.ServeHTTP(w, r)
+		case ThinkTankServiceScheduleThinkTankProcedure:
+			thinkTankServiceScheduleThinkTankHandler.ServeHTTP(w, r)
+		case ThinkTankServiceListScheduledThinkTanksProcedure:
+			thinkTankServiceListScheduledThinkTanksHandler.ServeHTTP(w, r)
+		case ThinkTankServiceCancelScheduledThinkTankProcedure:
+			thinkTankServiceCancelScheduledThinkTankHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -628,4 +728,20 @@ func (UnimplementedThinkTankServiceHandler) ListTaskCandidates(context.Context, 
 
 func (UnimplementedThinkTankServiceHandler) DecideTaskCandidate(context.Context, *connect.Request[v1.DecideTaskCandidateRequest]) (*connect.Response[v1.DecideTaskCandidateResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.DecideTaskCandidate is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) SetNeural(context.Context, *connect.Request[v1.SetNeuralRequest]) (*connect.Response[v1.SetNeuralResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.SetNeural is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) ScheduleThinkTank(context.Context, *connect.Request[v1.ScheduleThinkTankRequest]) (*connect.Response[v1.ScheduleThinkTankResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.ScheduleThinkTank is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) ListScheduledThinkTanks(context.Context, *connect.Request[v1.ListScheduledThinkTanksRequest]) (*connect.Response[v1.ListScheduledThinkTanksResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.ListScheduledThinkTanks is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) CancelScheduledThinkTank(context.Context, *connect.Request[v1.CancelScheduledThinkTankRequest]) (*connect.Response[v1.CancelScheduledThinkTankResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.CancelScheduledThinkTank is not implemented"))
 }

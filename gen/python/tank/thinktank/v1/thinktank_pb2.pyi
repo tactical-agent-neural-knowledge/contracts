@@ -72,7 +72,7 @@ class ThinkTankParticipant(_message.Message):
     def __init__(self, user_id: _Optional[str] = ..., joined_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., muted: bool = ..., video_on: bool = ..., sharing: bool = ..., hand_raised: bool = ..., is_host: bool = ...) -> None: ...
 
 class ThinkTank(_message.Message):
-    __slots__ = ("id", "workspace_id", "channel_id", "title", "room_name", "started_by", "state", "started_at", "ended_at", "participants", "locked", "recording")
+    __slots__ = ("id", "workspace_id", "channel_id", "title", "room_name", "started_by", "state", "started_at", "ended_at", "participants", "locked", "recording", "neural_enabled", "scheduled_id")
     ID_FIELD_NUMBER: _ClassVar[int]
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
@@ -85,6 +85,8 @@ class ThinkTank(_message.Message):
     PARTICIPANTS_FIELD_NUMBER: _ClassVar[int]
     LOCKED_FIELD_NUMBER: _ClassVar[int]
     RECORDING_FIELD_NUMBER: _ClassVar[int]
+    NEURAL_ENABLED_FIELD_NUMBER: _ClassVar[int]
+    SCHEDULED_ID_FIELD_NUMBER: _ClassVar[int]
     id: str
     workspace_id: str
     channel_id: str
@@ -97,17 +99,21 @@ class ThinkTank(_message.Message):
     participants: _containers.RepeatedCompositeFieldContainer[ThinkTankParticipant]
     locked: bool
     recording: Recording
-    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., title: _Optional[str] = ..., room_name: _Optional[str] = ..., started_by: _Optional[str] = ..., state: _Optional[_Union[ThinkTankState, str]] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ended_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., participants: _Optional[_Iterable[_Union[ThinkTankParticipant, _Mapping]]] = ..., locked: bool = ..., recording: _Optional[_Union[Recording, _Mapping]] = ...) -> None: ...
+    neural_enabled: bool
+    scheduled_id: str
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., title: _Optional[str] = ..., room_name: _Optional[str] = ..., started_by: _Optional[str] = ..., state: _Optional[_Union[ThinkTankState, str]] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ended_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., participants: _Optional[_Iterable[_Union[ThinkTankParticipant, _Mapping]]] = ..., locked: bool = ..., recording: _Optional[_Union[Recording, _Mapping]] = ..., neural_enabled: bool = ..., scheduled_id: _Optional[str] = ...) -> None: ...
 
 class StartThinkTankRequest(_message.Message):
-    __slots__ = ("channel_id", "title", "audio_only")
+    __slots__ = ("channel_id", "title", "audio_only", "scheduled_id")
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
     TITLE_FIELD_NUMBER: _ClassVar[int]
     AUDIO_ONLY_FIELD_NUMBER: _ClassVar[int]
+    SCHEDULED_ID_FIELD_NUMBER: _ClassVar[int]
     channel_id: str
     title: str
     audio_only: bool
-    def __init__(self, channel_id: _Optional[str] = ..., title: _Optional[str] = ..., audio_only: bool = ...) -> None: ...
+    scheduled_id: str
+    def __init__(self, channel_id: _Optional[str] = ..., title: _Optional[str] = ..., audio_only: bool = ..., scheduled_id: _Optional[str] = ...) -> None: ...
 
 class StartThinkTankResponse(_message.Message):
     __slots__ = ("think_tank", "url", "token", "expires_at")
@@ -424,3 +430,73 @@ class DecideTaskCandidateResponse(_message.Message):
     CANDIDATE_FIELD_NUMBER: _ClassVar[int]
     candidate: TaskCandidate
     def __init__(self, candidate: _Optional[_Union[TaskCandidate, _Mapping]] = ...) -> None: ...
+
+class SetNeuralRequest(_message.Message):
+    __slots__ = ("think_tank_id", "enabled")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    ENABLED_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    enabled: bool
+    def __init__(self, think_tank_id: _Optional[str] = ..., enabled: bool = ...) -> None: ...
+
+class SetNeuralResponse(_message.Message):
+    __slots__ = ("think_tank",)
+    THINK_TANK_FIELD_NUMBER: _ClassVar[int]
+    think_tank: ThinkTank
+    def __init__(self, think_tank: _Optional[_Union[ThinkTank, _Mapping]] = ...) -> None: ...
+
+class ScheduledThinkTank(_message.Message):
+    __slots__ = ("id", "workspace_id", "channel_id", "title", "created_by", "scheduled_at", "think_tank_id")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    CREATED_BY_FIELD_NUMBER: _ClassVar[int]
+    SCHEDULED_AT_FIELD_NUMBER: _ClassVar[int]
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    workspace_id: str
+    channel_id: str
+    title: str
+    created_by: str
+    scheduled_at: _timestamp_pb2.Timestamp
+    think_tank_id: str
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., title: _Optional[str] = ..., created_by: _Optional[str] = ..., scheduled_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., think_tank_id: _Optional[str] = ...) -> None: ...
+
+class ScheduleThinkTankRequest(_message.Message):
+    __slots__ = ("channel_id", "title", "scheduled_at")
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    SCHEDULED_AT_FIELD_NUMBER: _ClassVar[int]
+    channel_id: str
+    title: str
+    scheduled_at: _timestamp_pb2.Timestamp
+    def __init__(self, channel_id: _Optional[str] = ..., title: _Optional[str] = ..., scheduled_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class ScheduleThinkTankResponse(_message.Message):
+    __slots__ = ("scheduled",)
+    SCHEDULED_FIELD_NUMBER: _ClassVar[int]
+    scheduled: ScheduledThinkTank
+    def __init__(self, scheduled: _Optional[_Union[ScheduledThinkTank, _Mapping]] = ...) -> None: ...
+
+class ListScheduledThinkTanksRequest(_message.Message):
+    __slots__ = ("workspace_id",)
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    def __init__(self, workspace_id: _Optional[str] = ...) -> None: ...
+
+class ListScheduledThinkTanksResponse(_message.Message):
+    __slots__ = ("scheduled",)
+    SCHEDULED_FIELD_NUMBER: _ClassVar[int]
+    scheduled: _containers.RepeatedCompositeFieldContainer[ScheduledThinkTank]
+    def __init__(self, scheduled: _Optional[_Iterable[_Union[ScheduledThinkTank, _Mapping]]] = ...) -> None: ...
+
+class CancelScheduledThinkTankRequest(_message.Message):
+    __slots__ = ("scheduled_id",)
+    SCHEDULED_ID_FIELD_NUMBER: _ClassVar[int]
+    scheduled_id: str
+    def __init__(self, scheduled_id: _Optional[str] = ...) -> None: ...
+
+class CancelScheduledThinkTankResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
