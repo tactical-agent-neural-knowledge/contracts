@@ -12,6 +12,7 @@ from tank.message.v1 import message_pb2 as _message_pb2
 from tank.monitor.v1 import monitor_pb2 as _monitor_pb2
 from tank.presence.v1 import presence_pb2 as _presence_pb2
 from tank.task.v1 import task_pb2 as _task_pb2
+from tank.thinktank.v1 import thinktank_pb2 as _thinktank_pb2
 from tank.topo.v1 import topo_pb2 as _topo_pb2
 from tank.workspace.v1 import workspace_pb2 as _workspace_pb2
 from google.protobuf.internal import containers as _containers
@@ -377,6 +378,30 @@ class HuddleParticipantsChanged(_message.Message):
     HUDDLE_FIELD_NUMBER: _ClassVar[int]
     huddle: _huddle_pb2.Huddle
     def __init__(self, huddle: _Optional[_Union[_huddle_pb2.Huddle, _Mapping]] = ...) -> None: ...
+
+class ThinkTankStarted(_message.Message):
+    __slots__ = ("think_tank",)
+    THINK_TANK_FIELD_NUMBER: _ClassVar[int]
+    think_tank: _thinktank_pb2.ThinkTank
+    def __init__(self, think_tank: _Optional[_Union[_thinktank_pb2.ThinkTank, _Mapping]] = ...) -> None: ...
+
+class ThinkTankEnded(_message.Message):
+    __slots__ = ("think_tank",)
+    THINK_TANK_FIELD_NUMBER: _ClassVar[int]
+    think_tank: _thinktank_pb2.ThinkTank
+    def __init__(self, think_tank: _Optional[_Union[_thinktank_pb2.ThinkTank, _Mapping]] = ...) -> None: ...
+
+class ThinkTankParticipantsChanged(_message.Message):
+    __slots__ = ("think_tank",)
+    THINK_TANK_FIELD_NUMBER: _ClassVar[int]
+    think_tank: _thinktank_pb2.ThinkTank
+    def __init__(self, think_tank: _Optional[_Union[_thinktank_pb2.ThinkTank, _Mapping]] = ...) -> None: ...
+
+class ThinkTankRemoved(_message.Message):
+    __slots__ = ("think_tank",)
+    THINK_TANK_FIELD_NUMBER: _ClassVar[int]
+    think_tank: _thinktank_pb2.ThinkTank
+    def __init__(self, think_tank: _Optional[_Union[_thinktank_pb2.ThinkTank, _Mapping]] = ...) -> None: ...
 
 class MemberRoleChanged(_message.Message):
     __slots__ = ("member", "previous_role", "actor_id")
