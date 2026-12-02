@@ -16,6 +16,7 @@ import "tank/message/v1/message.proto";
 import "tank/monitor/v1/monitor.proto";
 import "tank/presence/v1/presence.proto";
 import "tank/task/v1/task.proto";
+import "tank/thinktank/v1/thinktank.proto";
 import "tank/topo/v1/topo.proto";
 import "tank/workspace/v1/workspace.proto";
 
@@ -254,6 +255,24 @@ message HuddleEnded {
 // (un)muted; huddle.participants is the full current list (sidebar indicator).
 message HuddleParticipantsChanged {
   tank.huddle.v1.Huddle huddle = 1;
+}
+// think_tank.started on evt.{ws}.ch.{channel} (and evt.{ws}.ws for public
+// channels); every member of the conversation is alerted from this event.
+message ThinkTankStarted {
+  tank.thinktank.v1.ThinkTank think_tank = 1;
+}
+// think_tank.ended on the same subjects as think_tank.started.
+message ThinkTankEnded {
+  tank.thinktank.v1.ThinkTank think_tank = 1;
+}
+// think_tank.participants.changed on the same subjects: a join, leave, media
+// state change, lock or host change; think_tank carries the full roster.
+message ThinkTankParticipantsChanged {
+  tank.thinktank.v1.ThinkTank think_tank = 1;
+}
+// think_tank.removed on the removed user's subject: the host removed them.
+message ThinkTankRemoved {
+  tank.thinktank.v1.ThinkTank think_tank = 1;
 }
 // member.role_changed on evt.{ws}.ws and on the member's user subject.
 message MemberRoleChanged {

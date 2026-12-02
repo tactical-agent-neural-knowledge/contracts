@@ -1,0 +1,124 @@
+syntax = "proto3";
+
+package tank.thinktank.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// A Think Tank is a video meeting (LiveKit room tt-{workspace_id}-{id}) that
+// replaces Huddles. It is started from a DM or a channel ("tread") and every
+// member of that conversation is alerted.
+enum ThinkTankState {
+  THINK_TANK_STATE_UNSPECIFIED = 0;
+  THINK_TANK_STATE_LIVE = 1;
+  THINK_TANK_STATE_ENDED = 2;
+}
+
+message ThinkTankParticipant {
+  string user_id = 1;
+  google.protobuf.Timestamp joined_at = 2;
+  bool muted = 3;      // microphone muted / no audio track published
+  bool video_on = 4;   // camera published
+  bool sharing = 5;    // screen share published
+  bool hand_raised = 6;
+  bool is_host = 7;
+}
+
+message ThinkTank {
+  string id = 1;
+  string workspace_id = 2;
+  string channel_id = 3; // the DM or channel it was started from
+  string title = 4;
+  string room_name = 5;
+  string started_by = 6;
+  ThinkTankState state = 7;
+  google.protobuf.Timestamp started_at = 8;
+  google.protobuf.Timestamp ended_at = 9;      // set only once ended
+  repeated ThinkTankParticipant participants = 10; // currently connected
+  bool locked = 11;                            // host locked the room: nobody new may join
+}
+
+message StartThinkTankRequest {
+  string channel_id = 1;
+  string title = 2;      // optional; defaults to the conversation name
+  bool audio_only = 3;
+}
+message StartThinkTankResponse {
+  ThinkTank think_tank = 1;
+  string url = 2;        // LiveKit server URL (wss://)
+  string token = 3;      // short-lived room token for the caller
+  google.protobuf.Timestamp expires_at = 4;
+}
+
+message JoinThinkTankRequest {
+  string think_tank_id = 1;
+  bool audio_only = 2;   // the token may publish only a microphone track
+}
+message JoinThinkTankResponse {
+  string url = 1;
+  string token = 2;
+  google.protobuf.Timestamp expires_at = 3;
+  ThinkTank think_tank = 4;
+}
+
+message LeaveThinkTankRequest { string think_tank_id = 1; }
+message LeaveThinkTankResponse {}
+
+// Host only: ends the meeting for everyone.
+message EndThinkTankRequest { string think_tank_id = 1; }
+message EndThinkTankResponse { ThinkTank think_tank = 1; }
+
+message GetThinkTankRequest { string think_tank_id = 1; }
+message GetThinkTankResponse { ThinkTank think_tank = 1; }
+
+// The channel's live think tank, if any.
+message GetActiveThinkTankRequest { string channel_id = 1; }
+message GetActiveThinkTankResponse { ThinkTank think_tank = 1; } // unset when none
+
+message ListActiveThinkTanksRequest { string workspace_id = 1; }
+message ListActiveThinkTanksResponse { repeated ThinkTank think_tanks = 1; }
+
+// Self-reported media state, mirrored so every client can render roster icons.
+message SetParticipantStateRequest {
+  string think_tank_id = 1;
+  optional bool muted = 2;
+  optional bool video_on = 3;
+  optional bool sharing = 4;
+  optional bool hand_raised = 5;
+}
+message SetParticipantStateResponse {}
+
+// Host controls.
+message MuteParticipantRequest { string think_tank_id = 1; string user_id = 2; }
+message MuteParticipantResponse {}
+message RemoveParticipantRequest { string think_tank_id = 1; string user_id = 2; }
+message RemoveParticipantResponse {}
+message SetLockedRequest { string think_tank_id = 1; bool locked = 2; }
+message SetLockedResponse { ThinkTank think_tank = 1; }
+message PromoteHostRequest { string think_tank_id = 1; string user_id = 2; }
+message PromoteHostResponse {}
+
+// Think Tanks are a paid add-on. enabled=false means the workspace may only
+// use the free audio-only tier (audio_only_free) or none at all.
+message GetEntitlementRequest { string workspace_id = 1; }
+message GetEntitlementResponse {
+  bool enabled = 1;
+  bool audio_only_free = 2;
+  int64 included_minutes = 3;  // 0 = unmetered
+  int64 used_minutes = 4;      // this billing period
+}
+
+service ThinkTankService {
+  rpc StartThinkTank(StartThinkTankRequest) returns (StartThinkTankResponse);
+  rpc JoinThinkTank(JoinThinkTankRequest) returns (JoinThinkTankResponse);
+  rpc LeaveThinkTank(LeaveThinkTankRequest) returns (LeaveThinkTankResponse);
+  rpc EndThinkTank(EndThinkTankRequest) returns (EndThinkTankResponse);
+  rpc GetThinkTank(GetThinkTankRequest) returns (GetThinkTankResponse);
+  rpc GetActiveThinkTank(GetActiveThinkTankRequest) returns (GetActiveThinkTankResponse);
+  rpc ListActiveThinkTanks(ListActiveThinkTanksRequest) returns (ListActiveThinkTanksResponse);
+  rpc SetParticipantState(SetParticipantStateRequest) returns (SetParticipantStateResponse);
+  rpc MuteParticipant(MuteParticipantRequest) returns (MuteParticipantResponse);
+  rpc RemoveParticipant(RemoveParticipantRequest) returns (RemoveParticipantResponse);
+  rpc SetLocked(SetLockedRequest) returns (SetLockedResponse);
+  rpc PromoteHost(PromoteHostRequest) returns (PromoteHostResponse);
+  rpc GetEntitlement(GetEntitlementRequest) returns (GetEntitlementResponse);
+}
