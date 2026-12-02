@@ -1,0 +1,2559 @@
+From ea559fd1ee239a9792d6713370fba59654f347b6 Mon Sep 17 00:00:00 2001
+From: "tank[bot]" <tank@agents.tank.dev>
+Date: Wed, 2 Dec 2026 03:23:40 +0000
+Subject: [PATCH 1/2] wip: agent checkpoint
+
+Tank-Run: 386354332057262173
+---
+ package.json                           |   2 +-
+ pnpm-lock.yaml                         |  50 +++-
+ src/features/thinktank/controller.ts   | 217 +++++++++++++++
+ src/features/thinktank/machine.test.ts | 132 +++++++++
+ src/features/thinktank/machine.ts      | 181 +++++++++++++
+ src/features/thinktank/store.test.ts   | 195 ++++++++++++++
+ src/features/thinktank/store.ts        | 357 +++++++++++++++++++++++++
+ 7 files changed, 1130 insertions(+), 4 deletions(-)
+ create mode 100644 src/features/thinktank/controller.ts
+ create mode 100644 src/features/thinktank/machine.test.ts
+ create mode 100644 src/features/thinktank/machine.ts
+ create mode 100644 src/features/thinktank/store.test.ts
+ create mode 100644 src/features/thinktank/store.ts
+
+diff --git a/package.json b/package.json
+index e675c2a..999a64a 100644
+--- a/package.json
++++ b/package.json
+@@ -31,7 +31,7 @@
+     "@react-native-community/datetimepicker": "8.4.4",
+     "@react-native-community/netinfo": "11.4.1",
+     "@shopify/flash-list": "2.0.2",
+-    "@tactical-agent-neural-knowledge/sdk": "github:tactical-agent-neural-knowledge/sdk-ts#fd7c185ceea2d9d8e599d93ead6958317f23f7a7",
++    "@tactical-agent-neural-knowledge/sdk": "github:tactical-agent-neural-knowledge/sdk-ts#72a9d60a8476",
+     "expo": "~54.0.0",
+     "expo-application": "~7.0.8",
+     "expo-asset": "~12.0.14",
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index cdd5c47..b075406 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -55,8 +55,8 @@ importers:
+         specifier: 2.0.2
+         version: 2.0.2(@babel/runtime@7.29.7)(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0)
+       '@tactical-agent-neural-knowledge/sdk':
+-        specifier: github:tactical-agent-neural-knowledge/sdk-ts#fd7c185ceea2d9d8e599d93ead6958317f23f7a7
+-        version: https://codeload.github.com/tactical-agent-neural-knowledge/sdk-ts/tar.gz/fd7c185ceea2d9d8e599d93ead6958317f23f7a7(react-dom@19.3.0(react@19.1.0))(react-native-paper@5.15.3(react-native-safe-area-context@5.6.2(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0))(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0))(react-native-svg@15.12.1(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0))(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0)
++        specifier: github:tactical-agent-neural-knowledge/sdk-ts#72a9d60a8476
++        version: https://codeload.github.com/tactical-agent-neural-knowledge/sdk-ts/tar.gz/72a9d60a84764f14e2b326d5c502dc0185e70f7d(react-dom@19.3.0(react@19.1.0))(react-native-paper@5.15.3(react-native-safe-area-context@5.6.2(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0))(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0))(react-native-svg@15.12.1(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0))(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0)
+       expo:
+         specifier: ~54.0.0
+         version: 54.0.37(@babel/core@7.29.7)(@expo/metro-runtime@6.1.2)(expo-router@6.0.24)(react-native-webview@13.15.0(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0))(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0)(typescript@5.9.3)
+@@ -1695,8 +1695,39 @@ packages:
+   '@sinonjs/fake-timers@10.3.0':
+     resolution: {integrity: sha512-V4BG07kuYSUkTCSBHG8G8TNhM+F19jXFWnQtzj+we8DrkpSBCee9Z3Ms8yiGer/dlmhe35/Xdgyo3/0rQKg7YA==}
+ 
++  '@tactical-agent-neural-knowledge/sdk@https://codeload.github.com/tactical-agent-neural-knowledge/sdk-ts/tar.gz/72a9d60a84764f14e2b326d5c502dc0185e70f7d':
++    resolution: {gitHosted: true, integrity: sha512-xSCuJz9757JK7HN2ZRy7LkyLBUiuuOtjT47qQN57onoDV+IcATc9N5+njp6K/TLOqiwuk9MSpRbbHa86jw3btg==, tarball: https://codeload.github.com/tactical-agent-neural-knowledge/sdk-ts/tar.gz/72a9d60a84764f14e2b326d5c502dc0185e70f7d}
++    version: 0.1.0
++    engines: {node: '>=24'}
++    peerDependencies:
++      '@emotion/react': ^11.14.0
++      '@emotion/styled': ^11.14.0
++      '@mui/material': ^7.0.0
++      react: ^19.0.0
++      react-dom: ^19.0.0
++      react-native: '>=0.76'
++      react-native-paper: ^5.0.0
++      react-native-svg: '>=15.0.0'
++    peerDependenciesMeta:
++      '@emotion/react':
++        optional: true
++      '@emotion/styled':
++        optional: true
++      '@mui/material':
++        optional: true
++      react:
++        optional: true
++      react-dom:
++        optional: true
++      react-native:
++        optional: true
++      react-native-paper:
++        optional: true
++      react-native-svg:
++        optional: true
++
+   '@tactical-agent-neural-knowledge/sdk@https://codeload.github.com/tactical-agent-neural-knowledge/sdk-ts/tar.gz/fd7c185ceea2d9d8e599d93ead6958317f23f7a7':
+-    resolution: {gitHosted: true, tarball: https://codeload.github.com/tactical-agent-neural-knowledge/sdk-ts/tar.gz/fd7c185ceea2d9d8e599d93ead6958317f23f7a7}
++    resolution: {gitHosted: true, integrity: sha512-jhvSrmzJZ7lzl0E90AZ+iIdXZRC4kYxyoTifYOp9hnhN9a2piH9Ji/Vi09nEQbgWq6tDy0km1eHhWZyENUNI0A==, tarball: https://codeload.github.com/tactical-agent-neural-knowledge/sdk-ts/tar.gz/fd7c185ceea2d9d8e599d93ead6958317f23f7a7}
+     version: 0.1.0
+     engines: {node: '>=24'}
+     peerDependencies:
+@@ -6837,6 +6868,19 @@ snapshots:
+     dependencies:
+       '@sinonjs/commons': 3.0.1
+ 
++  '@tactical-agent-neural-knowledge/sdk@https://codeload.github.com/tactical-agent-neural-knowledge/sdk-ts/tar.gz/72a9d60a84764f14e2b326d5c502dc0185e70f7d(react-dom@19.3.0(react@19.1.0))(react-native-paper@5.15.3(react-native-safe-area-context@5.6.2(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0))(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0))(react-native-svg@15.12.1(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0))(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0)':
++    dependencies:
++      '@bufbuild/protobuf': 2.15.0
++      '@connectrpc/connect': 2.2.0(@bufbuild/protobuf@2.15.0)
++      '@connectrpc/connect-web': 2.2.0(@bufbuild/protobuf@2.15.0)(@connectrpc/connect@2.2.0(@bufbuild/protobuf@2.15.0))
++      idb: 8.0.3
++    optionalDependencies:
++      react: 19.1.0
++      react-dom: 19.3.0(react@19.1.0)
++      react-native: 0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0)
++      react-native-paper: 5.15.3(react-native-safe-area-context@5.6.2(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0))(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0)
++      react-native-svg: 15.12.1(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0)
++
+   '@tactical-agent-neural-knowledge/sdk@https://codeload.github.com/tactical-agent-neural-knowledge/sdk-ts/tar.gz/fd7c185ceea2d9d8e599d93ead6958317f23f7a7(react-dom@19.3.0(react@19.1.0))(react-native-paper@5.15.3(react-native-safe-area-context@5.6.2(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0))(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0))(react-native-svg@15.12.1(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0))(react-native@0.81.5(@babel/core@7.29.7)(@types/react@19.1.17)(react@19.1.0))(react@19.1.0)':
+     dependencies:
+       '@bufbuild/protobuf': 2.15.0
+diff --git a/src/features/thinktank/controller.ts b/src/features/thinktank/controller.ts
+new file mode 100644
+index 0000000..3519bf2
+--- /dev/null
++++ b/src/features/thinktank/controller.ts
+@@ -0,0 +1,217 @@
++import { AudioSession, registerGlobals, type VideoTrackProps } from "@livekit/react-native";
++import {
++  createLocalVideoTrack,
++  type LocalVideoTrack,
++  type Participant,
++  Room,
++  RoomEvent,
++  Track,
++} from "livekit-client";
++import { Platform } from "react-native";
++import type { ThinkTankMember } from "./machine";
++
++/**
++ * Thin wrapper over a LiveKit `Room`, the React Native half of web's controller.
++ *
++ * Same shape as the huddle controller (connect, members, setMuted, disconnect) plus what a video
++ * meeting adds: the camera, flipping it, and the grid of tiles. Native concerns that differ from web:
++ * no <audio> elements to attach (the SDK routes audio), an audio session that must be started before
++ * connecting and stopped after, and screen share that only Android can do from inside the app (iOS
++ * needs a ReplayKit broadcast extension, which the Expo managed build does not carry).
++ */
++
++export type TrackRef = NonNullable<VideoTrackProps["trackRef"]>;
++
++export interface VideoTile {
++  /** Stable React key: participant identity + source. */
++  key: string;
++  userId: string;
++  local: boolean;
++  source: "camera" | "screen";
++  trackRef: TrackRef;
++}
++
++export interface ThinkTankConnectOptions {
++  /** Join with a microphone only. */
++  audioOnly: boolean;
++  /** Start with the microphone off. */
++  muted: boolean;
++  /** Start with the camera on (ignored when audio-only). */
++  videoOn: boolean;
++  facing: CameraFacing;
++}
++
++export type CameraFacing = "user" | "environment";
++
++export interface ThinkTankControllerEvents {
++  onMembers: (members: ThinkTankMember[]) => void;
++  onSpeaking: (userIds: string[]) => void;
++  onTiles: (tiles: VideoTile[]) => void;
++  onDisconnected: () => void;
++}
++
++/** Screen capture needs an Android MediaProjection; iOS needs a broadcast extension we do not ship. */
++export const CAN_SHARE_SCREEN = Platform.OS === "android";
++
++let globalsReady = false;
++function ensureGlobals(): void {
++  if (globalsReady) return;
++  registerGlobals();
++  globalsReady = true;
++}
++
++function memberOf(p: Participant): ThinkTankMember {
++  const mic = p.getTrackPublication(Track.Source.Microphone);
++  const cam = p.getTrackPublication(Track.Source.Camera);
++  const share = p.getTrackPublication(Track.Source.ScreenShare);
++  return {
++    userId: p.identity,
++    muted: !mic || mic.isMuted,
++    videoOn: !!cam && !cam.isMuted,
++    speaking: p.isSpeaking,
++    sharing: !!share && !share.isMuted,
++  };
++}
++
++export class ThinkTankController {
++  private room: Room | undefined;
++  private audioStarted = false;
++  private facing: CameraFacing = "user";
++
++  constructor(private readonly events: ThinkTankControllerEvents) {}
++
++  async connect(url: string, token: string, opts: ThinkTankConnectOptions): Promise<void> {
++    ensureGlobals();
++    // Before connect, not after: starting the session late leaves the first seconds muted.
++    await AudioSession.startAudioSession();
++    this.audioStarted = true;
++    this.facing = opts.facing;
++
++    const room = new Room({
++      adaptiveStream: true,
++      dynacast: true,
++      videoCaptureDefaults: { facingMode: opts.facing },
++    });
++    this.room = room;
++    const publish = () => {
++      this.events.onMembers(this.members());
++      this.events.onTiles(this.tiles());
++    };
++    for (const ev of [
++      RoomEvent.ParticipantConnected,
++      RoomEvent.ParticipantDisconnected,
++      RoomEvent.TrackMuted,
++      RoomEvent.TrackUnmuted,
++      RoomEvent.TrackPublished,
++      RoomEvent.TrackUnpublished,
++      RoomEvent.TrackSubscribed,
++      RoomEvent.TrackUnsubscribed,
++      RoomEvent.LocalTrackPublished,
++      RoomEvent.LocalTrackUnpublished,
++    ] as const) {
++      room.on(ev, publish);
++    }
++    room.on(RoomEvent.ActiveSpeakersChanged, (speakers: Participant[]) =>
++      this.events.onSpeaking(speakers.map((p) => p.identity)),
++    );
++    room.on(RoomEvent.Disconnected, () => {
++      void this.cleanup();
++      this.events.onDisconnected();
++    });
++
++    await room.connect(url, token);
++    await room.localParticipant.setMicrophoneEnabled(!opts.muted);
++    if (!opts.audioOnly && opts.videoOn) await room.localParticipant.setCameraEnabled(true);
++    publish();
++  }
++
++  members(): ThinkTankMember[] {
++    const room = this.room;
++    if (!room) return [];
++    const all: Participant[] = [room.localParticipant, ...room.remoteParticipants.values()];
++    return all.map(memberOf);
++  }
++
++  /** Camera and screen-share tiles that have a video track to draw. */
++  tiles(): VideoTile[] {
++    const room = this.room;
++    if (!room) return [];
++    const tiles: VideoTile[] = [];
++    const all: Participant[] = [room.localParticipant, ...room.remoteParticipants.values()];
++    for (const participant of all) {
++      for (const [source, kind] of [
++        [Track.Source.ScreenShare, "screen"],
++        [Track.Source.Camera, "camera"],
++      ] as const) {
++        const publication = participant.getTrackPublication(source);
++        if (!publication?.track || publication.isMuted) continue;
++        tiles.push({
++          key: `${participant.identity}:${kind}`,
++          userId: participant.identity,
++          local: participant === room.localParticipant,
++          source: kind,
++          trackRef: { participant, publication, source } as TrackRef,
++        });
++      }
++    }
++    return tiles;
++  }
++
++  async setMuted(muted: boolean): Promise<void> {
++    await this.room?.localParticipant.setMicrophoneEnabled(!muted);
++  }
++
++  async setVideo(on: boolean): Promise<void> {
++    await this.room?.localParticipant.setCameraEnabled(on, { facingMode: this.facing });
++  }
++
++  /** Front ↔ back camera on the live track; no republish, so nobody sees the tile blink. */
++  async flipCamera(): Promise<CameraFacing> {
++    const next: CameraFacing = this.facing === "user" ? "environment" : "user";
++    const pub = this.room?.localParticipant.getTrackPublication(Track.Source.Camera);
++    const track = pub?.track as LocalVideoTrack | undefined;
++    if (track) await track.restartTrack({ facingMode: next });
++    this.facing = next;
++    this.events.onTiles(this.tiles());
++    return next;
++  }
++
++  async setScreenShare(on: boolean): Promise<void> {
++    if (!CAN_SHARE_SCREEN) {
++      if (on) throw new Error("Screen sharing is not available on iOS yet.");
++      return;
++    }
++    await this.room?.localParticipant.setScreenShareEnabled(on);
++  }
++
++  async disconnect(): Promise<void> {
++    const room = this.room;
++    this.room = undefined;
++    await room?.disconnect();
++    await this.cleanup();
++  }
++
++  private async cleanup(): Promise<void> {
++    this.room = undefined;
++    if (!this.audioStarted) return;
++    this.audioStarted = false;
++    // Leaving the session running keeps the phone in "on a call" state: the earpiece stays routed
++    // and other audio stays ducked long after the call ended.
++    await AudioSession.stopAudioSession();
++  }
++}
++
++/** A camera preview for the lobby: the track to show and a way to let go of the camera. */
++export interface CameraPreview {
++  track: LocalVideoTrack;
++  /** The `streamURL` an `RTCView` draws. */
++  streamURL: string;
++  stop: () => void;
++}
++
++export async function startCameraPreview(facing: CameraFacing): Promise<CameraPreview> {
++  ensureGlobals();
++  const track = await createLocalVideoTrack({ facingMode: facing });
++  const stream = track.mediaStream as unknown as { toURL?: () => string } | undefined;
++  return { track, streamURL: stream?.toURL?.() ?? "", stop: () => track.stop() };
++}
+diff --git a/src/features/thinktank/machine.test.ts b/src/features/thinktank/machine.test.ts
+new file mode 100644
+index 0000000..a2cccb0
+--- /dev/null
++++ b/src/features/thinktank/machine.test.ts
+@@ -0,0 +1,132 @@
++import {
++  IDLE_THINK_TANK,
++  isInThinkTank,
++  isThinkTankOpen,
++  reduceThinkTank,
++  type ThinkTankEvent,
++  type ThinkTankSession,
++} from "./machine";
++
++function run(events: ThinkTankEvent[], from: ThinkTankSession = IDLE_THINK_TANK): ThinkTankSession {
++  return events.reduce(reduceThinkTank, from);
++}
++
++const member = (userId: string, over: Partial<ThinkTankSession["members"][number]> = {}) => ({
++  userId,
++  muted: false,
++  videoOn: true,
++  speaking: false,
++  sharing: false,
++  ...over,
++});
++
++describe("think tank machine", () => {
++  it("walks idle → lobby → joining → connected → leaving → idle", () => {
++    let s = run([{ type: "open", channelId: "c1" }]);
++    expect(s).toMatchObject({ status: "lobby", channelId: "c1", joining: false });
++    s = run([{ type: "join" }], s);
++    expect(s.status).toBe("joining");
++    s = run([{ type: "connected", members: [member("me")] }], s);
++    expect(s.status).toBe("connected");
++    expect(s.members).toHaveLength(1);
++    s = run([{ type: "leave" }], s);
++    expect(s.status).toBe("leaving");
++    expect(run([{ type: "left" }], s)).toEqual(IDLE_THINK_TANK);
++  });
++
++  it("opening a running think tank is joining, not starting", () => {
++    const s = run([{ type: "open", channelId: "c1", thinkTankId: "t1" }]);
++    expect(s).toMatchObject({ status: "lobby", thinkTankId: "t1", joining: true });
++  });
++
++  it("only takes lobby choices in the lobby", () => {
++    const lobby = run([{ type: "open", channelId: "c1" }, { type: "prefs", muted: true }]);
++    expect(lobby.muted).toBe(true);
++    const joined = run([{ type: "join" }, { type: "connected" }], lobby);
++    expect(reduceThinkTank(joined, { type: "prefs", muted: false })).toBe(joined);
++  });
++
++  it("audio-only turns the camera off and keeps it off", () => {
++    const s = run([
++      { type: "open", channelId: "c1" },
++      { type: "prefs", audioOnly: true },
++      { type: "prefs", videoOn: true },
++    ]);
++    expect(s.audioOnly).toBe(true);
++    expect(s.videoOn).toBe(false);
++    expect(reduceThinkTank(s, { type: "video", videoOn: true })).toBe(s);
++  });
++
++  it("learns the id of a think tank the server just made, only while joining", () => {
++    const joining = run([{ type: "open", channelId: "c1" }, { type: "join" }]);
++    expect(reduceThinkTank(joining, { type: "seated", thinkTankId: "t9" }).thinkTankId).toBe("t9");
++    const lobby = run([{ type: "open", channelId: "c1" }]);
++    expect(reduceThinkTank(lobby, { type: "seated", thinkTankId: "t9" })).toBe(lobby);
++  });
++
++  it("ignores join outside the lobby and connected outside joining", () => {
++    expect(reduceThinkTank(IDLE_THINK_TANK, { type: "join" })).toBe(IDLE_THINK_TANK);
++    expect(reduceThinkTank(IDLE_THINK_TANK, { type: "connected" })).toBe(IDLE_THINK_TANK);
++  });
++
++  it("opening while in a call on another channel does nothing; the same channel un-minimizes", () => {
++    const inCall = run([
++      { type: "open", channelId: "c1" },
++      { type: "join" },
++      { type: "connected" },
++      { type: "minimized", minimized: true },
++    ]);
++    expect(inCall.minimized).toBe(true);
++    expect(reduceThinkTank(inCall, { type: "open", channelId: "c2" })).toBe(inCall);
++    expect(reduceThinkTank(inCall, { type: "open", channelId: "c1" }).minimized).toBe(false);
++  });
++
++  it("minimizes only a running call", () => {
++    const lobby = run([{ type: "open", channelId: "c1" }]);
++    expect(reduceThinkTank(lobby, { type: "minimized", minimized: true })).toBe(lobby);
++  });
++
++  it("a failure keeps the channel so the error card can retry", () => {
++    const s = run([
++      { type: "open", channelId: "c1", thinkTankId: "t1" },
++      { type: "join" },
++      { type: "failed", error: "no network" },
++    ]);
++    expect(s).toMatchObject({ status: "error", channelId: "c1", thinkTankId: "t1", error: "no network" });
++    expect(run([{ type: "dismiss" }], s)).toEqual(IDLE_THINK_TANK);
++  });
++
++  it("dismiss leaves a running call alone", () => {
++    const s = run([{ type: "open", channelId: "c1" }, { type: "join" }, { type: "connected" }]);
++    expect(reduceThinkTank(s, { type: "dismiss" })).toBe(s);
++  });
++
++  it("marks who is speaking without touching anyone else", () => {
++    const s = run([
++      { type: "open", channelId: "c1" },
++      { type: "join" },
++      { type: "connected", members: [member("a"), member("b")] },
++      { type: "speaking", userIds: ["b"] },
++    ]);
++    expect(s.members.map((m) => m.speaking)).toEqual([false, true]);
++    expect(reduceThinkTank(s, { type: "speaking", userIds: ["b"] })).toBe(s);
++  });
++
++  it("unavailable is sticky", () => {
++    const s = run([{ type: "unavailable" }]);
++    expect(s.status).toBe("unavailable");
++    expect(reduceThinkTank(s, { type: "open", channelId: "c1" })).toBe(s);
++    expect(reduceThinkTank(s, { type: "left" })).toBe(s);
++    expect(reduceThinkTank(s, { type: "reset" })).toBe(s);
++  });
++
++  it("knows which states hold a connection and which show the sheet", () => {
++    const connected = run([{ type: "open", channelId: "c1" }, { type: "join" }, { type: "connected" }]);
++    expect(isInThinkTank(connected, "c1")).toBe(true);
++    expect(isInThinkTank(connected, "c2")).toBe(false);
++    expect(isThinkTankOpen(connected)).toBe(true);
++    expect(isThinkTankOpen({ ...connected, minimized: true })).toBe(false);
++    expect(isInThinkTank(IDLE_THINK_TANK)).toBe(false);
++    expect(isThinkTankOpen(run([{ type: "open", channelId: "c1" }]))).toBe(true);
++  });
++});
+diff --git a/src/features/thinktank/machine.ts b/src/features/thinktank/machine.ts
+new file mode 100644
+index 0000000..344d1f5
+--- /dev/null
++++ b/src/features/thinktank/machine.ts
+@@ -0,0 +1,181 @@
++/*
++ * Think Tank session state machine (pure): the UI renders `ThinkTankSession`, the controller and
++ * the store drive it with events.
++ *
++ *   idle ──open──▶ lobby ──join──▶ joining ──connected──▶ connected ──leave──▶ leaving ──left──▶ idle
++ *                                     │ failed ▶ error            │ failed ▶ error (dropped)
++ *                                     └ unavailable ▶ unavailable (ThinkTankService not deployed: sticky)
++ *
++ * `minimized` is the pop-out: the call keeps running under a floating bar while the rest of the
++ * app is used. It only means something while the session is joining or connected.
++ */
++
++export type ThinkTankStatus =
++  | "idle"
++  | "lobby"
++  | "joining"
++  | "connected"
++  | "leaving"
++  | "unavailable"
++  | "error";
++
++export interface ThinkTankMember {
++  /** LiveKit identity = TANK user id. */
++  userId: string;
++  muted: boolean;
++  videoOn: boolean;
++  speaking: boolean;
++  sharing: boolean;
++}
++
++export interface ThinkTankSession {
++  status: ThinkTankStatus;
++  channelId: string;
++  /** Empty while starting a new Think Tank from the lobby; set once the server has made it. */
++  thinkTankId: string;
++  /** The lobby is joining one that is already running (`true`) or starting a new one. */
++  joining: boolean;
++  /** Microphone off. In the lobby this is the choice made before entering. */
++  muted: boolean;
++  videoOn: boolean;
++  /** Join with a microphone only: no camera, no share. Forced when the workspace has no add-on. */
++  audioOnly: boolean;
++  sharing: boolean;
++  minimized: boolean;
++  error?: string;
++  members: ThinkTankMember[];
++}
++
++export type ThinkTankEvent =
++  | { type: "open"; channelId: string; thinkTankId?: string }
++  | { type: "prefs"; muted?: boolean; videoOn?: boolean; audioOnly?: boolean }
++  | { type: "join" }
++  | { type: "seated"; thinkTankId: string }
++  | { type: "connected"; members?: ThinkTankMember[] }
++  | { type: "unavailable" }
++  | { type: "failed"; error: string }
++  | { type: "leave" }
++  | { type: "left" }
++  | { type: "muted"; muted: boolean }
++  | { type: "video"; videoOn: boolean }
++  | { type: "sharing"; sharing: boolean }
++  | { type: "minimized"; minimized: boolean }
++  | { type: "members"; members: ThinkTankMember[] }
++  | { type: "speaking"; userIds: string[] }
++  | { type: "dismiss" }
++  | { type: "reset" };
++
++export const IDLE_THINK_TANK: ThinkTankSession = {
++  status: "idle",
++  channelId: "",
++  thinkTankId: "",
++  joining: false,
++  muted: false,
++  videoOn: true,
++  audioOnly: false,
++  sharing: false,
++  minimized: false,
++  members: [],
++};
++
++export function reduceThinkTank(s: ThinkTankSession, e: ThinkTankEvent): ThinkTankSession {
++  switch (e.type) {
++    case "open":
++      if (s.status === "unavailable") return s;
++      if (s.status === "joining" || s.status === "connected" || s.status === "leaving") {
++        // Already in a call: opening the same one just brings it back up from the floating bar.
++        if (s.channelId === e.channelId) return s.minimized ? { ...s, minimized: false } : s;
++        return s;
++      }
++      return {
++        ...IDLE_THINK_TANK,
++        status: "lobby",
++        channelId: e.channelId,
++        thinkTankId: e.thinkTankId ?? "",
++        joining: !!e.thinkTankId,
++      };
++    case "prefs": {
++      if (s.status !== "lobby") return s;
++      const audioOnly = e.audioOnly ?? s.audioOnly;
++      const next = {
++        ...s,
++        muted: e.muted ?? s.muted,
++        audioOnly,
++        // Audio-only has no camera: the two cannot disagree.
++        videoOn: audioOnly ? false : (e.videoOn ?? s.videoOn),
++      };
++      return next.muted === s.muted && next.audioOnly === s.audioOnly && next.videoOn === s.videoOn
++        ? s
++        : next;
++    }
++    case "join":
++      if (s.status !== "lobby") return s;
++      return { ...s, status: "joining", error: undefined };
++    case "seated":
++      // The server has made (or let us into) the think tank: from here leave/end/mute know its id.
++      if (s.status !== "joining") return s;
++      return s.thinkTankId === e.thinkTankId ? s : { ...s, thinkTankId: e.thinkTankId };
++    case "connected":
++      if (s.status !== "joining") return s;
++      return { ...s, status: "connected", error: undefined, members: e.members ?? s.members };
++    case "unavailable":
++      return { ...IDLE_THINK_TANK, status: "unavailable", error: "Think Tanks are not enabled yet." };
++    case "failed":
++      return {
++        ...IDLE_THINK_TANK,
++        status: "error",
++        channelId: s.channelId,
++        thinkTankId: s.thinkTankId,
++        joining: s.joining,
++        error: e.error,
++      };
++    case "leave":
++      if (s.status !== "connected" && s.status !== "joining") return s;
++      return { ...s, status: "leaving" };
++    case "left":
++      if (s.status === "unavailable") return s;
++      return IDLE_THINK_TANK;
++    case "muted":
++      return s.muted === e.muted ? s : { ...s, muted: e.muted };
++    case "video":
++      if (s.audioOnly && e.videoOn) return s;
++      return s.videoOn === e.videoOn ? s : { ...s, videoOn: e.videoOn };
++    case "sharing":
++      return s.sharing === e.sharing ? s : { ...s, sharing: e.sharing };
++    case "minimized":
++      if (s.status !== "joining" && s.status !== "connected") return s;
++      return s.minimized === e.minimized ? s : { ...s, minimized: e.minimized };
++    case "members":
++      return { ...s, members: e.members };
++    case "speaking": {
++      const set = new Set(e.userIds);
++      let changed = false;
++      const members = s.members.map((m) => {
++        const speaking = set.has(m.userId);
++        if (speaking === m.speaking) return m;
++        changed = true;
++        return { ...m, speaking };
++      });
++      return changed ? { ...s, members } : s;
++    }
++    case "dismiss":
++      // Closing the lobby or an error card; a running call is left alone.
++      return s.status === "lobby" || s.status === "error" ? IDLE_THINK_TANK : s;
++    case "reset":
++      return s.status === "unavailable" ? s : IDLE_THINK_TANK;
++    default:
++      return s;
++  }
++}
++
++/** True from joining until the call has fully ended: the states that hold a media connection. */
++export function isInThinkTank(s: ThinkTankSession, channelId?: string): boolean {
++  const active = s.status === "joining" || s.status === "connected" || s.status === "leaving";
++  return active && (channelId === undefined || s.channelId === channelId);
++}
++
++/** The sheet over the app: the lobby, the call and the error card, but not the floating bar. */
++export function isThinkTankOpen(s: ThinkTankSession): boolean {
++  if (s.status === "lobby" || s.status === "error") return true;
++  return (s.status === "joining" || s.status === "connected") && !s.minimized;
++}
+diff --git a/src/features/thinktank/store.test.ts b/src/features/thinktank/store.test.ts
+new file mode 100644
+index 0000000..488fca4
+--- /dev/null
++++ b/src/features/thinktank/store.test.ts
+@@ -0,0 +1,195 @@
++import { create } from "@bufbuild/protobuf";
++import {
++  EndThinkTankResponseSchema,
++  GetEntitlementResponseSchema,
++  JoinThinkTankResponseSchema,
++  LeaveThinkTankResponseSchema,
++  StartThinkTankResponseSchema,
++  ThinkTankService,
++} from "@tactical-agent-neural-knowledge/sdk/contracts/thinktank";
++import { fakeClient } from "../../test/fakeClient";
++import {
++  closeThinkTankLobby,
++  endThinkTank,
++  enterThinkTank,
++  leaveThinkTank,
++  loadEntitlement,
++  onThinkTankEvent,
++  openThinkTank,
++  thinkTankStoreFor,
++} from "./store";
++
++/*
++ * The controller is replaced: what is under test is the store's bookkeeping with the api around a
++ * media connection that succeeds or fails, not LiveKit.
++ */
++const mockConnect = jest.fn(async (_url: string, _token: string, _opts: unknown) => {});
++const mockDisconnect = jest.fn(async () => {});
++jest.mock("./controller", () => ({
++  CAN_SHARE_SCREEN: false,
++  ThinkTankController: jest.fn().mockImplementation(() => ({
++    connect: (url: string, token: string, opts: unknown) => mockConnect(url, token, opts),
++    disconnect: () => mockDisconnect(),
++    members: () => [],
++    tiles: () => [],
++    setMuted: jest.fn(async () => {}),
++    setVideo: jest.fn(async () => {}),
++    flipCamera: jest.fn(async () => "environment"),
++    setScreenShare: jest.fn(async () => {}),
++  })),
++}));
++
++const tank = (over: Record<string, unknown> = {}) => ({
++  id: "t1",
++  workspaceId: "w1",
++  channelId: "c1",
++  participants: [{ userId: "me", isHost: true }],
++  ...over,
++});
++
++function setup(entitled = true) {
++  const calls = {
++    leaves: [] as string[],
++    starts: [] as { channelId: string; audioOnly: boolean }[],
++    joins: [] as { thinkTankId: string; audioOnly: boolean }[],
++    ends: [] as string[],
++  };
++  const client = fakeClient((router) =>
++    router.service(ThinkTankService, {
++      startThinkTank: (req) => {
++        calls.starts.push({ channelId: req.channelId, audioOnly: req.audioOnly });
++        return create(StartThinkTankResponseSchema, {
++          url: "wss://lk.example",
++          token: "jwt",
++          thinkTank: tank({ channelId: req.channelId }),
++        });
++      },
++      joinThinkTank: (req) => {
++        calls.joins.push({ thinkTankId: req.thinkTankId, audioOnly: req.audioOnly });
++        return create(JoinThinkTankResponseSchema, {
++          url: "wss://lk.example",
++          token: "jwt",
++          thinkTank: tank({ id: req.thinkTankId }),
++        });
++      },
++      leaveThinkTank: (req) => {
++        calls.leaves.push(req.thinkTankId);
++        return create(LeaveThinkTankResponseSchema, {});
++      },
++      endThinkTank: (req) => {
++        calls.ends.push(req.thinkTankId);
++        return create(EndThinkTankResponseSchema, {
++          thinkTank: tank({ id: req.thinkTankId, participants: [] }),
++        });
++      },
++      getEntitlement: () =>
++        create(GetEntitlementResponseSchema, { enabled: entitled, audioOnlyFree: true }),
++    }),
++  );
++  return { client, store: thinkTankStoreFor(client), calls };
++}
++
++beforeEach(() => {
++  mockConnect.mockReset();
++  mockConnect.mockImplementation(async () => {});
++  mockDisconnect.mockClear();
++});
++
++describe("think tank store", () => {
++  it("starts a new think tank: asks the api, connects with its url and token, knows its id", async () => {
++    const { client, store, calls } = setup();
++    openThinkTank(client, "c1");
++    await enterThinkTank(client);
++    expect(calls.starts).toEqual([{ channelId: "c1", audioOnly: false }]);
++    expect(mockConnect).toHaveBeenCalledWith("wss://lk.example", "jwt", expect.objectContaining({ audioOnly: false }));
++    const { session, active } = store.getState();
++    expect(session).toMatchObject({ status: "connected", thinkTankId: "t1" });
++    expect(active.c1?.id).toBe("t1");
++  });
++
++  it("joins the one that is already running in the conversation", async () => {
++    const { client, store, calls } = setup();
++    store.setActive(tank({ id: "t7" }) as never, false);
++    openThinkTank(client, "c1");
++    expect(store.getState().session).toMatchObject({ joining: true, thinkTankId: "t7" });
++    await enterThinkTank(client);
++    expect(calls.joins).toEqual([{ thinkTankId: "t7", audioOnly: false }]);
++    expect(calls.starts).toEqual([]);
++    expect(store.getState().session.status).toBe("connected");
++  });
++
++  it("without the add-on the call is audio-only whatever the lobby chose", async () => {
++    const { client, store, calls } = setup(false);
++    await loadEntitlement(client, "w1");
++    expect(store.getState().entitlement).toEqual({ enabled: false, audioOnlyFree: true });
++    openThinkTank(client, "c1");
++    expect(store.getState().session).toMatchObject({ audioOnly: true, videoOn: false });
++    await enterThinkTank(client);
++    expect(calls.starts).toEqual([{ channelId: "c1", audioOnly: true }]);
++    expect(mockConnect).toHaveBeenCalledWith("wss://lk.example", "jwt", expect.objectContaining({ audioOnly: true, videoOn: false }));
++  });
++
++  it("leaves: disconnects and tells the api", async () => {
++    const { client, store, calls } = setup();
++    openThinkTank(client, "c1");
++    await enterThinkTank(client);
++    await leaveThinkTank(client);
++    expect(mockDisconnect).toHaveBeenCalledTimes(1);
++    expect(calls.leaves).toEqual(["t1"]);
++    expect(store.getState().session.status).toBe("idle");
++  });
++
++  it("ends for everyone: tells the api, drops the roster entry and disconnects", async () => {
++    const { client, store, calls } = setup();
++    openThinkTank(client, "c1");
++    await enterThinkTank(client);
++    await endThinkTank(client);
++    expect(calls.ends).toEqual(["t1"]);
++    expect(store.getState().active.c1).toBeUndefined();
++    expect(store.getState().session.status).toBe("idle");
++  });
++
++  it("gives the seat back when the media connection fails after the api seated us", async () => {
++    const { client, store, calls } = setup();
++    mockConnect.mockRejectedValueOnce(new Error("could not establish signal connection"));
++    openThinkTank(client, "c1");
++    await expect(enterThinkTank(client)).rejects.toThrow();
++    expect(calls.leaves).toEqual(["t1"]);
++    expect(store.getState().session.status).toBe("error");
++    expect(store.controller).toBeUndefined();
++  });
++
++  it("closing the lobby goes back to idle", () => {
++    const { client, store } = setup();
++    openThinkTank(client, "c1");
++    closeThinkTankLobby(client);
++    expect(store.getState().session.status).toBe("idle");
++  });
++
++  it("an ended event for my think tank drops me out of the call", async () => {
++    const { client, store } = setup();
++    openThinkTank(client, "c1");
++    await enterThinkTank(client);
++    onThinkTankEvent(client, tank({ participants: [] }) as never, "ended");
++    await Promise.resolve();
++    await Promise.resolve();
++    expect(mockDisconnect).toHaveBeenCalled();
++    expect(store.getState().active.c1).toBeUndefined();
++  });
++
++  it("a removed event puts the error card up and disconnects", async () => {
++    const { client, store } = setup();
++    openThinkTank(client, "c1");
++    await enterThinkTank(client);
++    onThinkTankEvent(client, tank() as never, "removed");
++    expect(store.getState().session).toMatchObject({ status: "error", channelId: "c1" });
++    expect(mockDisconnect).toHaveBeenCalled();
++  });
++
++  it("another conversation's event only updates the roster", async () => {
++    const { client, store } = setup();
++    onThinkTankEvent(client, tank({ id: "t2", channelId: "c2" }) as never, "started");
++    expect(store.getState().active.c2?.id).toBe("t2");
++    expect(store.getState().session.status).toBe("idle");
++  });
++});
+diff --git a/src/features/thinktank/store.ts b/src/features/thinktank/store.ts
+new file mode 100644
+index 0000000..9c5ab00
+--- /dev/null
++++ b/src/features/thinktank/store.ts
+@@ -0,0 +1,357 @@
++import { Code, ConnectError, createClient } from "@connectrpc/connect";
++import type { TankClient } from "@tactical-agent-neural-knowledge/sdk";
++import { type ThinkTank, ThinkTankService } from "@tactical-agent-neural-knowledge/sdk/contracts/thinktank";
++import { useCallback } from "react";
++import { MiniStore, perClient, useMiniStore } from "../../lib/miniStore";
++import { type CameraFacing, ThinkTankController, type VideoTile } from "./controller";
++import {
++  IDLE_THINK_TANK,
++  reduceThinkTank,
++  type ThinkTankEvent,
++  type ThinkTankSession,
++} from "./machine";
++
++export interface ThinkTankEntitlement {
++  /** The add-on is on: camera and screen share are allowed. */
++  enabled: boolean;
++  /** Without the add-on a microphone-only call is still free. */
++  audioOnlyFree: boolean;
++}
++
++export interface ThinkTankState {
++  /** channel id → the live think tank (`ListActiveThinkTanks`, `think_tank.*` events). */
++  active: Record<string, ThinkTank>;
++  session: ThinkTankSession;
++  /** `false` once ThinkTankService answered Unimplemented/Unavailable; `undefined` until asked. */
++  available: boolean | undefined;
++  /** `undefined` until `GetEntitlement` has answered. */
++  entitlement: ThinkTankEntitlement | undefined;
++  /** Camera and screen-share tiles of the running call. Not serializable: never persist. */
++  tiles: VideoTile[];
++  facing: CameraFacing;
++}
++
++export class ThinkTankStore extends MiniStore<ThinkTankState> {
++  controller: ThinkTankController | undefined;
++  constructor() {
++    super({
++      active: {},
++      session: IDLE_THINK_TANK,
++      available: undefined,
++      entitlement: undefined,
++      tiles: [],
++      facing: "user",
++    });
++  }
++  send(e: ThinkTankEvent): void {
++    this.setState((s) => {
++      const session = reduceThinkTank(s.session, e);
++      if (session === s.session) return s;
++      const inCall = session.status === "joining" || session.status === "connected";
++      return {
++        ...s,
++        session,
++        tiles: inCall ? s.tiles : [],
++        available: session.status === "unavailable" ? false : s.available,
++      };
++    });
++  }
++  setTiles(tiles: VideoTile[]): void {
++    this.setState((s) => ({ ...s, tiles }));
++  }
++  setFacing(facing: CameraFacing): void {
++    this.setState((s) => (s.facing === facing ? s : { ...s, facing }));
++  }
++  setEntitlement(entitlement: ThinkTankEntitlement): void {
++    this.setState((s) => ({ ...s, entitlement }));
++  }
++  setActive(thinkTank: ThinkTank, ended: boolean): void {
++    this.setState((s) => {
++      const active = { ...s.active };
++      if (ended || thinkTank.endedAt || thinkTank.participants.length === 0) delete active[thinkTank.channelId];
++      else active[thinkTank.channelId] = thinkTank;
++      return { ...s, active };
++    });
++  }
++  setActiveList(thinkTanks: ThinkTank[]): void {
++    const active: Record<string, ThinkTank> = {};
++    for (const t of thinkTanks) if (!t.endedAt) active[t.channelId] = t;
++    this.setState((s) => ({ ...s, active, available: true }));
++  }
++}
++
++export const thinkTankStoreFor = perClient(() => new ThinkTankStore());
++
++const apis = new WeakMap<TankClient, ReturnType<typeof createClient<typeof ThinkTankService>>>();
++export function thinkTankApi(client: TankClient) {
++  let api = apis.get(client);
++  if (!api) {
++    api = createClient(ThinkTankService, client.transport);
++    apis.set(client, api);
++  }
++  return api;
++}
++
++/** ThinkTankService is in flight on the api: Unimplemented (and Unavailable) mean "not enabled yet". */
++export function isThinkTankUnavailable(err: unknown): boolean {
++  return err instanceof ConnectError && (err.code === Code.Unimplemented || err.code === Code.Unavailable);
++}
++
++export async function loadActiveThinkTanks(client: TankClient, workspaceId: string): Promise<void> {
++  const store = thinkTankStoreFor(client);
++  try {
++    const res = await thinkTankApi(client).listActiveThinkTanks({ workspaceId });
++    store.setActiveList(res.thinkTanks);
++  } catch (err) {
++    if (isThinkTankUnavailable(err)) store.send({ type: "unavailable" });
++    else throw err;
++  }
++}
++
++export async function loadEntitlement(client: TankClient, workspaceId: string): Promise<void> {
++  const store = thinkTankStoreFor(client);
++  try {
++    const res = await thinkTankApi(client).getEntitlement({ workspaceId });
++    store.setEntitlement({ enabled: res.enabled, audioOnlyFree: res.audioOnlyFree });
++  } catch (err) {
++    if (isThinkTankUnavailable(err)) store.send({ type: "unavailable" });
++    else throw err;
++  }
++}
++
++/** Opens the lobby for a conversation: joining the live think tank there if there is one, else starting one. */
++export function openThinkTank(client: TankClient, channelId: string): void {
++  const store = thinkTankStoreFor(client);
++  const { active, entitlement } = store.getState();
++  store.send({ type: "open", channelId, thinkTankId: active[channelId]?.id });
++  // No add-on: a microphone-only call is the most the workspace may do, so the lobby starts there.
++  if (entitlement && !entitlement.enabled) store.send({ type: "prefs", audioOnly: true });
++}
++
++export function closeThinkTankLobby(client: TankClient): void {
++  thinkTankStoreFor(client).send({ type: "dismiss" });
++}
++
++/** From the lobby: starts a new think tank, or joins the running one, and connects the media. */
++export async function enterThinkTank(client: TankClient): Promise<void> {
++  const store = thinkTankStoreFor(client);
++  const { session, entitlement } = store.getState();
++  if (session.status !== "lobby") return;
++  const audioOnly = session.audioOnly || (!!entitlement && !entitlement.enabled);
++  const api = thinkTankApi(client);
++  const { channelId } = session;
++
++  store.send({ type: "join" });
++  const controller = new ThinkTankController({
++    onMembers: (members) => store.send({ type: "members", members }),
++    onSpeaking: (userIds) => store.send({ type: "speaking", userIds }),
++    onTiles: (tiles) => store.setTiles(tiles),
++    onDisconnected: () => {
++      if (store.controller === controller) {
++        store.controller = undefined;
++        store.send({ type: "left" });
++      }
++    },
++  });
++  store.controller = controller;
++  let seatedIn = "";
++  try {
++    let url: string;
++    let token: string;
++    let thinkTank: ThinkTank | undefined;
++    if (session.joining) {
++      const res = await api.joinThinkTank({ thinkTankId: session.thinkTankId, audioOnly });
++      ({ url, token, thinkTank } = res);
++    } else {
++      const res = await api.startThinkTank({ channelId, audioOnly });
++      ({ url, token, thinkTank } = res);
++    }
++    seatedIn = thinkTank?.id || session.thinkTankId;
++    if (thinkTank) {
++      store.setActive(thinkTank, false);
++      store.send({ type: "seated", thinkTankId: thinkTank.id });
++    }
++    await controller.connect(url, token, {
++      audioOnly,
++      muted: session.muted,
++      videoOn: session.videoOn && !audioOnly,
++      facing: store.getState().facing,
++    });
++    store.send({ type: "connected", members: controller.members() });
++    store.setTiles(controller.tiles());
++  } catch (err) {
++    store.controller = undefined;
++    await controller.disconnect().catch(() => undefined);
++    // The server seated us before the media connection failed: give the seat back, or the Tread
++    // shows a think tank with a person in it who never arrived.
++    if (seatedIn) await api.leaveThinkTank({ thinkTankId: seatedIn }).catch(() => undefined);
++    if (isThinkTankUnavailable(err)) store.send({ type: "unavailable" });
++    else
++      store.send({
++        type: "failed",
++        error: err instanceof Error ? err.message : "Could not join the Think Tank.",
++      });
++    throw err;
++  }
++}
++
++async function disconnectMedia(client: TankClient): Promise<void> {
++  const store = thinkTankStoreFor(client);
++  const controller = store.controller;
++  store.controller = undefined;
++  store.send({ type: "leave" });
++  await controller?.disconnect().catch(() => undefined);
++  store.send({ type: "left" });
++}
++
++export async function leaveThinkTank(client: TankClient): Promise<void> {
++  const { session } = thinkTankStoreFor(client).getState();
++  await disconnectMedia(client);
++  if (session.thinkTankId)
++    await thinkTankApi(client)
++      .leaveThinkTank({ thinkTankId: session.thinkTankId })
++      .catch(() => undefined);
++}
++
++/** Host only: ends the meeting for everyone, then drops our own connection. */
++export async function endThinkTank(client: TankClient): Promise<void> {
++  const store = thinkTankStoreFor(client);
++  const { session } = store.getState();
++  if (!session.thinkTankId) return;
++  const res = await thinkTankApi(client).endThinkTank({ thinkTankId: session.thinkTankId });
++  if (res.thinkTank) store.setActive(res.thinkTank, true);
++  await disconnectMedia(client);
++}
++
++/** Mirrors our own media state to the roster so everyone's icons are right; best effort, the call goes on. */
++function mirrorState(
++  client: TankClient,
++  state: { muted?: boolean; videoOn?: boolean; sharing?: boolean },
++): void {
++  const { session } = thinkTankStoreFor(client).getState();
++  if (!session.thinkTankId) return;
++  void thinkTankApi(client)
++    .setParticipantState({ thinkTankId: session.thinkTankId, ...state })
++    .catch(() => undefined);
++}
++
++export async function setThinkTankMuted(client: TankClient, muted: boolean): Promise<void> {
++  const store = thinkTankStoreFor(client);
++  store.send({ type: "muted", muted });
++  await store.controller?.setMuted(muted);
++  mirrorState(client, { muted });
++}
++
++export async function setThinkTankVideo(client: TankClient, videoOn: boolean): Promise<void> {
++  const store = thinkTankStoreFor(client);
++  if (videoOn && store.getState().session.audioOnly) return;
++  try {
++    await store.controller?.setVideo(videoOn);
++    store.send({ type: "video", videoOn });
++    mirrorState(client, { videoOn });
++  } catch (err) {
++    store.send({ type: "video", videoOn: false });
++    throw err;
++  }
++}
++
++export async function flipThinkTankCamera(client: TankClient): Promise<void> {
++  const store = thinkTankStoreFor(client);
++  const facing = await store.controller?.flipCamera();
++  if (facing) store.setFacing(facing);
++}
++
++export async function setThinkTankSharing(client: TankClient, sharing: boolean): Promise<void> {
++  const store = thinkTankStoreFor(client);
++  try {
++    await store.controller?.setScreenShare(sharing);
++    store.send({ type: "sharing", sharing });
++    mirrorState(client, { sharing });
++  } catch (err) {
++    store.send({ type: "sharing", sharing: false });
++    throw err;
++  }
++}
++
++export async function muteParticipant(client: TankClient, userId: string): Promise<void> {
++  const { session } = thinkTankStoreFor(client).getState();
++  await thinkTankApi(client).muteParticipant({ thinkTankId: session.thinkTankId, userId });
++}
++
++export async function removeParticipant(client: TankClient, userId: string): Promise<void> {
++  const { session } = thinkTankStoreFor(client).getState();
++  await thinkTankApi(client).removeParticipant({ thinkTankId: session.thinkTankId, userId });
++}
++
++export async function promoteHost(client: TankClient, userId: string): Promise<void> {
++  const { session } = thinkTankStoreFor(client).getState();
++  await thinkTankApi(client).promoteHost({ thinkTankId: session.thinkTankId, userId });
++}
++
++export async function setThinkTankLocked(client: TankClient, locked: boolean): Promise<void> {
++  const store = thinkTankStoreFor(client);
++  const { session } = store.getState();
++  const res = await thinkTankApi(client).setLocked({ thinkTankId: session.thinkTankId, locked });
++  if (res.thinkTank) store.setActive(res.thinkTank, false);
++}
++
++export type ThinkTankEventKind = "started" | "changed" | "ended" | "removed";
++
++/** `think_tank.started` / `.participants.changed` / `.ended` / `.removed`. */
++export function onThinkTankEvent(
++  client: TankClient,
++  thinkTank: ThinkTank | undefined,
++  kind: ThinkTankEventKind,
++): void {
++  if (!thinkTank) return;
++  const store = thinkTankStoreFor(client);
++  const { session } = store.getState();
++  const mine = !!session.thinkTankId && session.thinkTankId === thinkTank.id;
++  if (kind === "removed") {
++    if (!mine) return;
++    const controller = store.controller;
++    store.controller = undefined;
++    store.send({ type: "failed", error: "The host removed you from the Think Tank." });
++    void controller?.disconnect().catch(() => undefined);
++    return;
++  }
++  store.setActive(thinkTank, kind === "ended");
++  if (kind === "ended" && mine && (session.status === "connected" || session.status === "joining")) {
++    void disconnectMedia(client);
++  }
++}
++
++export function useThinkTankSession(client: TankClient): ThinkTankSession {
++  return useMiniStore(
++    thinkTankStoreFor(client),
++    useCallback((s: ThinkTankState) => s.session, []),
++  );
++}
++
++export function useActiveThinkTanks(client: TankClient): Record<string, ThinkTank> {
++  return useMiniStore(
++    thinkTankStoreFor(client),
++    useCallback((s: ThinkTankState) => s.active, []),
++  );
++}
++
++export function useThinkTankEntitlement(client: TankClient): ThinkTankEntitlement | undefined {
++  return useMiniStore(
++    thinkTankStoreFor(client),
++    useCallback((s: ThinkTankState) => s.entitlement, []),
++  );
++}
++
++export function useThinkTankTiles(client: TankClient): VideoTile[] {
++  return useMiniStore(
++    thinkTankStoreFor(client),
++    useCallback((s: ThinkTankState) => s.tiles, []),
++  );
++}
++
++export function useThinkTankFacing(client: TankClient): CameraFacing {
++  return useMiniStore(
++    thinkTankStoreFor(client),
++    useCallback((s: ThinkTankState) => s.facing, []),
++  );
++}
+-- 
+2.39.5
+
+
+From 7d2fd4d6d35467784418488e73ede1a6273145d4 Mon Sep 17 00:00:00 2001
+From: "tank[bot]" <tank@agents.tank.dev>
+Date: Wed, 2 Dec 2026 03:29:14 +0000
+Subject: [PATCH 2/2] feat(thinktank): mobile lobby, call view, roster, banner,
+ host, minimized bar, PiP plugin
+
+Tank-Run: 386354332057262173
+---
+ app.config.ts                                 |  12 +-
+ plugins/withPictureInPicture.js               |  17 ++
+ src/features/shell/DrawerHost.tsx             |   2 +
+ src/features/shell/NavigationDrawer.test.tsx  |   1 +
+ src/features/shell/StackHeaderLeft.test.tsx   |   1 +
+ src/features/thinktank/CallView.tsx           | 238 ++++++++++++++++++
+ src/features/thinktank/Lobby.tsx              | 192 ++++++++++++++
+ src/features/thinktank/MinimizedBar.tsx       |  88 +++++++
+ src/features/thinktank/ParticipantList.tsx    | 148 +++++++++++
+ src/features/thinktank/ThinkTankBanner.tsx    |  80 ++++++
+ src/features/thinktank/ThinkTankButton.tsx    |  35 +++
+ .../thinktank/ThinkTankHeaderAction.tsx       |  35 +++
+ src/features/thinktank/ThinkTankHost.tsx      | 114 +++++++++
+ src/features/thinktank/UpgradePrompt.tsx      |  38 +++
+ src/features/thinktank/machine.test.ts        |   5 +-
+ src/features/thinktank/store.test.ts          |  15 +-
+ src/features/thinktank/store.ts               |  23 +-
+ src/features/tread/TreadDetailsSheet.tsx      |   2 +
+ src/features/tread/TreadScreen.tsx            |   2 +
+ src/test/setup.ts                             |   5 +
+ 20 files changed, 1039 insertions(+), 14 deletions(-)
+ create mode 100644 plugins/withPictureInPicture.js
+ create mode 100644 src/features/thinktank/CallView.tsx
+ create mode 100644 src/features/thinktank/Lobby.tsx
+ create mode 100644 src/features/thinktank/MinimizedBar.tsx
+ create mode 100644 src/features/thinktank/ParticipantList.tsx
+ create mode 100644 src/features/thinktank/ThinkTankBanner.tsx
+ create mode 100644 src/features/thinktank/ThinkTankButton.tsx
+ create mode 100644 src/features/thinktank/ThinkTankHeaderAction.tsx
+ create mode 100644 src/features/thinktank/ThinkTankHost.tsx
+ create mode 100644 src/features/thinktank/UpgradePrompt.tsx
+
+diff --git a/app.config.ts b/app.config.ts
+index bd97515..f9d3a15 100644
+--- a/app.config.ts
++++ b/app.config.ts
+@@ -10,7 +10,7 @@ const SOUND_IDS = SOUND_PACKS.flatMap((pack) => SOUND_KINDS.map((kind) => `${pac
+ 
+ /** iOS shows one microphone sentence for the whole app; three plugins write it, so all say this. */
+ const MICROPHONE =
+-  "TANK uses the microphone for huddles, for videos you record, and when you speak a message to Neural.";
++  "TANK uses the microphone for Think Tanks, for videos you record, and when you speak a message to Neural.";
+ 
+ export default ({ config }: ConfigContext): ExpoConfig => ({
+   ...config,
+@@ -95,6 +95,12 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
+     // An EAS file environment variable, set per project. Absent locally, so the config still
+     // resolves; a build without it cannot receive FCM pushes.
+     googleServicesFile: process.env.GOOGLE_SERVICES_JSON,
++    // Think Tanks: the camera and microphone for a call, and the audio routing LiveKit changes.
++    permissions: [
++      "android.permission.CAMERA",
++      "android.permission.RECORD_AUDIO",
++      "android.permission.MODIFY_AUDIO_SETTINGS",
++    ],
+     // expo-contacts asks for WRITE_CONTACTS too; Add people only reads the contact picked.
+     blockedPermissions: ["android.permission.WRITE_CONTACTS"],
+     package: "chat.tank.app",
+@@ -148,6 +154,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
+       },
+     ],
+     "expo-dev-client",
++    // Think Tanks pop-out on Android: lets MainActivity enter system picture-in-picture. Native, so a new build.
++    "./plugins/withPictureInPicture",
+     "expo-secure-store",
+     "expo-sqlite",
+     "expo-font",
+@@ -205,7 +213,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
+     [
+       "@config-plugins/react-native-webrtc",
+       {
+-        cameraPermission: "TANK uses the camera for video huddles.",
++        cameraPermission: "TANK uses the camera for video in Think Tanks.",
+         microphonePermission: MICROPHONE,
+       },
+     ],
+diff --git a/plugins/withPictureInPicture.js b/plugins/withPictureInPicture.js
+new file mode 100644
+index 0000000..2e637ff
+--- /dev/null
++++ b/plugins/withPictureInPicture.js
+@@ -0,0 +1,17 @@
++const { withAndroidManifest } = require("@expo/config-plugins");
++
++const CONFIG_CHANGES = ["screenSize", "smallestScreenSize", "screenLayout", "orientation"];
++
++// A Think Tank keeps running in a small window when the person leaves the app: Android only allows
++// that for an activity that declares it and that survives the resize without being recreated.
++module.exports = function withPictureInPicture(config) {
++  return withAndroidManifest(config, (mod) => {
++    const app = mod.modResults.manifest.application?.[0];
++    const activity = app?.activity?.find((a) => a.$["android:name"] === ".MainActivity");
++    if (!activity) return mod;
++    activity.$["android:supportsPictureInPicture"] = "true";
++    const have = (activity.$["android:configChanges"] ?? "").split("|").filter(Boolean);
++    activity.$["android:configChanges"] = [...new Set([...have, ...CONFIG_CHANGES])].join("|");
++    return mod;
++  });
++};
+diff --git a/src/features/shell/DrawerHost.tsx b/src/features/shell/DrawerHost.tsx
+index 0a4c37b..b1e22e6 100644
+--- a/src/features/shell/DrawerHost.tsx
++++ b/src/features/shell/DrawerHost.tsx
+@@ -10,6 +10,7 @@ import {
+ } from "react";
+ import { Animated, Dimensions, Easing, Keyboard, Pressable, StyleSheet, View } from "react-native";
+ import { HuddleBar } from "../huddle/HuddleBar";
++import { ThinkTankHost } from "../thinktank/ThinkTankHost";
+ import { NavigationDrawer } from "./NavigationDrawer";
+ 
+ interface DrawerApi {
+@@ -77,6 +78,7 @@ export function DrawerHost({ children }: { children: ReactNode }) {
+   return (
+     <DrawerContext.Provider value={api}>
+       <HuddleBar />
++      <ThinkTankHost />
+       {children}
+       {mounted ? (
+         <View style={StyleSheet.absoluteFill} testID="drawer-overlay">
+diff --git a/src/features/shell/NavigationDrawer.test.tsx b/src/features/shell/NavigationDrawer.test.tsx
+index 0503d0f..4092af2 100644
+--- a/src/features/shell/NavigationDrawer.test.tsx
++++ b/src/features/shell/NavigationDrawer.test.tsx
+@@ -11,6 +11,7 @@ jest.mock("expo-router", () => ({
+ 
+ // Rendered by the host but belongs to the workspace tree, which this test does not build.
+ jest.mock("../huddle/HuddleBar", () => ({ HuddleBar: () => null }));
++jest.mock("../thinktank/ThinkTankHost", () => ({ ThinkTankHost: () => null }));
+ 
+ jest.mock("./NavigationDrawer", () => {
+   const { Text } = require("react-native");
+diff --git a/src/features/shell/StackHeaderLeft.test.tsx b/src/features/shell/StackHeaderLeft.test.tsx
+index f2209c2..0aa867d 100644
+--- a/src/features/shell/StackHeaderLeft.test.tsx
++++ b/src/features/shell/StackHeaderLeft.test.tsx
+@@ -8,6 +8,7 @@ jest.mock("expo-router", () => ({
+   useRouter: () => ({ push: jest.fn(), replace: jest.fn(), back: mockBack }),
+ }));
+ jest.mock("../huddle/HuddleBar", () => ({ HuddleBar: () => null }));
++jest.mock("../thinktank/ThinkTankHost", () => ({ ThinkTankHost: () => null }));
+ jest.mock("./NavigationDrawer", () => {
+   const { Text } = require("react-native");
+   return { NavigationDrawer: () => <Text testID="drawer-panel">panel</Text> };
+diff --git a/src/features/thinktank/CallView.tsx b/src/features/thinktank/CallView.tsx
+new file mode 100644
+index 0000000..0430e88
+--- /dev/null
++++ b/src/features/thinktank/CallView.tsx
+@@ -0,0 +1,238 @@
++import { VideoTrack } from "@livekit/react-native";
++import { useTank } from "@tactical-agent-neural-knowledge/sdk/react";
++import { useMemo, useState } from "react";
++import { ScrollView, StyleSheet, View } from "react-native";
++import { IconButton, Text, useTheme } from "react-native-paper";
++import { useSafeAreaInsets } from "react-native-safe-area-context";
++import { palette } from "../../lib/theme";
++import { useToast } from "../../lib/toast";
++import { memberName, useMe, useMembers } from "../shell/hooks";
++import { useWorkspaceCtx } from "../shell/WorkspaceContext";
++import { CAN_SHARE_SCREEN, type VideoTile } from "./controller";
++import { ParticipantList } from "./ParticipantList";
++import {
++  flipThinkTankCamera,
++  leaveThinkTank,
++  setThinkTankMinimized,
++  setThinkTankMuted,
++  setThinkTankSharing,
++  setThinkTankVideo,
++  useThinkTankFacing,
++  useThinkTankSession,
++  useThinkTankTiles,
++} from "./store";
++
++interface GridItem {
++  key: string;
++  userId: string;
++  tile?: VideoTile | undefined;
++}
++
++/** The call: a grid of video tiles, the controls under it, and the roster on demand. */
++export function CallView() {
++  const client = useTank();
++  const theme = useTheme();
++  const toast = useToast();
++  const insets = useSafeAreaInsets();
++  const { workspace } = useWorkspaceCtx();
++  const members = useMembers(workspace.id);
++  const me = useMe();
++  const session = useThinkTankSession(client);
++  const tiles = useThinkTankTiles(client);
++  const facing = useThinkTankFacing(client);
++  const [roster, setRoster] = useState(false);
++  const connecting = session.status !== "connected";
++  const fail = (what: string) => (err: unknown) => toast.error(err, what);
++
++  const items = useMemo<GridItem[]>(() => {
++    const out: GridItem[] = tiles
++      .filter((t) => t.source === "screen")
++      .map((t) => ({ key: t.key, userId: t.userId, tile: t }));
++    for (const m of session.members) {
++      const cam = tiles.find((t) => t.userId === m.userId && t.source === "camera");
++      out.push({ key: cam?.key ?? `${m.userId}:none`, userId: m.userId, tile: cam });
++    }
++    return out;
++  }, [tiles, session.members]);
++  const speaking = new Set(session.members.filter((m) => m.speaking).map((m) => m.userId));
++  const size = items.length <= 1 ? "100%" : "48%";
++
++  return (
++    <View
++      style={[styles.root, { backgroundColor: "#000", paddingTop: insets.top, paddingBottom: insets.bottom }]}
++      testID="thinktank-call"
++    >
++      <View style={styles.header}>
++        <IconButton
++          icon="chevron-down"
++          size={28}
++          iconColor="#fff"
++          onPress={() => setThinkTankMinimized(client, true)}
++          accessibilityLabel="Minimize the call"
++          style={styles.tap}
++          testID="thinktank-minimize"
++        />
++        <Text variant="titleMedium" style={styles.headerTitle} numberOfLines={1}>
++          {connecting ? "Connecting…" : `Think Tank · ${session.members.length}`}
++        </Text>
++        <IconButton
++          icon="account-group"
++          size={28}
++          iconColor="#fff"
++          onPress={() => setRoster((v) => !v)}
++          accessibilityLabel="Participants"
++          style={styles.tap}
++          testID="thinktank-roster-toggle"
++        />
++      </View>
++
++      <View style={styles.grid}>
++        {items.map((item) => {
++          const name = item.userId === me?.id ? "You" : memberName(members, item.userId);
++          const member = session.members.find((m) => m.userId === item.userId);
++          return (
++            <View
++              key={item.key}
++              style={[
++                styles.tile,
++                { width: size, backgroundColor: theme.colors.surfaceVariant },
++                speaking.has(item.userId) ? styles.speaking : null,
++              ]}
++              testID={`thinktank-tile-${item.userId}`}
++            >
++              {item.tile ? (
++                <VideoTrack
++                  trackRef={item.tile.trackRef}
++                  style={styles.fill}
++                  objectFit={item.tile.source === "screen" ? "contain" : "cover"}
++                  mirror={item.tile.local && item.tile.source === "camera" && facing === "user"}
++                />
++              ) : (
++                <Text variant="displaySmall" style={styles.initial}>
++                  {name.slice(0, 1).toUpperCase()}
++                </Text>
++              )}
++              <View style={styles.label}>
++                {member?.muted ? (
++                  <IconButton icon="microphone-off" size={14} iconColor="#fff" style={styles.mini} />
++                ) : null}
++                <Text variant="labelMedium" style={styles.labelText} numberOfLines={1}>
++                  {item.tile?.source === "screen" ? `${name} · screen` : name}
++                </Text>
++              </View>
++            </View>
++          );
++        })}
++      </View>
++
++      {roster ? (
++        <ScrollView style={[styles.roster, { backgroundColor: theme.colors.surface }]}>
++          <ParticipantList />
++        </ScrollView>
++      ) : null}
++
++      <View style={styles.controls}>
++        <IconButton
++          mode="contained-tonal"
++          size={28}
++          icon={session.muted ? "microphone-off" : "microphone"}
++          selected={!session.muted}
++          disabled={connecting}
++          onPress={() =>
++            void setThinkTankMuted(client, !session.muted).catch(fail("Could not change the microphone."))
++          }
++          accessibilityLabel={session.muted ? "Unmute" : "Mute"}
++          testID="thinktank-mic"
++        />
++        {!session.audioOnly ? (
++          <>
++            <IconButton
++              mode="contained-tonal"
++              size={28}
++              icon={session.videoOn ? "video" : "video-off"}
++              selected={session.videoOn}
++              disabled={connecting}
++              onPress={() =>
++                void setThinkTankVideo(client, !session.videoOn).catch(fail("Could not change the camera."))
++              }
++              accessibilityLabel={session.videoOn ? "Turn the camera off" : "Turn the camera on"}
++              testID="thinktank-camera"
++            />
++            {session.videoOn ? (
++              <IconButton
++                mode="contained-tonal"
++                size={28}
++                icon="camera-flip"
++                disabled={connecting}
++                onPress={() => void flipThinkTankCamera(client).catch(fail("Could not flip the camera."))}
++                accessibilityLabel="Flip the camera"
++                testID="thinktank-flip"
++              />
++            ) : null}
++            {CAN_SHARE_SCREEN ? (
++              <IconButton
++                mode="contained-tonal"
++                size={28}
++                icon={session.sharing ? "monitor-off" : "monitor-share"}
++                selected={session.sharing}
++                disabled={connecting}
++                onPress={() =>
++                  void setThinkTankSharing(client, !session.sharing).catch(
++                    fail("Could not share your screen."),
++                  )
++                }
++                accessibilityLabel={session.sharing ? "Stop sharing" : "Share your screen"}
++                testID="thinktank-share"
++              />
++            ) : null}
++          </>
++        ) : null}
++        <IconButton
++          mode="contained"
++          size={28}
++          icon="phone-hangup"
++          containerColor={theme.colors.error}
++          iconColor="#fff"
++          onPress={() => void leaveThinkTank(client).catch(fail("Could not leave."))}
++          accessibilityLabel="Leave the Think Tank"
++          testID="thinktank-leave"
++        />
++      </View>
++    </View>
++  );
++}
++
++const styles = StyleSheet.create({
++  root: { flex: 1 },
++  fill: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
++  header: { flexDirection: "row", alignItems: "center", paddingHorizontal: 4 },
++  headerTitle: { flex: 1, color: "#fff", textAlign: "center" },
++  tap: { minWidth: 44, minHeight: 44 },
++  grid: { flex: 1, flexDirection: "row", flexWrap: "wrap", gap: 8, padding: 8, alignContent: "center" },
++  tile: {
++    aspectRatio: 3 / 4,
++    maxHeight: "100%",
++    borderRadius: 12,
++    overflow: "hidden",
++    alignItems: "center",
++    justifyContent: "center",
++    borderWidth: 2,
++    borderColor: "transparent",
++  },
++  speaking: { borderColor: palette.cyan },
++  initial: { color: "#fff", opacity: 0.8 },
++  label: {
++    position: "absolute",
++    left: 4,
++    bottom: 4,
++    flexDirection: "row",
++    alignItems: "center",
++    backgroundColor: "rgba(0,0,0,0.5)",
++    borderRadius: 8,
++    paddingRight: 8,
++  },
++  mini: { margin: 0 },
++  labelText: { color: "#fff", paddingLeft: 6 },
++  roster: { maxHeight: "45%" },
++  controls: { flexDirection: "row", justifyContent: "center", gap: 12, paddingVertical: 12 },
++});
+diff --git a/src/features/thinktank/Lobby.tsx b/src/features/thinktank/Lobby.tsx
+new file mode 100644
+index 0000000..a68106b
+--- /dev/null
++++ b/src/features/thinktank/Lobby.tsx
+@@ -0,0 +1,192 @@
++import { RTCView } from "@livekit/react-native-webrtc";
++import { useTank } from "@tactical-agent-neural-knowledge/sdk/react";
++import { useEffect, useRef, useState } from "react";
++import { StyleSheet, View } from "react-native";
++import { Button, IconButton, Switch, Text, useTheme } from "react-native-paper";
++import { useSafeAreaInsets } from "react-native-safe-area-context";
++import { useToast } from "../../lib/toast";
++import { type CameraPreview, startCameraPreview } from "./controller";
++import {
++  closeThinkTankLobby,
++  enterThinkTank,
++  setThinkTankPrefs,
++  useActiveThinkTanks,
++  useThinkTankEntitlement,
++  useThinkTankFacing,
++  useThinkTankSession,
++} from "./store";
++import { UpgradePrompt } from "./UpgradePrompt";
++
++/** Before entering: see yourself, choose microphone, camera or audio only, then Start or Join. */
++export function Lobby() {
++  const client = useTank();
++  const theme = useTheme();
++  const toast = useToast();
++  const insets = useSafeAreaInsets();
++  const session = useThinkTankSession(client);
++  const entitlement = useThinkTankEntitlement(client);
++  const facing = useThinkTankFacing(client);
++  const active = useActiveThinkTanks(client)[session.channelId];
++  const noAddon = !!entitlement && !entitlement.enabled;
++  const [preview, setPreview] = useState<CameraPreview | undefined>();
++  const [cameraError, setCameraError] = useState<string | undefined>();
++  const previewRef = useRef<CameraPreview | undefined>(undefined);
++  const wantCamera = session.videoOn && !session.audioOnly && !noAddon;
++
++  useEffect(() => {
++    if (!wantCamera) return;
++    let cancelled = false;
++    startCameraPreview(facing)
++      .then((p) => {
++        if (cancelled) {
++          p.stop();
++          return;
++        }
++        previewRef.current = p;
++        setPreview(p);
++        setCameraError(undefined);
++      })
++      .catch(() => {
++        if (cancelled) return;
++        setCameraError("The camera is not available. Check TANK's camera permission in Settings.");
++        setThinkTankPrefs(client, { videoOn: false });
++      });
++    return () => {
++      cancelled = true;
++      previewRef.current?.stop();
++      previewRef.current = undefined;
++      setPreview(undefined);
++    };
++  }, [wantCamera, facing, client]);
++
++  async function enter() {
++    // The call opens the camera itself: let go of it first so the two do not fight over it.
++    previewRef.current?.stop();
++    previewRef.current = undefined;
++    try {
++      await enterThinkTank(client);
++    } catch (err) {
++      toast.error(err, "Could not join the Think Tank.");
++    }
++  }
++
++  const joining = session.joining;
++  return (
++    <View
++      style={[
++        styles.root,
++        {
++          backgroundColor: theme.colors.background,
++          paddingTop: insets.top + 8,
++          paddingBottom: insets.bottom + 12,
++        },
++      ]}
++      testID="thinktank-lobby"
++    >
++      <Text variant="titleLarge" style={styles.title}>
++        {joining ? "Join the Think Tank" : "Start a Think Tank"}
++      </Text>
++      {joining && active ? (
++        <Text variant="bodyMedium" style={styles.sub}>
++          {active.participants.length} in the meeting now
++        </Text>
++      ) : null}
++
++      <View style={[styles.preview, { backgroundColor: theme.colors.surfaceVariant }]}>
++        {preview?.streamURL && wantCamera ? (
++          <RTCView
++            streamURL={preview.streamURL}
++            style={StyleSheet.absoluteFill}
++            objectFit="cover"
++            mirror={facing === "user"}
++          />
++        ) : (
++          <Text variant="bodyMedium" style={styles.previewText} testID="thinktank-preview-off">
++            {cameraError ?? (session.audioOnly || noAddon ? "Audio only" : "Camera off")}
++          </Text>
++        )}
++      </View>
++
++      <View style={styles.toggles}>
++        <IconButton
++          mode="contained-tonal"
++          size={28}
++          icon={session.muted ? "microphone-off" : "microphone"}
++          selected={!session.muted}
++          onPress={() => setThinkTankPrefs(client, { muted: !session.muted })}
++          accessibilityLabel={session.muted ? "Turn the microphone on" : "Turn the microphone off"}
++          testID="thinktank-lobby-mic"
++        />
++        {!session.audioOnly && !noAddon ? (
++          <IconButton
++            mode="contained-tonal"
++            size={28}
++            icon={session.videoOn ? "video" : "video-off"}
++            selected={session.videoOn}
++            onPress={() => setThinkTankPrefs(client, { videoOn: !session.videoOn })}
++            accessibilityLabel={session.videoOn ? "Turn the camera off" : "Turn the camera on"}
++            testID="thinktank-lobby-camera"
++          />
++        ) : null}
++      </View>
++
++      {noAddon ? (
++        <UpgradePrompt />
++      ) : (
++        <View style={styles.row}>
++          <Text variant="bodyLarge" style={styles.rowLabel}>
++            Join with audio only
++          </Text>
++          <Switch
++            value={session.audioOnly}
++            onValueChange={(audioOnly) => setThinkTankPrefs(client, { audioOnly })}
++            accessibilityLabel="Join with audio only"
++            testID="thinktank-lobby-audio-only"
++          />
++        </View>
++      )}
++
++      {session.error ? (
++        <Text variant="bodySmall" style={{ color: theme.colors.error }} testID="thinktank-lobby-error">
++          {session.error}
++        </Text>
++      ) : null}
++
++      <View style={styles.actions}>
++        <Button
++          mode="text"
++          style={styles.action}
++          contentStyle={styles.actionContent}
++          onPress={() => closeThinkTankLobby(client)}
++          testID="thinktank-lobby-cancel"
++        >
++          Cancel
++        </Button>
++        <Button
++          mode="contained"
++          style={[styles.action, styles.primary]}
++          contentStyle={styles.actionContent}
++          onPress={() => void enter()}
++          testID="thinktank-lobby-enter"
++        >
++          {joining ? "Join" : "Start"}
++        </Button>
++      </View>
++    </View>
++  );
++}
++
++const styles = StyleSheet.create({
++  root: { flex: 1, paddingHorizontal: 16, gap: 12 },
++  title: { marginTop: 8 },
++  sub: { opacity: 0.7 },
++  preview: { flex: 1, borderRadius: 16, overflow: "hidden", alignItems: "center", justifyContent: "center" },
++  previewText: { opacity: 0.7, textAlign: "center", paddingHorizontal: 16 },
++  toggles: { flexDirection: "row", justifyContent: "center", gap: 16 },
++  row: { flexDirection: "row", alignItems: "center", minHeight: 48 },
++  rowLabel: { flex: 1 },
++  actions: { flexDirection: "row", gap: 12 },
++  action: { flex: 1 },
++  primary: {},
++  actionContent: { minHeight: 48 },
++});
+diff --git a/src/features/thinktank/MinimizedBar.tsx b/src/features/thinktank/MinimizedBar.tsx
+new file mode 100644
+index 0000000..120b51d
+--- /dev/null
++++ b/src/features/thinktank/MinimizedBar.tsx
+@@ -0,0 +1,88 @@
++import { useTank } from "@tactical-agent-neural-knowledge/sdk/react";
++import { StyleSheet, View } from "react-native";
++import { IconButton, Text } from "react-native-paper";
++import { useSafeAreaInsets } from "react-native-safe-area-context";
++import { palette } from "../../lib/theme";
++import { useToast } from "../../lib/toast";
++import { leaveThinkTank, setThinkTankMinimized, setThinkTankMuted, useThinkTankSession } from "./store";
++
++/**
++ * The pop-out: while the call is minimized it keeps running under this floating bar so the rest of
++ * the app can be used. The same bar on iOS and Android; Android's system picture-in-picture is
++ * enabled in the manifest by plugins/withPictureInPicture.js.
++ */
++export function MinimizedBar() {
++  const client = useTank();
++  const toast = useToast();
++  const insets = useSafeAreaInsets();
++  const session = useThinkTankSession(client);
++  if (!session.minimized || (session.status !== "connected" && session.status !== "joining")) return null;
++  const speaking = session.members.some((m) => m.speaking);
++
++  return (
++    <View
++      style={[styles.bar, { top: insets.top + 8, backgroundColor: palette.purple }]}
++      pointerEvents="box-none"
++      testID="thinktank-bar"
++    >
++      <IconButton
++        icon="circle"
++        size={10}
++        iconColor={speaking ? palette.cyan : "#ffffff55"}
++        style={styles.dot}
++        accessibilityLabel={speaking ? "Someone is speaking" : "Nobody is speaking"}
++      />
++      <Text variant="bodySmall" style={styles.label} numberOfLines={1}>
++        Think Tank · {session.members.length}
++      </Text>
++      <IconButton
++        icon={session.muted ? "microphone-off" : "microphone"}
++        size={22}
++        iconColor="#fff"
++        style={styles.tap}
++        onPress={() =>
++          void setThinkTankMuted(client, !session.muted).catch((err) =>
++            toast.error(err, "Could not change the microphone."),
++          )
++        }
++        accessibilityLabel={session.muted ? "Unmute" : "Mute"}
++        testID="thinktank-bar-mute"
++      />
++      <IconButton
++        icon="arrow-expand"
++        size={22}
++        iconColor="#fff"
++        style={styles.tap}
++        onPress={() => setThinkTankMinimized(client, false)}
++        accessibilityLabel="Return to the call"
++        testID="thinktank-bar-open"
++      />
++      <IconButton
++        icon="phone-hangup"
++        size={22}
++        iconColor="#fff"
++        style={styles.tap}
++        onPress={() => void leaveThinkTank(client).catch((err) => toast.error(err, "Could not leave."))}
++        accessibilityLabel="Leave the Think Tank"
++        testID="thinktank-bar-leave"
++      />
++    </View>
++  );
++}
++
++const styles = StyleSheet.create({
++  bar: {
++    position: "absolute",
++    right: 8,
++    left: 8,
++    flexDirection: "row",
++    alignItems: "center",
++    borderRadius: 28,
++    paddingHorizontal: 8,
++    elevation: 12,
++    zIndex: 50,
++  },
++  dot: { margin: 0 },
++  label: { flex: 1, color: "#fff" },
++  tap: { width: 44, height: 44, margin: 0 },
++});
+diff --git a/src/features/thinktank/ParticipantList.tsx b/src/features/thinktank/ParticipantList.tsx
+new file mode 100644
+index 0000000..0271bb8
+--- /dev/null
++++ b/src/features/thinktank/ParticipantList.tsx
+@@ -0,0 +1,148 @@
++import { useTank } from "@tactical-agent-neural-knowledge/sdk/react";
++import { StyleSheet, View } from "react-native";
++import { Button, Divider, IconButton, Text, useTheme } from "react-native-paper";
++import { palette } from "../../lib/theme";
++import { useToast } from "../../lib/toast";
++import { memberName, useMe, useMembers } from "../shell/hooks";
++import { useWorkspaceCtx } from "../shell/WorkspaceContext";
++import {
++  endThinkTank,
++  muteParticipant,
++  promoteHost,
++  removeParticipant,
++  setThinkTankLocked,
++  useActiveThinkTanks,
++  useThinkTankSession,
++} from "./store";
++
++/** Who is in the call, with the host's controls: mute, make host, remove, lock, end for all. */
++export function ParticipantList() {
++  const client = useTank();
++  const theme = useTheme();
++  const toast = useToast();
++  const { workspace } = useWorkspaceCtx();
++  const members = useMembers(workspace.id);
++  const me = useMe();
++  const session = useThinkTankSession(client);
++  const thinkTank = useActiveThinkTanks(client)[session.channelId];
++  const roster = thinkTank?.participants ?? [];
++  const isHost = roster.some((p) => p.userId === me?.id && p.isHost);
++  const fail = (what: string) => (err: unknown) => toast.error(err, what);
++
++  return (
++    <View style={styles.root} testID="thinktank-participants">
++      <Text variant="titleMedium" style={styles.title}>
++        In this Think Tank · {session.members.length}
++      </Text>
++      {session.members.map((m) => {
++        const row = roster.find((p) => p.userId === m.userId);
++        const self = m.userId === me?.id;
++        return (
++          <View key={m.userId} style={styles.row} testID={`thinktank-participant-${m.userId}`}>
++            <IconButton
++              icon="circle"
++              size={10}
++              iconColor={m.speaking ? palette.cyan : theme.colors.surfaceVariant}
++              style={styles.dot}
++              accessibilityLabel={m.speaking ? "Speaking" : "Not speaking"}
++            />
++            <View style={styles.name}>
++              <Text variant="bodyLarge" numberOfLines={1}>
++                {self ? "You" : memberName(members, m.userId)}
++              </Text>
++              {row?.isHost ? (
++                <Text variant="labelSmall" style={{ color: palette.purpleText }}>
++                  Host
++                </Text>
++              ) : null}
++            </View>
++            <IconButton
++              icon={m.muted ? "microphone-off" : "microphone"}
++              size={18}
++              disabled
++              accessibilityLabel={m.muted ? "Muted" : "Microphone on"}
++            />
++            <IconButton
++              icon={m.videoOn ? "video" : "video-off"}
++              size={18}
++              disabled
++              accessibilityLabel={m.videoOn ? "Camera on" : "Camera off"}
++            />
++            {isHost && !self ? (
++              <>
++                <IconButton
++                  icon="microphone-off"
++                  size={22}
++                  disabled={m.muted}
++                  onPress={() => void muteParticipant(client, m.userId).catch(fail("Could not mute them."))}
++                  accessibilityLabel={`Mute ${memberName(members, m.userId)}`}
++                  style={styles.tap}
++                  testID={`thinktank-mute-${m.userId}`}
++                />
++                {!row?.isHost ? (
++                  <IconButton
++                    icon="shield-account"
++                    size={22}
++                    onPress={() =>
++                      void promoteHost(client, m.userId).catch(fail("Could not make them a host."))
++                    }
++                    accessibilityLabel={`Make ${memberName(members, m.userId)} a host`}
++                    style={styles.tap}
++                    testID={`thinktank-promote-${m.userId}`}
++                  />
++                ) : null}
++                <IconButton
++                  icon="account-remove"
++                  size={22}
++                  onPress={() =>
++                    void removeParticipant(client, m.userId).catch(fail("Could not remove them."))
++                  }
++                  accessibilityLabel={`Remove ${memberName(members, m.userId)}`}
++                  style={styles.tap}
++                  testID={`thinktank-remove-${m.userId}`}
++                />
++              </>
++            ) : null}
++          </View>
++        );
++      })}
++      {isHost ? (
++        <>
++          <Divider style={styles.divider} />
++          <Button
++            icon={thinkTank?.locked ? "lock-open-outline" : "lock-outline"}
++            mode="text"
++            contentStyle={styles.buttonContent}
++            onPress={() =>
++              void setThinkTankLocked(client, !thinkTank?.locked).catch(fail("Could not change the lock."))
++            }
++            testID="thinktank-lock"
++          >
++            {thinkTank?.locked ? "Unlock the meeting" : "Lock the meeting"}
++          </Button>
++          <Button
++            icon="phone-hangup"
++            mode="text"
++            textColor={theme.colors.error}
++            contentStyle={styles.buttonContent}
++            onPress={() => void endThinkTank(client).catch(fail("Could not end the Think Tank."))}
++            testID="thinktank-end"
++          >
++            End for everyone
++          </Button>
++        </>
++      ) : null}
++    </View>
++  );
++}
++
++const styles = StyleSheet.create({
++  root: { paddingHorizontal: 12, paddingBottom: 8 },
++  title: { paddingVertical: 8 },
++  row: { flexDirection: "row", alignItems: "center", minHeight: 48 },
++  dot: { margin: 0 },
++  name: { flex: 1 },
++  tap: { minWidth: 44, minHeight: 44, margin: 0 },
++  divider: { marginVertical: 8 },
++  buttonContent: { minHeight: 48 },
++});
+diff --git a/src/features/thinktank/ThinkTankBanner.tsx b/src/features/thinktank/ThinkTankBanner.tsx
+new file mode 100644
+index 0000000..96fafe5
+--- /dev/null
++++ b/src/features/thinktank/ThinkTankBanner.tsx
+@@ -0,0 +1,80 @@
++import type { ThinkTank } from "@tactical-agent-neural-knowledge/sdk/contracts/thinktank";
++import { useTank } from "@tactical-agent-neural-knowledge/sdk/react";
++import { useState } from "react";
++import { StyleSheet, View } from "react-native";
++import { Button, Text } from "react-native-paper";
++import { useSafeAreaInsets } from "react-native-safe-area-context";
++import { palette } from "../../lib/theme";
++import { memberName, useMe, useMembers } from "../shell/hooks";
++import { useOptionalWorkspaceCtx } from "../shell/WorkspaceContext";
++import { isInThinkTank } from "./machine";
++import { openThinkTank, useActiveThinkTanks, useThinkTankSession } from "./store";
++
++/** The join alert: somebody started a Think Tank in a conversation you are in and you are not in it. */
++export function ThinkTankBanner() {
++  const client = useTank();
++  const insets = useSafeAreaInsets();
++  const ws = useOptionalWorkspaceCtx();
++  const members = useMembers(ws?.workspace.id ?? "");
++  const me = useMe();
++  const session = useThinkTankSession(client);
++  const active = useActiveThinkTanks(client);
++  const [dismissed, setDismissed] = useState<Record<string, boolean>>({});
++  if (!ws || isInThinkTank(session) || session.status === "lobby" || session.status === "unavailable")
++    return null;
++
++  const pending = Object.values(active).find(
++    (t: ThinkTank) => !dismissed[t.id] && !t.endedAt && !t.participants.some((p) => p.userId === me?.id),
++  );
++  if (!pending) return null;
++  const starter =
++    pending.startedBy && pending.startedBy !== me?.id ? memberName(members, pending.startedBy) : "Someone";
++
++  return (
++    <View
++      style={[styles.banner, { top: insets.top + 8, backgroundColor: palette.purple }]}
++      testID="thinktank-banner"
++    >
++      <Text variant="bodyMedium" style={styles.text} numberOfLines={2}>
++        {starter} started a Think Tank{pending.title ? `: ${pending.title}` : ""}
++      </Text>
++      <Button
++        compact
++        mode="contained-tonal"
++        contentStyle={styles.button}
++        onPress={() => openThinkTank(client, pending.channelId)}
++        testID="thinktank-banner-join"
++      >
++        Join
++      </Button>
++      <Button
++        compact
++        textColor="#fff"
++        contentStyle={styles.button}
++        onPress={() => setDismissed((d) => ({ ...d, [pending.id]: true }))}
++        accessibilityLabel="Dismiss"
++        testID="thinktank-banner-dismiss"
++      >
++        Not now
++      </Button>
++    </View>
++  );
++}
++
++const styles = StyleSheet.create({
++  banner: {
++    position: "absolute",
++    left: 8,
++    right: 8,
++    flexDirection: "row",
++    alignItems: "center",
++    gap: 4,
++    borderRadius: 16,
++    paddingHorizontal: 12,
++    paddingVertical: 4,
++    elevation: 12,
++    zIndex: 60,
++  },
++  text: { flex: 1, color: "#fff" },
++  button: { minHeight: 44 },
++});
+diff --git a/src/features/thinktank/ThinkTankButton.tsx b/src/features/thinktank/ThinkTankButton.tsx
+new file mode 100644
+index 0000000..07f83c3
+--- /dev/null
++++ b/src/features/thinktank/ThinkTankButton.tsx
+@@ -0,0 +1,35 @@
++import { useTank } from "@tactical-agent-neural-knowledge/sdk/react";
++import { List } from "react-native-paper";
++import { palette } from "../../lib/theme";
++import { useToast } from "../../lib/toast";
++import { isInThinkTank } from "./machine";
++import { openThinkTank, useActiveThinkTanks, useThinkTankSession } from "./store";
++
++/** Start, join or return to this Tread's Think Tank from the details sheet. */
++export function ThinkTankButton({ channelId, onOpen }: { channelId: string; onOpen?: () => void }) {
++  const client = useTank();
++  const toast = useToast();
++  const session = useThinkTankSession(client);
++  const active = useActiveThinkTanks(client)[channelId];
++  if (session.status === "unavailable") return null;
++  const here = isInThinkTank(session, channelId);
++  const title = here ? "Return to the Think Tank" : active ? "Join the Think Tank" : "Start a Think Tank";
++  const description = active ? `${active.participants.length} in the Think Tank` : "Video meeting";
++
++  return (
++    <List.Item
++      title={title}
++      description={description}
++      left={(p) => <List.Icon {...p} icon="video-outline" color={palette.purpleText} />}
++      onPress={() => {
++        if (isInThinkTank(session) && !here) {
++          toast.show("Leave your current Think Tank first.");
++          return;
++        }
++        openThinkTank(client, channelId);
++        onOpen?.();
++      }}
++      testID="thinktank-start"
++    />
++  );
++}
+diff --git a/src/features/thinktank/ThinkTankHeaderAction.tsx b/src/features/thinktank/ThinkTankHeaderAction.tsx
+new file mode 100644
+index 0000000..bed86df
+--- /dev/null
++++ b/src/features/thinktank/ThinkTankHeaderAction.tsx
+@@ -0,0 +1,35 @@
++import { useTank } from "@tactical-agent-neural-knowledge/sdk/react";
++import { Appbar } from "react-native-paper";
++import { palette } from "../../lib/theme";
++import { useToast } from "../../lib/toast";
++import { isInThinkTank } from "./machine";
++import { openThinkTank, useActiveThinkTanks, useThinkTankSession } from "./store";
++
++/** The camera in the Tread header: opens the lobby, or brings a running call back up. */
++export function ThinkTankHeaderAction({ channelId }: { channelId: string }) {
++  const client = useTank();
++  const toast = useToast();
++  const session = useThinkTankSession(client);
++  const active = useActiveThinkTanks(client)[channelId];
++  if (session.status === "unavailable") return null;
++  const here = isInThinkTank(session, channelId);
++  const live = here || !!active;
++
++  return (
++    <Appbar.Action
++      icon={live ? "video" : "video-outline"}
++      color={live ? palette.purpleText : undefined}
++      onPress={() => {
++        if (isInThinkTank(session) && !here) {
++          toast.show("Leave your current Think Tank first.");
++          return;
++        }
++        openThinkTank(client, channelId);
++      }}
++      accessibilityLabel={
++        here ? "Return to the Think Tank" : active ? "Join the Think Tank" : "Start a Think Tank"
++      }
++      testID="thinktank-header"
++    />
++  );
++}
+diff --git a/src/features/thinktank/ThinkTankHost.tsx b/src/features/thinktank/ThinkTankHost.tsx
+new file mode 100644
+index 0000000..e760de9
+--- /dev/null
++++ b/src/features/thinktank/ThinkTankHost.tsx
+@@ -0,0 +1,114 @@
++import type {
++  ThinkTankEnded,
++  ThinkTankParticipantsChanged,
++  ThinkTankRemoved,
++  ThinkTankStarted,
++} from "@tactical-agent-neural-knowledge/sdk/contracts/events";
++import { useTank } from "@tactical-agent-neural-knowledge/sdk/react";
++import { useEffect } from "react";
++import { Modal, StyleSheet, View } from "react-native";
++import { Button, Text, useTheme } from "react-native-paper";
++import { useSafeAreaInsets } from "react-native-safe-area-context";
++import { useLiveEvent } from "../../lib/liveEvents";
++import { useOptionalWorkspaceCtx } from "../shell/WorkspaceContext";
++import { CallView } from "./CallView";
++import { Lobby } from "./Lobby";
++import { MinimizedBar } from "./MinimizedBar";
++import { isThinkTankOpen } from "./machine";
++import {
++  closeThinkTankLobby,
++  loadActiveThinkTanks,
++  loadEntitlement,
++  onThinkTankEvent,
++  openThinkTank,
++  useThinkTankSession,
++} from "./store";
++import { ThinkTankBanner } from "./ThinkTankBanner";
++
++/**
++ * Everything a Think Tank puts over the app, mounted once in DrawerHost: the join alert, the
++ * lobby / call / error sheet and the floating bar. Loads who is live and what the workspace may do.
++ */
++export function ThinkTankHost() {
++  const client = useTank();
++  const ws = useOptionalWorkspaceCtx();
++  const workspaceId = ws?.workspace.id;
++  const session = useThinkTankSession(client);
++
++  useEffect(() => {
++    if (!workspaceId) return;
++    loadActiveThinkTanks(client, workspaceId).catch(() => undefined);
++    loadEntitlement(client, workspaceId).catch(() => undefined);
++  }, [client, workspaceId]);
++
++  useLiveEvent<ThinkTankStarted>("tank.events.v1.ThinkTankStarted", (p) =>
++    onThinkTankEvent(client, p.thinkTank, "started"),
++  );
++  useLiveEvent<ThinkTankParticipantsChanged>("tank.events.v1.ThinkTankParticipantsChanged", (p) =>
++    onThinkTankEvent(client, p.thinkTank, "changed"),
++  );
++  useLiveEvent<ThinkTankEnded>("tank.events.v1.ThinkTankEnded", (p) =>
++    onThinkTankEvent(client, p.thinkTank, "ended"),
++  );
++  useLiveEvent<ThinkTankRemoved>("tank.events.v1.ThinkTankRemoved", (p) =>
++    onThinkTankEvent(client, p.thinkTank, "removed"),
++  );
++
++  return (
++    <>
++      <ThinkTankBanner />
++      <MinimizedBar />
++      <Modal
++        visible={isThinkTankOpen(session)}
++        animationType="slide"
++        presentationStyle="fullScreen"
++        onRequestClose={() => {
++          if (session.status === "lobby" || session.status === "error") closeThinkTankLobby(client);
++        }}
++      >
++        {session.status === "lobby" ? <Lobby /> : null}
++        {session.status === "joining" || session.status === "connected" ? <CallView /> : null}
++        {session.status === "error" ? (
++          <ErrorCard
++            message={session.error}
++            onRetry={() => openThinkTank(client, session.channelId)}
++            onClose={() => closeThinkTankLobby(client)}
++          />
++        ) : null}
++      </Modal>
++    </>
++  );
++}
++
++function ErrorCard({
++  message,
++  onRetry,
++  onClose,
++}: {
++  message: string | undefined;
++  onRetry: () => void;
++  onClose: () => void;
++}) {
++  const theme = useTheme();
++  const insets = useSafeAreaInsets();
++  return (
++    <View
++      style={[styles.error, { backgroundColor: theme.colors.background, paddingTop: insets.top + 24 }]}
++      testID="thinktank-error"
++    >
++      <Text variant="titleLarge">The Think Tank ended for you</Text>
++      <Text variant="bodyMedium">{message ?? "The connection was lost."}</Text>
++      <Button mode="contained" contentStyle={styles.button} onPress={onRetry} testID="thinktank-retry">
++        Try again
++      </Button>
++      <Button mode="text" contentStyle={styles.button} onPress={onClose} testID="thinktank-error-close">
++        Close
++      </Button>
++    </View>
++  );
++}
++
++const styles = StyleSheet.create({
++  error: { flex: 1, padding: 24, gap: 12, justifyContent: "center" },
++  button: { minHeight: 48 },
++});
+diff --git a/src/features/thinktank/UpgradePrompt.tsx b/src/features/thinktank/UpgradePrompt.tsx
+new file mode 100644
+index 0000000..7258f75
+--- /dev/null
++++ b/src/features/thinktank/UpgradePrompt.tsx
+@@ -0,0 +1,38 @@
++import * as WebBrowser from "expo-web-browser";
++import { StyleSheet, View } from "react-native";
++import { Button, Text, useTheme } from "react-native-paper";
++import { useOptionalWorkspaceCtx } from "../shell/WorkspaceContext";
++
++/**
++ * Shown when the workspace has no Think Tanks add-on: a microphone-only call is still free, but the
++ * camera and screen share are hidden. The add-on is bought on the web, never in the app.
++ */
++export function UpgradePrompt() {
++  const theme = useTheme();
++  const ws = useOptionalWorkspaceCtx();
++  const path = ws ? `/w/${ws.wsKey}/settings/billing` : "/";
++  return (
++    <View style={[styles.box, { backgroundColor: theme.colors.surfaceVariant }]} testID="thinktank-upgrade">
++      <Text variant="titleSmall">Video needs the Think Tanks add-on</Text>
++      <Text variant="bodySmall" style={styles.body}>
++        You can still join with audio only. Camera and screen share turn on once the workspace adds Think
++        Tanks under Settings → Billing on the web.
++      </Text>
++      <Button
++        mode="text"
++        compact
++        style={styles.button}
++        onPress={() => void WebBrowser.openBrowserAsync(`https://app.tank.chat${path}`)}
++        testID="thinktank-upgrade-open"
++      >
++        Open billing settings
++      </Button>
++    </View>
++  );
++}
++
++const styles = StyleSheet.create({
++  box: { borderRadius: 12, padding: 12, gap: 4 },
++  body: { opacity: 0.85 },
++  button: { alignSelf: "flex-start", minHeight: 44, justifyContent: "center" },
++});
+diff --git a/src/features/thinktank/machine.test.ts b/src/features/thinktank/machine.test.ts
+index a2cccb0..4f6badd 100644
+--- a/src/features/thinktank/machine.test.ts
++++ b/src/features/thinktank/machine.test.ts
+@@ -40,7 +40,10 @@ describe("think tank machine", () => {
+   });
+ 
+   it("only takes lobby choices in the lobby", () => {
+-    const lobby = run([{ type: "open", channelId: "c1" }, { type: "prefs", muted: true }]);
++    const lobby = run([
++      { type: "open", channelId: "c1" },
++      { type: "prefs", muted: true },
++    ]);
+     expect(lobby.muted).toBe(true);
+     const joined = run([{ type: "join" }, { type: "connected" }], lobby);
+     expect(reduceThinkTank(joined, { type: "prefs", muted: false })).toBe(joined);
+diff --git a/src/features/thinktank/store.test.ts b/src/features/thinktank/store.test.ts
+index 488fca4..1fd86ed 100644
+--- a/src/features/thinktank/store.test.ts
++++ b/src/features/thinktank/store.test.ts
+@@ -82,8 +82,7 @@ function setup(entitled = true) {
+           thinkTank: tank({ id: req.thinkTankId, participants: [] }),
+         });
+       },
+-      getEntitlement: () =>
+-        create(GetEntitlementResponseSchema, { enabled: entitled, audioOnlyFree: true }),
++      getEntitlement: () => create(GetEntitlementResponseSchema, { enabled: entitled, audioOnlyFree: true }),
+     }),
+   );
+   return { client, store: thinkTankStoreFor(client), calls };
+@@ -101,7 +100,11 @@ describe("think tank store", () => {
+     openThinkTank(client, "c1");
+     await enterThinkTank(client);
+     expect(calls.starts).toEqual([{ channelId: "c1", audioOnly: false }]);
+-    expect(mockConnect).toHaveBeenCalledWith("wss://lk.example", "jwt", expect.objectContaining({ audioOnly: false }));
++    expect(mockConnect).toHaveBeenCalledWith(
++      "wss://lk.example",
++      "jwt",
++      expect.objectContaining({ audioOnly: false }),
++    );
+     const { session, active } = store.getState();
+     expect(session).toMatchObject({ status: "connected", thinkTankId: "t1" });
+     expect(active.c1?.id).toBe("t1");
+@@ -126,7 +129,11 @@ describe("think tank store", () => {
+     expect(store.getState().session).toMatchObject({ audioOnly: true, videoOn: false });
+     await enterThinkTank(client);
+     expect(calls.starts).toEqual([{ channelId: "c1", audioOnly: true }]);
+-    expect(mockConnect).toHaveBeenCalledWith("wss://lk.example", "jwt", expect.objectContaining({ audioOnly: true, videoOn: false }));
++    expect(mockConnect).toHaveBeenCalledWith(
++      "wss://lk.example",
++      "jwt",
++      expect.objectContaining({ audioOnly: true, videoOn: false }),
++    );
+   });
+ 
+   it("leaves: disconnects and tells the api", async () => {
+diff --git a/src/features/thinktank/store.ts b/src/features/thinktank/store.ts
+index 9c5ab00..a731215 100644
+--- a/src/features/thinktank/store.ts
++++ b/src/features/thinktank/store.ts
+@@ -4,12 +4,7 @@ import { type ThinkTank, ThinkTankService } from "@tactical-agent-neural-knowled
+ import { useCallback } from "react";
+ import { MiniStore, perClient, useMiniStore } from "../../lib/miniStore";
+ import { type CameraFacing, ThinkTankController, type VideoTile } from "./controller";
+-import {
+-  IDLE_THINK_TANK,
+-  reduceThinkTank,
+-  type ThinkTankEvent,
+-  type ThinkTankSession,
+-} from "./machine";
++import { IDLE_THINK_TANK, reduceThinkTank, type ThinkTankEvent, type ThinkTankSession } from "./machine";
+ 
+ export interface ThinkTankEntitlement {
+   /** The add-on is on: camera and screen share are allowed. */
+@@ -68,7 +63,8 @@ export class ThinkTankStore extends MiniStore<ThinkTankState> {
+   setActive(thinkTank: ThinkTank, ended: boolean): void {
+     this.setState((s) => {
+       const active = { ...s.active };
+-      if (ended || thinkTank.endedAt || thinkTank.participants.length === 0) delete active[thinkTank.channelId];
++      if (ended || thinkTank.endedAt || thinkTank.participants.length === 0)
++        delete active[thinkTank.channelId];
+       else active[thinkTank.channelId] = thinkTank;
+       return { ...s, active };
+     });
+@@ -355,3 +351,16 @@ export function useThinkTankFacing(client: TankClient): CameraFacing {
+     useCallback((s: ThinkTankState) => s.facing, []),
+   );
+ }
++
++/** Folds the call down to the floating bar, or brings it back. */
++export function setThinkTankMinimized(client: TankClient, minimized: boolean): void {
++  thinkTankStoreFor(client).send({ type: "minimized", minimized });
++}
++
++/** Lobby choices: microphone off, camera on/off, microphone-only. */
++export function setThinkTankPrefs(
++  client: TankClient,
++  prefs: { muted?: boolean; videoOn?: boolean; audioOnly?: boolean },
++): void {
++  thinkTankStoreFor(client).send({ type: "prefs", ...prefs });
++}
+diff --git a/src/features/tread/TreadDetailsSheet.tsx b/src/features/tread/TreadDetailsSheet.tsx
+index 8fa30b7..64cd8fd 100644
+--- a/src/features/tread/TreadDetailsSheet.tsx
++++ b/src/features/tread/TreadDetailsSheet.tsx
+@@ -11,6 +11,7 @@ import { PinnedSection } from "../pins/PinnedSection";
+ import { isDm, useReadState } from "../shell/hooks";
+ import { LiveContextSection } from "../shell/LiveContextSection";
+ import { TreadName } from "../shell/TreadName";
++import { ThinkTankButton } from "../thinktank/ThinkTankButton";
+ import { TreadSettingsSheet } from "./TreadSettingsSheet";
+ 
+ /** The "i" sheet: about, members, huddle, pinned, bookmarks, files, settings, leave. */
+@@ -115,6 +116,7 @@ export function TreadDetailsSheet({
+               onPress={onOpenMembers}
+               testID="details-members"
+             />
++            <ThinkTankButton channelId={channel.id} onOpen={onDismiss} />
+             <HuddleButton channelId={channel.id} />
+             {!dm ? (
+               <List.Item
+diff --git a/src/features/tread/TreadScreen.tsx b/src/features/tread/TreadScreen.tsx
+index d0fe1b5..9709fd8 100644
+--- a/src/features/tread/TreadScreen.tsx
++++ b/src/features/tread/TreadScreen.tsx
+@@ -36,6 +36,7 @@ import { AddTaskDialog } from "../tasks/AddTaskDialog";
+ import { COPY as TASK_COPY } from "../tasks/copy";
+ import { TaskLinkGate } from "../tasks/TaskSheet";
+ import { TaskStrip } from "../tasks/TaskStrip";
++import { ThinkTankHeaderAction } from "../thinktank/ThinkTankHeaderAction";
+ import { FindInTread } from "../topo/FindInTread";
+ import { TopoLegend } from "../topo/TopoLegend";
+ import { TopoStrip } from "../topo/TopoStrip";
+@@ -348,6 +349,7 @@ export function TreadScreen({
+       {/* Star and huddle sit in web's header too. Star was buried in the settings sheet and the
+           huddle in the details sheet, which is a long way to reach for "talk to these people now".
+           A DM gets the headset too: calling the one person you are talking to is the commonest huddle. */}
++      <ThinkTankHeaderAction channelId={channelId} />
+       <HuddleHeaderAction channelId={channelId} />
+       {!dm ? (
+         // AnchoredMenu, not Paper's Menu: Paper measures a header button as if it sat in the
+diff --git a/src/test/setup.ts b/src/test/setup.ts
+index bd3aaff..48c57fd 100644
+--- a/src/test/setup.ts
++++ b/src/test/setup.ts
+@@ -176,6 +176,11 @@ jest.mock("expo-file-system", () => {
+ jest.mock("@livekit/react-native", () => ({
+   AudioSession: { startAudioSession: jest.fn(async () => {}), stopAudioSession: jest.fn(async () => {}) },
+   registerGlobals: jest.fn(),
++  VideoTrack: "VideoTrack",
++}));
++jest.mock("@livekit/react-native-webrtc", () => ({
++  RTCView: "RTCView",
++  mediaDevices: { getUserMedia: jest.fn() },
+ }));
+ 
+ // A WebView has no implementation under Jest; a board's live app frames are tested for what they
+-- 
+2.39.5
+
