@@ -1406,3 +1406,94 @@ class GetBenchmarksResponse(_message.Message):
     charged_usd: float
     charged_months: _containers.RepeatedScalarFieldContainer[str]
     def __init__(self, to: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., total: _Optional[_Union[BenchmarkGroup, _Mapping]] = ..., days: _Optional[_Iterable[_Union[BenchmarkGroup, _Mapping]]] = ..., sizes: _Optional[_Iterable[_Union[BenchmarkGroup, _Mapping]]] = ..., workspaces: _Optional[_Iterable[_Union[BenchmarkGroup, _Mapping]]] = ..., stages: _Optional[_Iterable[_Union[BenchmarkStage, _Mapping]]] = ..., platform: _Optional[_Iterable[_Union[BenchmarkLine, _Mapping]]] = ..., methods: _Optional[_Iterable[_Union[BenchmarkMethod, _Mapping]]] = ..., runs_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., tasks_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., cost_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., stages_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., warm_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., checks_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., sandbox_hour_usd: _Optional[float] = ..., charged_usd: _Optional[float] = ..., charged_months: _Optional[_Iterable[str]] = ..., **kwargs) -> None: ...
+
+class GetWorkspacePerformanceRequest(_message.Message):
+    __slots__ = ("time_zone",)
+    TIME_ZONE_FIELD_NUMBER: _ClassVar[int]
+    time_zone: str
+    def __init__(self, time_zone: _Optional[str] = ...) -> None: ...
+
+class PerformanceWindow(_message.Message):
+    __slots__ = ("to", "people_active", "tasks", "tasks_finished", "tasks_finished_one_run", "tasks_failed", "tasks_waiting", "tasks_under_minute", "runs", "runs_failed", "first_reply_median_s", "first_reply_p90_s", "first_reply_runs", "first_reply_asked_runs", "start_to_live_median_s", "start_to_live_runs", "pr_to_green_median_s", "pr_to_green_runs", "merged_to_live_median_s", "merged_to_live_runs", "approval_wait_median_s", "approvals_decided", "spend_usd", "failed_spend_usd")
+    FROM_FIELD_NUMBER: _ClassVar[int]
+    TO_FIELD_NUMBER: _ClassVar[int]
+    PEOPLE_ACTIVE_FIELD_NUMBER: _ClassVar[int]
+    TASKS_FIELD_NUMBER: _ClassVar[int]
+    TASKS_FINISHED_FIELD_NUMBER: _ClassVar[int]
+    TASKS_FINISHED_ONE_RUN_FIELD_NUMBER: _ClassVar[int]
+    TASKS_FAILED_FIELD_NUMBER: _ClassVar[int]
+    TASKS_WAITING_FIELD_NUMBER: _ClassVar[int]
+    TASKS_UNDER_MINUTE_FIELD_NUMBER: _ClassVar[int]
+    RUNS_FIELD_NUMBER: _ClassVar[int]
+    RUNS_FAILED_FIELD_NUMBER: _ClassVar[int]
+    FIRST_REPLY_MEDIAN_S_FIELD_NUMBER: _ClassVar[int]
+    FIRST_REPLY_P90_S_FIELD_NUMBER: _ClassVar[int]
+    FIRST_REPLY_RUNS_FIELD_NUMBER: _ClassVar[int]
+    FIRST_REPLY_ASKED_RUNS_FIELD_NUMBER: _ClassVar[int]
+    START_TO_LIVE_MEDIAN_S_FIELD_NUMBER: _ClassVar[int]
+    START_TO_LIVE_RUNS_FIELD_NUMBER: _ClassVar[int]
+    PR_TO_GREEN_MEDIAN_S_FIELD_NUMBER: _ClassVar[int]
+    PR_TO_GREEN_RUNS_FIELD_NUMBER: _ClassVar[int]
+    MERGED_TO_LIVE_MEDIAN_S_FIELD_NUMBER: _ClassVar[int]
+    MERGED_TO_LIVE_RUNS_FIELD_NUMBER: _ClassVar[int]
+    APPROVAL_WAIT_MEDIAN_S_FIELD_NUMBER: _ClassVar[int]
+    APPROVALS_DECIDED_FIELD_NUMBER: _ClassVar[int]
+    SPEND_USD_FIELD_NUMBER: _ClassVar[int]
+    FAILED_SPEND_USD_FIELD_NUMBER: _ClassVar[int]
+    to: _timestamp_pb2.Timestamp
+    people_active: int
+    tasks: int
+    tasks_finished: int
+    tasks_finished_one_run: int
+    tasks_failed: int
+    tasks_waiting: int
+    tasks_under_minute: int
+    runs: int
+    runs_failed: int
+    first_reply_median_s: float
+    first_reply_p90_s: float
+    first_reply_runs: int
+    first_reply_asked_runs: int
+    start_to_live_median_s: float
+    start_to_live_runs: int
+    pr_to_green_median_s: float
+    pr_to_green_runs: int
+    merged_to_live_median_s: float
+    merged_to_live_runs: int
+    approval_wait_median_s: float
+    approvals_decided: int
+    spend_usd: float
+    failed_spend_usd: float
+    def __init__(self, to: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., people_active: _Optional[int] = ..., tasks: _Optional[int] = ..., tasks_finished: _Optional[int] = ..., tasks_finished_one_run: _Optional[int] = ..., tasks_failed: _Optional[int] = ..., tasks_waiting: _Optional[int] = ..., tasks_under_minute: _Optional[int] = ..., runs: _Optional[int] = ..., runs_failed: _Optional[int] = ..., first_reply_median_s: _Optional[float] = ..., first_reply_p90_s: _Optional[float] = ..., first_reply_runs: _Optional[int] = ..., first_reply_asked_runs: _Optional[int] = ..., start_to_live_median_s: _Optional[float] = ..., start_to_live_runs: _Optional[int] = ..., pr_to_green_median_s: _Optional[float] = ..., pr_to_green_runs: _Optional[int] = ..., merged_to_live_median_s: _Optional[float] = ..., merged_to_live_runs: _Optional[int] = ..., approval_wait_median_s: _Optional[float] = ..., approvals_decided: _Optional[int] = ..., spend_usd: _Optional[float] = ..., failed_spend_usd: _Optional[float] = ..., **kwargs) -> None: ...
+
+class WorkspacePerformance(_message.Message):
+    __slots__ = ("workspace_id", "slug", "name", "kind", "plan", "today", "week", "month")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    SLUG_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    PLAN_FIELD_NUMBER: _ClassVar[int]
+    TODAY_FIELD_NUMBER: _ClassVar[int]
+    WEEK_FIELD_NUMBER: _ClassVar[int]
+    MONTH_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    slug: str
+    name: str
+    kind: str
+    plan: str
+    today: PerformanceWindow
+    week: PerformanceWindow
+    month: PerformanceWindow
+    def __init__(self, workspace_id: _Optional[str] = ..., slug: _Optional[str] = ..., name: _Optional[str] = ..., kind: _Optional[str] = ..., plan: _Optional[str] = ..., today: _Optional[_Union[PerformanceWindow, _Mapping]] = ..., week: _Optional[_Union[PerformanceWindow, _Mapping]] = ..., month: _Optional[_Union[PerformanceWindow, _Mapping]] = ...) -> None: ...
+
+class GetWorkspacePerformanceResponse(_message.Message):
+    __slots__ = ("workspaces", "totals", "time_zone", "as_of")
+    WORKSPACES_FIELD_NUMBER: _ClassVar[int]
+    TOTALS_FIELD_NUMBER: _ClassVar[int]
+    TIME_ZONE_FIELD_NUMBER: _ClassVar[int]
+    AS_OF_FIELD_NUMBER: _ClassVar[int]
+    workspaces: _containers.RepeatedCompositeFieldContainer[WorkspacePerformance]
+    totals: WorkspacePerformance
+    time_zone: str
+    as_of: _timestamp_pb2.Timestamp
+    def __init__(self, workspaces: _Optional[_Iterable[_Union[WorkspacePerformance, _Mapping]]] = ..., totals: _Optional[_Union[WorkspacePerformance, _Mapping]] = ..., time_zone: _Optional[str] = ..., as_of: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...

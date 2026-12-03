@@ -911,6 +911,68 @@ message GetBenchmarksResponse {
   repeated string charged_months = 18;         // YYYY-MM, every month the range touches
 }
 
+// Workspace performance (Robby, 2026-12-03): what every workspace's agents and people
+// did today, in the last 7 days and in the last 30 days. Every figure is the server's;
+// the console draws what it is handed and formats durations, nothing more.
+//
+// "Today" is the viewer's day: the request names the browser's IANA time zone and the
+// server cuts the day there. The 7 and 30 day windows roll back from now.
+message GetWorkspacePerformanceRequest {
+  string time_zone = 1;                        // IANA name, e.g. "America/Denver"; empty is UTC; unknown is INVALID_ARGUMENT
+}
+
+// PerformanceWindow is one stretch of time for one workspace (or for all of them).
+// A task is a thread with at least one run a person is behind that started in the window;
+// a task's outcome is its last such run's. A median with nothing under it is unset, never 0.
+message PerformanceWindow {
+  google.protobuf.Timestamp from = 1;
+  google.protobuf.Timestamp to = 2;
+  int32 people_active = 3;                     // distinct people who wrote a message
+  int32 tasks = 4;
+  int32 tasks_finished = 5;                    // last run done
+  int32 tasks_finished_one_run = 6;            // finished, and that run was the only one
+  int32 tasks_failed = 7;                      // last run failed
+  int32 tasks_waiting = 8;                     // last run is waiting on a person now
+  int32 tasks_under_minute = 9;                // finished within 60 seconds of the ask
+  int32 runs = 10;
+  int32 runs_failed = 11;
+  optional double first_reply_median_s = 12;   // ask to first reply
+  optional double first_reply_p90_s = 13;
+  int32 first_reply_runs = 14;                 // runs the two figures above are over
+  int32 first_reply_asked_runs = 15;           // of those, runs whose ask time was recorded (the rest count from the run's start)
+  optional double start_to_live_median_s = 16; // ask to live
+  int32 start_to_live_runs = 17;
+  optional double pr_to_green_median_s = 18;   // pull request pushed to its checks green
+  int32 pr_to_green_runs = 19;
+  optional double merged_to_live_median_s = 20;
+  int32 merged_to_live_runs = 21;
+  optional double approval_wait_median_s = 22; // an approval asked for to its decision, over approvals decided in the window
+  int32 approvals_decided = 23;
+  double spend_usd = 24;                       // model calls at provider cost
+  double failed_spend_usd = 25;                // of that, on runs that ended failed
+}
+
+// WorkspacePerformance is one workspace's three windows. In totals the identity fields
+// are empty and each window is counted across every workspace (medians over all the runs,
+// not a median of medians; a person active in two workspaces is one person).
+message WorkspacePerformance {
+  string workspace_id = 1;
+  string slug = 2;
+  string name = 3;
+  string kind = 4;                             // venture | agenture | service | environment
+  string plan = 5;
+  PerformanceWindow today = 6;
+  PerformanceWindow week = 7;                  // the last 7 days
+  PerformanceWindow month = 8;                 // the last 30 days
+}
+
+message GetWorkspacePerformanceResponse {
+  repeated WorkspacePerformance workspaces = 1; // every workspace with a run, spend or a person's message in the last 30 days; most tasks today first, then most in 7 days
+  WorkspacePerformance totals = 2;
+  string time_zone = 3;                        // the zone today was cut in
+  google.protobuf.Timestamp as_of = 4;
+}
+
 service PlatformService {
   rpc ListAgentures(ListAgenturesRequest) returns (ListAgenturesResponse);
   rpc SetAllocation(SetAllocationRequest) returns (SetAllocationResponse);
@@ -947,4 +1009,6 @@ service PlatformService {
   rpc StartEvalRun(StartEvalRunRequest) returns (StartEvalRunResponse);
 
   rpc GetBenchmarks(GetBenchmarksRequest) returns (GetBenchmarksResponse);
+
+  rpc GetWorkspacePerformance(GetWorkspacePerformanceRequest) returns (GetWorkspacePerformanceResponse);
 }

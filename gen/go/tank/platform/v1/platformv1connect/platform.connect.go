@@ -121,6 +121,9 @@ const (
 	// PlatformServiceGetBenchmarksProcedure is the fully-qualified name of the PlatformService's
 	// GetBenchmarks RPC.
 	PlatformServiceGetBenchmarksProcedure = "/tank.platform.v1.PlatformService/GetBenchmarks"
+	// PlatformServiceGetWorkspacePerformanceProcedure is the fully-qualified name of the
+	// PlatformService's GetWorkspacePerformance RPC.
+	PlatformServiceGetWorkspacePerformanceProcedure = "/tank.platform.v1.PlatformService/GetWorkspacePerformance"
 )
 
 // PlatformServiceClient is a client for the tank.platform.v1.PlatformService service.
@@ -155,6 +158,7 @@ type PlatformServiceClient interface {
 	GetEvalSeries(context.Context, *connect.Request[v1.GetEvalSeriesRequest]) (*connect.Response[v1.GetEvalSeriesResponse], error)
 	StartEvalRun(context.Context, *connect.Request[v1.StartEvalRunRequest]) (*connect.Response[v1.StartEvalRunResponse], error)
 	GetBenchmarks(context.Context, *connect.Request[v1.GetBenchmarksRequest]) (*connect.Response[v1.GetBenchmarksResponse], error)
+	GetWorkspacePerformance(context.Context, *connect.Request[v1.GetWorkspacePerformanceRequest]) (*connect.Response[v1.GetWorkspacePerformanceResponse], error)
 }
 
 // NewPlatformServiceClient constructs a client for the tank.platform.v1.PlatformService service. By
@@ -348,41 +352,48 @@ func NewPlatformServiceClient(httpClient connect.HTTPClient, baseURL string, opt
 			connect.WithSchema(platformServiceMethods.ByName("GetBenchmarks")),
 			connect.WithClientOptions(opts...),
 		),
+		getWorkspacePerformance: connect.NewClient[v1.GetWorkspacePerformanceRequest, v1.GetWorkspacePerformanceResponse](
+			httpClient,
+			baseURL+PlatformServiceGetWorkspacePerformanceProcedure,
+			connect.WithSchema(platformServiceMethods.ByName("GetWorkspacePerformance")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // platformServiceClient implements PlatformServiceClient.
 type platformServiceClient struct {
-	listAgentures          *connect.Client[v1.ListAgenturesRequest, v1.ListAgenturesResponse]
-	setAllocation          *connect.Client[v1.SetAllocationRequest, v1.SetAllocationResponse]
-	setBoardSettings       *connect.Client[v1.SetBoardSettingsRequest, v1.SetBoardSettingsResponse]
-	stopRun                *connect.Client[v1.StopRunRequest, v1.StopRunResponse]
-	listMerges             *connect.Client[v1.ListMergesRequest, v1.ListMergesResponse]
-	decideMerge            *connect.Client[v1.DecideMergeRequest, v1.DecideMergeResponse]
-	listDropCandidates     *connect.Client[v1.ListDropCandidatesRequest, v1.ListDropCandidatesResponse]
-	getOverview            *connect.Client[v1.GetOverviewRequest, v1.GetOverviewResponse]
-	searchUsers            *connect.Client[v1.SearchUsersRequest, v1.SearchUsersResponse]
-	getUser                *connect.Client[v1.GetUserRequest, v1.GetUserResponse]
-	searchWorkspaces       *connect.Client[v1.SearchWorkspacesRequest, v1.SearchWorkspacesResponse]
-	getWorkspace           *connect.Client[v1.GetWorkspaceRequest, v1.GetWorkspaceResponse]
-	listSuperAdmins        *connect.Client[v1.ListSuperAdminsRequest, v1.ListSuperAdminsResponse]
-	addSuperAdmin          *connect.Client[v1.AddSuperAdminRequest, v1.AddSuperAdminResponse]
-	removeSuperAdmin       *connect.Client[v1.RemoveSuperAdminRequest, v1.RemoveSuperAdminResponse]
-	getNeural              *connect.Client[v1.GetNeuralRequest, v1.GetNeuralResponse]
-	setWorkspacePlan       *connect.Client[v1.SetWorkspacePlanRequest, v1.SetWorkspacePlanResponse]
-	setWorkspaceAddon      *connect.Client[v1.SetWorkspaceAddonRequest, v1.SetWorkspaceAddonResponse]
-	suspendWorkspace       *connect.Client[v1.SuspendWorkspaceRequest, v1.SuspendWorkspaceResponse]
-	suspendUser            *connect.Client[v1.SuspendUserRequest, v1.SuspendUserResponse]
-	setWorkspaceNoCharge   *connect.Client[v1.SetWorkspaceNoChargeRequest, v1.SetWorkspaceNoChargeResponse]
-	giveAgentTime          *connect.Client[v1.GiveAgentTimeRequest, v1.GiveAgentTimeResponse]
-	setWorkspaceMarkup     *connect.Client[v1.SetWorkspaceMarkupRequest, v1.SetWorkspaceMarkupResponse]
-	createWorkspace        *connect.Client[v1.CreateWorkspaceRequest, v1.CreateWorkspaceResponse]
-	setWorkspaceClaude5Cap *connect.Client[v1.SetWorkspaceClaude5CapRequest, v1.SetWorkspaceClaude5CapResponse]
-	listEvalRuns           *connect.Client[v1.ListEvalRunsRequest, v1.ListEvalRunsResponse]
-	getEvalRun             *connect.Client[v1.GetEvalRunRequest, v1.GetEvalRunResponse]
-	getEvalSeries          *connect.Client[v1.GetEvalSeriesRequest, v1.GetEvalSeriesResponse]
-	startEvalRun           *connect.Client[v1.StartEvalRunRequest, v1.StartEvalRunResponse]
-	getBenchmarks          *connect.Client[v1.GetBenchmarksRequest, v1.GetBenchmarksResponse]
+	listAgentures           *connect.Client[v1.ListAgenturesRequest, v1.ListAgenturesResponse]
+	setAllocation           *connect.Client[v1.SetAllocationRequest, v1.SetAllocationResponse]
+	setBoardSettings        *connect.Client[v1.SetBoardSettingsRequest, v1.SetBoardSettingsResponse]
+	stopRun                 *connect.Client[v1.StopRunRequest, v1.StopRunResponse]
+	listMerges              *connect.Client[v1.ListMergesRequest, v1.ListMergesResponse]
+	decideMerge             *connect.Client[v1.DecideMergeRequest, v1.DecideMergeResponse]
+	listDropCandidates      *connect.Client[v1.ListDropCandidatesRequest, v1.ListDropCandidatesResponse]
+	getOverview             *connect.Client[v1.GetOverviewRequest, v1.GetOverviewResponse]
+	searchUsers             *connect.Client[v1.SearchUsersRequest, v1.SearchUsersResponse]
+	getUser                 *connect.Client[v1.GetUserRequest, v1.GetUserResponse]
+	searchWorkspaces        *connect.Client[v1.SearchWorkspacesRequest, v1.SearchWorkspacesResponse]
+	getWorkspace            *connect.Client[v1.GetWorkspaceRequest, v1.GetWorkspaceResponse]
+	listSuperAdmins         *connect.Client[v1.ListSuperAdminsRequest, v1.ListSuperAdminsResponse]
+	addSuperAdmin           *connect.Client[v1.AddSuperAdminRequest, v1.AddSuperAdminResponse]
+	removeSuperAdmin        *connect.Client[v1.RemoveSuperAdminRequest, v1.RemoveSuperAdminResponse]
+	getNeural               *connect.Client[v1.GetNeuralRequest, v1.GetNeuralResponse]
+	setWorkspacePlan        *connect.Client[v1.SetWorkspacePlanRequest, v1.SetWorkspacePlanResponse]
+	setWorkspaceAddon       *connect.Client[v1.SetWorkspaceAddonRequest, v1.SetWorkspaceAddonResponse]
+	suspendWorkspace        *connect.Client[v1.SuspendWorkspaceRequest, v1.SuspendWorkspaceResponse]
+	suspendUser             *connect.Client[v1.SuspendUserRequest, v1.SuspendUserResponse]
+	setWorkspaceNoCharge    *connect.Client[v1.SetWorkspaceNoChargeRequest, v1.SetWorkspaceNoChargeResponse]
+	giveAgentTime           *connect.Client[v1.GiveAgentTimeRequest, v1.GiveAgentTimeResponse]
+	setWorkspaceMarkup      *connect.Client[v1.SetWorkspaceMarkupRequest, v1.SetWorkspaceMarkupResponse]
+	createWorkspace         *connect.Client[v1.CreateWorkspaceRequest, v1.CreateWorkspaceResponse]
+	setWorkspaceClaude5Cap  *connect.Client[v1.SetWorkspaceClaude5CapRequest, v1.SetWorkspaceClaude5CapResponse]
+	listEvalRuns            *connect.Client[v1.ListEvalRunsRequest, v1.ListEvalRunsResponse]
+	getEvalRun              *connect.Client[v1.GetEvalRunRequest, v1.GetEvalRunResponse]
+	getEvalSeries           *connect.Client[v1.GetEvalSeriesRequest, v1.GetEvalSeriesResponse]
+	startEvalRun            *connect.Client[v1.StartEvalRunRequest, v1.StartEvalRunResponse]
+	getBenchmarks           *connect.Client[v1.GetBenchmarksRequest, v1.GetBenchmarksResponse]
+	getWorkspacePerformance *connect.Client[v1.GetWorkspacePerformanceRequest, v1.GetWorkspacePerformanceResponse]
 }
 
 // ListAgentures calls tank.platform.v1.PlatformService.ListAgentures.
@@ -535,6 +546,11 @@ func (c *platformServiceClient) GetBenchmarks(ctx context.Context, req *connect.
 	return c.getBenchmarks.CallUnary(ctx, req)
 }
 
+// GetWorkspacePerformance calls tank.platform.v1.PlatformService.GetWorkspacePerformance.
+func (c *platformServiceClient) GetWorkspacePerformance(ctx context.Context, req *connect.Request[v1.GetWorkspacePerformanceRequest]) (*connect.Response[v1.GetWorkspacePerformanceResponse], error) {
+	return c.getWorkspacePerformance.CallUnary(ctx, req)
+}
+
 // PlatformServiceHandler is an implementation of the tank.platform.v1.PlatformService service.
 type PlatformServiceHandler interface {
 	ListAgentures(context.Context, *connect.Request[v1.ListAgenturesRequest]) (*connect.Response[v1.ListAgenturesResponse], error)
@@ -567,6 +583,7 @@ type PlatformServiceHandler interface {
 	GetEvalSeries(context.Context, *connect.Request[v1.GetEvalSeriesRequest]) (*connect.Response[v1.GetEvalSeriesResponse], error)
 	StartEvalRun(context.Context, *connect.Request[v1.StartEvalRunRequest]) (*connect.Response[v1.StartEvalRunResponse], error)
 	GetBenchmarks(context.Context, *connect.Request[v1.GetBenchmarksRequest]) (*connect.Response[v1.GetBenchmarksResponse], error)
+	GetWorkspacePerformance(context.Context, *connect.Request[v1.GetWorkspacePerformanceRequest]) (*connect.Response[v1.GetWorkspacePerformanceResponse], error)
 }
 
 // NewPlatformServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -756,6 +773,12 @@ func NewPlatformServiceHandler(svc PlatformServiceHandler, opts ...connect.Handl
 		connect.WithSchema(platformServiceMethods.ByName("GetBenchmarks")),
 		connect.WithHandlerOptions(opts...),
 	)
+	platformServiceGetWorkspacePerformanceHandler := connect.NewUnaryHandler(
+		PlatformServiceGetWorkspacePerformanceProcedure,
+		svc.GetWorkspacePerformance,
+		connect.WithSchema(platformServiceMethods.ByName("GetWorkspacePerformance")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.platform.v1.PlatformService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case PlatformServiceListAgenturesProcedure:
@@ -818,6 +841,8 @@ func NewPlatformServiceHandler(svc PlatformServiceHandler, opts ...connect.Handl
 			platformServiceStartEvalRunHandler.ServeHTTP(w, r)
 		case PlatformServiceGetBenchmarksProcedure:
 			platformServiceGetBenchmarksHandler.ServeHTTP(w, r)
+		case PlatformServiceGetWorkspacePerformanceProcedure:
+			platformServiceGetWorkspacePerformanceHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -945,4 +970,8 @@ func (UnimplementedPlatformServiceHandler) StartEvalRun(context.Context, *connec
 
 func (UnimplementedPlatformServiceHandler) GetBenchmarks(context.Context, *connect.Request[v1.GetBenchmarksRequest]) (*connect.Response[v1.GetBenchmarksResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.platform.v1.PlatformService.GetBenchmarks is not implemented"))
+}
+
+func (UnimplementedPlatformServiceHandler) GetWorkspacePerformance(context.Context, *connect.Request[v1.GetWorkspacePerformanceRequest]) (*connect.Response[v1.GetWorkspacePerformanceResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.platform.v1.PlatformService.GetWorkspacePerformance is not implemented"))
 }
