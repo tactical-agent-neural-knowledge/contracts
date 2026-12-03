@@ -62,6 +62,35 @@ message AwsConfig {
   repeated string regions = 3;
   // EKS clusters to read with kubectl, each "region/name" or "name" (first region).
   repeated string eks_clusters = 4;
+  // Deploy access (2026-12-03, TANK deploys external workspaces): a second role, tank-deploy,
+  // that TANK assumes with the same external ID to build and deploy into this account. The
+  // read role above stays read only. Empty: TANK does not deploy here.
+  string deploy_role_arn = 5;
+  // What the deploy role may touch. Every deploy session is narrowed to exactly these, and a
+  // release step naming anything else is refused before it runs.
+  AwsDeploy deploy = 6;
+}
+
+// The resources TANK may deploy to in an AWS account. The control plane keeps it under the
+// JSON key "deploy" with these field names.
+message AwsDeploy {
+  // ECR repository names TANK may push images to.
+  repeated string ecr_repositories = 1;
+  // EKS clusters TANK may deploy to, each limited to namespaces.
+  repeated AwsDeployCluster eks_clusters = 2;
+  // S3 buckets TANK may upload to.
+  repeated string buckets = 3;
+  // CloudFront distribution ids TANK may invalidate.
+  repeated string distributions = 4;
+  // Lambda function names TANK may update.
+  repeated string lambda_functions = 5;
+  // The region these live in.
+  string region = 6;
+}
+
+message AwsDeployCluster {
+  string name = 1;
+  repeated string namespaces = 2;
 }
 
 message GcpConfig {
@@ -288,6 +317,9 @@ message TestConnectionRequest {
   string workspace_id = 1;
   string id = 2;
   string requested_by = 3;
+  // Test an AWS connection's deploy access instead of its read access: assume the deploy role
+  // and make one harmless call per listed resource.
+  bool deploy = 4;
 }
 message TestConnectionResponse {
   ConnectionState state = 1;
@@ -297,14 +329,23 @@ message TestConnectionResponse {
   repeated string output = 3;
   // Set when the identity TANK was given can do more than read.
   string warning = 4;
+  // True when this answers a deploy test (the request's deploy); a server that does not test
+  // deploy access yet leaves it false.
+  bool deploy = 5;
 }
 
 message GetSetupGuideRequest {
   string workspace_id = 1;
   string id = 2;
+  // The setup for an AWS connection's deploy role (tank-deploy): a CloudFormation quick-create
+  // link and a Terraform block granting exactly the connection's deploy resources.
+  bool deploy = 3;
 }
 message GetSetupGuideResponse {
   repeated SetupStep steps = 1;
+  // True when these steps are the deploy setup (the request's deploy); a server that has no
+  // deploy setup yet leaves it false and its steps are not shown as one.
+  bool deploy = 2;
 }
 
 message ListUsesRequest {

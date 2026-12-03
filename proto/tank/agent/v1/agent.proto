@@ -931,6 +931,15 @@ message RepoDelivery {
   // How TANK's checks have gone on this repository lately (the last 30 days); unset when
   // TANK has not checked it.
   ChecksReport checks_report = 16;
+  // For a repository of another organization chosen TANK (2026-12-03, TANK deploys external
+  // workspaces), where TANK building and deploying it stands:
+  //   needs_deploy_target  no infrastructure connection with deploy access covers it;
+  //   needs_release_spec   it has no .tank/release.yaml, and TANK will open a pull request
+  //                        that writes one (release_pull_request_url once it has);
+  //   on_tank              TANK builds and deploys it into the customer's cloud.
+  // Empty for every other repository.
+  string release_state = 17;
+  string release_pull_request_url = 18;
 }
 
 // ChecksReport is a repository's record of TANK's own checks (TANK-native checks 1c/1d,
