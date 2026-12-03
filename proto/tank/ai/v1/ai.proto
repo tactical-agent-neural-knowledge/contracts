@@ -61,6 +61,9 @@ message Conversation {
   bool read_receipts = 21;
   // The newest message's id, so a client that has received it can say so (MarkDelivered).
   string last_message_id = 22;
+  // The conversation's live voice or video call, unset when there is none. Anyone in the
+  // conversation may join it; it is never about anyone who is not a member.
+  Call active_call = 23;
 }
 
 message AppConnection {
@@ -625,6 +628,92 @@ service AiService {
   // conversation, and is thrown away otherwise. Nothing is stored, nobody else is told, and a
   // draft never reaches anyone's screen. Rate-limited per person; an empty text only wakes.
   rpc Prepare(PrepareRequest) returns (PrepareResponse);
+  // Starts a voice or video call in a conversation the caller is a member of, or, when one is
+  // already live there, joins it (started = false). Any conversation can have calls, one after
+  // another; the chat carries on after each one ends. The answer holds what the caller connects
+  // with; only members are ever given it.
+  rpc StartCall(StartCallRequest) returns (StartCallResponse);
+  // Joins the conversation's live call as a member. FailedPrecondition when none is live.
+  rpc JoinCall(JoinCallRequest) returns (JoinCallResponse);
+  // Hangs up the caller only; the call carries on for the others and ends when the last one
+  // leaves. Idempotent, and open to someone who has since left the conversation.
+  rpc LeaveCall(LeaveCallRequest) returns (LeaveCallResponse);
+  // Ends the live call for everyone in it. The call's starter or the conversation's owner.
+  rpc EndCall(EndCallRequest) returns (EndCallResponse);
+  // The conversation's calls, newest first: the live one (if any) and the ones that ended.
+  rpc ListCalls(ListCallsRequest) returns (ListCallsResponse);
+}
+
+// Call is one voice or video call in a conversation. A conversation has many over its life.
+message Call {
+  string id = 1;
+  string conversation_id = 2;
+  // The member who started it.
+  string started_by = 3;
+  google.protobuf.Timestamp started_at = 4;
+  // Unset while it is live.
+  google.protobuf.Timestamp ended_at = 5;
+  // Who is connected now, longest first. Empty once the call has ended.
+  repeated CallParticipant participants = 6;
+  // True when it started as voice only; people may still turn a camera on unless their own
+  // join asked for audio only.
+  bool audio_only = 7;
+}
+
+// CallParticipant is a member connected to a call.
+message CallParticipant {
+  string user_id = 1;
+  string name = 2;
+  string avatar_url = 3;
+  google.protobuf.Timestamp joined_at = 4;
+  // Their microphone is off.
+  bool muted = 5;
+}
+
+message StartCallRequest {
+  string conversation_id = 1;
+  // Voice only: the caller's token carries no camera or screen, and the call is marked so.
+  bool audio_only = 2;
+}
+message StartCallResponse {
+  Call call = 1;
+  // False when a call was already live and the caller joined it.
+  bool started = 2;
+  // What the caller connects with.
+  string url = 3;
+  string token = 4;
+  string room_name = 5;
+  google.protobuf.Timestamp expires_at = 6;
+}
+message JoinCallRequest {
+  string conversation_id = 1;
+  // The caller will not publish video.
+  bool audio_only = 2;
+}
+message JoinCallResponse {
+  Call call = 1;
+  string url = 2;
+  string token = 3;
+  string room_name = 4;
+  google.protobuf.Timestamp expires_at = 5;
+}
+message LeaveCallRequest {
+  string conversation_id = 1;
+}
+message LeaveCallResponse {}
+message EndCallRequest {
+  string conversation_id = 1;
+}
+message EndCallResponse {
+  Call call = 1;
+}
+message ListCallsRequest {
+  string conversation_id = 1;
+  // At most this many (default and ceiling 50).
+  int32 limit = 2;
+}
+message ListCallsResponse {
+  repeated Call calls = 1;
 }
 
 message PrepareRequest {
@@ -802,6 +891,9 @@ message WatchResponse {
     // The watcher's own messages whose ticks changed (someone received or read them, or turned
     // their read receipts on or off). Only ever sent to a watcher whose read receipts are on.
     ReceiptsChanged receipts = 11;
+    // A call in the conversation started, changed who is in it, or ended (ended_at set). Sent
+    // to every member watching, and only to them.
+    Call call = 12;
   }
 }
 message ReplyStarted {

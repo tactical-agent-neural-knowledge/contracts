@@ -18,7 +18,7 @@ ROLE_USER: Role
 ROLE_ASSISTANT: Role
 
 class Conversation(_message.Message):
-    __slots__ = ("id", "title", "created_at", "updated_at", "preview", "pinned", "workspace_id", "apps", "overlays", "members", "pages", "last_text", "last_author_id", "last_author_name", "last_role", "last_at", "unread", "muted", "devices", "app_connections", "read_receipts", "last_message_id")
+    __slots__ = ("id", "title", "created_at", "updated_at", "preview", "pinned", "workspace_id", "apps", "overlays", "members", "pages", "last_text", "last_author_id", "last_author_name", "last_role", "last_at", "unread", "muted", "devices", "app_connections", "read_receipts", "last_message_id", "active_call")
     ID_FIELD_NUMBER: _ClassVar[int]
     TITLE_FIELD_NUMBER: _ClassVar[int]
     CREATED_AT_FIELD_NUMBER: _ClassVar[int]
@@ -41,6 +41,7 @@ class Conversation(_message.Message):
     APP_CONNECTIONS_FIELD_NUMBER: _ClassVar[int]
     READ_RECEIPTS_FIELD_NUMBER: _ClassVar[int]
     LAST_MESSAGE_ID_FIELD_NUMBER: _ClassVar[int]
+    ACTIVE_CALL_FIELD_NUMBER: _ClassVar[int]
     id: str
     title: str
     created_at: _timestamp_pb2.Timestamp
@@ -63,7 +64,8 @@ class Conversation(_message.Message):
     app_connections: _containers.RepeatedCompositeFieldContainer[AppConnection]
     read_receipts: bool
     last_message_id: str
-    def __init__(self, id: _Optional[str] = ..., title: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., preview: _Optional[str] = ..., pinned: bool = ..., workspace_id: _Optional[str] = ..., apps: _Optional[_Iterable[_Union[_apps_pb2.App, _Mapping]]] = ..., overlays: _Optional[_Iterable[_Union[Overlay, _Mapping]]] = ..., members: _Optional[_Iterable[_Union[Member, _Mapping]]] = ..., pages: _Optional[_Iterable[_Union[ConnectedPage, _Mapping]]] = ..., last_text: _Optional[str] = ..., last_author_id: _Optional[str] = ..., last_author_name: _Optional[str] = ..., last_role: _Optional[str] = ..., last_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., unread: _Optional[int] = ..., muted: bool = ..., devices: _Optional[_Iterable[_Union[ConnectedDevice, _Mapping]]] = ..., app_connections: _Optional[_Iterable[_Union[AppConnection, _Mapping]]] = ..., read_receipts: bool = ..., last_message_id: _Optional[str] = ...) -> None: ...
+    active_call: Call
+    def __init__(self, id: _Optional[str] = ..., title: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., preview: _Optional[str] = ..., pinned: bool = ..., workspace_id: _Optional[str] = ..., apps: _Optional[_Iterable[_Union[_apps_pb2.App, _Mapping]]] = ..., overlays: _Optional[_Iterable[_Union[Overlay, _Mapping]]] = ..., members: _Optional[_Iterable[_Union[Member, _Mapping]]] = ..., pages: _Optional[_Iterable[_Union[ConnectedPage, _Mapping]]] = ..., last_text: _Optional[str] = ..., last_author_id: _Optional[str] = ..., last_author_name: _Optional[str] = ..., last_role: _Optional[str] = ..., last_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., unread: _Optional[int] = ..., muted: bool = ..., devices: _Optional[_Iterable[_Union[ConnectedDevice, _Mapping]]] = ..., app_connections: _Optional[_Iterable[_Union[AppConnection, _Mapping]]] = ..., read_receipts: bool = ..., last_message_id: _Optional[str] = ..., active_call: _Optional[_Union[Call, _Mapping]] = ...) -> None: ...
 
 class AppConnection(_message.Message):
     __slots__ = ("app_id", "connected_by_id", "connected_by_name", "needs_login")
@@ -647,6 +649,120 @@ class GetUsageResponse(_message.Message):
     model_label: str
     def __init__(self, days: _Optional[_Iterable[_Union[UsageDay, _Mapping]]] = ..., messages: _Optional[int] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., cost_micro_usd: _Optional[int] = ..., today_messages: _Optional[int] = ..., month_cost_micro_usd: _Optional[int] = ..., all_time_messages: _Optional[int] = ..., conversations: _Optional[_Iterable[_Union[ConversationUsage, _Mapping]]] = ..., model_label: _Optional[str] = ...) -> None: ...
 
+class Call(_message.Message):
+    __slots__ = ("id", "conversation_id", "started_by", "started_at", "ended_at", "participants", "audio_only")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    CONVERSATION_ID_FIELD_NUMBER: _ClassVar[int]
+    STARTED_BY_FIELD_NUMBER: _ClassVar[int]
+    STARTED_AT_FIELD_NUMBER: _ClassVar[int]
+    ENDED_AT_FIELD_NUMBER: _ClassVar[int]
+    PARTICIPANTS_FIELD_NUMBER: _ClassVar[int]
+    AUDIO_ONLY_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    conversation_id: str
+    started_by: str
+    started_at: _timestamp_pb2.Timestamp
+    ended_at: _timestamp_pb2.Timestamp
+    participants: _containers.RepeatedCompositeFieldContainer[CallParticipant]
+    audio_only: bool
+    def __init__(self, id: _Optional[str] = ..., conversation_id: _Optional[str] = ..., started_by: _Optional[str] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ended_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., participants: _Optional[_Iterable[_Union[CallParticipant, _Mapping]]] = ..., audio_only: bool = ...) -> None: ...
+
+class CallParticipant(_message.Message):
+    __slots__ = ("user_id", "name", "avatar_url", "joined_at", "muted")
+    USER_ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    AVATAR_URL_FIELD_NUMBER: _ClassVar[int]
+    JOINED_AT_FIELD_NUMBER: _ClassVar[int]
+    MUTED_FIELD_NUMBER: _ClassVar[int]
+    user_id: str
+    name: str
+    avatar_url: str
+    joined_at: _timestamp_pb2.Timestamp
+    muted: bool
+    def __init__(self, user_id: _Optional[str] = ..., name: _Optional[str] = ..., avatar_url: _Optional[str] = ..., joined_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., muted: bool = ...) -> None: ...
+
+class StartCallRequest(_message.Message):
+    __slots__ = ("conversation_id", "audio_only")
+    CONVERSATION_ID_FIELD_NUMBER: _ClassVar[int]
+    AUDIO_ONLY_FIELD_NUMBER: _ClassVar[int]
+    conversation_id: str
+    audio_only: bool
+    def __init__(self, conversation_id: _Optional[str] = ..., audio_only: bool = ...) -> None: ...
+
+class StartCallResponse(_message.Message):
+    __slots__ = ("call", "started", "url", "token", "room_name", "expires_at")
+    CALL_FIELD_NUMBER: _ClassVar[int]
+    STARTED_FIELD_NUMBER: _ClassVar[int]
+    URL_FIELD_NUMBER: _ClassVar[int]
+    TOKEN_FIELD_NUMBER: _ClassVar[int]
+    ROOM_NAME_FIELD_NUMBER: _ClassVar[int]
+    EXPIRES_AT_FIELD_NUMBER: _ClassVar[int]
+    call: Call
+    started: bool
+    url: str
+    token: str
+    room_name: str
+    expires_at: _timestamp_pb2.Timestamp
+    def __init__(self, call: _Optional[_Union[Call, _Mapping]] = ..., started: bool = ..., url: _Optional[str] = ..., token: _Optional[str] = ..., room_name: _Optional[str] = ..., expires_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class JoinCallRequest(_message.Message):
+    __slots__ = ("conversation_id", "audio_only")
+    CONVERSATION_ID_FIELD_NUMBER: _ClassVar[int]
+    AUDIO_ONLY_FIELD_NUMBER: _ClassVar[int]
+    conversation_id: str
+    audio_only: bool
+    def __init__(self, conversation_id: _Optional[str] = ..., audio_only: bool = ...) -> None: ...
+
+class JoinCallResponse(_message.Message):
+    __slots__ = ("call", "url", "token", "room_name", "expires_at")
+    CALL_FIELD_NUMBER: _ClassVar[int]
+    URL_FIELD_NUMBER: _ClassVar[int]
+    TOKEN_FIELD_NUMBER: _ClassVar[int]
+    ROOM_NAME_FIELD_NUMBER: _ClassVar[int]
+    EXPIRES_AT_FIELD_NUMBER: _ClassVar[int]
+    call: Call
+    url: str
+    token: str
+    room_name: str
+    expires_at: _timestamp_pb2.Timestamp
+    def __init__(self, call: _Optional[_Union[Call, _Mapping]] = ..., url: _Optional[str] = ..., token: _Optional[str] = ..., room_name: _Optional[str] = ..., expires_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class LeaveCallRequest(_message.Message):
+    __slots__ = ("conversation_id",)
+    CONVERSATION_ID_FIELD_NUMBER: _ClassVar[int]
+    conversation_id: str
+    def __init__(self, conversation_id: _Optional[str] = ...) -> None: ...
+
+class LeaveCallResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class EndCallRequest(_message.Message):
+    __slots__ = ("conversation_id",)
+    CONVERSATION_ID_FIELD_NUMBER: _ClassVar[int]
+    conversation_id: str
+    def __init__(self, conversation_id: _Optional[str] = ...) -> None: ...
+
+class EndCallResponse(_message.Message):
+    __slots__ = ("call",)
+    CALL_FIELD_NUMBER: _ClassVar[int]
+    call: Call
+    def __init__(self, call: _Optional[_Union[Call, _Mapping]] = ...) -> None: ...
+
+class ListCallsRequest(_message.Message):
+    __slots__ = ("conversation_id", "limit")
+    CONVERSATION_ID_FIELD_NUMBER: _ClassVar[int]
+    LIMIT_FIELD_NUMBER: _ClassVar[int]
+    conversation_id: str
+    limit: int
+    def __init__(self, conversation_id: _Optional[str] = ..., limit: _Optional[int] = ...) -> None: ...
+
+class ListCallsResponse(_message.Message):
+    __slots__ = ("calls",)
+    CALLS_FIELD_NUMBER: _ClassVar[int]
+    calls: _containers.RepeatedCompositeFieldContainer[Call]
+    def __init__(self, calls: _Optional[_Iterable[_Union[Call, _Mapping]]] = ...) -> None: ...
+
 class PrepareRequest(_message.Message):
     __slots__ = ("conversation_id", "workspace_id", "text")
     CONVERSATION_ID_FIELD_NUMBER: _ClassVar[int]
@@ -896,7 +1012,7 @@ class WatchRequest(_message.Message):
     def __init__(self, conversation_id: _Optional[str] = ..., light: bool = ...) -> None: ...
 
 class WatchResponse(_message.Message):
-    __slots__ = ("message", "reply_started", "reply_delta", "conversation", "typing", "suggestions", "devices_changed", "pages_changed", "device_updated", "reactions", "receipts")
+    __slots__ = ("message", "reply_started", "reply_delta", "conversation", "typing", "suggestions", "devices_changed", "pages_changed", "device_updated", "reactions", "receipts", "call")
     MESSAGE_FIELD_NUMBER: _ClassVar[int]
     REPLY_STARTED_FIELD_NUMBER: _ClassVar[int]
     REPLY_DELTA_FIELD_NUMBER: _ClassVar[int]
@@ -908,6 +1024,7 @@ class WatchResponse(_message.Message):
     DEVICE_UPDATED_FIELD_NUMBER: _ClassVar[int]
     REACTIONS_FIELD_NUMBER: _ClassVar[int]
     RECEIPTS_FIELD_NUMBER: _ClassVar[int]
+    CALL_FIELD_NUMBER: _ClassVar[int]
     message: Message
     reply_started: ReplyStarted
     reply_delta: ReplyDelta
@@ -919,7 +1036,8 @@ class WatchResponse(_message.Message):
     device_updated: str
     reactions: MessageReactions
     receipts: ReceiptsChanged
-    def __init__(self, message: _Optional[_Union[Message, _Mapping]] = ..., reply_started: _Optional[_Union[ReplyStarted, _Mapping]] = ..., reply_delta: _Optional[_Union[ReplyDelta, _Mapping]] = ..., conversation: _Optional[_Union[Conversation, _Mapping]] = ..., typing: _Optional[_Union[Typing, _Mapping]] = ..., suggestions: _Optional[_Union[Suggestions, _Mapping]] = ..., devices_changed: _Optional[str] = ..., pages_changed: _Optional[str] = ..., device_updated: _Optional[str] = ..., reactions: _Optional[_Union[MessageReactions, _Mapping]] = ..., receipts: _Optional[_Union[ReceiptsChanged, _Mapping]] = ...) -> None: ...
+    call: Call
+    def __init__(self, message: _Optional[_Union[Message, _Mapping]] = ..., reply_started: _Optional[_Union[ReplyStarted, _Mapping]] = ..., reply_delta: _Optional[_Union[ReplyDelta, _Mapping]] = ..., conversation: _Optional[_Union[Conversation, _Mapping]] = ..., typing: _Optional[_Union[Typing, _Mapping]] = ..., suggestions: _Optional[_Union[Suggestions, _Mapping]] = ..., devices_changed: _Optional[str] = ..., pages_changed: _Optional[str] = ..., device_updated: _Optional[str] = ..., reactions: _Optional[_Union[MessageReactions, _Mapping]] = ..., receipts: _Optional[_Union[ReceiptsChanged, _Mapping]] = ..., call: _Optional[_Union[Call, _Mapping]] = ...) -> None: ...
 
 class ReplyStarted(_message.Message):
     __slots__ = ("message_id", "asked_by")
