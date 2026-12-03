@@ -102,6 +102,60 @@ const (
 	// ThinkTankServiceCancelScheduledThinkTankProcedure is the fully-qualified name of the
 	// ThinkTankService's CancelScheduledThinkTank RPC.
 	ThinkTankServiceCancelScheduledThinkTankProcedure = "/tank.thinktank.v1.ThinkTankService/CancelScheduledThinkTank"
+	// ThinkTankServiceSendReactionProcedure is the fully-qualified name of the ThinkTankService's
+	// SendReaction RPC.
+	ThinkTankServiceSendReactionProcedure = "/tank.thinktank.v1.ThinkTankService/SendReaction"
+	// ThinkTankServiceSendCaptionProcedure is the fully-qualified name of the ThinkTankService's
+	// SendCaption RPC.
+	ThinkTankServiceSendCaptionProcedure = "/tank.thinktank.v1.ThinkTankService/SendCaption"
+	// ThinkTankServiceCreatePollProcedure is the fully-qualified name of the ThinkTankService's
+	// CreatePoll RPC.
+	ThinkTankServiceCreatePollProcedure = "/tank.thinktank.v1.ThinkTankService/CreatePoll"
+	// ThinkTankServiceVotePollProcedure is the fully-qualified name of the ThinkTankService's VotePoll
+	// RPC.
+	ThinkTankServiceVotePollProcedure = "/tank.thinktank.v1.ThinkTankService/VotePoll"
+	// ThinkTankServiceClosePollProcedure is the fully-qualified name of the ThinkTankService's
+	// ClosePoll RPC.
+	ThinkTankServiceClosePollProcedure = "/tank.thinktank.v1.ThinkTankService/ClosePoll"
+	// ThinkTankServiceListPollsProcedure is the fully-qualified name of the ThinkTankService's
+	// ListPolls RPC.
+	ThinkTankServiceListPollsProcedure = "/tank.thinktank.v1.ThinkTankService/ListPolls"
+	// ThinkTankServiceAskQuestionProcedure is the fully-qualified name of the ThinkTankService's
+	// AskQuestion RPC.
+	ThinkTankServiceAskQuestionProcedure = "/tank.thinktank.v1.ThinkTankService/AskQuestion"
+	// ThinkTankServiceUpvoteQuestionProcedure is the fully-qualified name of the ThinkTankService's
+	// UpvoteQuestion RPC.
+	ThinkTankServiceUpvoteQuestionProcedure = "/tank.thinktank.v1.ThinkTankService/UpvoteQuestion"
+	// ThinkTankServiceMarkQuestionAnsweredProcedure is the fully-qualified name of the
+	// ThinkTankService's MarkQuestionAnswered RPC.
+	ThinkTankServiceMarkQuestionAnsweredProcedure = "/tank.thinktank.v1.ThinkTankService/MarkQuestionAnswered"
+	// ThinkTankServiceListQuestionsProcedure is the fully-qualified name of the ThinkTankService's
+	// ListQuestions RPC.
+	ThinkTankServiceListQuestionsProcedure = "/tank.thinktank.v1.ThinkTankService/ListQuestions"
+	// ThinkTankServiceCreateBreakoutsProcedure is the fully-qualified name of the ThinkTankService's
+	// CreateBreakouts RPC.
+	ThinkTankServiceCreateBreakoutsProcedure = "/tank.thinktank.v1.ThinkTankService/CreateBreakouts"
+	// ThinkTankServiceCloseBreakoutsProcedure is the fully-qualified name of the ThinkTankService's
+	// CloseBreakouts RPC.
+	ThinkTankServiceCloseBreakoutsProcedure = "/tank.thinktank.v1.ThinkTankService/CloseBreakouts"
+	// ThinkTankServiceListBreakoutsProcedure is the fully-qualified name of the ThinkTankService's
+	// ListBreakouts RPC.
+	ThinkTankServiceListBreakoutsProcedure = "/tank.thinktank.v1.ThinkTankService/ListBreakouts"
+	// ThinkTankServiceJoinBreakoutProcedure is the fully-qualified name of the ThinkTankService's
+	// JoinBreakout RPC.
+	ThinkTankServiceJoinBreakoutProcedure = "/tank.thinktank.v1.ThinkTankService/JoinBreakout"
+	// ThinkTankServiceOpenWhiteboardProcedure is the fully-qualified name of the ThinkTankService's
+	// OpenWhiteboard RPC.
+	ThinkTankServiceOpenWhiteboardProcedure = "/tank.thinktank.v1.ThinkTankService/OpenWhiteboard"
+	// ThinkTankServiceStartCalendarConnectProcedure is the fully-qualified name of the
+	// ThinkTankService's StartCalendarConnect RPC.
+	ThinkTankServiceStartCalendarConnectProcedure = "/tank.thinktank.v1.ThinkTankService/StartCalendarConnect"
+	// ThinkTankServiceListCalendarConnectionsProcedure is the fully-qualified name of the
+	// ThinkTankService's ListCalendarConnections RPC.
+	ThinkTankServiceListCalendarConnectionsProcedure = "/tank.thinktank.v1.ThinkTankService/ListCalendarConnections"
+	// ThinkTankServiceDisconnectCalendarProcedure is the fully-qualified name of the ThinkTankService's
+	// DisconnectCalendar RPC.
+	ThinkTankServiceDisconnectCalendarProcedure = "/tank.thinktank.v1.ThinkTankService/DisconnectCalendar"
 )
 
 // ThinkTankServiceClient is a client for the tank.thinktank.v1.ThinkTankService service.
@@ -129,6 +183,24 @@ type ThinkTankServiceClient interface {
 	ScheduleThinkTank(context.Context, *connect.Request[v1.ScheduleThinkTankRequest]) (*connect.Response[v1.ScheduleThinkTankResponse], error)
 	ListScheduledThinkTanks(context.Context, *connect.Request[v1.ListScheduledThinkTanksRequest]) (*connect.Response[v1.ListScheduledThinkTanksResponse], error)
 	CancelScheduledThinkTank(context.Context, *connect.Request[v1.CancelScheduledThinkTankRequest]) (*connect.Response[v1.CancelScheduledThinkTankResponse], error)
+	SendReaction(context.Context, *connect.Request[v1.SendReactionRequest]) (*connect.Response[v1.SendReactionResponse], error)
+	SendCaption(context.Context, *connect.Request[v1.SendCaptionRequest]) (*connect.Response[v1.SendCaptionResponse], error)
+	CreatePoll(context.Context, *connect.Request[v1.CreatePollRequest]) (*connect.Response[v1.CreatePollResponse], error)
+	VotePoll(context.Context, *connect.Request[v1.VotePollRequest]) (*connect.Response[v1.VotePollResponse], error)
+	ClosePoll(context.Context, *connect.Request[v1.ClosePollRequest]) (*connect.Response[v1.ClosePollResponse], error)
+	ListPolls(context.Context, *connect.Request[v1.ListPollsRequest]) (*connect.Response[v1.ListPollsResponse], error)
+	AskQuestion(context.Context, *connect.Request[v1.AskQuestionRequest]) (*connect.Response[v1.AskQuestionResponse], error)
+	UpvoteQuestion(context.Context, *connect.Request[v1.UpvoteQuestionRequest]) (*connect.Response[v1.UpvoteQuestionResponse], error)
+	MarkQuestionAnswered(context.Context, *connect.Request[v1.MarkQuestionAnsweredRequest]) (*connect.Response[v1.MarkQuestionAnsweredResponse], error)
+	ListQuestions(context.Context, *connect.Request[v1.ListQuestionsRequest]) (*connect.Response[v1.ListQuestionsResponse], error)
+	CreateBreakouts(context.Context, *connect.Request[v1.CreateBreakoutsRequest]) (*connect.Response[v1.CreateBreakoutsResponse], error)
+	CloseBreakouts(context.Context, *connect.Request[v1.CloseBreakoutsRequest]) (*connect.Response[v1.CloseBreakoutsResponse], error)
+	ListBreakouts(context.Context, *connect.Request[v1.ListBreakoutsRequest]) (*connect.Response[v1.ListBreakoutsResponse], error)
+	JoinBreakout(context.Context, *connect.Request[v1.JoinBreakoutRequest]) (*connect.Response[v1.JoinBreakoutResponse], error)
+	OpenWhiteboard(context.Context, *connect.Request[v1.OpenWhiteboardRequest]) (*connect.Response[v1.OpenWhiteboardResponse], error)
+	StartCalendarConnect(context.Context, *connect.Request[v1.StartCalendarConnectRequest]) (*connect.Response[v1.StartCalendarConnectResponse], error)
+	ListCalendarConnections(context.Context, *connect.Request[v1.ListCalendarConnectionsRequest]) (*connect.Response[v1.ListCalendarConnectionsResponse], error)
+	DisconnectCalendar(context.Context, *connect.Request[v1.DisconnectCalendarRequest]) (*connect.Response[v1.DisconnectCalendarResponse], error)
 }
 
 // NewThinkTankServiceClient constructs a client for the tank.thinktank.v1.ThinkTankService service.
@@ -280,6 +352,114 @@ func NewThinkTankServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			connect.WithSchema(thinkTankServiceMethods.ByName("CancelScheduledThinkTank")),
 			connect.WithClientOptions(opts...),
 		),
+		sendReaction: connect.NewClient[v1.SendReactionRequest, v1.SendReactionResponse](
+			httpClient,
+			baseURL+ThinkTankServiceSendReactionProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("SendReaction")),
+			connect.WithClientOptions(opts...),
+		),
+		sendCaption: connect.NewClient[v1.SendCaptionRequest, v1.SendCaptionResponse](
+			httpClient,
+			baseURL+ThinkTankServiceSendCaptionProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("SendCaption")),
+			connect.WithClientOptions(opts...),
+		),
+		createPoll: connect.NewClient[v1.CreatePollRequest, v1.CreatePollResponse](
+			httpClient,
+			baseURL+ThinkTankServiceCreatePollProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("CreatePoll")),
+			connect.WithClientOptions(opts...),
+		),
+		votePoll: connect.NewClient[v1.VotePollRequest, v1.VotePollResponse](
+			httpClient,
+			baseURL+ThinkTankServiceVotePollProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("VotePoll")),
+			connect.WithClientOptions(opts...),
+		),
+		closePoll: connect.NewClient[v1.ClosePollRequest, v1.ClosePollResponse](
+			httpClient,
+			baseURL+ThinkTankServiceClosePollProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("ClosePoll")),
+			connect.WithClientOptions(opts...),
+		),
+		listPolls: connect.NewClient[v1.ListPollsRequest, v1.ListPollsResponse](
+			httpClient,
+			baseURL+ThinkTankServiceListPollsProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("ListPolls")),
+			connect.WithClientOptions(opts...),
+		),
+		askQuestion: connect.NewClient[v1.AskQuestionRequest, v1.AskQuestionResponse](
+			httpClient,
+			baseURL+ThinkTankServiceAskQuestionProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("AskQuestion")),
+			connect.WithClientOptions(opts...),
+		),
+		upvoteQuestion: connect.NewClient[v1.UpvoteQuestionRequest, v1.UpvoteQuestionResponse](
+			httpClient,
+			baseURL+ThinkTankServiceUpvoteQuestionProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("UpvoteQuestion")),
+			connect.WithClientOptions(opts...),
+		),
+		markQuestionAnswered: connect.NewClient[v1.MarkQuestionAnsweredRequest, v1.MarkQuestionAnsweredResponse](
+			httpClient,
+			baseURL+ThinkTankServiceMarkQuestionAnsweredProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("MarkQuestionAnswered")),
+			connect.WithClientOptions(opts...),
+		),
+		listQuestions: connect.NewClient[v1.ListQuestionsRequest, v1.ListQuestionsResponse](
+			httpClient,
+			baseURL+ThinkTankServiceListQuestionsProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("ListQuestions")),
+			connect.WithClientOptions(opts...),
+		),
+		createBreakouts: connect.NewClient[v1.CreateBreakoutsRequest, v1.CreateBreakoutsResponse](
+			httpClient,
+			baseURL+ThinkTankServiceCreateBreakoutsProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("CreateBreakouts")),
+			connect.WithClientOptions(opts...),
+		),
+		closeBreakouts: connect.NewClient[v1.CloseBreakoutsRequest, v1.CloseBreakoutsResponse](
+			httpClient,
+			baseURL+ThinkTankServiceCloseBreakoutsProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("CloseBreakouts")),
+			connect.WithClientOptions(opts...),
+		),
+		listBreakouts: connect.NewClient[v1.ListBreakoutsRequest, v1.ListBreakoutsResponse](
+			httpClient,
+			baseURL+ThinkTankServiceListBreakoutsProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("ListBreakouts")),
+			connect.WithClientOptions(opts...),
+		),
+		joinBreakout: connect.NewClient[v1.JoinBreakoutRequest, v1.JoinBreakoutResponse](
+			httpClient,
+			baseURL+ThinkTankServiceJoinBreakoutProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("JoinBreakout")),
+			connect.WithClientOptions(opts...),
+		),
+		openWhiteboard: connect.NewClient[v1.OpenWhiteboardRequest, v1.OpenWhiteboardResponse](
+			httpClient,
+			baseURL+ThinkTankServiceOpenWhiteboardProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("OpenWhiteboard")),
+			connect.WithClientOptions(opts...),
+		),
+		startCalendarConnect: connect.NewClient[v1.StartCalendarConnectRequest, v1.StartCalendarConnectResponse](
+			httpClient,
+			baseURL+ThinkTankServiceStartCalendarConnectProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("StartCalendarConnect")),
+			connect.WithClientOptions(opts...),
+		),
+		listCalendarConnections: connect.NewClient[v1.ListCalendarConnectionsRequest, v1.ListCalendarConnectionsResponse](
+			httpClient,
+			baseURL+ThinkTankServiceListCalendarConnectionsProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("ListCalendarConnections")),
+			connect.WithClientOptions(opts...),
+		),
+		disconnectCalendar: connect.NewClient[v1.DisconnectCalendarRequest, v1.DisconnectCalendarResponse](
+			httpClient,
+			baseURL+ThinkTankServiceDisconnectCalendarProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("DisconnectCalendar")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -308,6 +488,24 @@ type thinkTankServiceClient struct {
 	scheduleThinkTank        *connect.Client[v1.ScheduleThinkTankRequest, v1.ScheduleThinkTankResponse]
 	listScheduledThinkTanks  *connect.Client[v1.ListScheduledThinkTanksRequest, v1.ListScheduledThinkTanksResponse]
 	cancelScheduledThinkTank *connect.Client[v1.CancelScheduledThinkTankRequest, v1.CancelScheduledThinkTankResponse]
+	sendReaction             *connect.Client[v1.SendReactionRequest, v1.SendReactionResponse]
+	sendCaption              *connect.Client[v1.SendCaptionRequest, v1.SendCaptionResponse]
+	createPoll               *connect.Client[v1.CreatePollRequest, v1.CreatePollResponse]
+	votePoll                 *connect.Client[v1.VotePollRequest, v1.VotePollResponse]
+	closePoll                *connect.Client[v1.ClosePollRequest, v1.ClosePollResponse]
+	listPolls                *connect.Client[v1.ListPollsRequest, v1.ListPollsResponse]
+	askQuestion              *connect.Client[v1.AskQuestionRequest, v1.AskQuestionResponse]
+	upvoteQuestion           *connect.Client[v1.UpvoteQuestionRequest, v1.UpvoteQuestionResponse]
+	markQuestionAnswered     *connect.Client[v1.MarkQuestionAnsweredRequest, v1.MarkQuestionAnsweredResponse]
+	listQuestions            *connect.Client[v1.ListQuestionsRequest, v1.ListQuestionsResponse]
+	createBreakouts          *connect.Client[v1.CreateBreakoutsRequest, v1.CreateBreakoutsResponse]
+	closeBreakouts           *connect.Client[v1.CloseBreakoutsRequest, v1.CloseBreakoutsResponse]
+	listBreakouts            *connect.Client[v1.ListBreakoutsRequest, v1.ListBreakoutsResponse]
+	joinBreakout             *connect.Client[v1.JoinBreakoutRequest, v1.JoinBreakoutResponse]
+	openWhiteboard           *connect.Client[v1.OpenWhiteboardRequest, v1.OpenWhiteboardResponse]
+	startCalendarConnect     *connect.Client[v1.StartCalendarConnectRequest, v1.StartCalendarConnectResponse]
+	listCalendarConnections  *connect.Client[v1.ListCalendarConnectionsRequest, v1.ListCalendarConnectionsResponse]
+	disconnectCalendar       *connect.Client[v1.DisconnectCalendarRequest, v1.DisconnectCalendarResponse]
 }
 
 // StartThinkTank calls tank.thinktank.v1.ThinkTankService.StartThinkTank.
@@ -425,6 +623,96 @@ func (c *thinkTankServiceClient) CancelScheduledThinkTank(ctx context.Context, r
 	return c.cancelScheduledThinkTank.CallUnary(ctx, req)
 }
 
+// SendReaction calls tank.thinktank.v1.ThinkTankService.SendReaction.
+func (c *thinkTankServiceClient) SendReaction(ctx context.Context, req *connect.Request[v1.SendReactionRequest]) (*connect.Response[v1.SendReactionResponse], error) {
+	return c.sendReaction.CallUnary(ctx, req)
+}
+
+// SendCaption calls tank.thinktank.v1.ThinkTankService.SendCaption.
+func (c *thinkTankServiceClient) SendCaption(ctx context.Context, req *connect.Request[v1.SendCaptionRequest]) (*connect.Response[v1.SendCaptionResponse], error) {
+	return c.sendCaption.CallUnary(ctx, req)
+}
+
+// CreatePoll calls tank.thinktank.v1.ThinkTankService.CreatePoll.
+func (c *thinkTankServiceClient) CreatePoll(ctx context.Context, req *connect.Request[v1.CreatePollRequest]) (*connect.Response[v1.CreatePollResponse], error) {
+	return c.createPoll.CallUnary(ctx, req)
+}
+
+// VotePoll calls tank.thinktank.v1.ThinkTankService.VotePoll.
+func (c *thinkTankServiceClient) VotePoll(ctx context.Context, req *connect.Request[v1.VotePollRequest]) (*connect.Response[v1.VotePollResponse], error) {
+	return c.votePoll.CallUnary(ctx, req)
+}
+
+// ClosePoll calls tank.thinktank.v1.ThinkTankService.ClosePoll.
+func (c *thinkTankServiceClient) ClosePoll(ctx context.Context, req *connect.Request[v1.ClosePollRequest]) (*connect.Response[v1.ClosePollResponse], error) {
+	return c.closePoll.CallUnary(ctx, req)
+}
+
+// ListPolls calls tank.thinktank.v1.ThinkTankService.ListPolls.
+func (c *thinkTankServiceClient) ListPolls(ctx context.Context, req *connect.Request[v1.ListPollsRequest]) (*connect.Response[v1.ListPollsResponse], error) {
+	return c.listPolls.CallUnary(ctx, req)
+}
+
+// AskQuestion calls tank.thinktank.v1.ThinkTankService.AskQuestion.
+func (c *thinkTankServiceClient) AskQuestion(ctx context.Context, req *connect.Request[v1.AskQuestionRequest]) (*connect.Response[v1.AskQuestionResponse], error) {
+	return c.askQuestion.CallUnary(ctx, req)
+}
+
+// UpvoteQuestion calls tank.thinktank.v1.ThinkTankService.UpvoteQuestion.
+func (c *thinkTankServiceClient) UpvoteQuestion(ctx context.Context, req *connect.Request[v1.UpvoteQuestionRequest]) (*connect.Response[v1.UpvoteQuestionResponse], error) {
+	return c.upvoteQuestion.CallUnary(ctx, req)
+}
+
+// MarkQuestionAnswered calls tank.thinktank.v1.ThinkTankService.MarkQuestionAnswered.
+func (c *thinkTankServiceClient) MarkQuestionAnswered(ctx context.Context, req *connect.Request[v1.MarkQuestionAnsweredRequest]) (*connect.Response[v1.MarkQuestionAnsweredResponse], error) {
+	return c.markQuestionAnswered.CallUnary(ctx, req)
+}
+
+// ListQuestions calls tank.thinktank.v1.ThinkTankService.ListQuestions.
+func (c *thinkTankServiceClient) ListQuestions(ctx context.Context, req *connect.Request[v1.ListQuestionsRequest]) (*connect.Response[v1.ListQuestionsResponse], error) {
+	return c.listQuestions.CallUnary(ctx, req)
+}
+
+// CreateBreakouts calls tank.thinktank.v1.ThinkTankService.CreateBreakouts.
+func (c *thinkTankServiceClient) CreateBreakouts(ctx context.Context, req *connect.Request[v1.CreateBreakoutsRequest]) (*connect.Response[v1.CreateBreakoutsResponse], error) {
+	return c.createBreakouts.CallUnary(ctx, req)
+}
+
+// CloseBreakouts calls tank.thinktank.v1.ThinkTankService.CloseBreakouts.
+func (c *thinkTankServiceClient) CloseBreakouts(ctx context.Context, req *connect.Request[v1.CloseBreakoutsRequest]) (*connect.Response[v1.CloseBreakoutsResponse], error) {
+	return c.closeBreakouts.CallUnary(ctx, req)
+}
+
+// ListBreakouts calls tank.thinktank.v1.ThinkTankService.ListBreakouts.
+func (c *thinkTankServiceClient) ListBreakouts(ctx context.Context, req *connect.Request[v1.ListBreakoutsRequest]) (*connect.Response[v1.ListBreakoutsResponse], error) {
+	return c.listBreakouts.CallUnary(ctx, req)
+}
+
+// JoinBreakout calls tank.thinktank.v1.ThinkTankService.JoinBreakout.
+func (c *thinkTankServiceClient) JoinBreakout(ctx context.Context, req *connect.Request[v1.JoinBreakoutRequest]) (*connect.Response[v1.JoinBreakoutResponse], error) {
+	return c.joinBreakout.CallUnary(ctx, req)
+}
+
+// OpenWhiteboard calls tank.thinktank.v1.ThinkTankService.OpenWhiteboard.
+func (c *thinkTankServiceClient) OpenWhiteboard(ctx context.Context, req *connect.Request[v1.OpenWhiteboardRequest]) (*connect.Response[v1.OpenWhiteboardResponse], error) {
+	return c.openWhiteboard.CallUnary(ctx, req)
+}
+
+// StartCalendarConnect calls tank.thinktank.v1.ThinkTankService.StartCalendarConnect.
+func (c *thinkTankServiceClient) StartCalendarConnect(ctx context.Context, req *connect.Request[v1.StartCalendarConnectRequest]) (*connect.Response[v1.StartCalendarConnectResponse], error) {
+	return c.startCalendarConnect.CallUnary(ctx, req)
+}
+
+// ListCalendarConnections calls tank.thinktank.v1.ThinkTankService.ListCalendarConnections.
+func (c *thinkTankServiceClient) ListCalendarConnections(ctx context.Context, req *connect.Request[v1.ListCalendarConnectionsRequest]) (*connect.Response[v1.ListCalendarConnectionsResponse], error) {
+	return c.listCalendarConnections.CallUnary(ctx, req)
+}
+
+// DisconnectCalendar calls tank.thinktank.v1.ThinkTankService.DisconnectCalendar.
+func (c *thinkTankServiceClient) DisconnectCalendar(ctx context.Context, req *connect.Request[v1.DisconnectCalendarRequest]) (*connect.Response[v1.DisconnectCalendarResponse], error) {
+	return c.disconnectCalendar.CallUnary(ctx, req)
+}
+
 // ThinkTankServiceHandler is an implementation of the tank.thinktank.v1.ThinkTankService service.
 type ThinkTankServiceHandler interface {
 	StartThinkTank(context.Context, *connect.Request[v1.StartThinkTankRequest]) (*connect.Response[v1.StartThinkTankResponse], error)
@@ -450,6 +738,24 @@ type ThinkTankServiceHandler interface {
 	ScheduleThinkTank(context.Context, *connect.Request[v1.ScheduleThinkTankRequest]) (*connect.Response[v1.ScheduleThinkTankResponse], error)
 	ListScheduledThinkTanks(context.Context, *connect.Request[v1.ListScheduledThinkTanksRequest]) (*connect.Response[v1.ListScheduledThinkTanksResponse], error)
 	CancelScheduledThinkTank(context.Context, *connect.Request[v1.CancelScheduledThinkTankRequest]) (*connect.Response[v1.CancelScheduledThinkTankResponse], error)
+	SendReaction(context.Context, *connect.Request[v1.SendReactionRequest]) (*connect.Response[v1.SendReactionResponse], error)
+	SendCaption(context.Context, *connect.Request[v1.SendCaptionRequest]) (*connect.Response[v1.SendCaptionResponse], error)
+	CreatePoll(context.Context, *connect.Request[v1.CreatePollRequest]) (*connect.Response[v1.CreatePollResponse], error)
+	VotePoll(context.Context, *connect.Request[v1.VotePollRequest]) (*connect.Response[v1.VotePollResponse], error)
+	ClosePoll(context.Context, *connect.Request[v1.ClosePollRequest]) (*connect.Response[v1.ClosePollResponse], error)
+	ListPolls(context.Context, *connect.Request[v1.ListPollsRequest]) (*connect.Response[v1.ListPollsResponse], error)
+	AskQuestion(context.Context, *connect.Request[v1.AskQuestionRequest]) (*connect.Response[v1.AskQuestionResponse], error)
+	UpvoteQuestion(context.Context, *connect.Request[v1.UpvoteQuestionRequest]) (*connect.Response[v1.UpvoteQuestionResponse], error)
+	MarkQuestionAnswered(context.Context, *connect.Request[v1.MarkQuestionAnsweredRequest]) (*connect.Response[v1.MarkQuestionAnsweredResponse], error)
+	ListQuestions(context.Context, *connect.Request[v1.ListQuestionsRequest]) (*connect.Response[v1.ListQuestionsResponse], error)
+	CreateBreakouts(context.Context, *connect.Request[v1.CreateBreakoutsRequest]) (*connect.Response[v1.CreateBreakoutsResponse], error)
+	CloseBreakouts(context.Context, *connect.Request[v1.CloseBreakoutsRequest]) (*connect.Response[v1.CloseBreakoutsResponse], error)
+	ListBreakouts(context.Context, *connect.Request[v1.ListBreakoutsRequest]) (*connect.Response[v1.ListBreakoutsResponse], error)
+	JoinBreakout(context.Context, *connect.Request[v1.JoinBreakoutRequest]) (*connect.Response[v1.JoinBreakoutResponse], error)
+	OpenWhiteboard(context.Context, *connect.Request[v1.OpenWhiteboardRequest]) (*connect.Response[v1.OpenWhiteboardResponse], error)
+	StartCalendarConnect(context.Context, *connect.Request[v1.StartCalendarConnectRequest]) (*connect.Response[v1.StartCalendarConnectResponse], error)
+	ListCalendarConnections(context.Context, *connect.Request[v1.ListCalendarConnectionsRequest]) (*connect.Response[v1.ListCalendarConnectionsResponse], error)
+	DisconnectCalendar(context.Context, *connect.Request[v1.DisconnectCalendarRequest]) (*connect.Response[v1.DisconnectCalendarResponse], error)
 }
 
 // NewThinkTankServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -597,6 +903,114 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 		connect.WithSchema(thinkTankServiceMethods.ByName("CancelScheduledThinkTank")),
 		connect.WithHandlerOptions(opts...),
 	)
+	thinkTankServiceSendReactionHandler := connect.NewUnaryHandler(
+		ThinkTankServiceSendReactionProcedure,
+		svc.SendReaction,
+		connect.WithSchema(thinkTankServiceMethods.ByName("SendReaction")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceSendCaptionHandler := connect.NewUnaryHandler(
+		ThinkTankServiceSendCaptionProcedure,
+		svc.SendCaption,
+		connect.WithSchema(thinkTankServiceMethods.ByName("SendCaption")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceCreatePollHandler := connect.NewUnaryHandler(
+		ThinkTankServiceCreatePollProcedure,
+		svc.CreatePoll,
+		connect.WithSchema(thinkTankServiceMethods.ByName("CreatePoll")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceVotePollHandler := connect.NewUnaryHandler(
+		ThinkTankServiceVotePollProcedure,
+		svc.VotePoll,
+		connect.WithSchema(thinkTankServiceMethods.ByName("VotePoll")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceClosePollHandler := connect.NewUnaryHandler(
+		ThinkTankServiceClosePollProcedure,
+		svc.ClosePoll,
+		connect.WithSchema(thinkTankServiceMethods.ByName("ClosePoll")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceListPollsHandler := connect.NewUnaryHandler(
+		ThinkTankServiceListPollsProcedure,
+		svc.ListPolls,
+		connect.WithSchema(thinkTankServiceMethods.ByName("ListPolls")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceAskQuestionHandler := connect.NewUnaryHandler(
+		ThinkTankServiceAskQuestionProcedure,
+		svc.AskQuestion,
+		connect.WithSchema(thinkTankServiceMethods.ByName("AskQuestion")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceUpvoteQuestionHandler := connect.NewUnaryHandler(
+		ThinkTankServiceUpvoteQuestionProcedure,
+		svc.UpvoteQuestion,
+		connect.WithSchema(thinkTankServiceMethods.ByName("UpvoteQuestion")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceMarkQuestionAnsweredHandler := connect.NewUnaryHandler(
+		ThinkTankServiceMarkQuestionAnsweredProcedure,
+		svc.MarkQuestionAnswered,
+		connect.WithSchema(thinkTankServiceMethods.ByName("MarkQuestionAnswered")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceListQuestionsHandler := connect.NewUnaryHandler(
+		ThinkTankServiceListQuestionsProcedure,
+		svc.ListQuestions,
+		connect.WithSchema(thinkTankServiceMethods.ByName("ListQuestions")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceCreateBreakoutsHandler := connect.NewUnaryHandler(
+		ThinkTankServiceCreateBreakoutsProcedure,
+		svc.CreateBreakouts,
+		connect.WithSchema(thinkTankServiceMethods.ByName("CreateBreakouts")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceCloseBreakoutsHandler := connect.NewUnaryHandler(
+		ThinkTankServiceCloseBreakoutsProcedure,
+		svc.CloseBreakouts,
+		connect.WithSchema(thinkTankServiceMethods.ByName("CloseBreakouts")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceListBreakoutsHandler := connect.NewUnaryHandler(
+		ThinkTankServiceListBreakoutsProcedure,
+		svc.ListBreakouts,
+		connect.WithSchema(thinkTankServiceMethods.ByName("ListBreakouts")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceJoinBreakoutHandler := connect.NewUnaryHandler(
+		ThinkTankServiceJoinBreakoutProcedure,
+		svc.JoinBreakout,
+		connect.WithSchema(thinkTankServiceMethods.ByName("JoinBreakout")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceOpenWhiteboardHandler := connect.NewUnaryHandler(
+		ThinkTankServiceOpenWhiteboardProcedure,
+		svc.OpenWhiteboard,
+		connect.WithSchema(thinkTankServiceMethods.ByName("OpenWhiteboard")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceStartCalendarConnectHandler := connect.NewUnaryHandler(
+		ThinkTankServiceStartCalendarConnectProcedure,
+		svc.StartCalendarConnect,
+		connect.WithSchema(thinkTankServiceMethods.ByName("StartCalendarConnect")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceListCalendarConnectionsHandler := connect.NewUnaryHandler(
+		ThinkTankServiceListCalendarConnectionsProcedure,
+		svc.ListCalendarConnections,
+		connect.WithSchema(thinkTankServiceMethods.ByName("ListCalendarConnections")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceDisconnectCalendarHandler := connect.NewUnaryHandler(
+		ThinkTankServiceDisconnectCalendarProcedure,
+		svc.DisconnectCalendar,
+		connect.WithSchema(thinkTankServiceMethods.ByName("DisconnectCalendar")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.thinktank.v1.ThinkTankService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case ThinkTankServiceStartThinkTankProcedure:
@@ -645,6 +1059,42 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 			thinkTankServiceListScheduledThinkTanksHandler.ServeHTTP(w, r)
 		case ThinkTankServiceCancelScheduledThinkTankProcedure:
 			thinkTankServiceCancelScheduledThinkTankHandler.ServeHTTP(w, r)
+		case ThinkTankServiceSendReactionProcedure:
+			thinkTankServiceSendReactionHandler.ServeHTTP(w, r)
+		case ThinkTankServiceSendCaptionProcedure:
+			thinkTankServiceSendCaptionHandler.ServeHTTP(w, r)
+		case ThinkTankServiceCreatePollProcedure:
+			thinkTankServiceCreatePollHandler.ServeHTTP(w, r)
+		case ThinkTankServiceVotePollProcedure:
+			thinkTankServiceVotePollHandler.ServeHTTP(w, r)
+		case ThinkTankServiceClosePollProcedure:
+			thinkTankServiceClosePollHandler.ServeHTTP(w, r)
+		case ThinkTankServiceListPollsProcedure:
+			thinkTankServiceListPollsHandler.ServeHTTP(w, r)
+		case ThinkTankServiceAskQuestionProcedure:
+			thinkTankServiceAskQuestionHandler.ServeHTTP(w, r)
+		case ThinkTankServiceUpvoteQuestionProcedure:
+			thinkTankServiceUpvoteQuestionHandler.ServeHTTP(w, r)
+		case ThinkTankServiceMarkQuestionAnsweredProcedure:
+			thinkTankServiceMarkQuestionAnsweredHandler.ServeHTTP(w, r)
+		case ThinkTankServiceListQuestionsProcedure:
+			thinkTankServiceListQuestionsHandler.ServeHTTP(w, r)
+		case ThinkTankServiceCreateBreakoutsProcedure:
+			thinkTankServiceCreateBreakoutsHandler.ServeHTTP(w, r)
+		case ThinkTankServiceCloseBreakoutsProcedure:
+			thinkTankServiceCloseBreakoutsHandler.ServeHTTP(w, r)
+		case ThinkTankServiceListBreakoutsProcedure:
+			thinkTankServiceListBreakoutsHandler.ServeHTTP(w, r)
+		case ThinkTankServiceJoinBreakoutProcedure:
+			thinkTankServiceJoinBreakoutHandler.ServeHTTP(w, r)
+		case ThinkTankServiceOpenWhiteboardProcedure:
+			thinkTankServiceOpenWhiteboardHandler.ServeHTTP(w, r)
+		case ThinkTankServiceStartCalendarConnectProcedure:
+			thinkTankServiceStartCalendarConnectHandler.ServeHTTP(w, r)
+		case ThinkTankServiceListCalendarConnectionsProcedure:
+			thinkTankServiceListCalendarConnectionsHandler.ServeHTTP(w, r)
+		case ThinkTankServiceDisconnectCalendarProcedure:
+			thinkTankServiceDisconnectCalendarHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -744,4 +1194,76 @@ func (UnimplementedThinkTankServiceHandler) ListScheduledThinkTanks(context.Cont
 
 func (UnimplementedThinkTankServiceHandler) CancelScheduledThinkTank(context.Context, *connect.Request[v1.CancelScheduledThinkTankRequest]) (*connect.Response[v1.CancelScheduledThinkTankResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.CancelScheduledThinkTank is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) SendReaction(context.Context, *connect.Request[v1.SendReactionRequest]) (*connect.Response[v1.SendReactionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.SendReaction is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) SendCaption(context.Context, *connect.Request[v1.SendCaptionRequest]) (*connect.Response[v1.SendCaptionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.SendCaption is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) CreatePoll(context.Context, *connect.Request[v1.CreatePollRequest]) (*connect.Response[v1.CreatePollResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.CreatePoll is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) VotePoll(context.Context, *connect.Request[v1.VotePollRequest]) (*connect.Response[v1.VotePollResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.VotePoll is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) ClosePoll(context.Context, *connect.Request[v1.ClosePollRequest]) (*connect.Response[v1.ClosePollResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.ClosePoll is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) ListPolls(context.Context, *connect.Request[v1.ListPollsRequest]) (*connect.Response[v1.ListPollsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.ListPolls is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) AskQuestion(context.Context, *connect.Request[v1.AskQuestionRequest]) (*connect.Response[v1.AskQuestionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.AskQuestion is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) UpvoteQuestion(context.Context, *connect.Request[v1.UpvoteQuestionRequest]) (*connect.Response[v1.UpvoteQuestionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.UpvoteQuestion is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) MarkQuestionAnswered(context.Context, *connect.Request[v1.MarkQuestionAnsweredRequest]) (*connect.Response[v1.MarkQuestionAnsweredResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.MarkQuestionAnswered is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) ListQuestions(context.Context, *connect.Request[v1.ListQuestionsRequest]) (*connect.Response[v1.ListQuestionsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.ListQuestions is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) CreateBreakouts(context.Context, *connect.Request[v1.CreateBreakoutsRequest]) (*connect.Response[v1.CreateBreakoutsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.CreateBreakouts is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) CloseBreakouts(context.Context, *connect.Request[v1.CloseBreakoutsRequest]) (*connect.Response[v1.CloseBreakoutsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.CloseBreakouts is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) ListBreakouts(context.Context, *connect.Request[v1.ListBreakoutsRequest]) (*connect.Response[v1.ListBreakoutsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.ListBreakouts is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) JoinBreakout(context.Context, *connect.Request[v1.JoinBreakoutRequest]) (*connect.Response[v1.JoinBreakoutResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.JoinBreakout is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) OpenWhiteboard(context.Context, *connect.Request[v1.OpenWhiteboardRequest]) (*connect.Response[v1.OpenWhiteboardResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.OpenWhiteboard is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) StartCalendarConnect(context.Context, *connect.Request[v1.StartCalendarConnectRequest]) (*connect.Response[v1.StartCalendarConnectResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.StartCalendarConnect is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) ListCalendarConnections(context.Context, *connect.Request[v1.ListCalendarConnectionsRequest]) (*connect.Response[v1.ListCalendarConnectionsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.ListCalendarConnections is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) DisconnectCalendar(context.Context, *connect.Request[v1.DisconnectCalendarRequest]) (*connect.Response[v1.DisconnectCalendarResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.DisconnectCalendar is not implemented"))
 }
