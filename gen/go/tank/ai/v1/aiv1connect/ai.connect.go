@@ -122,6 +122,16 @@ const (
 	AiServiceRecordAnswerSignalProcedure = "/tank.ai.v1.AiService/RecordAnswerSignal"
 	// AiServicePrepareProcedure is the fully-qualified name of the AiService's Prepare RPC.
 	AiServicePrepareProcedure = "/tank.ai.v1.AiService/Prepare"
+	// AiServiceStartCallProcedure is the fully-qualified name of the AiService's StartCall RPC.
+	AiServiceStartCallProcedure = "/tank.ai.v1.AiService/StartCall"
+	// AiServiceJoinCallProcedure is the fully-qualified name of the AiService's JoinCall RPC.
+	AiServiceJoinCallProcedure = "/tank.ai.v1.AiService/JoinCall"
+	// AiServiceLeaveCallProcedure is the fully-qualified name of the AiService's LeaveCall RPC.
+	AiServiceLeaveCallProcedure = "/tank.ai.v1.AiService/LeaveCall"
+	// AiServiceEndCallProcedure is the fully-qualified name of the AiService's EndCall RPC.
+	AiServiceEndCallProcedure = "/tank.ai.v1.AiService/EndCall"
+	// AiServiceListCallsProcedure is the fully-qualified name of the AiService's ListCalls RPC.
+	AiServiceListCallsProcedure = "/tank.ai.v1.AiService/ListCalls"
 )
 
 // AiServiceClient is a client for the tank.ai.v1.AiService service.
@@ -206,6 +216,20 @@ type AiServiceClient interface {
 	// conversation, and is thrown away otherwise. Nothing is stored, nobody else is told, and a
 	// draft never reaches anyone's screen. Rate-limited per person; an empty text only wakes.
 	Prepare(context.Context, *connect.Request[v1.PrepareRequest]) (*connect.Response[v1.PrepareResponse], error)
+	// Starts a voice or video call in a conversation the caller is a member of, or, when one is
+	// already live there, joins it (started = false). Any conversation can have calls, one after
+	// another; the chat carries on after each one ends. The answer holds what the caller connects
+	// with; only members are ever given it.
+	StartCall(context.Context, *connect.Request[v1.StartCallRequest]) (*connect.Response[v1.StartCallResponse], error)
+	// Joins the conversation's live call as a member. FailedPrecondition when none is live.
+	JoinCall(context.Context, *connect.Request[v1.JoinCallRequest]) (*connect.Response[v1.JoinCallResponse], error)
+	// Hangs up the caller only; the call carries on for the others and ends when the last one
+	// leaves. Idempotent, and open to someone who has since left the conversation.
+	LeaveCall(context.Context, *connect.Request[v1.LeaveCallRequest]) (*connect.Response[v1.LeaveCallResponse], error)
+	// Ends the live call for everyone in it. The call's starter or the conversation's owner.
+	EndCall(context.Context, *connect.Request[v1.EndCallRequest]) (*connect.Response[v1.EndCallResponse], error)
+	// The conversation's calls, newest first: the live one (if any) and the ones that ended.
+	ListCalls(context.Context, *connect.Request[v1.ListCallsRequest]) (*connect.Response[v1.ListCallsResponse], error)
 }
 
 // NewAiServiceClient constructs a client for the tank.ai.v1.AiService service. By default, it uses
@@ -447,6 +471,36 @@ func NewAiServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...c
 			connect.WithSchema(aiServiceMethods.ByName("Prepare")),
 			connect.WithClientOptions(opts...),
 		),
+		startCall: connect.NewClient[v1.StartCallRequest, v1.StartCallResponse](
+			httpClient,
+			baseURL+AiServiceStartCallProcedure,
+			connect.WithSchema(aiServiceMethods.ByName("StartCall")),
+			connect.WithClientOptions(opts...),
+		),
+		joinCall: connect.NewClient[v1.JoinCallRequest, v1.JoinCallResponse](
+			httpClient,
+			baseURL+AiServiceJoinCallProcedure,
+			connect.WithSchema(aiServiceMethods.ByName("JoinCall")),
+			connect.WithClientOptions(opts...),
+		),
+		leaveCall: connect.NewClient[v1.LeaveCallRequest, v1.LeaveCallResponse](
+			httpClient,
+			baseURL+AiServiceLeaveCallProcedure,
+			connect.WithSchema(aiServiceMethods.ByName("LeaveCall")),
+			connect.WithClientOptions(opts...),
+		),
+		endCall: connect.NewClient[v1.EndCallRequest, v1.EndCallResponse](
+			httpClient,
+			baseURL+AiServiceEndCallProcedure,
+			connect.WithSchema(aiServiceMethods.ByName("EndCall")),
+			connect.WithClientOptions(opts...),
+		),
+		listCalls: connect.NewClient[v1.ListCallsRequest, v1.ListCallsResponse](
+			httpClient,
+			baseURL+AiServiceListCallsProcedure,
+			connect.WithSchema(aiServiceMethods.ByName("ListCalls")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -490,6 +544,11 @@ type aiServiceClient struct {
 	getAttachment      *connect.Client[v1.GetAttachmentRequest, v1.GetAttachmentResponse]
 	recordAnswerSignal *connect.Client[v1.RecordAnswerSignalRequest, v1.RecordAnswerSignalResponse]
 	prepare            *connect.Client[v1.PrepareRequest, v1.PrepareResponse]
+	startCall          *connect.Client[v1.StartCallRequest, v1.StartCallResponse]
+	joinCall           *connect.Client[v1.JoinCallRequest, v1.JoinCallResponse]
+	leaveCall          *connect.Client[v1.LeaveCallRequest, v1.LeaveCallResponse]
+	endCall            *connect.Client[v1.EndCallRequest, v1.EndCallResponse]
+	listCalls          *connect.Client[v1.ListCallsRequest, v1.ListCallsResponse]
 }
 
 // ListConversations calls tank.ai.v1.AiService.ListConversations.
@@ -682,6 +741,31 @@ func (c *aiServiceClient) Prepare(ctx context.Context, req *connect.Request[v1.P
 	return c.prepare.CallUnary(ctx, req)
 }
 
+// StartCall calls tank.ai.v1.AiService.StartCall.
+func (c *aiServiceClient) StartCall(ctx context.Context, req *connect.Request[v1.StartCallRequest]) (*connect.Response[v1.StartCallResponse], error) {
+	return c.startCall.CallUnary(ctx, req)
+}
+
+// JoinCall calls tank.ai.v1.AiService.JoinCall.
+func (c *aiServiceClient) JoinCall(ctx context.Context, req *connect.Request[v1.JoinCallRequest]) (*connect.Response[v1.JoinCallResponse], error) {
+	return c.joinCall.CallUnary(ctx, req)
+}
+
+// LeaveCall calls tank.ai.v1.AiService.LeaveCall.
+func (c *aiServiceClient) LeaveCall(ctx context.Context, req *connect.Request[v1.LeaveCallRequest]) (*connect.Response[v1.LeaveCallResponse], error) {
+	return c.leaveCall.CallUnary(ctx, req)
+}
+
+// EndCall calls tank.ai.v1.AiService.EndCall.
+func (c *aiServiceClient) EndCall(ctx context.Context, req *connect.Request[v1.EndCallRequest]) (*connect.Response[v1.EndCallResponse], error) {
+	return c.endCall.CallUnary(ctx, req)
+}
+
+// ListCalls calls tank.ai.v1.AiService.ListCalls.
+func (c *aiServiceClient) ListCalls(ctx context.Context, req *connect.Request[v1.ListCallsRequest]) (*connect.Response[v1.ListCallsResponse], error) {
+	return c.listCalls.CallUnary(ctx, req)
+}
+
 // AiServiceHandler is an implementation of the tank.ai.v1.AiService service.
 type AiServiceHandler interface {
 	ListConversations(context.Context, *connect.Request[v1.ListConversationsRequest]) (*connect.Response[v1.ListConversationsResponse], error)
@@ -764,6 +848,20 @@ type AiServiceHandler interface {
 	// conversation, and is thrown away otherwise. Nothing is stored, nobody else is told, and a
 	// draft never reaches anyone's screen. Rate-limited per person; an empty text only wakes.
 	Prepare(context.Context, *connect.Request[v1.PrepareRequest]) (*connect.Response[v1.PrepareResponse], error)
+	// Starts a voice or video call in a conversation the caller is a member of, or, when one is
+	// already live there, joins it (started = false). Any conversation can have calls, one after
+	// another; the chat carries on after each one ends. The answer holds what the caller connects
+	// with; only members are ever given it.
+	StartCall(context.Context, *connect.Request[v1.StartCallRequest]) (*connect.Response[v1.StartCallResponse], error)
+	// Joins the conversation's live call as a member. FailedPrecondition when none is live.
+	JoinCall(context.Context, *connect.Request[v1.JoinCallRequest]) (*connect.Response[v1.JoinCallResponse], error)
+	// Hangs up the caller only; the call carries on for the others and ends when the last one
+	// leaves. Idempotent, and open to someone who has since left the conversation.
+	LeaveCall(context.Context, *connect.Request[v1.LeaveCallRequest]) (*connect.Response[v1.LeaveCallResponse], error)
+	// Ends the live call for everyone in it. The call's starter or the conversation's owner.
+	EndCall(context.Context, *connect.Request[v1.EndCallRequest]) (*connect.Response[v1.EndCallResponse], error)
+	// The conversation's calls, newest first: the live one (if any) and the ones that ended.
+	ListCalls(context.Context, *connect.Request[v1.ListCallsRequest]) (*connect.Response[v1.ListCallsResponse], error)
 }
 
 // NewAiServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -1001,6 +1099,36 @@ func NewAiServiceHandler(svc AiServiceHandler, opts ...connect.HandlerOption) (s
 		connect.WithSchema(aiServiceMethods.ByName("Prepare")),
 		connect.WithHandlerOptions(opts...),
 	)
+	aiServiceStartCallHandler := connect.NewUnaryHandler(
+		AiServiceStartCallProcedure,
+		svc.StartCall,
+		connect.WithSchema(aiServiceMethods.ByName("StartCall")),
+		connect.WithHandlerOptions(opts...),
+	)
+	aiServiceJoinCallHandler := connect.NewUnaryHandler(
+		AiServiceJoinCallProcedure,
+		svc.JoinCall,
+		connect.WithSchema(aiServiceMethods.ByName("JoinCall")),
+		connect.WithHandlerOptions(opts...),
+	)
+	aiServiceLeaveCallHandler := connect.NewUnaryHandler(
+		AiServiceLeaveCallProcedure,
+		svc.LeaveCall,
+		connect.WithSchema(aiServiceMethods.ByName("LeaveCall")),
+		connect.WithHandlerOptions(opts...),
+	)
+	aiServiceEndCallHandler := connect.NewUnaryHandler(
+		AiServiceEndCallProcedure,
+		svc.EndCall,
+		connect.WithSchema(aiServiceMethods.ByName("EndCall")),
+		connect.WithHandlerOptions(opts...),
+	)
+	aiServiceListCallsHandler := connect.NewUnaryHandler(
+		AiServiceListCallsProcedure,
+		svc.ListCalls,
+		connect.WithSchema(aiServiceMethods.ByName("ListCalls")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.ai.v1.AiService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case AiServiceListConversationsProcedure:
@@ -1079,6 +1207,16 @@ func NewAiServiceHandler(svc AiServiceHandler, opts ...connect.HandlerOption) (s
 			aiServiceRecordAnswerSignalHandler.ServeHTTP(w, r)
 		case AiServicePrepareProcedure:
 			aiServicePrepareHandler.ServeHTTP(w, r)
+		case AiServiceStartCallProcedure:
+			aiServiceStartCallHandler.ServeHTTP(w, r)
+		case AiServiceJoinCallProcedure:
+			aiServiceJoinCallHandler.ServeHTTP(w, r)
+		case AiServiceLeaveCallProcedure:
+			aiServiceLeaveCallHandler.ServeHTTP(w, r)
+		case AiServiceEndCallProcedure:
+			aiServiceEndCallHandler.ServeHTTP(w, r)
+		case AiServiceListCallsProcedure:
+			aiServiceListCallsHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -1238,4 +1376,24 @@ func (UnimplementedAiServiceHandler) RecordAnswerSignal(context.Context, *connec
 
 func (UnimplementedAiServiceHandler) Prepare(context.Context, *connect.Request[v1.PrepareRequest]) (*connect.Response[v1.PrepareResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.ai.v1.AiService.Prepare is not implemented"))
+}
+
+func (UnimplementedAiServiceHandler) StartCall(context.Context, *connect.Request[v1.StartCallRequest]) (*connect.Response[v1.StartCallResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.ai.v1.AiService.StartCall is not implemented"))
+}
+
+func (UnimplementedAiServiceHandler) JoinCall(context.Context, *connect.Request[v1.JoinCallRequest]) (*connect.Response[v1.JoinCallResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.ai.v1.AiService.JoinCall is not implemented"))
+}
+
+func (UnimplementedAiServiceHandler) LeaveCall(context.Context, *connect.Request[v1.LeaveCallRequest]) (*connect.Response[v1.LeaveCallResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.ai.v1.AiService.LeaveCall is not implemented"))
+}
+
+func (UnimplementedAiServiceHandler) EndCall(context.Context, *connect.Request[v1.EndCallRequest]) (*connect.Response[v1.EndCallResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.ai.v1.AiService.EndCall is not implemented"))
+}
+
+func (UnimplementedAiServiceHandler) ListCalls(context.Context, *connect.Request[v1.ListCallsRequest]) (*connect.Response[v1.ListCallsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.ai.v1.AiService.ListCalls is not implemented"))
 }
