@@ -7,7 +7,7 @@ from typing import ClassVar as _ClassVar, Iterable as _Iterable, Mapping as _Map
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class App(_message.Message):
-    __slots__ = ("id", "name", "description", "logo_url", "url", "maker", "requires_login")
+    __slots__ = ("id", "name", "description", "logo_url", "url", "maker", "requires_login", "theme")
     ID_FIELD_NUMBER: _ClassVar[int]
     NAME_FIELD_NUMBER: _ClassVar[int]
     DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
@@ -15,6 +15,7 @@ class App(_message.Message):
     URL_FIELD_NUMBER: _ClassVar[int]
     MAKER_FIELD_NUMBER: _ClassVar[int]
     REQUIRES_LOGIN_FIELD_NUMBER: _ClassVar[int]
+    THEME_FIELD_NUMBER: _ClassVar[int]
     id: str
     name: str
     description: str
@@ -22,7 +23,18 @@ class App(_message.Message):
     url: str
     maker: str
     requires_login: bool
-    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., description: _Optional[str] = ..., logo_url: _Optional[str] = ..., url: _Optional[str] = ..., maker: _Optional[str] = ..., requires_login: bool = ...) -> None: ...
+    theme: Theme
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., description: _Optional[str] = ..., logo_url: _Optional[str] = ..., url: _Optional[str] = ..., maker: _Optional[str] = ..., requires_login: bool = ..., theme: _Optional[_Union[Theme, _Mapping]] = ...) -> None: ...
+
+class Theme(_message.Message):
+    __slots__ = ("accent", "accent_dark", "tagline")
+    ACCENT_FIELD_NUMBER: _ClassVar[int]
+    ACCENT_DARK_FIELD_NUMBER: _ClassVar[int]
+    TAGLINE_FIELD_NUMBER: _ClassVar[int]
+    accent: str
+    accent_dark: str
+    tagline: str
+    def __init__(self, accent: _Optional[str] = ..., accent_dark: _Optional[str] = ..., tagline: _Optional[str] = ...) -> None: ...
 
 class AppAccount(_message.Message):
     __slots__ = ("app_id", "signed_in", "account_label", "signed_in_at")
