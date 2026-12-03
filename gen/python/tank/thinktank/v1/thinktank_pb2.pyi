@@ -35,6 +35,12 @@ class TaskCandidateDecision(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     TASK_CANDIDATE_DECISION_UNSPECIFIED: _ClassVar[TaskCandidateDecision]
     TASK_CANDIDATE_DECISION_APPROVE: _ClassVar[TaskCandidateDecision]
     TASK_CANDIDATE_DECISION_DECLINE: _ClassVar[TaskCandidateDecision]
+
+class CalendarProvider(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    CALENDAR_PROVIDER_UNSPECIFIED: _ClassVar[CalendarProvider]
+    CALENDAR_PROVIDER_GOOGLE: _ClassVar[CalendarProvider]
+    CALENDAR_PROVIDER_OUTLOOK: _ClassVar[CalendarProvider]
 THINK_TANK_STATE_UNSPECIFIED: ThinkTankState
 THINK_TANK_STATE_LIVE: ThinkTankState
 THINK_TANK_STATE_ENDED: ThinkTankState
@@ -52,6 +58,9 @@ TASK_CANDIDATE_STATUS_CREATED: TaskCandidateStatus
 TASK_CANDIDATE_DECISION_UNSPECIFIED: TaskCandidateDecision
 TASK_CANDIDATE_DECISION_APPROVE: TaskCandidateDecision
 TASK_CANDIDATE_DECISION_DECLINE: TaskCandidateDecision
+CALENDAR_PROVIDER_UNSPECIFIED: CalendarProvider
+CALENDAR_PROVIDER_GOOGLE: CalendarProvider
+CALENDAR_PROVIDER_OUTLOOK: CalendarProvider
 
 class ThinkTankParticipant(_message.Message):
     __slots__ = ("user_id", "joined_at", "muted", "video_on", "sharing", "hand_raised", "is_host")
@@ -498,5 +507,337 @@ class CancelScheduledThinkTankRequest(_message.Message):
     def __init__(self, scheduled_id: _Optional[str] = ...) -> None: ...
 
 class CancelScheduledThinkTankResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class SendReactionRequest(_message.Message):
+    __slots__ = ("think_tank_id", "emoji")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    EMOJI_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    emoji: str
+    def __init__(self, think_tank_id: _Optional[str] = ..., emoji: _Optional[str] = ...) -> None: ...
+
+class SendReactionResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class Caption(_message.Message):
+    __slots__ = ("id", "speaker_user_id", "text", "final", "at")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    SPEAKER_USER_ID_FIELD_NUMBER: _ClassVar[int]
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    FINAL_FIELD_NUMBER: _ClassVar[int]
+    AT_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    speaker_user_id: str
+    text: str
+    final: bool
+    at: _timestamp_pb2.Timestamp
+    def __init__(self, id: _Optional[str] = ..., speaker_user_id: _Optional[str] = ..., text: _Optional[str] = ..., final: bool = ..., at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class SendCaptionRequest(_message.Message):
+    __slots__ = ("think_tank_id", "text", "final", "caption_id")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    FINAL_FIELD_NUMBER: _ClassVar[int]
+    CAPTION_ID_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    text: str
+    final: bool
+    caption_id: str
+    def __init__(self, think_tank_id: _Optional[str] = ..., text: _Optional[str] = ..., final: bool = ..., caption_id: _Optional[str] = ...) -> None: ...
+
+class SendCaptionResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class PollOption(_message.Message):
+    __slots__ = ("id", "text", "votes")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    VOTES_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    text: str
+    votes: int
+    def __init__(self, id: _Optional[str] = ..., text: _Optional[str] = ..., votes: _Optional[int] = ...) -> None: ...
+
+class Poll(_message.Message):
+    __slots__ = ("id", "think_tank_id", "question", "options", "multiple", "closed", "my_option_ids", "created_at")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    QUESTION_FIELD_NUMBER: _ClassVar[int]
+    OPTIONS_FIELD_NUMBER: _ClassVar[int]
+    MULTIPLE_FIELD_NUMBER: _ClassVar[int]
+    CLOSED_FIELD_NUMBER: _ClassVar[int]
+    MY_OPTION_IDS_FIELD_NUMBER: _ClassVar[int]
+    CREATED_AT_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    think_tank_id: str
+    question: str
+    options: _containers.RepeatedCompositeFieldContainer[PollOption]
+    multiple: bool
+    closed: bool
+    my_option_ids: _containers.RepeatedScalarFieldContainer[str]
+    created_at: _timestamp_pb2.Timestamp
+    def __init__(self, id: _Optional[str] = ..., think_tank_id: _Optional[str] = ..., question: _Optional[str] = ..., options: _Optional[_Iterable[_Union[PollOption, _Mapping]]] = ..., multiple: bool = ..., closed: bool = ..., my_option_ids: _Optional[_Iterable[str]] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class CreatePollRequest(_message.Message):
+    __slots__ = ("think_tank_id", "question", "options", "multiple")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    QUESTION_FIELD_NUMBER: _ClassVar[int]
+    OPTIONS_FIELD_NUMBER: _ClassVar[int]
+    MULTIPLE_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    question: str
+    options: _containers.RepeatedScalarFieldContainer[str]
+    multiple: bool
+    def __init__(self, think_tank_id: _Optional[str] = ..., question: _Optional[str] = ..., options: _Optional[_Iterable[str]] = ..., multiple: bool = ...) -> None: ...
+
+class CreatePollResponse(_message.Message):
+    __slots__ = ("poll",)
+    POLL_FIELD_NUMBER: _ClassVar[int]
+    poll: Poll
+    def __init__(self, poll: _Optional[_Union[Poll, _Mapping]] = ...) -> None: ...
+
+class VotePollRequest(_message.Message):
+    __slots__ = ("poll_id", "option_ids")
+    POLL_ID_FIELD_NUMBER: _ClassVar[int]
+    OPTION_IDS_FIELD_NUMBER: _ClassVar[int]
+    poll_id: str
+    option_ids: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, poll_id: _Optional[str] = ..., option_ids: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class VotePollResponse(_message.Message):
+    __slots__ = ("poll",)
+    POLL_FIELD_NUMBER: _ClassVar[int]
+    poll: Poll
+    def __init__(self, poll: _Optional[_Union[Poll, _Mapping]] = ...) -> None: ...
+
+class ClosePollRequest(_message.Message):
+    __slots__ = ("poll_id",)
+    POLL_ID_FIELD_NUMBER: _ClassVar[int]
+    poll_id: str
+    def __init__(self, poll_id: _Optional[str] = ...) -> None: ...
+
+class ClosePollResponse(_message.Message):
+    __slots__ = ("poll",)
+    POLL_FIELD_NUMBER: _ClassVar[int]
+    poll: Poll
+    def __init__(self, poll: _Optional[_Union[Poll, _Mapping]] = ...) -> None: ...
+
+class ListPollsRequest(_message.Message):
+    __slots__ = ("think_tank_id",)
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    def __init__(self, think_tank_id: _Optional[str] = ...) -> None: ...
+
+class ListPollsResponse(_message.Message):
+    __slots__ = ("polls",)
+    POLLS_FIELD_NUMBER: _ClassVar[int]
+    polls: _containers.RepeatedCompositeFieldContainer[Poll]
+    def __init__(self, polls: _Optional[_Iterable[_Union[Poll, _Mapping]]] = ...) -> None: ...
+
+class Question(_message.Message):
+    __slots__ = ("id", "think_tank_id", "asked_by", "text", "upvotes", "upvoted_by_me", "answered", "asked_at")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    ASKED_BY_FIELD_NUMBER: _ClassVar[int]
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    UPVOTES_FIELD_NUMBER: _ClassVar[int]
+    UPVOTED_BY_ME_FIELD_NUMBER: _ClassVar[int]
+    ANSWERED_FIELD_NUMBER: _ClassVar[int]
+    ASKED_AT_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    think_tank_id: str
+    asked_by: str
+    text: str
+    upvotes: int
+    upvoted_by_me: bool
+    answered: bool
+    asked_at: _timestamp_pb2.Timestamp
+    def __init__(self, id: _Optional[str] = ..., think_tank_id: _Optional[str] = ..., asked_by: _Optional[str] = ..., text: _Optional[str] = ..., upvotes: _Optional[int] = ..., upvoted_by_me: bool = ..., answered: bool = ..., asked_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class AskQuestionRequest(_message.Message):
+    __slots__ = ("think_tank_id", "text")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    text: str
+    def __init__(self, think_tank_id: _Optional[str] = ..., text: _Optional[str] = ...) -> None: ...
+
+class AskQuestionResponse(_message.Message):
+    __slots__ = ("question",)
+    QUESTION_FIELD_NUMBER: _ClassVar[int]
+    question: Question
+    def __init__(self, question: _Optional[_Union[Question, _Mapping]] = ...) -> None: ...
+
+class UpvoteQuestionRequest(_message.Message):
+    __slots__ = ("question_id", "upvote")
+    QUESTION_ID_FIELD_NUMBER: _ClassVar[int]
+    UPVOTE_FIELD_NUMBER: _ClassVar[int]
+    question_id: str
+    upvote: bool
+    def __init__(self, question_id: _Optional[str] = ..., upvote: bool = ...) -> None: ...
+
+class UpvoteQuestionResponse(_message.Message):
+    __slots__ = ("question",)
+    QUESTION_FIELD_NUMBER: _ClassVar[int]
+    question: Question
+    def __init__(self, question: _Optional[_Union[Question, _Mapping]] = ...) -> None: ...
+
+class MarkQuestionAnsweredRequest(_message.Message):
+    __slots__ = ("question_id", "answered")
+    QUESTION_ID_FIELD_NUMBER: _ClassVar[int]
+    ANSWERED_FIELD_NUMBER: _ClassVar[int]
+    question_id: str
+    answered: bool
+    def __init__(self, question_id: _Optional[str] = ..., answered: bool = ...) -> None: ...
+
+class MarkQuestionAnsweredResponse(_message.Message):
+    __slots__ = ("question",)
+    QUESTION_FIELD_NUMBER: _ClassVar[int]
+    question: Question
+    def __init__(self, question: _Optional[_Union[Question, _Mapping]] = ...) -> None: ...
+
+class ListQuestionsRequest(_message.Message):
+    __slots__ = ("think_tank_id",)
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    def __init__(self, think_tank_id: _Optional[str] = ...) -> None: ...
+
+class ListQuestionsResponse(_message.Message):
+    __slots__ = ("questions",)
+    QUESTIONS_FIELD_NUMBER: _ClassVar[int]
+    questions: _containers.RepeatedCompositeFieldContainer[Question]
+    def __init__(self, questions: _Optional[_Iterable[_Union[Question, _Mapping]]] = ...) -> None: ...
+
+class BreakoutRoom(_message.Message):
+    __slots__ = ("id", "think_tank_id", "name", "room_name", "user_ids")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    ROOM_NAME_FIELD_NUMBER: _ClassVar[int]
+    USER_IDS_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    think_tank_id: str
+    name: str
+    room_name: str
+    user_ids: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, id: _Optional[str] = ..., think_tank_id: _Optional[str] = ..., name: _Optional[str] = ..., room_name: _Optional[str] = ..., user_ids: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class CreateBreakoutsRequest(_message.Message):
+    __slots__ = ("think_tank_id", "rooms")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    ROOMS_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    rooms: _containers.RepeatedCompositeFieldContainer[BreakoutRoom]
+    def __init__(self, think_tank_id: _Optional[str] = ..., rooms: _Optional[_Iterable[_Union[BreakoutRoom, _Mapping]]] = ...) -> None: ...
+
+class CreateBreakoutsResponse(_message.Message):
+    __slots__ = ("rooms",)
+    ROOMS_FIELD_NUMBER: _ClassVar[int]
+    rooms: _containers.RepeatedCompositeFieldContainer[BreakoutRoom]
+    def __init__(self, rooms: _Optional[_Iterable[_Union[BreakoutRoom, _Mapping]]] = ...) -> None: ...
+
+class CloseBreakoutsRequest(_message.Message):
+    __slots__ = ("think_tank_id",)
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    def __init__(self, think_tank_id: _Optional[str] = ...) -> None: ...
+
+class CloseBreakoutsResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class ListBreakoutsRequest(_message.Message):
+    __slots__ = ("think_tank_id",)
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    def __init__(self, think_tank_id: _Optional[str] = ...) -> None: ...
+
+class ListBreakoutsResponse(_message.Message):
+    __slots__ = ("rooms",)
+    ROOMS_FIELD_NUMBER: _ClassVar[int]
+    rooms: _containers.RepeatedCompositeFieldContainer[BreakoutRoom]
+    def __init__(self, rooms: _Optional[_Iterable[_Union[BreakoutRoom, _Mapping]]] = ...) -> None: ...
+
+class JoinBreakoutRequest(_message.Message):
+    __slots__ = ("breakout_id",)
+    BREAKOUT_ID_FIELD_NUMBER: _ClassVar[int]
+    breakout_id: str
+    def __init__(self, breakout_id: _Optional[str] = ...) -> None: ...
+
+class JoinBreakoutResponse(_message.Message):
+    __slots__ = ("url", "token", "expires_at", "room")
+    URL_FIELD_NUMBER: _ClassVar[int]
+    TOKEN_FIELD_NUMBER: _ClassVar[int]
+    EXPIRES_AT_FIELD_NUMBER: _ClassVar[int]
+    ROOM_FIELD_NUMBER: _ClassVar[int]
+    url: str
+    token: str
+    expires_at: _timestamp_pb2.Timestamp
+    room: BreakoutRoom
+    def __init__(self, url: _Optional[str] = ..., token: _Optional[str] = ..., expires_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., room: _Optional[_Union[BreakoutRoom, _Mapping]] = ...) -> None: ...
+
+class OpenWhiteboardRequest(_message.Message):
+    __slots__ = ("think_tank_id",)
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    def __init__(self, think_tank_id: _Optional[str] = ...) -> None: ...
+
+class OpenWhiteboardResponse(_message.Message):
+    __slots__ = ("board_id", "workspace_id")
+    BOARD_ID_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    board_id: str
+    workspace_id: str
+    def __init__(self, board_id: _Optional[str] = ..., workspace_id: _Optional[str] = ...) -> None: ...
+
+class CalendarConnection(_message.Message):
+    __slots__ = ("id", "provider", "account_email", "connected_at", "last_synced_at")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    PROVIDER_FIELD_NUMBER: _ClassVar[int]
+    ACCOUNT_EMAIL_FIELD_NUMBER: _ClassVar[int]
+    CONNECTED_AT_FIELD_NUMBER: _ClassVar[int]
+    LAST_SYNCED_AT_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    provider: CalendarProvider
+    account_email: str
+    connected_at: _timestamp_pb2.Timestamp
+    last_synced_at: _timestamp_pb2.Timestamp
+    def __init__(self, id: _Optional[str] = ..., provider: _Optional[_Union[CalendarProvider, str]] = ..., account_email: _Optional[str] = ..., connected_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., last_synced_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class StartCalendarConnectRequest(_message.Message):
+    __slots__ = ("provider", "return_to")
+    PROVIDER_FIELD_NUMBER: _ClassVar[int]
+    RETURN_TO_FIELD_NUMBER: _ClassVar[int]
+    provider: CalendarProvider
+    return_to: str
+    def __init__(self, provider: _Optional[_Union[CalendarProvider, str]] = ..., return_to: _Optional[str] = ...) -> None: ...
+
+class StartCalendarConnectResponse(_message.Message):
+    __slots__ = ("url",)
+    URL_FIELD_NUMBER: _ClassVar[int]
+    url: str
+    def __init__(self, url: _Optional[str] = ...) -> None: ...
+
+class ListCalendarConnectionsRequest(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class ListCalendarConnectionsResponse(_message.Message):
+    __slots__ = ("connections",)
+    CONNECTIONS_FIELD_NUMBER: _ClassVar[int]
+    connections: _containers.RepeatedCompositeFieldContainer[CalendarConnection]
+    def __init__(self, connections: _Optional[_Iterable[_Union[CalendarConnection, _Mapping]]] = ...) -> None: ...
+
+class DisconnectCalendarRequest(_message.Message):
+    __slots__ = ("connection_id",)
+    CONNECTION_ID_FIELD_NUMBER: _ClassVar[int]
+    connection_id: str
+    def __init__(self, connection_id: _Optional[str] = ...) -> None: ...
+
+class DisconnectCalendarResponse(_message.Message):
     __slots__ = ()
     def __init__(self) -> None: ...

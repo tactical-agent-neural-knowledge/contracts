@@ -225,6 +225,107 @@ message ListScheduledThinkTanksResponse { repeated ScheduledThinkTank scheduled 
 message CancelScheduledThinkTankRequest { string scheduled_id = 1; }
 message CancelScheduledThinkTankResponse {}
 
+// Reactions are momentary: the server fans one out to the room and stores nothing.
+message SendReactionRequest { string think_tank_id = 1; string emoji = 2; }
+message SendReactionResponse {}
+
+// Live captions. Each caller sends what their own microphone said; the server fans it out to
+// the room and keeps the final lines only while the meeting is being recorded.
+message Caption {
+  string id = 1;
+  string speaker_user_id = 2;
+  string text = 3;
+  bool final = 4;                 // false while the line is still being revised
+  google.protobuf.Timestamp at = 5;
+}
+message SendCaptionRequest { string think_tank_id = 1; string text = 2; bool final = 3; string caption_id = 4; }
+message SendCaptionResponse {}
+
+// Polls and Q&A. A poll is created by the host; Q&A is open to every attendee.
+message PollOption { string id = 1; string text = 2; int64 votes = 3; }
+message Poll {
+  string id = 1;
+  string think_tank_id = 2;
+  string question = 3;
+  repeated PollOption options = 4;
+  bool multiple = 5;
+  bool closed = 6;
+  repeated string my_option_ids = 7;  // what the caller voted for
+  google.protobuf.Timestamp created_at = 8;
+}
+message CreatePollRequest { string think_tank_id = 1; string question = 2; repeated string options = 3; bool multiple = 4; }
+message CreatePollResponse { Poll poll = 1; }
+message VotePollRequest { string poll_id = 1; repeated string option_ids = 2; } // replaces the caller's earlier vote
+message VotePollResponse { Poll poll = 1; }
+message ClosePollRequest { string poll_id = 1; }
+message ClosePollResponse { Poll poll = 1; }
+message ListPollsRequest { string think_tank_id = 1; }
+message ListPollsResponse { repeated Poll polls = 1; }
+
+message Question {
+  string id = 1;
+  string think_tank_id = 2;
+  string asked_by = 3;
+  string text = 4;
+  int64 upvotes = 5;
+  bool upvoted_by_me = 6;
+  bool answered = 7;
+  google.protobuf.Timestamp asked_at = 8;
+}
+message AskQuestionRequest { string think_tank_id = 1; string text = 2; }
+message AskQuestionResponse { Question question = 1; }
+message UpvoteQuestionRequest { string question_id = 1; bool upvote = 2; }
+message UpvoteQuestionResponse { Question question = 1; }
+message MarkQuestionAnsweredRequest { string question_id = 1; bool answered = 2; } // host only
+message MarkQuestionAnsweredResponse { Question question = 1; }
+message ListQuestionsRequest { string think_tank_id = 1; }
+message ListQuestionsResponse { repeated Question questions = 1; }
+
+// Breakout rooms: sub-rooms of the meeting. The host assigns people; each person gets a token for
+// their room from JoinBreakout and returns to the main room with LeaveBreakout.
+message BreakoutRoom {
+  string id = 1;
+  string think_tank_id = 2;
+  string name = 3;
+  string room_name = 4;
+  repeated string user_ids = 5;  // assigned to this room
+}
+message CreateBreakoutsRequest {
+  string think_tank_id = 1;
+  repeated BreakoutRoom rooms = 2;   // id and room_name are ignored; user_ids assigns people
+}
+message CreateBreakoutsResponse { repeated BreakoutRoom rooms = 1; }
+message CloseBreakoutsRequest { string think_tank_id = 1; }   // host only; everyone is called back
+message CloseBreakoutsResponse {}
+message ListBreakoutsRequest { string think_tank_id = 1; }
+message ListBreakoutsResponse { repeated BreakoutRoom rooms = 1; }
+message JoinBreakoutRequest { string breakout_id = 1; }
+message JoinBreakoutResponse { string url = 1; string token = 2; google.protobuf.Timestamp expires_at = 3; BreakoutRoom room = 4; }
+
+// A whiteboard is a Blueprint board linked to the meeting; everyone in it can open the same one.
+message OpenWhiteboardRequest { string think_tank_id = 1; }
+message OpenWhiteboardResponse { string board_id = 1; string workspace_id = 2; }
+
+// Two-way calendar sync with Google or Outlook.
+enum CalendarProvider {
+  CALENDAR_PROVIDER_UNSPECIFIED = 0;
+  CALENDAR_PROVIDER_GOOGLE = 1;
+  CALENDAR_PROVIDER_OUTLOOK = 2;
+}
+message CalendarConnection {
+  string id = 1;
+  CalendarProvider provider = 2;
+  string account_email = 3;
+  google.protobuf.Timestamp connected_at = 4;
+  google.protobuf.Timestamp last_synced_at = 5;
+}
+message StartCalendarConnectRequest { CalendarProvider provider = 1; string return_to = 2; }
+message StartCalendarConnectResponse { string url = 1; } // the provider's consent page
+message ListCalendarConnectionsRequest {}
+message ListCalendarConnectionsResponse { repeated CalendarConnection connections = 1; }
+message DisconnectCalendarRequest { string connection_id = 1; }
+message DisconnectCalendarResponse {}
+
 service ThinkTankService {
   rpc StartThinkTank(StartThinkTankRequest) returns (StartThinkTankResponse);
   rpc JoinThinkTank(JoinThinkTankRequest) returns (JoinThinkTankResponse);
@@ -249,4 +350,22 @@ service ThinkTankService {
   rpc ScheduleThinkTank(ScheduleThinkTankRequest) returns (ScheduleThinkTankResponse);
   rpc ListScheduledThinkTanks(ListScheduledThinkTanksRequest) returns (ListScheduledThinkTanksResponse);
   rpc CancelScheduledThinkTank(CancelScheduledThinkTankRequest) returns (CancelScheduledThinkTankResponse);
+  rpc SendReaction(SendReactionRequest) returns (SendReactionResponse);
+  rpc SendCaption(SendCaptionRequest) returns (SendCaptionResponse);
+  rpc CreatePoll(CreatePollRequest) returns (CreatePollResponse);
+  rpc VotePoll(VotePollRequest) returns (VotePollResponse);
+  rpc ClosePoll(ClosePollRequest) returns (ClosePollResponse);
+  rpc ListPolls(ListPollsRequest) returns (ListPollsResponse);
+  rpc AskQuestion(AskQuestionRequest) returns (AskQuestionResponse);
+  rpc UpvoteQuestion(UpvoteQuestionRequest) returns (UpvoteQuestionResponse);
+  rpc MarkQuestionAnswered(MarkQuestionAnsweredRequest) returns (MarkQuestionAnsweredResponse);
+  rpc ListQuestions(ListQuestionsRequest) returns (ListQuestionsResponse);
+  rpc CreateBreakouts(CreateBreakoutsRequest) returns (CreateBreakoutsResponse);
+  rpc CloseBreakouts(CloseBreakoutsRequest) returns (CloseBreakoutsResponse);
+  rpc ListBreakouts(ListBreakoutsRequest) returns (ListBreakoutsResponse);
+  rpc JoinBreakout(JoinBreakoutRequest) returns (JoinBreakoutResponse);
+  rpc OpenWhiteboard(OpenWhiteboardRequest) returns (OpenWhiteboardResponse);
+  rpc StartCalendarConnect(StartCalendarConnectRequest) returns (StartCalendarConnectResponse);
+  rpc ListCalendarConnections(ListCalendarConnectionsRequest) returns (ListCalendarConnectionsResponse);
+  rpc DisconnectCalendar(DisconnectCalendarRequest) returns (DisconnectCalendarResponse);
 }
