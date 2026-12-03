@@ -54,16 +54,44 @@ KUBE_AUTH_OIDC: KubeAuth
 KUBE_AUTH_TOKEN: KubeAuth
 
 class AwsConfig(_message.Message):
-    __slots__ = ("role_arn", "external_id", "regions", "eks_clusters")
+    __slots__ = ("role_arn", "external_id", "regions", "eks_clusters", "deploy_role_arn", "deploy")
     ROLE_ARN_FIELD_NUMBER: _ClassVar[int]
     EXTERNAL_ID_FIELD_NUMBER: _ClassVar[int]
     REGIONS_FIELD_NUMBER: _ClassVar[int]
     EKS_CLUSTERS_FIELD_NUMBER: _ClassVar[int]
+    DEPLOY_ROLE_ARN_FIELD_NUMBER: _ClassVar[int]
+    DEPLOY_FIELD_NUMBER: _ClassVar[int]
     role_arn: str
     external_id: str
     regions: _containers.RepeatedScalarFieldContainer[str]
     eks_clusters: _containers.RepeatedScalarFieldContainer[str]
-    def __init__(self, role_arn: _Optional[str] = ..., external_id: _Optional[str] = ..., regions: _Optional[_Iterable[str]] = ..., eks_clusters: _Optional[_Iterable[str]] = ...) -> None: ...
+    deploy_role_arn: str
+    deploy: AwsDeploy
+    def __init__(self, role_arn: _Optional[str] = ..., external_id: _Optional[str] = ..., regions: _Optional[_Iterable[str]] = ..., eks_clusters: _Optional[_Iterable[str]] = ..., deploy_role_arn: _Optional[str] = ..., deploy: _Optional[_Union[AwsDeploy, _Mapping]] = ...) -> None: ...
+
+class AwsDeploy(_message.Message):
+    __slots__ = ("ecr_repositories", "eks_clusters", "buckets", "distributions", "lambda_functions", "region")
+    ECR_REPOSITORIES_FIELD_NUMBER: _ClassVar[int]
+    EKS_CLUSTERS_FIELD_NUMBER: _ClassVar[int]
+    BUCKETS_FIELD_NUMBER: _ClassVar[int]
+    DISTRIBUTIONS_FIELD_NUMBER: _ClassVar[int]
+    LAMBDA_FUNCTIONS_FIELD_NUMBER: _ClassVar[int]
+    REGION_FIELD_NUMBER: _ClassVar[int]
+    ecr_repositories: _containers.RepeatedScalarFieldContainer[str]
+    eks_clusters: _containers.RepeatedCompositeFieldContainer[AwsDeployCluster]
+    buckets: _containers.RepeatedScalarFieldContainer[str]
+    distributions: _containers.RepeatedScalarFieldContainer[str]
+    lambda_functions: _containers.RepeatedScalarFieldContainer[str]
+    region: str
+    def __init__(self, ecr_repositories: _Optional[_Iterable[str]] = ..., eks_clusters: _Optional[_Iterable[_Union[AwsDeployCluster, _Mapping]]] = ..., buckets: _Optional[_Iterable[str]] = ..., distributions: _Optional[_Iterable[str]] = ..., lambda_functions: _Optional[_Iterable[str]] = ..., region: _Optional[str] = ...) -> None: ...
+
+class AwsDeployCluster(_message.Message):
+    __slots__ = ("name", "namespaces")
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    NAMESPACES_FIELD_NUMBER: _ClassVar[int]
+    name: str
+    namespaces: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, name: _Optional[str] = ..., namespaces: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class GcpConfig(_message.Message):
     __slots__ = ("project_id", "project_number", "pool_id", "provider_id", "service_account", "gke_clusters")
@@ -406,40 +434,48 @@ class DeleteConnectionResponse(_message.Message):
     def __init__(self) -> None: ...
 
 class TestConnectionRequest(_message.Message):
-    __slots__ = ("workspace_id", "id", "requested_by")
+    __slots__ = ("workspace_id", "id", "requested_by", "deploy")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     ID_FIELD_NUMBER: _ClassVar[int]
     REQUESTED_BY_FIELD_NUMBER: _ClassVar[int]
+    DEPLOY_FIELD_NUMBER: _ClassVar[int]
     workspace_id: str
     id: str
     requested_by: str
-    def __init__(self, workspace_id: _Optional[str] = ..., id: _Optional[str] = ..., requested_by: _Optional[str] = ...) -> None: ...
+    deploy: bool
+    def __init__(self, workspace_id: _Optional[str] = ..., id: _Optional[str] = ..., requested_by: _Optional[str] = ..., deploy: bool = ...) -> None: ...
 
 class TestConnectionResponse(_message.Message):
-    __slots__ = ("state", "detail", "output", "warning")
+    __slots__ = ("state", "detail", "output", "warning", "deploy")
     STATE_FIELD_NUMBER: _ClassVar[int]
     DETAIL_FIELD_NUMBER: _ClassVar[int]
     OUTPUT_FIELD_NUMBER: _ClassVar[int]
     WARNING_FIELD_NUMBER: _ClassVar[int]
+    DEPLOY_FIELD_NUMBER: _ClassVar[int]
     state: ConnectionState
     detail: str
     output: _containers.RepeatedScalarFieldContainer[str]
     warning: str
-    def __init__(self, state: _Optional[_Union[ConnectionState, str]] = ..., detail: _Optional[str] = ..., output: _Optional[_Iterable[str]] = ..., warning: _Optional[str] = ...) -> None: ...
+    deploy: bool
+    def __init__(self, state: _Optional[_Union[ConnectionState, str]] = ..., detail: _Optional[str] = ..., output: _Optional[_Iterable[str]] = ..., warning: _Optional[str] = ..., deploy: bool = ...) -> None: ...
 
 class GetSetupGuideRequest(_message.Message):
-    __slots__ = ("workspace_id", "id")
+    __slots__ = ("workspace_id", "id", "deploy")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     ID_FIELD_NUMBER: _ClassVar[int]
+    DEPLOY_FIELD_NUMBER: _ClassVar[int]
     workspace_id: str
     id: str
-    def __init__(self, workspace_id: _Optional[str] = ..., id: _Optional[str] = ...) -> None: ...
+    deploy: bool
+    def __init__(self, workspace_id: _Optional[str] = ..., id: _Optional[str] = ..., deploy: bool = ...) -> None: ...
 
 class GetSetupGuideResponse(_message.Message):
-    __slots__ = ("steps",)
+    __slots__ = ("steps", "deploy")
     STEPS_FIELD_NUMBER: _ClassVar[int]
+    DEPLOY_FIELD_NUMBER: _ClassVar[int]
     steps: _containers.RepeatedCompositeFieldContainer[SetupStep]
-    def __init__(self, steps: _Optional[_Iterable[_Union[SetupStep, _Mapping]]] = ...) -> None: ...
+    deploy: bool
+    def __init__(self, steps: _Optional[_Iterable[_Union[SetupStep, _Mapping]]] = ..., deploy: bool = ...) -> None: ...
 
 class ListUsesRequest(_message.Message):
     __slots__ = ("workspace_id", "connection_id", "limit")

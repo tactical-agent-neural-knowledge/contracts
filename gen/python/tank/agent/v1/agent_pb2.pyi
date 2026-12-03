@@ -1120,7 +1120,7 @@ class EnsureAgentTreadResponse(_message.Message):
     def __init__(self, channel_id: _Optional[str] = ..., created: bool = ...) -> None: ...
 
 class RepoDelivery(_message.Message):
-    __slots__ = ("repo", "mode", "switch_pull_request_url", "switch_status", "reason", "has_report_token", "report_url", "live_check_url", "tank_runners_available", "tank_runners_reason", "updated_at", "updated_by", "follows_default", "checks_mode", "checks_follows_default", "checks_report")
+    __slots__ = ("repo", "mode", "switch_pull_request_url", "switch_status", "reason", "has_report_token", "report_url", "live_check_url", "tank_runners_available", "tank_runners_reason", "updated_at", "updated_by", "follows_default", "checks_mode", "checks_follows_default", "checks_report", "release_state", "release_pull_request_url")
     REPO_FIELD_NUMBER: _ClassVar[int]
     MODE_FIELD_NUMBER: _ClassVar[int]
     SWITCH_PULL_REQUEST_URL_FIELD_NUMBER: _ClassVar[int]
@@ -1137,6 +1137,8 @@ class RepoDelivery(_message.Message):
     CHECKS_MODE_FIELD_NUMBER: _ClassVar[int]
     CHECKS_FOLLOWS_DEFAULT_FIELD_NUMBER: _ClassVar[int]
     CHECKS_REPORT_FIELD_NUMBER: _ClassVar[int]
+    RELEASE_STATE_FIELD_NUMBER: _ClassVar[int]
+    RELEASE_PULL_REQUEST_URL_FIELD_NUMBER: _ClassVar[int]
     repo: str
     mode: DeliveryMode
     switch_pull_request_url: str
@@ -1153,7 +1155,9 @@ class RepoDelivery(_message.Message):
     checks_mode: ChecksMode
     checks_follows_default: bool
     checks_report: ChecksReport
-    def __init__(self, repo: _Optional[str] = ..., mode: _Optional[_Union[DeliveryMode, str]] = ..., switch_pull_request_url: _Optional[str] = ..., switch_status: _Optional[str] = ..., reason: _Optional[str] = ..., has_report_token: bool = ..., report_url: _Optional[str] = ..., live_check_url: _Optional[str] = ..., tank_runners_available: bool = ..., tank_runners_reason: _Optional[str] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_by: _Optional[str] = ..., follows_default: bool = ..., checks_mode: _Optional[_Union[ChecksMode, str]] = ..., checks_follows_default: bool = ..., checks_report: _Optional[_Union[ChecksReport, _Mapping]] = ...) -> None: ...
+    release_state: str
+    release_pull_request_url: str
+    def __init__(self, repo: _Optional[str] = ..., mode: _Optional[_Union[DeliveryMode, str]] = ..., switch_pull_request_url: _Optional[str] = ..., switch_status: _Optional[str] = ..., reason: _Optional[str] = ..., has_report_token: bool = ..., report_url: _Optional[str] = ..., live_check_url: _Optional[str] = ..., tank_runners_available: bool = ..., tank_runners_reason: _Optional[str] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_by: _Optional[str] = ..., follows_default: bool = ..., checks_mode: _Optional[_Union[ChecksMode, str]] = ..., checks_follows_default: bool = ..., checks_report: _Optional[_Union[ChecksReport, _Mapping]] = ..., release_state: _Optional[str] = ..., release_pull_request_url: _Optional[str] = ...) -> None: ...
 
 class ChecksReport(_message.Message):
     __slots__ = ("runs", "passed", "p50_ms", "p95_ms", "wait_p50_ms", "wait_p95_ms", "flaky", "image", "image_source", "compare_tank_ms", "compare_own_ci_ms", "compare_sha", "cache_hits", "cache_misses", "last_at")
