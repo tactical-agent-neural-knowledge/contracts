@@ -594,3 +594,57 @@ class RevokeRelayRequest(_message.Message):
 class RevokeRelayResponse(_message.Message):
     __slots__ = ()
     def __init__(self) -> None: ...
+
+class ReleaseSecret(_message.Message):
+    __slots__ = ("name", "updated_at", "updated_by")
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    UPDATED_AT_FIELD_NUMBER: _ClassVar[int]
+    UPDATED_BY_FIELD_NUMBER: _ClassVar[int]
+    name: str
+    updated_at: _timestamp_pb2.Timestamp
+    updated_by: str
+    def __init__(self, name: _Optional[str] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_by: _Optional[str] = ...) -> None: ...
+
+class ListReleaseSecretsRequest(_message.Message):
+    __slots__ = ("workspace_id",)
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    def __init__(self, workspace_id: _Optional[str] = ...) -> None: ...
+
+class ListReleaseSecretsResponse(_message.Message):
+    __slots__ = ("secrets",)
+    SECRETS_FIELD_NUMBER: _ClassVar[int]
+    secrets: _containers.RepeatedCompositeFieldContainer[ReleaseSecret]
+    def __init__(self, secrets: _Optional[_Iterable[_Union[ReleaseSecret, _Mapping]]] = ...) -> None: ...
+
+class PutReleaseSecretRequest(_message.Message):
+    __slots__ = ("workspace_id", "name", "value", "requested_by")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    VALUE_FIELD_NUMBER: _ClassVar[int]
+    REQUESTED_BY_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    name: str
+    value: str
+    requested_by: str
+    def __init__(self, workspace_id: _Optional[str] = ..., name: _Optional[str] = ..., value: _Optional[str] = ..., requested_by: _Optional[str] = ...) -> None: ...
+
+class PutReleaseSecretResponse(_message.Message):
+    __slots__ = ("secret",)
+    SECRET_FIELD_NUMBER: _ClassVar[int]
+    secret: ReleaseSecret
+    def __init__(self, secret: _Optional[_Union[ReleaseSecret, _Mapping]] = ...) -> None: ...
+
+class DeleteReleaseSecretRequest(_message.Message):
+    __slots__ = ("workspace_id", "name", "requested_by")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    REQUESTED_BY_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    name: str
+    requested_by: str
+    def __init__(self, workspace_id: _Optional[str] = ..., name: _Optional[str] = ..., requested_by: _Optional[str] = ...) -> None: ...
+
+class DeleteReleaseSecretResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
