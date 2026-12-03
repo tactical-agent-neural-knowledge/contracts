@@ -68,16 +68,18 @@ class Conversation(_message.Message):
     def __init__(self, id: _Optional[str] = ..., title: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., preview: _Optional[str] = ..., pinned: bool = ..., workspace_id: _Optional[str] = ..., apps: _Optional[_Iterable[_Union[_apps_pb2.App, _Mapping]]] = ..., overlays: _Optional[_Iterable[_Union[Overlay, _Mapping]]] = ..., members: _Optional[_Iterable[_Union[Member, _Mapping]]] = ..., pages: _Optional[_Iterable[_Union[ConnectedPage, _Mapping]]] = ..., last_text: _Optional[str] = ..., last_author_id: _Optional[str] = ..., last_author_name: _Optional[str] = ..., last_role: _Optional[str] = ..., last_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., unread: _Optional[int] = ..., muted: bool = ..., devices: _Optional[_Iterable[_Union[ConnectedDevice, _Mapping]]] = ..., app_connections: _Optional[_Iterable[_Union[AppConnection, _Mapping]]] = ..., read_receipts: bool = ..., last_message_id: _Optional[str] = ..., active_call: _Optional[_Union[Call, _Mapping]] = ...) -> None: ...
 
 class AppConnection(_message.Message):
-    __slots__ = ("app_id", "connected_by_id", "connected_by_name", "needs_login")
+    __slots__ = ("app_id", "connected_by_id", "connected_by_name", "needs_login", "connection")
     APP_ID_FIELD_NUMBER: _ClassVar[int]
     CONNECTED_BY_ID_FIELD_NUMBER: _ClassVar[int]
     CONNECTED_BY_NAME_FIELD_NUMBER: _ClassVar[int]
     NEEDS_LOGIN_FIELD_NUMBER: _ClassVar[int]
+    CONNECTION_FIELD_NUMBER: _ClassVar[int]
     app_id: str
     connected_by_id: str
     connected_by_name: str
     needs_login: bool
-    def __init__(self, app_id: _Optional[str] = ..., connected_by_id: _Optional[str] = ..., connected_by_name: _Optional[str] = ..., needs_login: bool = ...) -> None: ...
+    connection: str
+    def __init__(self, app_id: _Optional[str] = ..., connected_by_id: _Optional[str] = ..., connected_by_name: _Optional[str] = ..., needs_login: bool = ..., connection: _Optional[str] = ...) -> None: ...
 
 class ConnectedDevice(_message.Message):
     __slots__ = ("session_id", "name", "transport", "owner_id", "owner_name", "camera")
@@ -882,12 +884,14 @@ class ListAppsResponse(_message.Message):
     def __init__(self, apps: _Optional[_Iterable[_Union[_apps_pb2.App, _Mapping]]] = ...) -> None: ...
 
 class ConnectAppRequest(_message.Message):
-    __slots__ = ("conversation_id", "app_id")
+    __slots__ = ("conversation_id", "app_id", "connection")
     CONVERSATION_ID_FIELD_NUMBER: _ClassVar[int]
     APP_ID_FIELD_NUMBER: _ClassVar[int]
+    CONNECTION_FIELD_NUMBER: _ClassVar[int]
     conversation_id: str
     app_id: str
-    def __init__(self, conversation_id: _Optional[str] = ..., app_id: _Optional[str] = ...) -> None: ...
+    connection: str
+    def __init__(self, conversation_id: _Optional[str] = ..., app_id: _Optional[str] = ..., connection: _Optional[str] = ...) -> None: ...
 
 class ConnectAppResponse(_message.Message):
     __slots__ = ("conversation",)

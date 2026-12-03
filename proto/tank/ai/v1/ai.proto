@@ -72,6 +72,9 @@ message AppConnection {
   string connected_by_name = 3;
   // The app requires login and the person who connected it has not signed in yet.
   bool needs_login = 4;
+  // Set when only one of the app's connections was attached (tank.apps.v1.Connection.name):
+  // the conversation reads that thing's tools and no others. Empty: the whole app.
+  string connection = 5;
 }
 
 message ConnectedDevice {
@@ -797,6 +800,9 @@ message ListAppsResponse {
 message ConnectAppRequest {
   string conversation_id = 1;
   string app_id = 2;
+  // Attach one of the app's connections (tank.apps.v1.App.connections) instead of the whole
+  // app. Empty connects the whole app. Connecting the whole app after a connection widens it.
+  string connection = 3;
 }
 message ConnectAppResponse {
   Conversation conversation = 1;
