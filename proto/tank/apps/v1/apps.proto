@@ -26,6 +26,21 @@ message App {
   // The app needs the person to sign in to it before Neural can read it (tank.yaml
   // neural_app.login). Its tools then answer for that person's account.
   bool requires_login = 7;
+  // How a conversation looks once this app is connected to it (tank.yaml neural_app.theme).
+  // Absent when the app published none: the conversation keeps Neural's own look.
+  Theme theme = 8;
+}
+
+// Theme is the look an app publishes with itself. The control plane has already checked it
+// (hex colors, contrast against the light and dark surfaces); a client still clamps what it
+// draws so an app can never make a conversation unreadable.
+message Theme {
+  // Brand color as #rrggbb. Fills, links and the send button in light mode.
+  string accent = 1;
+  // The same color for dark mode as #rrggbb; empty means derive it from accent.
+  string accent_dark = 2;
+  // One line shown under the app's name in the conversation header, at most 60 characters.
+  string tagline = 3;
 }
 
 // AppAccount is the person's sign-in to an app that requires one. TANK keeps the app's token
