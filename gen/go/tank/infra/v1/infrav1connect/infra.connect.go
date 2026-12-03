@@ -75,6 +75,15 @@ const (
 	// InfraServiceRevokeRelayProcedure is the fully-qualified name of the InfraService's RevokeRelay
 	// RPC.
 	InfraServiceRevokeRelayProcedure = "/tank.infra.v1.InfraService/RevokeRelay"
+	// InfraServiceListReleaseSecretsProcedure is the fully-qualified name of the InfraService's
+	// ListReleaseSecrets RPC.
+	InfraServiceListReleaseSecretsProcedure = "/tank.infra.v1.InfraService/ListReleaseSecrets"
+	// InfraServicePutReleaseSecretProcedure is the fully-qualified name of the InfraService's
+	// PutReleaseSecret RPC.
+	InfraServicePutReleaseSecretProcedure = "/tank.infra.v1.InfraService/PutReleaseSecret"
+	// InfraServiceDeleteReleaseSecretProcedure is the fully-qualified name of the InfraService's
+	// DeleteReleaseSecret RPC.
+	InfraServiceDeleteReleaseSecretProcedure = "/tank.infra.v1.InfraService/DeleteReleaseSecret"
 )
 
 // InfraServiceClient is a client for the tank.infra.v1.InfraService service.
@@ -94,6 +103,9 @@ type InfraServiceClient interface {
 	ListRelays(context.Context, *connect.Request[v1.ListRelaysRequest]) (*connect.Response[v1.ListRelaysResponse], error)
 	CreateRelay(context.Context, *connect.Request[v1.CreateRelayRequest]) (*connect.Response[v1.CreateRelayResponse], error)
 	RevokeRelay(context.Context, *connect.Request[v1.RevokeRelayRequest]) (*connect.Response[v1.RevokeRelayResponse], error)
+	ListReleaseSecrets(context.Context, *connect.Request[v1.ListReleaseSecretsRequest]) (*connect.Response[v1.ListReleaseSecretsResponse], error)
+	PutReleaseSecret(context.Context, *connect.Request[v1.PutReleaseSecretRequest]) (*connect.Response[v1.PutReleaseSecretResponse], error)
+	DeleteReleaseSecret(context.Context, *connect.Request[v1.DeleteReleaseSecretRequest]) (*connect.Response[v1.DeleteReleaseSecretResponse], error)
 }
 
 // NewInfraServiceClient constructs a client for the tank.infra.v1.InfraService service. By default,
@@ -197,6 +209,24 @@ func NewInfraServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			connect.WithSchema(infraServiceMethods.ByName("RevokeRelay")),
 			connect.WithClientOptions(opts...),
 		),
+		listReleaseSecrets: connect.NewClient[v1.ListReleaseSecretsRequest, v1.ListReleaseSecretsResponse](
+			httpClient,
+			baseURL+InfraServiceListReleaseSecretsProcedure,
+			connect.WithSchema(infraServiceMethods.ByName("ListReleaseSecrets")),
+			connect.WithClientOptions(opts...),
+		),
+		putReleaseSecret: connect.NewClient[v1.PutReleaseSecretRequest, v1.PutReleaseSecretResponse](
+			httpClient,
+			baseURL+InfraServicePutReleaseSecretProcedure,
+			connect.WithSchema(infraServiceMethods.ByName("PutReleaseSecret")),
+			connect.WithClientOptions(opts...),
+		),
+		deleteReleaseSecret: connect.NewClient[v1.DeleteReleaseSecretRequest, v1.DeleteReleaseSecretResponse](
+			httpClient,
+			baseURL+InfraServiceDeleteReleaseSecretProcedure,
+			connect.WithSchema(infraServiceMethods.ByName("DeleteReleaseSecret")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -217,6 +247,9 @@ type infraServiceClient struct {
 	listRelays             *connect.Client[v1.ListRelaysRequest, v1.ListRelaysResponse]
 	createRelay            *connect.Client[v1.CreateRelayRequest, v1.CreateRelayResponse]
 	revokeRelay            *connect.Client[v1.RevokeRelayRequest, v1.RevokeRelayResponse]
+	listReleaseSecrets     *connect.Client[v1.ListReleaseSecretsRequest, v1.ListReleaseSecretsResponse]
+	putReleaseSecret       *connect.Client[v1.PutReleaseSecretRequest, v1.PutReleaseSecretResponse]
+	deleteReleaseSecret    *connect.Client[v1.DeleteReleaseSecretRequest, v1.DeleteReleaseSecretResponse]
 }
 
 // ListConnections calls tank.infra.v1.InfraService.ListConnections.
@@ -294,6 +327,21 @@ func (c *infraServiceClient) RevokeRelay(ctx context.Context, req *connect.Reque
 	return c.revokeRelay.CallUnary(ctx, req)
 }
 
+// ListReleaseSecrets calls tank.infra.v1.InfraService.ListReleaseSecrets.
+func (c *infraServiceClient) ListReleaseSecrets(ctx context.Context, req *connect.Request[v1.ListReleaseSecretsRequest]) (*connect.Response[v1.ListReleaseSecretsResponse], error) {
+	return c.listReleaseSecrets.CallUnary(ctx, req)
+}
+
+// PutReleaseSecret calls tank.infra.v1.InfraService.PutReleaseSecret.
+func (c *infraServiceClient) PutReleaseSecret(ctx context.Context, req *connect.Request[v1.PutReleaseSecretRequest]) (*connect.Response[v1.PutReleaseSecretResponse], error) {
+	return c.putReleaseSecret.CallUnary(ctx, req)
+}
+
+// DeleteReleaseSecret calls tank.infra.v1.InfraService.DeleteReleaseSecret.
+func (c *infraServiceClient) DeleteReleaseSecret(ctx context.Context, req *connect.Request[v1.DeleteReleaseSecretRequest]) (*connect.Response[v1.DeleteReleaseSecretResponse], error) {
+	return c.deleteReleaseSecret.CallUnary(ctx, req)
+}
+
 // InfraServiceHandler is an implementation of the tank.infra.v1.InfraService service.
 type InfraServiceHandler interface {
 	ListConnections(context.Context, *connect.Request[v1.ListConnectionsRequest]) (*connect.Response[v1.ListConnectionsResponse], error)
@@ -311,6 +359,9 @@ type InfraServiceHandler interface {
 	ListRelays(context.Context, *connect.Request[v1.ListRelaysRequest]) (*connect.Response[v1.ListRelaysResponse], error)
 	CreateRelay(context.Context, *connect.Request[v1.CreateRelayRequest]) (*connect.Response[v1.CreateRelayResponse], error)
 	RevokeRelay(context.Context, *connect.Request[v1.RevokeRelayRequest]) (*connect.Response[v1.RevokeRelayResponse], error)
+	ListReleaseSecrets(context.Context, *connect.Request[v1.ListReleaseSecretsRequest]) (*connect.Response[v1.ListReleaseSecretsResponse], error)
+	PutReleaseSecret(context.Context, *connect.Request[v1.PutReleaseSecretRequest]) (*connect.Response[v1.PutReleaseSecretResponse], error)
+	DeleteReleaseSecret(context.Context, *connect.Request[v1.DeleteReleaseSecretRequest]) (*connect.Response[v1.DeleteReleaseSecretResponse], error)
 }
 
 // NewInfraServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -410,6 +461,24 @@ func NewInfraServiceHandler(svc InfraServiceHandler, opts ...connect.HandlerOpti
 		connect.WithSchema(infraServiceMethods.ByName("RevokeRelay")),
 		connect.WithHandlerOptions(opts...),
 	)
+	infraServiceListReleaseSecretsHandler := connect.NewUnaryHandler(
+		InfraServiceListReleaseSecretsProcedure,
+		svc.ListReleaseSecrets,
+		connect.WithSchema(infraServiceMethods.ByName("ListReleaseSecrets")),
+		connect.WithHandlerOptions(opts...),
+	)
+	infraServicePutReleaseSecretHandler := connect.NewUnaryHandler(
+		InfraServicePutReleaseSecretProcedure,
+		svc.PutReleaseSecret,
+		connect.WithSchema(infraServiceMethods.ByName("PutReleaseSecret")),
+		connect.WithHandlerOptions(opts...),
+	)
+	infraServiceDeleteReleaseSecretHandler := connect.NewUnaryHandler(
+		InfraServiceDeleteReleaseSecretProcedure,
+		svc.DeleteReleaseSecret,
+		connect.WithSchema(infraServiceMethods.ByName("DeleteReleaseSecret")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.infra.v1.InfraService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case InfraServiceListConnectionsProcedure:
@@ -442,6 +511,12 @@ func NewInfraServiceHandler(svc InfraServiceHandler, opts ...connect.HandlerOpti
 			infraServiceCreateRelayHandler.ServeHTTP(w, r)
 		case InfraServiceRevokeRelayProcedure:
 			infraServiceRevokeRelayHandler.ServeHTTP(w, r)
+		case InfraServiceListReleaseSecretsProcedure:
+			infraServiceListReleaseSecretsHandler.ServeHTTP(w, r)
+		case InfraServicePutReleaseSecretProcedure:
+			infraServicePutReleaseSecretHandler.ServeHTTP(w, r)
+		case InfraServiceDeleteReleaseSecretProcedure:
+			infraServiceDeleteReleaseSecretHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -509,4 +584,16 @@ func (UnimplementedInfraServiceHandler) CreateRelay(context.Context, *connect.Re
 
 func (UnimplementedInfraServiceHandler) RevokeRelay(context.Context, *connect.Request[v1.RevokeRelayRequest]) (*connect.Response[v1.RevokeRelayResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.infra.v1.InfraService.RevokeRelay is not implemented"))
+}
+
+func (UnimplementedInfraServiceHandler) ListReleaseSecrets(context.Context, *connect.Request[v1.ListReleaseSecretsRequest]) (*connect.Response[v1.ListReleaseSecretsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.infra.v1.InfraService.ListReleaseSecrets is not implemented"))
+}
+
+func (UnimplementedInfraServiceHandler) PutReleaseSecret(context.Context, *connect.Request[v1.PutReleaseSecretRequest]) (*connect.Response[v1.PutReleaseSecretResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.infra.v1.InfraService.PutReleaseSecret is not implemented"))
+}
+
+func (UnimplementedInfraServiceHandler) DeleteReleaseSecret(context.Context, *connect.Request[v1.DeleteReleaseSecretRequest]) (*connect.Response[v1.DeleteReleaseSecretResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.infra.v1.InfraService.DeleteReleaseSecret is not implemented"))
 }

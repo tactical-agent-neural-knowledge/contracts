@@ -389,6 +389,15 @@ const (
 	// ControlServiceRevokeInfraRelayProcedure is the fully-qualified name of the ControlService's
 	// RevokeInfraRelay RPC.
 	ControlServiceRevokeInfraRelayProcedure = "/tank.agentctl.v1.ControlService/RevokeInfraRelay"
+	// ControlServiceListInfraReleaseSecretsProcedure is the fully-qualified name of the
+	// ControlService's ListInfraReleaseSecrets RPC.
+	ControlServiceListInfraReleaseSecretsProcedure = "/tank.agentctl.v1.ControlService/ListInfraReleaseSecrets"
+	// ControlServicePutInfraReleaseSecretProcedure is the fully-qualified name of the ControlService's
+	// PutInfraReleaseSecret RPC.
+	ControlServicePutInfraReleaseSecretProcedure = "/tank.agentctl.v1.ControlService/PutInfraReleaseSecret"
+	// ControlServiceDeleteInfraReleaseSecretProcedure is the fully-qualified name of the
+	// ControlService's DeleteInfraReleaseSecret RPC.
+	ControlServiceDeleteInfraReleaseSecretProcedure = "/tank.agentctl.v1.ControlService/DeleteInfraReleaseSecret"
 	// ControlServiceStartRunProcedure is the fully-qualified name of the ControlService's StartRun RPC.
 	ControlServiceStartRunProcedure = "/tank.agentctl.v1.ControlService/StartRun"
 	// ControlServicePrepareRunProcedure is the fully-qualified name of the ControlService's PrepareRun
@@ -3053,6 +3062,9 @@ type ControlServiceClient interface {
 	ListInfraRelays(context.Context, *connect.Request[v1.ListInfraRelaysRequest]) (*connect.Response[v1.ListInfraRelaysResponse], error)
 	CreateInfraRelay(context.Context, *connect.Request[v1.CreateInfraRelayRequest]) (*connect.Response[v1.CreateInfraRelayResponse], error)
 	RevokeInfraRelay(context.Context, *connect.Request[v1.RevokeInfraRelayRequest]) (*connect.Response[v1.RevokeInfraRelayResponse], error)
+	ListInfraReleaseSecrets(context.Context, *connect.Request[v1.ListInfraReleaseSecretsRequest]) (*connect.Response[v1.ListInfraReleaseSecretsResponse], error)
+	PutInfraReleaseSecret(context.Context, *connect.Request[v1.PutInfraReleaseSecretRequest]) (*connect.Response[v1.PutInfraReleaseSecretResponse], error)
+	DeleteInfraReleaseSecret(context.Context, *connect.Request[v1.DeleteInfraReleaseSecretRequest]) (*connect.Response[v1.DeleteInfraReleaseSecretResponse], error)
 	StartRun(context.Context, *connect.Request[v1.StartRunRequest]) (*connect.Response[v1.StartRunResponse], error)
 	PrepareRun(context.Context, *connect.Request[v1.PrepareRunRequest]) (*connect.Response[v1.PrepareRunResponse], error)
 	CancelPreparation(context.Context, *connect.Request[v1.CancelPreparationRequest]) (*connect.Response[v1.CancelPreparationResponse], error)
@@ -3358,6 +3370,24 @@ func NewControlServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			httpClient,
 			baseURL+ControlServiceRevokeInfraRelayProcedure,
 			connect.WithSchema(controlServiceMethods.ByName("RevokeInfraRelay")),
+			connect.WithClientOptions(opts...),
+		),
+		listInfraReleaseSecrets: connect.NewClient[v1.ListInfraReleaseSecretsRequest, v1.ListInfraReleaseSecretsResponse](
+			httpClient,
+			baseURL+ControlServiceListInfraReleaseSecretsProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("ListInfraReleaseSecrets")),
+			connect.WithClientOptions(opts...),
+		),
+		putInfraReleaseSecret: connect.NewClient[v1.PutInfraReleaseSecretRequest, v1.PutInfraReleaseSecretResponse](
+			httpClient,
+			baseURL+ControlServicePutInfraReleaseSecretProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("PutInfraReleaseSecret")),
+			connect.WithClientOptions(opts...),
+		),
+		deleteInfraReleaseSecret: connect.NewClient[v1.DeleteInfraReleaseSecretRequest, v1.DeleteInfraReleaseSecretResponse](
+			httpClient,
+			baseURL+ControlServiceDeleteInfraReleaseSecretProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("DeleteInfraReleaseSecret")),
 			connect.WithClientOptions(opts...),
 		),
 		startRun: connect.NewClient[v1.StartRunRequest, v1.StartRunResponse](
@@ -3696,6 +3726,9 @@ type controlServiceClient struct {
 	listInfraRelays               *connect.Client[v1.ListInfraRelaysRequest, v1.ListInfraRelaysResponse]
 	createInfraRelay              *connect.Client[v1.CreateInfraRelayRequest, v1.CreateInfraRelayResponse]
 	revokeInfraRelay              *connect.Client[v1.RevokeInfraRelayRequest, v1.RevokeInfraRelayResponse]
+	listInfraReleaseSecrets       *connect.Client[v1.ListInfraReleaseSecretsRequest, v1.ListInfraReleaseSecretsResponse]
+	putInfraReleaseSecret         *connect.Client[v1.PutInfraReleaseSecretRequest, v1.PutInfraReleaseSecretResponse]
+	deleteInfraReleaseSecret      *connect.Client[v1.DeleteInfraReleaseSecretRequest, v1.DeleteInfraReleaseSecretResponse]
 	startRun                      *connect.Client[v1.StartRunRequest, v1.StartRunResponse]
 	prepareRun                    *connect.Client[v1.PrepareRunRequest, v1.PrepareRunResponse]
 	cancelPreparation             *connect.Client[v1.CancelPreparationRequest, v1.CancelPreparationResponse]
@@ -3901,6 +3934,21 @@ func (c *controlServiceClient) CreateInfraRelay(ctx context.Context, req *connec
 // RevokeInfraRelay calls tank.agentctl.v1.ControlService.RevokeInfraRelay.
 func (c *controlServiceClient) RevokeInfraRelay(ctx context.Context, req *connect.Request[v1.RevokeInfraRelayRequest]) (*connect.Response[v1.RevokeInfraRelayResponse], error) {
 	return c.revokeInfraRelay.CallUnary(ctx, req)
+}
+
+// ListInfraReleaseSecrets calls tank.agentctl.v1.ControlService.ListInfraReleaseSecrets.
+func (c *controlServiceClient) ListInfraReleaseSecrets(ctx context.Context, req *connect.Request[v1.ListInfraReleaseSecretsRequest]) (*connect.Response[v1.ListInfraReleaseSecretsResponse], error) {
+	return c.listInfraReleaseSecrets.CallUnary(ctx, req)
+}
+
+// PutInfraReleaseSecret calls tank.agentctl.v1.ControlService.PutInfraReleaseSecret.
+func (c *controlServiceClient) PutInfraReleaseSecret(ctx context.Context, req *connect.Request[v1.PutInfraReleaseSecretRequest]) (*connect.Response[v1.PutInfraReleaseSecretResponse], error) {
+	return c.putInfraReleaseSecret.CallUnary(ctx, req)
+}
+
+// DeleteInfraReleaseSecret calls tank.agentctl.v1.ControlService.DeleteInfraReleaseSecret.
+func (c *controlServiceClient) DeleteInfraReleaseSecret(ctx context.Context, req *connect.Request[v1.DeleteInfraReleaseSecretRequest]) (*connect.Response[v1.DeleteInfraReleaseSecretResponse], error) {
+	return c.deleteInfraReleaseSecret.CallUnary(ctx, req)
 }
 
 // StartRun calls tank.agentctl.v1.ControlService.StartRun.
@@ -4202,6 +4250,9 @@ type ControlServiceHandler interface {
 	ListInfraRelays(context.Context, *connect.Request[v1.ListInfraRelaysRequest]) (*connect.Response[v1.ListInfraRelaysResponse], error)
 	CreateInfraRelay(context.Context, *connect.Request[v1.CreateInfraRelayRequest]) (*connect.Response[v1.CreateInfraRelayResponse], error)
 	RevokeInfraRelay(context.Context, *connect.Request[v1.RevokeInfraRelayRequest]) (*connect.Response[v1.RevokeInfraRelayResponse], error)
+	ListInfraReleaseSecrets(context.Context, *connect.Request[v1.ListInfraReleaseSecretsRequest]) (*connect.Response[v1.ListInfraReleaseSecretsResponse], error)
+	PutInfraReleaseSecret(context.Context, *connect.Request[v1.PutInfraReleaseSecretRequest]) (*connect.Response[v1.PutInfraReleaseSecretResponse], error)
+	DeleteInfraReleaseSecret(context.Context, *connect.Request[v1.DeleteInfraReleaseSecretRequest]) (*connect.Response[v1.DeleteInfraReleaseSecretResponse], error)
 	StartRun(context.Context, *connect.Request[v1.StartRunRequest]) (*connect.Response[v1.StartRunResponse], error)
 	PrepareRun(context.Context, *connect.Request[v1.PrepareRunRequest]) (*connect.Response[v1.PrepareRunResponse], error)
 	CancelPreparation(context.Context, *connect.Request[v1.CancelPreparationRequest]) (*connect.Response[v1.CancelPreparationResponse], error)
@@ -4503,6 +4554,24 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 		ControlServiceRevokeInfraRelayProcedure,
 		svc.RevokeInfraRelay,
 		connect.WithSchema(controlServiceMethods.ByName("RevokeInfraRelay")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceListInfraReleaseSecretsHandler := connect.NewUnaryHandler(
+		ControlServiceListInfraReleaseSecretsProcedure,
+		svc.ListInfraReleaseSecrets,
+		connect.WithSchema(controlServiceMethods.ByName("ListInfraReleaseSecrets")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServicePutInfraReleaseSecretHandler := connect.NewUnaryHandler(
+		ControlServicePutInfraReleaseSecretProcedure,
+		svc.PutInfraReleaseSecret,
+		connect.WithSchema(controlServiceMethods.ByName("PutInfraReleaseSecret")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceDeleteInfraReleaseSecretHandler := connect.NewUnaryHandler(
+		ControlServiceDeleteInfraReleaseSecretProcedure,
+		svc.DeleteInfraReleaseSecret,
+		connect.WithSchema(controlServiceMethods.ByName("DeleteInfraReleaseSecret")),
 		connect.WithHandlerOptions(opts...),
 	)
 	controlServiceStartRunHandler := connect.NewUnaryHandler(
@@ -4869,6 +4938,12 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 			controlServiceCreateInfraRelayHandler.ServeHTTP(w, r)
 		case ControlServiceRevokeInfraRelayProcedure:
 			controlServiceRevokeInfraRelayHandler.ServeHTTP(w, r)
+		case ControlServiceListInfraReleaseSecretsProcedure:
+			controlServiceListInfraReleaseSecretsHandler.ServeHTTP(w, r)
+		case ControlServicePutInfraReleaseSecretProcedure:
+			controlServicePutInfraReleaseSecretHandler.ServeHTTP(w, r)
+		case ControlServiceDeleteInfraReleaseSecretProcedure:
+			controlServiceDeleteInfraReleaseSecretHandler.ServeHTTP(w, r)
 		case ControlServiceStartRunProcedure:
 			controlServiceStartRunHandler.ServeHTTP(w, r)
 		case ControlServicePrepareRunProcedure:
@@ -5100,6 +5175,18 @@ func (UnimplementedControlServiceHandler) CreateInfraRelay(context.Context, *con
 
 func (UnimplementedControlServiceHandler) RevokeInfraRelay(context.Context, *connect.Request[v1.RevokeInfraRelayRequest]) (*connect.Response[v1.RevokeInfraRelayResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.RevokeInfraRelay is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) ListInfraReleaseSecrets(context.Context, *connect.Request[v1.ListInfraReleaseSecretsRequest]) (*connect.Response[v1.ListInfraReleaseSecretsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.ListInfraReleaseSecrets is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) PutInfraReleaseSecret(context.Context, *connect.Request[v1.PutInfraReleaseSecretRequest]) (*connect.Response[v1.PutInfraReleaseSecretResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.PutInfraReleaseSecret is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) DeleteInfraReleaseSecret(context.Context, *connect.Request[v1.DeleteInfraReleaseSecretRequest]) (*connect.Response[v1.DeleteInfraReleaseSecretResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.DeleteInfraReleaseSecret is not implemented"))
 }
 
 func (UnimplementedControlServiceHandler) StartRun(context.Context, *connect.Request[v1.StartRunRequest]) (*connect.Response[v1.StartRunResponse], error) {

@@ -411,6 +411,39 @@ message RevokeRelayRequest {
 }
 message RevokeRelayResponse {}
 
+// A release secret (2026-12-03, TANK deploys external workspaces): a value a release into the
+// workspace's own cloud needs, kept in the Lockbox Agent vault as an item of kind "release" and
+// looked up by its exact name (a helm step's secrets:, an eas step's EXPO_TOKEN, ASC_KEY_ID,
+// ASC_ISSUER_ID, ASC_API_KEY_P8). The value is write only: nothing returns it.
+message ReleaseSecret {
+  string name = 1;
+  google.protobuf.Timestamp updated_at = 2;
+  string updated_by = 3;
+}
+
+message ListReleaseSecretsRequest {
+  string workspace_id = 1;
+}
+message ListReleaseSecretsResponse {
+  repeated ReleaseSecret secrets = 1;
+}
+// Creates the secret, or replaces its value when one with the name exists.
+message PutReleaseSecretRequest {
+  string workspace_id = 1;
+  string name = 2;
+  string value = 3; // write only
+  string requested_by = 4;
+}
+message PutReleaseSecretResponse {
+  ReleaseSecret secret = 1;
+}
+message DeleteReleaseSecretRequest {
+  string workspace_id = 1;
+  string name = 2;
+  string requested_by = 3;
+}
+message DeleteReleaseSecretResponse {}
+
 service InfraService {
   rpc ListConnections(ListConnectionsRequest) returns (ListConnectionsResponse);
   rpc GetConnection(GetConnectionRequest) returns (GetConnectionResponse);
@@ -427,4 +460,7 @@ service InfraService {
   rpc ListRelays(ListRelaysRequest) returns (ListRelaysResponse);
   rpc CreateRelay(CreateRelayRequest) returns (CreateRelayResponse);
   rpc RevokeRelay(RevokeRelayRequest) returns (RevokeRelayResponse);
+  rpc ListReleaseSecrets(ListReleaseSecretsRequest) returns (ListReleaseSecretsResponse);
+  rpc PutReleaseSecret(PutReleaseSecretRequest) returns (PutReleaseSecretResponse);
+  rpc DeleteReleaseSecret(DeleteReleaseSecretRequest) returns (DeleteReleaseSecretResponse);
 }

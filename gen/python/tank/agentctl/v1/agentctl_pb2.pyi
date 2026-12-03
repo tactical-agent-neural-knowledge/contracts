@@ -4018,6 +4018,42 @@ class RevokeInfraRelayResponse(_message.Message):
     response: _infra_pb2.RevokeRelayResponse
     def __init__(self, response: _Optional[_Union[_infra_pb2.RevokeRelayResponse, _Mapping]] = ...) -> None: ...
 
+class ListInfraReleaseSecretsRequest(_message.Message):
+    __slots__ = ("request",)
+    REQUEST_FIELD_NUMBER: _ClassVar[int]
+    request: _infra_pb2.ListReleaseSecretsRequest
+    def __init__(self, request: _Optional[_Union[_infra_pb2.ListReleaseSecretsRequest, _Mapping]] = ...) -> None: ...
+
+class ListInfraReleaseSecretsResponse(_message.Message):
+    __slots__ = ("response",)
+    RESPONSE_FIELD_NUMBER: _ClassVar[int]
+    response: _infra_pb2.ListReleaseSecretsResponse
+    def __init__(self, response: _Optional[_Union[_infra_pb2.ListReleaseSecretsResponse, _Mapping]] = ...) -> None: ...
+
+class PutInfraReleaseSecretRequest(_message.Message):
+    __slots__ = ("request",)
+    REQUEST_FIELD_NUMBER: _ClassVar[int]
+    request: _infra_pb2.PutReleaseSecretRequest
+    def __init__(self, request: _Optional[_Union[_infra_pb2.PutReleaseSecretRequest, _Mapping]] = ...) -> None: ...
+
+class PutInfraReleaseSecretResponse(_message.Message):
+    __slots__ = ("response",)
+    RESPONSE_FIELD_NUMBER: _ClassVar[int]
+    response: _infra_pb2.PutReleaseSecretResponse
+    def __init__(self, response: _Optional[_Union[_infra_pb2.PutReleaseSecretResponse, _Mapping]] = ...) -> None: ...
+
+class DeleteInfraReleaseSecretRequest(_message.Message):
+    __slots__ = ("request",)
+    REQUEST_FIELD_NUMBER: _ClassVar[int]
+    request: _infra_pb2.DeleteReleaseSecretRequest
+    def __init__(self, request: _Optional[_Union[_infra_pb2.DeleteReleaseSecretRequest, _Mapping]] = ...) -> None: ...
+
+class DeleteInfraReleaseSecretResponse(_message.Message):
+    __slots__ = ("response",)
+    RESPONSE_FIELD_NUMBER: _ClassVar[int]
+    response: _infra_pb2.DeleteReleaseSecretResponse
+    def __init__(self, response: _Optional[_Union[_infra_pb2.DeleteReleaseSecretResponse, _Mapping]] = ...) -> None: ...
+
 class ListWorkspaceRepoDeliveryRequest(_message.Message):
     __slots__ = ("request",)
     REQUEST_FIELD_NUMBER: _ClassVar[int]
