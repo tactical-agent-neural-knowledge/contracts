@@ -7,7 +7,7 @@ from typing import ClassVar as _ClassVar, Iterable as _Iterable, Mapping as _Map
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class App(_message.Message):
-    __slots__ = ("id", "name", "description", "logo_url", "url", "maker", "requires_login", "theme")
+    __slots__ = ("id", "name", "description", "logo_url", "url", "maker", "requires_login", "theme", "connections")
     ID_FIELD_NUMBER: _ClassVar[int]
     NAME_FIELD_NUMBER: _ClassVar[int]
     DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
@@ -16,6 +16,7 @@ class App(_message.Message):
     MAKER_FIELD_NUMBER: _ClassVar[int]
     REQUIRES_LOGIN_FIELD_NUMBER: _ClassVar[int]
     THEME_FIELD_NUMBER: _ClassVar[int]
+    CONNECTIONS_FIELD_NUMBER: _ClassVar[int]
     id: str
     name: str
     description: str
@@ -24,7 +25,18 @@ class App(_message.Message):
     maker: str
     requires_login: bool
     theme: Theme
-    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., description: _Optional[str] = ..., logo_url: _Optional[str] = ..., url: _Optional[str] = ..., maker: _Optional[str] = ..., requires_login: bool = ..., theme: _Optional[_Union[Theme, _Mapping]] = ...) -> None: ...
+    connections: _containers.RepeatedCompositeFieldContainer[Connection]
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., description: _Optional[str] = ..., logo_url: _Optional[str] = ..., url: _Optional[str] = ..., maker: _Optional[str] = ..., requires_login: bool = ..., theme: _Optional[_Union[Theme, _Mapping]] = ..., connections: _Optional[_Iterable[_Union[Connection, _Mapping]]] = ...) -> None: ...
+
+class Connection(_message.Message):
+    __slots__ = ("name", "description", "tools")
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
+    TOOLS_FIELD_NUMBER: _ClassVar[int]
+    name: str
+    description: str
+    tools: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, name: _Optional[str] = ..., description: _Optional[str] = ..., tools: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class Theme(_message.Message):
     __slots__ = ("accent", "accent_dark", "tagline")

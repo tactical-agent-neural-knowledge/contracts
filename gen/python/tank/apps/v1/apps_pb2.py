@@ -25,7 +25,7 @@ _sym_db = _symbol_database.Default()
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x17tank/apps/v1/apps.proto\x12\x0ctank.apps.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe0\x01\n\x03\x41pp\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12 \n\x0b\x64\x65scription\x18\x03 \x01(\tR\x0b\x64\x65scription\x12\x19\n\x08logo_url\x18\x04 \x01(\tR\x07logoUrl\x12\x10\n\x03url\x18\x05 \x01(\tR\x03url\x12\x14\n\x05maker\x18\x06 \x01(\tR\x05maker\x12%\n\x0erequires_login\x18\x07 \x01(\x08R\rrequiresLogin\x12)\n\x05theme\x18\x08 \x01(\x0b\x32\x13.tank.apps.v1.ThemeR\x05theme\"Z\n\x05Theme\x12\x16\n\x06\x61\x63\x63\x65nt\x18\x01 \x01(\tR\x06\x61\x63\x63\x65nt\x12\x1f\n\x0b\x61\x63\x63\x65nt_dark\x18\x02 \x01(\tR\naccentDark\x12\x18\n\x07tagline\x18\x03 \x01(\tR\x07tagline\"\xa3\x01\n\nAppAccount\x12\x15\n\x06\x61pp_id\x18\x01 \x01(\tR\x05\x61ppId\x12\x1b\n\tsigned_in\x18\x02 \x01(\x08R\x08signedIn\x12#\n\raccount_label\x18\x03 \x01(\tR\x0c\x61\x63\x63ountLabel\x12<\n\x0csigned_in_at\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\nsignedInAt\"\x93\x01\n\x04Tool\x12\x12\n\x04name\x18\x01 \x01(\tR\x04name\x12 \n\x0b\x64\x65scription\x18\x02 \x01(\tR\x0b\x64\x65scription\x12*\n\x11input_schema_json\x18\x03 \x01(\tR\x0finputSchemaJson\x12)\n\x05offer\x18\x04 \x01(\x0b\x32\x13.tank.apps.v1.OfferR\x05offer\"G\n\x05Offer\x12\x12\n\x04text\x18\x01 \x01(\tR\x04text\x12\x14\n\x05needs\x18\x02 \x03(\tR\x05needs\x12\x14\n\x05title\x18\x03 \x01(\tR\x05title\"\xb8\x01\n\x04Mark\x12\x12\n\x04kind\x18\x01 \x01(\tR\x04kind\x12\x18\n\x07\x62\x65\x61ring\x18\x02 \x01(\x01R\x07\x62\x65\x61ring\x12\x14\n\x05label\x18\x03 \x01(\tR\x05label\x12\x16\n\x06\x64\x65tail\x18\x04 \x01(\tR\x06\x64\x65tail\x12\x1c\n\televation\x18\x05 \x01(\x01R\televation\x12\x0c\n\x01x\x18\x06 \x01(\x01R\x01x\x12\x0c\n\x01y\x18\x07 \x01(\x01R\x01y\x12\x0c\n\x01w\x18\x08 \x01(\x01R\x01w\x12\x0c\n\x01h\x18\t \x01(\x01R\x01h\"0\n\x06Source\x12\x14\n\x05title\x18\x01 \x01(\tR\x05title\x12\x10\n\x03url\x18\x02 \x01(\tR\x03url\"\'\n\x0fListAppsRequest\x12\x14\n\x05query\x18\x01 \x01(\tR\x05query\"9\n\x10ListAppsResponse\x12%\n\x04\x61pps\x18\x01 \x03(\x0b\x32\x11.tank.apps.v1.AppR\x04\x61pps\"(\n\x0fGetToolsRequest\x12\x15\n\x06\x61pp_id\x18\x01 \x01(\tR\x05\x61ppId\"a\n\x10GetToolsResponse\x12#\n\x03\x61pp\x18\x01 \x01(\x0b\x32\x11.tank.apps.v1.AppR\x03\x61pp\x12(\n\x05tools\x18\x02 \x03(\x0b\x32\x12.tank.apps.v1.ToolR\x05tools\"|\n\x0f\x43\x61llToolRequest\x12\x15\n\x06\x61pp_id\x18\x01 \x01(\tR\x05\x61ppId\x12\x12\n\x04tool\x18\x02 \x01(\tR\x04tool\x12%\n\x0e\x61rguments_json\x18\x03 \x01(\tR\rargumentsJson\x12\x17\n\x07user_id\x18\x04 \x01(\tR\x06userId\"\xbc\x01\n\x10\x43\x61llToolResponse\x12\x12\n\x04text\x18\x01 \x01(\tR\x04text\x12.\n\x07sources\x18\x02 \x03(\x0b\x32\x14.tank.apps.v1.SourceR\x07sources\x12\x19\n\x08is_error\x18\x03 \x01(\x08R\x07isError\x12(\n\x05marks\x18\x04 \x03(\x0b\x32\x12.tank.apps.v1.MarkR\x05marks\x12\x1f\n\x0bneeds_login\x18\x05 \x01(\x08R\nneedsLoginB\xc0\x01\n\x10\x63om.tank.apps.v1B\tAppsProtoP\x01ZOgithub.com/tactical-agent-neural-knowledge/contracts/gen/go/tank/apps/v1;appsv1\xa2\x02\x03TAX\xaa\x02\x0cTank.Apps.V1\xca\x02\x0cTank\\Apps\\V1\xe2\x02\x18Tank\\Apps\\V1\\GPBMetadata\xea\x02\x0eTank::Apps::V1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x17tank/apps/v1/apps.proto\x12\x0ctank.apps.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\x9c\x02\n\x03\x41pp\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12 \n\x0b\x64\x65scription\x18\x03 \x01(\tR\x0b\x64\x65scription\x12\x19\n\x08logo_url\x18\x04 \x01(\tR\x07logoUrl\x12\x10\n\x03url\x18\x05 \x01(\tR\x03url\x12\x14\n\x05maker\x18\x06 \x01(\tR\x05maker\x12%\n\x0erequires_login\x18\x07 \x01(\x08R\rrequiresLogin\x12)\n\x05theme\x18\x08 \x01(\x0b\x32\x13.tank.apps.v1.ThemeR\x05theme\x12:\n\x0b\x63onnections\x18\t \x03(\x0b\x32\x18.tank.apps.v1.ConnectionR\x0b\x63onnections\"X\n\nConnection\x12\x12\n\x04name\x18\x01 \x01(\tR\x04name\x12 \n\x0b\x64\x65scription\x18\x02 \x01(\tR\x0b\x64\x65scription\x12\x14\n\x05tools\x18\x03 \x03(\tR\x05tools\"Z\n\x05Theme\x12\x16\n\x06\x61\x63\x63\x65nt\x18\x01 \x01(\tR\x06\x61\x63\x63\x65nt\x12\x1f\n\x0b\x61\x63\x63\x65nt_dark\x18\x02 \x01(\tR\naccentDark\x12\x18\n\x07tagline\x18\x03 \x01(\tR\x07tagline\"\xa3\x01\n\nAppAccount\x12\x15\n\x06\x61pp_id\x18\x01 \x01(\tR\x05\x61ppId\x12\x1b\n\tsigned_in\x18\x02 \x01(\x08R\x08signedIn\x12#\n\raccount_label\x18\x03 \x01(\tR\x0c\x61\x63\x63ountLabel\x12<\n\x0csigned_in_at\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\nsignedInAt\"\x93\x01\n\x04Tool\x12\x12\n\x04name\x18\x01 \x01(\tR\x04name\x12 \n\x0b\x64\x65scription\x18\x02 \x01(\tR\x0b\x64\x65scription\x12*\n\x11input_schema_json\x18\x03 \x01(\tR\x0finputSchemaJson\x12)\n\x05offer\x18\x04 \x01(\x0b\x32\x13.tank.apps.v1.OfferR\x05offer\"G\n\x05Offer\x12\x12\n\x04text\x18\x01 \x01(\tR\x04text\x12\x14\n\x05needs\x18\x02 \x03(\tR\x05needs\x12\x14\n\x05title\x18\x03 \x01(\tR\x05title\"\xb8\x01\n\x04Mark\x12\x12\n\x04kind\x18\x01 \x01(\tR\x04kind\x12\x18\n\x07\x62\x65\x61ring\x18\x02 \x01(\x01R\x07\x62\x65\x61ring\x12\x14\n\x05label\x18\x03 \x01(\tR\x05label\x12\x16\n\x06\x64\x65tail\x18\x04 \x01(\tR\x06\x64\x65tail\x12\x1c\n\televation\x18\x05 \x01(\x01R\televation\x12\x0c\n\x01x\x18\x06 \x01(\x01R\x01x\x12\x0c\n\x01y\x18\x07 \x01(\x01R\x01y\x12\x0c\n\x01w\x18\x08 \x01(\x01R\x01w\x12\x0c\n\x01h\x18\t \x01(\x01R\x01h\"0\n\x06Source\x12\x14\n\x05title\x18\x01 \x01(\tR\x05title\x12\x10\n\x03url\x18\x02 \x01(\tR\x03url\"\'\n\x0fListAppsRequest\x12\x14\n\x05query\x18\x01 \x01(\tR\x05query\"9\n\x10ListAppsResponse\x12%\n\x04\x61pps\x18\x01 \x03(\x0b\x32\x11.tank.apps.v1.AppR\x04\x61pps\"(\n\x0fGetToolsRequest\x12\x15\n\x06\x61pp_id\x18\x01 \x01(\tR\x05\x61ppId\"a\n\x10GetToolsResponse\x12#\n\x03\x61pp\x18\x01 \x01(\x0b\x32\x11.tank.apps.v1.AppR\x03\x61pp\x12(\n\x05tools\x18\x02 \x03(\x0b\x32\x12.tank.apps.v1.ToolR\x05tools\"|\n\x0f\x43\x61llToolRequest\x12\x15\n\x06\x61pp_id\x18\x01 \x01(\tR\x05\x61ppId\x12\x12\n\x04tool\x18\x02 \x01(\tR\x04tool\x12%\n\x0e\x61rguments_json\x18\x03 \x01(\tR\rargumentsJson\x12\x17\n\x07user_id\x18\x04 \x01(\tR\x06userId\"\xbc\x01\n\x10\x43\x61llToolResponse\x12\x12\n\x04text\x18\x01 \x01(\tR\x04text\x12.\n\x07sources\x18\x02 \x03(\x0b\x32\x14.tank.apps.v1.SourceR\x07sources\x12\x19\n\x08is_error\x18\x03 \x01(\x08R\x07isError\x12(\n\x05marks\x18\x04 \x03(\x0b\x32\x12.tank.apps.v1.MarkR\x05marks\x12\x1f\n\x0bneeds_login\x18\x05 \x01(\x08R\nneedsLoginB\xc0\x01\n\x10\x63om.tank.apps.v1B\tAppsProtoP\x01ZOgithub.com/tactical-agent-neural-knowledge/contracts/gen/go/tank/apps/v1;appsv1\xa2\x02\x03TAX\xaa\x02\x0cTank.Apps.V1\xca\x02\x0cTank\\Apps\\V1\xe2\x02\x18Tank\\Apps\\V1\\GPBMetadata\xea\x02\x0eTank::Apps::V1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -34,29 +34,31 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\020com.tank.apps.v1B\tAppsProtoP\001ZOgithub.com/tactical-agent-neural-knowledge/contracts/gen/go/tank/apps/v1;appsv1\242\002\003TAX\252\002\014Tank.Apps.V1\312\002\014Tank\\Apps\\V1\342\002\030Tank\\Apps\\V1\\GPBMetadata\352\002\016Tank::Apps::V1'
   _globals['_APP']._serialized_start=75
-  _globals['_APP']._serialized_end=299
-  _globals['_THEME']._serialized_start=301
-  _globals['_THEME']._serialized_end=391
-  _globals['_APPACCOUNT']._serialized_start=394
-  _globals['_APPACCOUNT']._serialized_end=557
-  _globals['_TOOL']._serialized_start=560
-  _globals['_TOOL']._serialized_end=707
-  _globals['_OFFER']._serialized_start=709
-  _globals['_OFFER']._serialized_end=780
-  _globals['_MARK']._serialized_start=783
-  _globals['_MARK']._serialized_end=967
-  _globals['_SOURCE']._serialized_start=969
-  _globals['_SOURCE']._serialized_end=1017
-  _globals['_LISTAPPSREQUEST']._serialized_start=1019
-  _globals['_LISTAPPSREQUEST']._serialized_end=1058
-  _globals['_LISTAPPSRESPONSE']._serialized_start=1060
-  _globals['_LISTAPPSRESPONSE']._serialized_end=1117
-  _globals['_GETTOOLSREQUEST']._serialized_start=1119
-  _globals['_GETTOOLSREQUEST']._serialized_end=1159
-  _globals['_GETTOOLSRESPONSE']._serialized_start=1161
-  _globals['_GETTOOLSRESPONSE']._serialized_end=1258
-  _globals['_CALLTOOLREQUEST']._serialized_start=1260
-  _globals['_CALLTOOLREQUEST']._serialized_end=1384
-  _globals['_CALLTOOLRESPONSE']._serialized_start=1387
-  _globals['_CALLTOOLRESPONSE']._serialized_end=1575
+  _globals['_APP']._serialized_end=359
+  _globals['_CONNECTION']._serialized_start=361
+  _globals['_CONNECTION']._serialized_end=449
+  _globals['_THEME']._serialized_start=451
+  _globals['_THEME']._serialized_end=541
+  _globals['_APPACCOUNT']._serialized_start=544
+  _globals['_APPACCOUNT']._serialized_end=707
+  _globals['_TOOL']._serialized_start=710
+  _globals['_TOOL']._serialized_end=857
+  _globals['_OFFER']._serialized_start=859
+  _globals['_OFFER']._serialized_end=930
+  _globals['_MARK']._serialized_start=933
+  _globals['_MARK']._serialized_end=1117
+  _globals['_SOURCE']._serialized_start=1119
+  _globals['_SOURCE']._serialized_end=1167
+  _globals['_LISTAPPSREQUEST']._serialized_start=1169
+  _globals['_LISTAPPSREQUEST']._serialized_end=1208
+  _globals['_LISTAPPSRESPONSE']._serialized_start=1210
+  _globals['_LISTAPPSRESPONSE']._serialized_end=1267
+  _globals['_GETTOOLSREQUEST']._serialized_start=1269
+  _globals['_GETTOOLSREQUEST']._serialized_end=1309
+  _globals['_GETTOOLSRESPONSE']._serialized_start=1311
+  _globals['_GETTOOLSRESPONSE']._serialized_end=1408
+  _globals['_CALLTOOLREQUEST']._serialized_start=1410
+  _globals['_CALLTOOLREQUEST']._serialized_end=1534
+  _globals['_CALLTOOLRESPONSE']._serialized_start=1537
+  _globals['_CALLTOOLRESPONSE']._serialized_end=1725
 # @@protoc_insertion_point(module_scope)
