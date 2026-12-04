@@ -1414,7 +1414,7 @@ class GetWorkspacePerformanceRequest(_message.Message):
     def __init__(self, time_zone: _Optional[str] = ...) -> None: ...
 
 class PerformanceWindow(_message.Message):
-    __slots__ = ("to", "people_active", "tasks", "tasks_finished", "tasks_finished_one_run", "tasks_failed", "tasks_waiting", "tasks_under_minute", "runs", "runs_failed", "first_reply_median_s", "first_reply_p90_s", "first_reply_runs", "first_reply_asked_runs", "start_to_live_median_s", "start_to_live_runs", "pr_to_green_median_s", "pr_to_green_runs", "merged_to_live_median_s", "merged_to_live_runs", "approval_wait_median_s", "approvals_decided", "spend_usd", "failed_spend_usd")
+    __slots__ = ("to", "people_active", "tasks", "tasks_finished", "tasks_finished_one_run", "tasks_failed", "tasks_waiting", "tasks_under_minute", "runs", "runs_failed", "first_reply_median_s", "first_reply_p90_s", "first_reply_runs", "first_reply_asked_runs", "start_to_live_median_s", "start_to_live_runs", "pr_to_green_median_s", "pr_to_green_runs", "merged_to_live_median_s", "merged_to_live_runs", "approval_wait_median_s", "approvals_decided", "spend_usd", "failed_spend_usd", "bar_tasks", "bar_open", "bar_first_try", "bar_under_minute", "bar_met", "seen_median_s", "seen_p90_s", "seen_tasks", "bar_misses")
     FROM_FIELD_NUMBER: _ClassVar[int]
     TO_FIELD_NUMBER: _ClassVar[int]
     PEOPLE_ACTIVE_FIELD_NUMBER: _ClassVar[int]
@@ -1440,6 +1440,15 @@ class PerformanceWindow(_message.Message):
     APPROVALS_DECIDED_FIELD_NUMBER: _ClassVar[int]
     SPEND_USD_FIELD_NUMBER: _ClassVar[int]
     FAILED_SPEND_USD_FIELD_NUMBER: _ClassVar[int]
+    BAR_TASKS_FIELD_NUMBER: _ClassVar[int]
+    BAR_OPEN_FIELD_NUMBER: _ClassVar[int]
+    BAR_FIRST_TRY_FIELD_NUMBER: _ClassVar[int]
+    BAR_UNDER_MINUTE_FIELD_NUMBER: _ClassVar[int]
+    BAR_MET_FIELD_NUMBER: _ClassVar[int]
+    SEEN_MEDIAN_S_FIELD_NUMBER: _ClassVar[int]
+    SEEN_P90_S_FIELD_NUMBER: _ClassVar[int]
+    SEEN_TASKS_FIELD_NUMBER: _ClassVar[int]
+    BAR_MISSES_FIELD_NUMBER: _ClassVar[int]
     to: _timestamp_pb2.Timestamp
     people_active: int
     tasks: int
@@ -1464,7 +1473,46 @@ class PerformanceWindow(_message.Message):
     approvals_decided: int
     spend_usd: float
     failed_spend_usd: float
-    def __init__(self, to: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., people_active: _Optional[int] = ..., tasks: _Optional[int] = ..., tasks_finished: _Optional[int] = ..., tasks_finished_one_run: _Optional[int] = ..., tasks_failed: _Optional[int] = ..., tasks_waiting: _Optional[int] = ..., tasks_under_minute: _Optional[int] = ..., runs: _Optional[int] = ..., runs_failed: _Optional[int] = ..., first_reply_median_s: _Optional[float] = ..., first_reply_p90_s: _Optional[float] = ..., first_reply_runs: _Optional[int] = ..., first_reply_asked_runs: _Optional[int] = ..., start_to_live_median_s: _Optional[float] = ..., start_to_live_runs: _Optional[int] = ..., pr_to_green_median_s: _Optional[float] = ..., pr_to_green_runs: _Optional[int] = ..., merged_to_live_median_s: _Optional[float] = ..., merged_to_live_runs: _Optional[int] = ..., approval_wait_median_s: _Optional[float] = ..., approvals_decided: _Optional[int] = ..., spend_usd: _Optional[float] = ..., failed_spend_usd: _Optional[float] = ..., **kwargs) -> None: ...
+    bar_tasks: int
+    bar_open: int
+    bar_first_try: int
+    bar_under_minute: int
+    bar_met: int
+    seen_median_s: float
+    seen_p90_s: float
+    seen_tasks: int
+    bar_misses: _containers.RepeatedCompositeFieldContainer[BarMiss]
+    def __init__(self, to: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., people_active: _Optional[int] = ..., tasks: _Optional[int] = ..., tasks_finished: _Optional[int] = ..., tasks_finished_one_run: _Optional[int] = ..., tasks_failed: _Optional[int] = ..., tasks_waiting: _Optional[int] = ..., tasks_under_minute: _Optional[int] = ..., runs: _Optional[int] = ..., runs_failed: _Optional[int] = ..., first_reply_median_s: _Optional[float] = ..., first_reply_p90_s: _Optional[float] = ..., first_reply_runs: _Optional[int] = ..., first_reply_asked_runs: _Optional[int] = ..., start_to_live_median_s: _Optional[float] = ..., start_to_live_runs: _Optional[int] = ..., pr_to_green_median_s: _Optional[float] = ..., pr_to_green_runs: _Optional[int] = ..., merged_to_live_median_s: _Optional[float] = ..., merged_to_live_runs: _Optional[int] = ..., approval_wait_median_s: _Optional[float] = ..., approvals_decided: _Optional[int] = ..., spend_usd: _Optional[float] = ..., failed_spend_usd: _Optional[float] = ..., bar_tasks: _Optional[int] = ..., bar_open: _Optional[int] = ..., bar_first_try: _Optional[int] = ..., bar_under_minute: _Optional[int] = ..., bar_met: _Optional[int] = ..., seen_median_s: _Optional[float] = ..., seen_p90_s: _Optional[float] = ..., seen_tasks: _Optional[int] = ..., bar_misses: _Optional[_Iterable[_Union[BarMiss, _Mapping]]] = ..., **kwargs) -> None: ...
+
+class BarMiss(_message.Message):
+    __slots__ = ("cause", "owner", "tasks", "examples")
+    CAUSE_FIELD_NUMBER: _ClassVar[int]
+    OWNER_FIELD_NUMBER: _ClassVar[int]
+    TASKS_FIELD_NUMBER: _ClassVar[int]
+    EXAMPLES_FIELD_NUMBER: _ClassVar[int]
+    cause: str
+    owner: str
+    tasks: int
+    examples: _containers.RepeatedCompositeFieldContainer[BarTask]
+    def __init__(self, cause: _Optional[str] = ..., owner: _Optional[str] = ..., tasks: _Optional[int] = ..., examples: _Optional[_Iterable[_Union[BarTask, _Mapping]]] = ...) -> None: ...
+
+class BarTask(_message.Message):
+    __slots__ = ("ask_run_id", "workspace_id", "workspace_slug", "channel_id", "thread_root_id", "asked_at", "seen_s")
+    ASK_RUN_ID_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_SLUG_FIELD_NUMBER: _ClassVar[int]
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    THREAD_ROOT_ID_FIELD_NUMBER: _ClassVar[int]
+    ASKED_AT_FIELD_NUMBER: _ClassVar[int]
+    SEEN_S_FIELD_NUMBER: _ClassVar[int]
+    ask_run_id: str
+    workspace_id: str
+    workspace_slug: str
+    channel_id: str
+    thread_root_id: str
+    asked_at: _timestamp_pb2.Timestamp
+    seen_s: float
+    def __init__(self, ask_run_id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., workspace_slug: _Optional[str] = ..., channel_id: _Optional[str] = ..., thread_root_id: _Optional[str] = ..., asked_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., seen_s: _Optional[float] = ...) -> None: ...
 
 class WorkspacePerformance(_message.Message):
     __slots__ = ("workspace_id", "slug", "name", "kind", "plan", "today", "week", "month")
