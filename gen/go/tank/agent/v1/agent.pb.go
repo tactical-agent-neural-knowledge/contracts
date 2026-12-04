@@ -4460,7 +4460,7 @@ func (x *SpendByDay) GetSpendUsd() float64 {
 // Who ran it: the Tread's own agents, Crew members, or an Ops team.
 type SpendByKind struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"` // tread | crew | ops | neural | standing | warm | predicted | overdrive_fee
+	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"` // tread | crew | ops | neural | neural_api | standing | warm | predicted | overdrive_fee
 	RunsMonth     int32                  `protobuf:"varint,2,opt,name=runs_month,json=runsMonth,proto3" json:"runs_month,omitempty"`
 	SpendMonthUsd float64                `protobuf:"fixed64,3,opt,name=spend_month_usd,json=spendMonthUsd,proto3" json:"spend_month_usd,omitempty"`
 	RunsToday     int32                  `protobuf:"varint,4,opt,name=runs_today,json=runsToday,proto3" json:"runs_today,omitempty"`
@@ -4577,8 +4577,11 @@ type WorkspaceSpend struct {
 	Claude5Capped      bool    `protobuf:"varint,16,opt,name=claude5_capped,json=claude5Capped,proto3" json:"claude5_capped,omitempty"`
 	Claude5MonthUsd    float64 `protobuf:"fixed64,17,opt,name=claude5_month_usd,json=claude5MonthUsd,proto3" json:"claude5_month_usd,omitempty"`
 	Claude5CapMonthUsd float64 `protobuf:"fixed64,18,opt,name=claude5_cap_month_usd,json=claude5CapMonthUsd,proto3" json:"claude5_cap_month_usd,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// This month's Neural API calls (kind neural_api) by the application each named, largest
+	// first. Owners and admins only; empty application = calls that named none.
+	NeuralApiApps []*SpendByApplication `protobuf:"bytes,19,rep,name=neural_api_apps,json=neuralApiApps,proto3" json:"neural_api_apps,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *WorkspaceSpend) Reset() {
@@ -4737,6 +4740,81 @@ func (x *WorkspaceSpend) GetClaude5CapMonthUsd() float64 {
 	return 0
 }
 
+func (x *WorkspaceSpend) GetNeuralApiApps() []*SpendByApplication {
+	if x != nil {
+		return x.NeuralApiApps
+	}
+	return nil
+}
+
+type SpendByApplication struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Application   string                 `protobuf:"bytes,1,opt,name=application,proto3" json:"application,omitempty"`
+	Requests      int32                  `protobuf:"varint,2,opt,name=requests,proto3" json:"requests,omitempty"`
+	SpendTodayUsd float64                `protobuf:"fixed64,3,opt,name=spend_today_usd,json=spendTodayUsd,proto3" json:"spend_today_usd,omitempty"`
+	SpendMonthUsd float64                `protobuf:"fixed64,4,opt,name=spend_month_usd,json=spendMonthUsd,proto3" json:"spend_month_usd,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SpendByApplication) Reset() {
+	*x = SpendByApplication{}
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SpendByApplication) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SpendByApplication) ProtoMessage() {}
+
+func (x *SpendByApplication) ProtoReflect() protoreflect.Message {
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SpendByApplication.ProtoReflect.Descriptor instead.
+func (*SpendByApplication) Descriptor() ([]byte, []int) {
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{59}
+}
+
+func (x *SpendByApplication) GetApplication() string {
+	if x != nil {
+		return x.Application
+	}
+	return ""
+}
+
+func (x *SpendByApplication) GetRequests() int32 {
+	if x != nil {
+		return x.Requests
+	}
+	return 0
+}
+
+func (x *SpendByApplication) GetSpendTodayUsd() float64 {
+	if x != nil {
+		return x.SpendTodayUsd
+	}
+	return 0
+}
+
+func (x *SpendByApplication) GetSpendMonthUsd() float64 {
+	if x != nil {
+		return x.SpendMonthUsd
+	}
+	return 0
+}
+
 // One UTC day of agent runs (Neural chats excluded: a reply is not a run). Dollars at the
 // Tread rate. cost_per_run_usd is the day's spend over its runs, 0 on a day with none;
 // trailing_7d_usd is the seven days ending here, summed spend over summed runs, the line to read.
@@ -4753,7 +4831,7 @@ type CostPerRunDay struct {
 
 func (x *CostPerRunDay) Reset() {
 	*x = CostPerRunDay{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[59]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4765,7 +4843,7 @@ func (x *CostPerRunDay) String() string {
 func (*CostPerRunDay) ProtoMessage() {}
 
 func (x *CostPerRunDay) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[59]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4778,7 +4856,7 @@ func (x *CostPerRunDay) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CostPerRunDay.ProtoReflect.Descriptor instead.
 func (*CostPerRunDay) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{59}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *CostPerRunDay) GetDay() string {
@@ -4825,7 +4903,7 @@ type GetWorkspaceSpendRequest struct {
 
 func (x *GetWorkspaceSpendRequest) Reset() {
 	*x = GetWorkspaceSpendRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[60]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4837,7 +4915,7 @@ func (x *GetWorkspaceSpendRequest) String() string {
 func (*GetWorkspaceSpendRequest) ProtoMessage() {}
 
 func (x *GetWorkspaceSpendRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[60]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4850,7 +4928,7 @@ func (x *GetWorkspaceSpendRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetWorkspaceSpendRequest.ProtoReflect.Descriptor instead.
 func (*GetWorkspaceSpendRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{60}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *GetWorkspaceSpendRequest) GetWorkspaceId() string {
@@ -4870,7 +4948,7 @@ type GetWorkspaceSpendResponse struct {
 
 func (x *GetWorkspaceSpendResponse) Reset() {
 	*x = GetWorkspaceSpendResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[61]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4882,7 +4960,7 @@ func (x *GetWorkspaceSpendResponse) String() string {
 func (*GetWorkspaceSpendResponse) ProtoMessage() {}
 
 func (x *GetWorkspaceSpendResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[61]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4895,7 +4973,7 @@ func (x *GetWorkspaceSpendResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetWorkspaceSpendResponse.ProtoReflect.Descriptor instead.
 func (*GetWorkspaceSpendResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{61}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *GetWorkspaceSpendResponse) GetSpend() *WorkspaceSpend {
@@ -4921,7 +4999,7 @@ type GetTreadSwitchboardRequest struct {
 
 func (x *GetTreadSwitchboardRequest) Reset() {
 	*x = GetTreadSwitchboardRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[62]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4933,7 +5011,7 @@ func (x *GetTreadSwitchboardRequest) String() string {
 func (*GetTreadSwitchboardRequest) ProtoMessage() {}
 
 func (x *GetTreadSwitchboardRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[62]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4946,7 +5024,7 @@ func (x *GetTreadSwitchboardRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTreadSwitchboardRequest.ProtoReflect.Descriptor instead.
 func (*GetTreadSwitchboardRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{62}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *GetTreadSwitchboardRequest) GetChannelId() string {
@@ -4970,7 +5048,7 @@ type GetTreadSwitchboardResponse struct {
 
 func (x *GetTreadSwitchboardResponse) Reset() {
 	*x = GetTreadSwitchboardResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[63]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4982,7 +5060,7 @@ func (x *GetTreadSwitchboardResponse) String() string {
 func (*GetTreadSwitchboardResponse) ProtoMessage() {}
 
 func (x *GetTreadSwitchboardResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[63]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4995,7 +5073,7 @@ func (x *GetTreadSwitchboardResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTreadSwitchboardResponse.ProtoReflect.Descriptor instead.
 func (*GetTreadSwitchboardResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{63}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *GetTreadSwitchboardResponse) GetMetrics() *TreadMetrics {
@@ -5036,7 +5114,7 @@ type SetTreadSettingsRequest struct {
 
 func (x *SetTreadSettingsRequest) Reset() {
 	*x = SetTreadSettingsRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[64]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5048,7 +5126,7 @@ func (x *SetTreadSettingsRequest) String() string {
 func (*SetTreadSettingsRequest) ProtoMessage() {}
 
 func (x *SetTreadSettingsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[64]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5061,7 +5139,7 @@ func (x *SetTreadSettingsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTreadSettingsRequest.ProtoReflect.Descriptor instead.
 func (*SetTreadSettingsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{64}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *SetTreadSettingsRequest) GetChannelId() string {
@@ -5087,7 +5165,7 @@ type SetTreadSettingsResponse struct {
 
 func (x *SetTreadSettingsResponse) Reset() {
 	*x = SetTreadSettingsResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[65]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5099,7 +5177,7 @@ func (x *SetTreadSettingsResponse) String() string {
 func (*SetTreadSettingsResponse) ProtoMessage() {}
 
 func (x *SetTreadSettingsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[65]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5112,7 +5190,7 @@ func (x *SetTreadSettingsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTreadSettingsResponse.ProtoReflect.Descriptor instead.
 func (*SetTreadSettingsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{65}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *SetTreadSettingsResponse) GetSettings() *TreadSettings {
@@ -5131,7 +5209,7 @@ type GetRepoConnectionRequest struct {
 
 func (x *GetRepoConnectionRequest) Reset() {
 	*x = GetRepoConnectionRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[66]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5143,7 +5221,7 @@ func (x *GetRepoConnectionRequest) String() string {
 func (*GetRepoConnectionRequest) ProtoMessage() {}
 
 func (x *GetRepoConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[66]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5156,7 +5234,7 @@ func (x *GetRepoConnectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRepoConnectionRequest.ProtoReflect.Descriptor instead.
 func (*GetRepoConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{66}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *GetRepoConnectionRequest) GetChannelId() string {
@@ -5175,7 +5253,7 @@ type GetRepoConnectionResponse struct {
 
 func (x *GetRepoConnectionResponse) Reset() {
 	*x = GetRepoConnectionResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[67]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5187,7 +5265,7 @@ func (x *GetRepoConnectionResponse) String() string {
 func (*GetRepoConnectionResponse) ProtoMessage() {}
 
 func (x *GetRepoConnectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[67]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5200,7 +5278,7 @@ func (x *GetRepoConnectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRepoConnectionResponse.ProtoReflect.Descriptor instead.
 func (*GetRepoConnectionResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{67}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *GetRepoConnectionResponse) GetConnection() *RepoConnection {
@@ -5221,7 +5299,7 @@ type StartGitHubConnectRequest struct {
 
 func (x *StartGitHubConnectRequest) Reset() {
 	*x = StartGitHubConnectRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[68]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5233,7 +5311,7 @@ func (x *StartGitHubConnectRequest) String() string {
 func (*StartGitHubConnectRequest) ProtoMessage() {}
 
 func (x *StartGitHubConnectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[68]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5246,7 +5324,7 @@ func (x *StartGitHubConnectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartGitHubConnectRequest.ProtoReflect.Descriptor instead.
 func (*StartGitHubConnectRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{68}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *StartGitHubConnectRequest) GetWorkspaceId() string {
@@ -5265,7 +5343,7 @@ type StartGitHubConnectResponse struct {
 
 func (x *StartGitHubConnectResponse) Reset() {
 	*x = StartGitHubConnectResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[69]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5277,7 +5355,7 @@ func (x *StartGitHubConnectResponse) String() string {
 func (*StartGitHubConnectResponse) ProtoMessage() {}
 
 func (x *StartGitHubConnectResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[69]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5290,7 +5368,7 @@ func (x *StartGitHubConnectResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartGitHubConnectResponse.ProtoReflect.Descriptor instead.
 func (*StartGitHubConnectResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{69}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *StartGitHubConnectResponse) GetInstallUrl() string {
@@ -5312,7 +5390,7 @@ type BindRepoRequest struct {
 
 func (x *BindRepoRequest) Reset() {
 	*x = BindRepoRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[70]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5324,7 +5402,7 @@ func (x *BindRepoRequest) String() string {
 func (*BindRepoRequest) ProtoMessage() {}
 
 func (x *BindRepoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[70]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5337,7 +5415,7 @@ func (x *BindRepoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindRepoRequest.ProtoReflect.Descriptor instead.
 func (*BindRepoRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{70}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *BindRepoRequest) GetChannelId() string {
@@ -5377,7 +5455,7 @@ type BindRepoResponse struct {
 
 func (x *BindRepoResponse) Reset() {
 	*x = BindRepoResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[71]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5389,7 +5467,7 @@ func (x *BindRepoResponse) String() string {
 func (*BindRepoResponse) ProtoMessage() {}
 
 func (x *BindRepoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[71]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5402,7 +5480,7 @@ func (x *BindRepoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindRepoResponse.ProtoReflect.Descriptor instead.
 func (*BindRepoResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{71}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *BindRepoResponse) GetBinding() *RepoBinding {
@@ -5421,7 +5499,7 @@ type UnbindRepoRequest struct {
 
 func (x *UnbindRepoRequest) Reset() {
 	*x = UnbindRepoRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[72]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5433,7 +5511,7 @@ func (x *UnbindRepoRequest) String() string {
 func (*UnbindRepoRequest) ProtoMessage() {}
 
 func (x *UnbindRepoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[72]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5446,7 +5524,7 @@ func (x *UnbindRepoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnbindRepoRequest.ProtoReflect.Descriptor instead.
 func (*UnbindRepoRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{72}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *UnbindRepoRequest) GetChannelId() string {
@@ -5464,7 +5542,7 @@ type UnbindRepoResponse struct {
 
 func (x *UnbindRepoResponse) Reset() {
 	*x = UnbindRepoResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[73]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5476,7 +5554,7 @@ func (x *UnbindRepoResponse) String() string {
 func (*UnbindRepoResponse) ProtoMessage() {}
 
 func (x *UnbindRepoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[73]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5489,7 +5567,7 @@ func (x *UnbindRepoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnbindRepoResponse.ProtoReflect.Descriptor instead.
 func (*UnbindRepoResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{73}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{74}
 }
 
 // What neuralsecurity last found on the code a Tread is connected to: the newest finished
@@ -5516,7 +5594,7 @@ type TreadSecurity struct {
 
 func (x *TreadSecurity) Reset() {
 	*x = TreadSecurity{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[74]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5528,7 +5606,7 @@ func (x *TreadSecurity) String() string {
 func (*TreadSecurity) ProtoMessage() {}
 
 func (x *TreadSecurity) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[74]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5541,7 +5619,7 @@ func (x *TreadSecurity) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TreadSecurity.ProtoReflect.Descriptor instead.
 func (*TreadSecurity) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{74}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *TreadSecurity) GetChannelId() string {
@@ -5613,7 +5691,7 @@ type WorkspaceDeployment struct {
 
 func (x *WorkspaceDeployment) Reset() {
 	*x = WorkspaceDeployment{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[75]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5625,7 +5703,7 @@ func (x *WorkspaceDeployment) String() string {
 func (*WorkspaceDeployment) ProtoMessage() {}
 
 func (x *WorkspaceDeployment) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[75]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5638,7 +5716,7 @@ func (x *WorkspaceDeployment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkspaceDeployment.ProtoReflect.Descriptor instead.
 func (*WorkspaceDeployment) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{75}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *WorkspaceDeployment) GetChannelId() string {
@@ -5671,7 +5749,7 @@ type ListWorkspaceDeploymentsRequest struct {
 
 func (x *ListWorkspaceDeploymentsRequest) Reset() {
 	*x = ListWorkspaceDeploymentsRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[76]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5683,7 +5761,7 @@ func (x *ListWorkspaceDeploymentsRequest) String() string {
 func (*ListWorkspaceDeploymentsRequest) ProtoMessage() {}
 
 func (x *ListWorkspaceDeploymentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[76]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5696,7 +5774,7 @@ func (x *ListWorkspaceDeploymentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListWorkspaceDeploymentsRequest.ProtoReflect.Descriptor instead.
 func (*ListWorkspaceDeploymentsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{76}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ListWorkspaceDeploymentsRequest) GetWorkspaceId() string {
@@ -5715,7 +5793,7 @@ type ListWorkspaceDeploymentsResponse struct {
 
 func (x *ListWorkspaceDeploymentsResponse) Reset() {
 	*x = ListWorkspaceDeploymentsResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[77]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5727,7 +5805,7 @@ func (x *ListWorkspaceDeploymentsResponse) String() string {
 func (*ListWorkspaceDeploymentsResponse) ProtoMessage() {}
 
 func (x *ListWorkspaceDeploymentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[77]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5740,7 +5818,7 @@ func (x *ListWorkspaceDeploymentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListWorkspaceDeploymentsResponse.ProtoReflect.Descriptor instead.
 func (*ListWorkspaceDeploymentsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{77}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *ListWorkspaceDeploymentsResponse) GetDeployments() []*WorkspaceDeployment {
@@ -5759,7 +5837,7 @@ type ListTreadSecurityRequest struct {
 
 func (x *ListTreadSecurityRequest) Reset() {
 	*x = ListTreadSecurityRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[78]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5771,7 +5849,7 @@ func (x *ListTreadSecurityRequest) String() string {
 func (*ListTreadSecurityRequest) ProtoMessage() {}
 
 func (x *ListTreadSecurityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[78]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5784,7 +5862,7 @@ func (x *ListTreadSecurityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTreadSecurityRequest.ProtoReflect.Descriptor instead.
 func (*ListTreadSecurityRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{78}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *ListTreadSecurityRequest) GetWorkspaceId() string {
@@ -5803,7 +5881,7 @@ type ListTreadSecurityResponse struct {
 
 func (x *ListTreadSecurityResponse) Reset() {
 	*x = ListTreadSecurityResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[79]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5815,7 +5893,7 @@ func (x *ListTreadSecurityResponse) String() string {
 func (*ListTreadSecurityResponse) ProtoMessage() {}
 
 func (x *ListTreadSecurityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[79]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5828,7 +5906,7 @@ func (x *ListTreadSecurityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTreadSecurityResponse.ProtoReflect.Descriptor instead.
 func (*ListTreadSecurityResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{79}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *ListTreadSecurityResponse) GetTreads() []*TreadSecurity {
@@ -5857,7 +5935,7 @@ type TreadDeployment struct {
 
 func (x *TreadDeployment) Reset() {
 	*x = TreadDeployment{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[80]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5869,7 +5947,7 @@ func (x *TreadDeployment) String() string {
 func (*TreadDeployment) ProtoMessage() {}
 
 func (x *TreadDeployment) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[80]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5882,7 +5960,7 @@ func (x *TreadDeployment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TreadDeployment.ProtoReflect.Descriptor instead.
 func (*TreadDeployment) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{80}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *TreadDeployment) GetSlug() string {
@@ -5959,7 +6037,7 @@ type CreateTreadRepoRequest struct {
 
 func (x *CreateTreadRepoRequest) Reset() {
 	*x = CreateTreadRepoRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[81]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5971,7 +6049,7 @@ func (x *CreateTreadRepoRequest) String() string {
 func (*CreateTreadRepoRequest) ProtoMessage() {}
 
 func (x *CreateTreadRepoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[81]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5984,7 +6062,7 @@ func (x *CreateTreadRepoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTreadRepoRequest.ProtoReflect.Descriptor instead.
 func (*CreateTreadRepoRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{81}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *CreateTreadRepoRequest) GetChannelId() string {
@@ -6004,7 +6082,7 @@ type CreateTreadRepoResponse struct {
 
 func (x *CreateTreadRepoResponse) Reset() {
 	*x = CreateTreadRepoResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[82]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6016,7 +6094,7 @@ func (x *CreateTreadRepoResponse) String() string {
 func (*CreateTreadRepoResponse) ProtoMessage() {}
 
 func (x *CreateTreadRepoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[82]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6029,7 +6107,7 @@ func (x *CreateTreadRepoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateTreadRepoResponse.ProtoReflect.Descriptor instead.
 func (*CreateTreadRepoResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{82}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *CreateTreadRepoResponse) GetBinding() *RepoBinding {
@@ -6057,7 +6135,7 @@ type SetTreadDeploymentRequest struct {
 
 func (x *SetTreadDeploymentRequest) Reset() {
 	*x = SetTreadDeploymentRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[83]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6069,7 +6147,7 @@ func (x *SetTreadDeploymentRequest) String() string {
 func (*SetTreadDeploymentRequest) ProtoMessage() {}
 
 func (x *SetTreadDeploymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[83]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6082,7 +6160,7 @@ func (x *SetTreadDeploymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTreadDeploymentRequest.ProtoReflect.Descriptor instead.
 func (*SetTreadDeploymentRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{83}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *SetTreadDeploymentRequest) GetChannelId() string {
@@ -6108,7 +6186,7 @@ type SetTreadDeploymentResponse struct {
 
 func (x *SetTreadDeploymentResponse) Reset() {
 	*x = SetTreadDeploymentResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[84]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6120,7 +6198,7 @@ func (x *SetTreadDeploymentResponse) String() string {
 func (*SetTreadDeploymentResponse) ProtoMessage() {}
 
 func (x *SetTreadDeploymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[84]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6133,7 +6211,7 @@ func (x *SetTreadDeploymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTreadDeploymentResponse.ProtoReflect.Descriptor instead.
 func (*SetTreadDeploymentResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{84}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *SetTreadDeploymentResponse) GetDeployment() *TreadDeployment {
@@ -6156,7 +6234,7 @@ type TreadPlanItem struct {
 
 func (x *TreadPlanItem) Reset() {
 	*x = TreadPlanItem{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[85]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6168,7 +6246,7 @@ func (x *TreadPlanItem) String() string {
 func (*TreadPlanItem) ProtoMessage() {}
 
 func (x *TreadPlanItem) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[85]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6181,7 +6259,7 @@ func (x *TreadPlanItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TreadPlanItem.ProtoReflect.Descriptor instead.
 func (*TreadPlanItem) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{85}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *TreadPlanItem) GetKey() string {
@@ -6234,7 +6312,7 @@ type TreadPlan struct {
 
 func (x *TreadPlan) Reset() {
 	*x = TreadPlan{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[86]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6246,7 +6324,7 @@ func (x *TreadPlan) String() string {
 func (*TreadPlan) ProtoMessage() {}
 
 func (x *TreadPlan) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[86]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6259,7 +6337,7 @@ func (x *TreadPlan) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TreadPlan.ProtoReflect.Descriptor instead.
 func (*TreadPlan) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{86}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *TreadPlan) GetChannelId() string {
@@ -6320,7 +6398,7 @@ type GetTreadPlanRequest struct {
 
 func (x *GetTreadPlanRequest) Reset() {
 	*x = GetTreadPlanRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[87]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6332,7 +6410,7 @@ func (x *GetTreadPlanRequest) String() string {
 func (*GetTreadPlanRequest) ProtoMessage() {}
 
 func (x *GetTreadPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[87]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6345,7 +6423,7 @@ func (x *GetTreadPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTreadPlanRequest.ProtoReflect.Descriptor instead.
 func (*GetTreadPlanRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{87}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *GetTreadPlanRequest) GetChannelId() string {
@@ -6364,7 +6442,7 @@ type GetTreadPlanResponse struct {
 
 func (x *GetTreadPlanResponse) Reset() {
 	*x = GetTreadPlanResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[88]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6376,7 +6454,7 @@ func (x *GetTreadPlanResponse) String() string {
 func (*GetTreadPlanResponse) ProtoMessage() {}
 
 func (x *GetTreadPlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[88]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6389,7 +6467,7 @@ func (x *GetTreadPlanResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTreadPlanResponse.ProtoReflect.Descriptor instead.
 func (*GetTreadPlanResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{88}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *GetTreadPlanResponse) GetPlan() *TreadPlan {
@@ -6410,7 +6488,7 @@ type EnsureAgentTreadRequest struct {
 
 func (x *EnsureAgentTreadRequest) Reset() {
 	*x = EnsureAgentTreadRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[89]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6422,7 +6500,7 @@ func (x *EnsureAgentTreadRequest) String() string {
 func (*EnsureAgentTreadRequest) ProtoMessage() {}
 
 func (x *EnsureAgentTreadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[89]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6435,7 +6513,7 @@ func (x *EnsureAgentTreadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnsureAgentTreadRequest.ProtoReflect.Descriptor instead.
 func (*EnsureAgentTreadRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{89}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *EnsureAgentTreadRequest) GetWorkspaceId() string {
@@ -6462,7 +6540,7 @@ type EnsureAgentTreadResponse struct {
 
 func (x *EnsureAgentTreadResponse) Reset() {
 	*x = EnsureAgentTreadResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[90]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6474,7 +6552,7 @@ func (x *EnsureAgentTreadResponse) String() string {
 func (*EnsureAgentTreadResponse) ProtoMessage() {}
 
 func (x *EnsureAgentTreadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[90]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6487,7 +6565,7 @@ func (x *EnsureAgentTreadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnsureAgentTreadResponse.ProtoReflect.Descriptor instead.
 func (*EnsureAgentTreadResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{90}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *EnsureAgentTreadResponse) GetChannelId() string {
@@ -6555,7 +6633,7 @@ type RepoDelivery struct {
 
 func (x *RepoDelivery) Reset() {
 	*x = RepoDelivery{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[91]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6567,7 +6645,7 @@ func (x *RepoDelivery) String() string {
 func (*RepoDelivery) ProtoMessage() {}
 
 func (x *RepoDelivery) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[91]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6580,7 +6658,7 @@ func (x *RepoDelivery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RepoDelivery.ProtoReflect.Descriptor instead.
 func (*RepoDelivery) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{91}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *RepoDelivery) GetRepo() string {
@@ -6741,7 +6819,7 @@ type ChecksReport struct {
 
 func (x *ChecksReport) Reset() {
 	*x = ChecksReport{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[92]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6753,7 +6831,7 @@ func (x *ChecksReport) String() string {
 func (*ChecksReport) ProtoMessage() {}
 
 func (x *ChecksReport) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[92]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6766,7 +6844,7 @@ func (x *ChecksReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChecksReport.ProtoReflect.Descriptor instead.
 func (*ChecksReport) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{92}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *ChecksReport) GetRuns() int32 {
@@ -6885,7 +6963,7 @@ type FlakyStep struct {
 
 func (x *FlakyStep) Reset() {
 	*x = FlakyStep{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[93]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6897,7 +6975,7 @@ func (x *FlakyStep) String() string {
 func (*FlakyStep) ProtoMessage() {}
 
 func (x *FlakyStep) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[93]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6910,7 +6988,7 @@ func (x *FlakyStep) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FlakyStep.ProtoReflect.Descriptor instead.
 func (*FlakyStep) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{93}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *FlakyStep) GetStep() string {
@@ -6943,7 +7021,7 @@ type ListRepoDeliveryRequest struct {
 
 func (x *ListRepoDeliveryRequest) Reset() {
 	*x = ListRepoDeliveryRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[94]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6955,7 +7033,7 @@ func (x *ListRepoDeliveryRequest) String() string {
 func (*ListRepoDeliveryRequest) ProtoMessage() {}
 
 func (x *ListRepoDeliveryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[94]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6968,7 +7046,7 @@ func (x *ListRepoDeliveryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRepoDeliveryRequest.ProtoReflect.Descriptor instead.
 func (*ListRepoDeliveryRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{94}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *ListRepoDeliveryRequest) GetWorkspaceId() string {
@@ -6996,7 +7074,7 @@ type ListRepoDeliveryResponse struct {
 
 func (x *ListRepoDeliveryResponse) Reset() {
 	*x = ListRepoDeliveryResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[95]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7008,7 +7086,7 @@ func (x *ListRepoDeliveryResponse) String() string {
 func (*ListRepoDeliveryResponse) ProtoMessage() {}
 
 func (x *ListRepoDeliveryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[95]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7021,7 +7099,7 @@ func (x *ListRepoDeliveryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRepoDeliveryResponse.ProtoReflect.Descriptor instead.
 func (*ListRepoDeliveryResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{95}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *ListRepoDeliveryResponse) GetRepos() []*RepoDelivery {
@@ -7092,7 +7170,7 @@ type SetRepoDeliveryRequest struct {
 
 func (x *SetRepoDeliveryRequest) Reset() {
 	*x = SetRepoDeliveryRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[96]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7104,7 +7182,7 @@ func (x *SetRepoDeliveryRequest) String() string {
 func (*SetRepoDeliveryRequest) ProtoMessage() {}
 
 func (x *SetRepoDeliveryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[96]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7117,7 +7195,7 @@ func (x *SetRepoDeliveryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRepoDeliveryRequest.ProtoReflect.Descriptor instead.
 func (*SetRepoDeliveryRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{96}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *SetRepoDeliveryRequest) GetWorkspaceId() string {
@@ -7194,7 +7272,7 @@ type SetRepoDeliveryResponse struct {
 
 func (x *SetRepoDeliveryResponse) Reset() {
 	*x = SetRepoDeliveryResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[97]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7206,7 +7284,7 @@ func (x *SetRepoDeliveryResponse) String() string {
 func (*SetRepoDeliveryResponse) ProtoMessage() {}
 
 func (x *SetRepoDeliveryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[97]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7219,7 +7297,7 @@ func (x *SetRepoDeliveryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRepoDeliveryResponse.ProtoReflect.Descriptor instead.
 func (*SetRepoDeliveryResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{97}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *SetRepoDeliveryResponse) GetRepo() *RepoDelivery {
@@ -7249,7 +7327,7 @@ type SetWorkspaceDeliveryRequest struct {
 
 func (x *SetWorkspaceDeliveryRequest) Reset() {
 	*x = SetWorkspaceDeliveryRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[98]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7261,7 +7339,7 @@ func (x *SetWorkspaceDeliveryRequest) String() string {
 func (*SetWorkspaceDeliveryRequest) ProtoMessage() {}
 
 func (x *SetWorkspaceDeliveryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[98]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7274,7 +7352,7 @@ func (x *SetWorkspaceDeliveryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWorkspaceDeliveryRequest.ProtoReflect.Descriptor instead.
 func (*SetWorkspaceDeliveryRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{98}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *SetWorkspaceDeliveryRequest) GetWorkspaceId() string {
@@ -7308,7 +7386,7 @@ type SetWorkspaceDeliveryResponse struct {
 
 func (x *SetWorkspaceDeliveryResponse) Reset() {
 	*x = SetWorkspaceDeliveryResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[99]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7320,7 +7398,7 @@ func (x *SetWorkspaceDeliveryResponse) String() string {
 func (*SetWorkspaceDeliveryResponse) ProtoMessage() {}
 
 func (x *SetWorkspaceDeliveryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[99]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7333,7 +7411,7 @@ func (x *SetWorkspaceDeliveryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWorkspaceDeliveryResponse.ProtoReflect.Descriptor instead.
 func (*SetWorkspaceDeliveryResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{99}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *SetWorkspaceDeliveryResponse) GetDelivery() *ListRepoDeliveryResponse {
@@ -7362,7 +7440,7 @@ type WorkspaceAuto struct {
 
 func (x *WorkspaceAuto) Reset() {
 	*x = WorkspaceAuto{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[100]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7374,7 +7452,7 @@ func (x *WorkspaceAuto) String() string {
 func (*WorkspaceAuto) ProtoMessage() {}
 
 func (x *WorkspaceAuto) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[100]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7387,7 +7465,7 @@ func (x *WorkspaceAuto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkspaceAuto.ProtoReflect.Descriptor instead.
 func (*WorkspaceAuto) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{100}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *WorkspaceAuto) GetApprovePlans() bool {
@@ -7441,7 +7519,7 @@ type GetWorkspaceAutoRequest struct {
 
 func (x *GetWorkspaceAutoRequest) Reset() {
 	*x = GetWorkspaceAutoRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[101]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7453,7 +7531,7 @@ func (x *GetWorkspaceAutoRequest) String() string {
 func (*GetWorkspaceAutoRequest) ProtoMessage() {}
 
 func (x *GetWorkspaceAutoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[101]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7466,7 +7544,7 @@ func (x *GetWorkspaceAutoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetWorkspaceAutoRequest.ProtoReflect.Descriptor instead.
 func (*GetWorkspaceAutoRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{101}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *GetWorkspaceAutoRequest) GetWorkspaceId() string {
@@ -7486,7 +7564,7 @@ type GetWorkspaceAutoResponse struct {
 
 func (x *GetWorkspaceAutoResponse) Reset() {
 	*x = GetWorkspaceAutoResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[102]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7498,7 +7576,7 @@ func (x *GetWorkspaceAutoResponse) String() string {
 func (*GetWorkspaceAutoResponse) ProtoMessage() {}
 
 func (x *GetWorkspaceAutoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[102]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7511,7 +7589,7 @@ func (x *GetWorkspaceAutoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetWorkspaceAutoResponse.ProtoReflect.Descriptor instead.
 func (*GetWorkspaceAutoResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{102}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *GetWorkspaceAutoResponse) GetAuto() *WorkspaceAuto {
@@ -7539,7 +7617,7 @@ type SetWorkspaceAutoRequest struct {
 
 func (x *SetWorkspaceAutoRequest) Reset() {
 	*x = SetWorkspaceAutoRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[103]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7551,7 +7629,7 @@ func (x *SetWorkspaceAutoRequest) String() string {
 func (*SetWorkspaceAutoRequest) ProtoMessage() {}
 
 func (x *SetWorkspaceAutoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[103]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7564,7 +7642,7 @@ func (x *SetWorkspaceAutoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWorkspaceAutoRequest.ProtoReflect.Descriptor instead.
 func (*SetWorkspaceAutoRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{103}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *SetWorkspaceAutoRequest) GetWorkspaceId() string {
@@ -7597,7 +7675,7 @@ type SetWorkspaceAutoResponse struct {
 
 func (x *SetWorkspaceAutoResponse) Reset() {
 	*x = SetWorkspaceAutoResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[104]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7609,7 +7687,7 @@ func (x *SetWorkspaceAutoResponse) String() string {
 func (*SetWorkspaceAutoResponse) ProtoMessage() {}
 
 func (x *SetWorkspaceAutoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[104]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7622,7 +7700,7 @@ func (x *SetWorkspaceAutoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWorkspaceAutoResponse.ProtoReflect.Descriptor instead.
 func (*SetWorkspaceAutoResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{104}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *SetWorkspaceAutoResponse) GetAuto() *WorkspaceAuto {
@@ -7672,7 +7750,7 @@ type PredictedWork struct {
 
 func (x *PredictedWork) Reset() {
 	*x = PredictedWork{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[105]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7684,7 +7762,7 @@ func (x *PredictedWork) String() string {
 func (*PredictedWork) ProtoMessage() {}
 
 func (x *PredictedWork) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[105]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7697,7 +7775,7 @@ func (x *PredictedWork) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PredictedWork.ProtoReflect.Descriptor instead.
 func (*PredictedWork) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{105}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *PredictedWork) GetId() string {
@@ -7845,7 +7923,7 @@ type ListPredictedWorkRequest struct {
 
 func (x *ListPredictedWorkRequest) Reset() {
 	*x = ListPredictedWorkRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[106]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7857,7 +7935,7 @@ func (x *ListPredictedWorkRequest) String() string {
 func (*ListPredictedWorkRequest) ProtoMessage() {}
 
 func (x *ListPredictedWorkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[106]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7870,7 +7948,7 @@ func (x *ListPredictedWorkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPredictedWorkRequest.ProtoReflect.Descriptor instead.
 func (*ListPredictedWorkRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{106}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *ListPredictedWorkRequest) GetWorkspaceId() string {
@@ -7915,7 +7993,7 @@ type ListPredictedWorkResponse struct {
 
 func (x *ListPredictedWorkResponse) Reset() {
 	*x = ListPredictedWorkResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[107]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7927,7 +8005,7 @@ func (x *ListPredictedWorkResponse) String() string {
 func (*ListPredictedWorkResponse) ProtoMessage() {}
 
 func (x *ListPredictedWorkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[107]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7940,7 +8018,7 @@ func (x *ListPredictedWorkResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPredictedWorkResponse.ProtoReflect.Descriptor instead.
 func (*ListPredictedWorkResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{107}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *ListPredictedWorkResponse) GetWork() []*PredictedWork {
@@ -7981,7 +8059,7 @@ type DismissPredictedWorkRequest struct {
 
 func (x *DismissPredictedWorkRequest) Reset() {
 	*x = DismissPredictedWorkRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[108]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7993,7 +8071,7 @@ func (x *DismissPredictedWorkRequest) String() string {
 func (*DismissPredictedWorkRequest) ProtoMessage() {}
 
 func (x *DismissPredictedWorkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[108]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8006,7 +8084,7 @@ func (x *DismissPredictedWorkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DismissPredictedWorkRequest.ProtoReflect.Descriptor instead.
 func (*DismissPredictedWorkRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{108}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *DismissPredictedWorkRequest) GetWorkspaceId() string {
@@ -8031,7 +8109,7 @@ type DismissPredictedWorkResponse struct {
 
 func (x *DismissPredictedWorkResponse) Reset() {
 	*x = DismissPredictedWorkResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[109]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8043,7 +8121,7 @@ func (x *DismissPredictedWorkResponse) String() string {
 func (*DismissPredictedWorkResponse) ProtoMessage() {}
 
 func (x *DismissPredictedWorkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[109]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8056,7 +8134,7 @@ func (x *DismissPredictedWorkResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DismissPredictedWorkResponse.ProtoReflect.Descriptor instead.
 func (*DismissPredictedWorkResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{109}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{110}
 }
 
 type TakePredictedWorkRequest struct {
@@ -8069,7 +8147,7 @@ type TakePredictedWorkRequest struct {
 
 func (x *TakePredictedWorkRequest) Reset() {
 	*x = TakePredictedWorkRequest{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[110]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8081,7 +8159,7 @@ func (x *TakePredictedWorkRequest) String() string {
 func (*TakePredictedWorkRequest) ProtoMessage() {}
 
 func (x *TakePredictedWorkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[110]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8094,7 +8172,7 @@ func (x *TakePredictedWorkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TakePredictedWorkRequest.ProtoReflect.Descriptor instead.
 func (*TakePredictedWorkRequest) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{110}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *TakePredictedWorkRequest) GetWorkspaceId() string {
@@ -8122,7 +8200,7 @@ type TakePredictedWorkResponse struct {
 
 func (x *TakePredictedWorkResponse) Reset() {
 	*x = TakePredictedWorkResponse{}
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[111]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8134,7 +8212,7 @@ func (x *TakePredictedWorkResponse) String() string {
 func (*TakePredictedWorkResponse) ProtoMessage() {}
 
 func (x *TakePredictedWorkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_agent_v1_agent_proto_msgTypes[111]
+	mi := &file_tank_agent_v1_agent_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8147,7 +8225,7 @@ func (x *TakePredictedWorkResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TakePredictedWorkResponse.ProtoReflect.Descriptor instead.
 func (*TakePredictedWorkResponse) Descriptor() ([]byte, []int) {
-	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{111}
+	return file_tank_agent_v1_agent_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *TakePredictedWorkResponse) GetChannelId() string {
@@ -8734,7 +8812,7 @@ var file_tank_agent_v1_agent_proto_rawDesc = string([]byte{
 	0x70, 0x65, 0x6e, 0x64, 0x54, 0x6f, 0x64, 0x61, 0x79, 0x55, 0x73, 0x64, 0x12, 0x22, 0x0a, 0x0d,
 	0x63, 0x61, 0x70, 0x5f, 0x6d, 0x6f, 0x6e, 0x74, 0x68, 0x5f, 0x75, 0x73, 0x64, 0x18, 0x06, 0x20,
 	0x01, 0x28, 0x01, 0x52, 0x0b, 0x63, 0x61, 0x70, 0x4d, 0x6f, 0x6e, 0x74, 0x68, 0x55, 0x73, 0x64,
-	0x22, 0xa1, 0x06, 0x0a, 0x0e, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x53, 0x70,
+	0x22, 0xec, 0x06, 0x0a, 0x0e, 0x57, 0x6f, 0x72, 0x6b, 0x73, 0x70, 0x61, 0x63, 0x65, 0x53, 0x70,
 	0x65, 0x6e, 0x64, 0x12, 0x26, 0x0a, 0x0f, 0x73, 0x70, 0x65, 0x6e, 0x64, 0x5f, 0x74, 0x6f, 0x64,
 	0x61, 0x79, 0x5f, 0x75, 0x73, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x01, 0x52, 0x0d, 0x73, 0x70,
 	0x65, 0x6e, 0x64, 0x54, 0x6f, 0x64, 0x61, 0x79, 0x55, 0x73, 0x64, 0x12, 0x26, 0x0a, 0x0f, 0x73,
@@ -8784,6 +8862,21 @@ var file_tank_agent_v1_agent_proto_rawDesc = string([]byte{
 	0x64, 0x12, 0x31, 0x0a, 0x15, 0x63, 0x6c, 0x61, 0x75, 0x64, 0x65, 0x35, 0x5f, 0x63, 0x61, 0x70,
 	0x5f, 0x6d, 0x6f, 0x6e, 0x74, 0x68, 0x5f, 0x75, 0x73, 0x64, 0x18, 0x12, 0x20, 0x01, 0x28, 0x01,
 	0x52, 0x12, 0x63, 0x6c, 0x61, 0x75, 0x64, 0x65, 0x35, 0x43, 0x61, 0x70, 0x4d, 0x6f, 0x6e, 0x74,
+	0x68, 0x55, 0x73, 0x64, 0x12, 0x49, 0x0a, 0x0f, 0x6e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x5f, 0x61,
+	0x70, 0x69, 0x5f, 0x61, 0x70, 0x70, 0x73, 0x18, 0x13, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x21, 0x2e,
+	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x70,
+	0x65, 0x6e, 0x64, 0x42, 0x79, 0x41, 0x70, 0x70, 0x6c, 0x69, 0x63, 0x61, 0x74, 0x69, 0x6f, 0x6e,
+	0x52, 0x0d, 0x6e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x41, 0x70, 0x69, 0x41, 0x70, 0x70, 0x73, 0x22,
+	0xa2, 0x01, 0x0a, 0x12, 0x53, 0x70, 0x65, 0x6e, 0x64, 0x42, 0x79, 0x41, 0x70, 0x70, 0x6c, 0x69,
+	0x63, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x20, 0x0a, 0x0b, 0x61, 0x70, 0x70, 0x6c, 0x69, 0x63,
+	0x61, 0x74, 0x69, 0x6f, 0x6e, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0b, 0x61, 0x70, 0x70,
+	0x6c, 0x69, 0x63, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x1a, 0x0a, 0x08, 0x72, 0x65, 0x71, 0x75,
+	0x65, 0x73, 0x74, 0x73, 0x18, 0x02, 0x20, 0x01, 0x28, 0x05, 0x52, 0x08, 0x72, 0x65, 0x71, 0x75,
+	0x65, 0x73, 0x74, 0x73, 0x12, 0x26, 0x0a, 0x0f, 0x73, 0x70, 0x65, 0x6e, 0x64, 0x5f, 0x74, 0x6f,
+	0x64, 0x61, 0x79, 0x5f, 0x75, 0x73, 0x64, 0x18, 0x03, 0x20, 0x01, 0x28, 0x01, 0x52, 0x0d, 0x73,
+	0x70, 0x65, 0x6e, 0x64, 0x54, 0x6f, 0x64, 0x61, 0x79, 0x55, 0x73, 0x64, 0x12, 0x26, 0x0a, 0x0f,
+	0x73, 0x70, 0x65, 0x6e, 0x64, 0x5f, 0x6d, 0x6f, 0x6e, 0x74, 0x68, 0x5f, 0x75, 0x73, 0x64, 0x18,
+	0x04, 0x20, 0x01, 0x28, 0x01, 0x52, 0x0d, 0x73, 0x70, 0x65, 0x6e, 0x64, 0x4d, 0x6f, 0x6e, 0x74,
 	0x68, 0x55, 0x73, 0x64, 0x22, 0xa3, 0x01, 0x0a, 0x0d, 0x43, 0x6f, 0x73, 0x74, 0x50, 0x65, 0x72,
 	0x52, 0x75, 0x6e, 0x44, 0x61, 0x79, 0x12, 0x10, 0x0a, 0x03, 0x64, 0x61, 0x79, 0x18, 0x01, 0x20,
 	0x01, 0x28, 0x09, 0x52, 0x03, 0x64, 0x61, 0x79, 0x12, 0x12, 0x0a, 0x04, 0x72, 0x75, 0x6e, 0x73,
@@ -9672,7 +9765,7 @@ func file_tank_agent_v1_agent_proto_rawDescGZIP() []byte {
 }
 
 var file_tank_agent_v1_agent_proto_enumTypes = make([]protoimpl.EnumInfo, 8)
-var file_tank_agent_v1_agent_proto_msgTypes = make([]protoimpl.MessageInfo, 112)
+var file_tank_agent_v1_agent_proto_msgTypes = make([]protoimpl.MessageInfo, 113)
 var file_tank_agent_v1_agent_proto_goTypes = []any{
 	(RunState)(0),                             // 0: tank.agent.v1.RunState
 	(AgentKind)(0),                            // 1: tank.agent.v1.AgentKind
@@ -9741,72 +9834,73 @@ var file_tank_agent_v1_agent_proto_goTypes = []any{
 	(*SpendByDay)(nil),                        // 64: tank.agent.v1.SpendByDay
 	(*SpendByKind)(nil),                       // 65: tank.agent.v1.SpendByKind
 	(*WorkspaceSpend)(nil),                    // 66: tank.agent.v1.WorkspaceSpend
-	(*CostPerRunDay)(nil),                     // 67: tank.agent.v1.CostPerRunDay
-	(*GetWorkspaceSpendRequest)(nil),          // 68: tank.agent.v1.GetWorkspaceSpendRequest
-	(*GetWorkspaceSpendResponse)(nil),         // 69: tank.agent.v1.GetWorkspaceSpendResponse
-	(*GetTreadSwitchboardRequest)(nil),        // 70: tank.agent.v1.GetTreadSwitchboardRequest
-	(*GetTreadSwitchboardResponse)(nil),       // 71: tank.agent.v1.GetTreadSwitchboardResponse
-	(*SetTreadSettingsRequest)(nil),           // 72: tank.agent.v1.SetTreadSettingsRequest
-	(*SetTreadSettingsResponse)(nil),          // 73: tank.agent.v1.SetTreadSettingsResponse
-	(*GetRepoConnectionRequest)(nil),          // 74: tank.agent.v1.GetRepoConnectionRequest
-	(*GetRepoConnectionResponse)(nil),         // 75: tank.agent.v1.GetRepoConnectionResponse
-	(*StartGitHubConnectRequest)(nil),         // 76: tank.agent.v1.StartGitHubConnectRequest
-	(*StartGitHubConnectResponse)(nil),        // 77: tank.agent.v1.StartGitHubConnectResponse
-	(*BindRepoRequest)(nil),                   // 78: tank.agent.v1.BindRepoRequest
-	(*BindRepoResponse)(nil),                  // 79: tank.agent.v1.BindRepoResponse
-	(*UnbindRepoRequest)(nil),                 // 80: tank.agent.v1.UnbindRepoRequest
-	(*UnbindRepoResponse)(nil),                // 81: tank.agent.v1.UnbindRepoResponse
-	(*TreadSecurity)(nil),                     // 82: tank.agent.v1.TreadSecurity
-	(*WorkspaceDeployment)(nil),               // 83: tank.agent.v1.WorkspaceDeployment
-	(*ListWorkspaceDeploymentsRequest)(nil),   // 84: tank.agent.v1.ListWorkspaceDeploymentsRequest
-	(*ListWorkspaceDeploymentsResponse)(nil),  // 85: tank.agent.v1.ListWorkspaceDeploymentsResponse
-	(*ListTreadSecurityRequest)(nil),          // 86: tank.agent.v1.ListTreadSecurityRequest
-	(*ListTreadSecurityResponse)(nil),         // 87: tank.agent.v1.ListTreadSecurityResponse
-	(*TreadDeployment)(nil),                   // 88: tank.agent.v1.TreadDeployment
-	(*CreateTreadRepoRequest)(nil),            // 89: tank.agent.v1.CreateTreadRepoRequest
-	(*CreateTreadRepoResponse)(nil),           // 90: tank.agent.v1.CreateTreadRepoResponse
-	(*SetTreadDeploymentRequest)(nil),         // 91: tank.agent.v1.SetTreadDeploymentRequest
-	(*SetTreadDeploymentResponse)(nil),        // 92: tank.agent.v1.SetTreadDeploymentResponse
-	(*TreadPlanItem)(nil),                     // 93: tank.agent.v1.TreadPlanItem
-	(*TreadPlan)(nil),                         // 94: tank.agent.v1.TreadPlan
-	(*GetTreadPlanRequest)(nil),               // 95: tank.agent.v1.GetTreadPlanRequest
-	(*GetTreadPlanResponse)(nil),              // 96: tank.agent.v1.GetTreadPlanResponse
-	(*EnsureAgentTreadRequest)(nil),           // 97: tank.agent.v1.EnsureAgentTreadRequest
-	(*EnsureAgentTreadResponse)(nil),          // 98: tank.agent.v1.EnsureAgentTreadResponse
-	(*RepoDelivery)(nil),                      // 99: tank.agent.v1.RepoDelivery
-	(*ChecksReport)(nil),                      // 100: tank.agent.v1.ChecksReport
-	(*FlakyStep)(nil),                         // 101: tank.agent.v1.FlakyStep
-	(*ListRepoDeliveryRequest)(nil),           // 102: tank.agent.v1.ListRepoDeliveryRequest
-	(*ListRepoDeliveryResponse)(nil),          // 103: tank.agent.v1.ListRepoDeliveryResponse
-	(*SetRepoDeliveryRequest)(nil),            // 104: tank.agent.v1.SetRepoDeliveryRequest
-	(*SetRepoDeliveryResponse)(nil),           // 105: tank.agent.v1.SetRepoDeliveryResponse
-	(*SetWorkspaceDeliveryRequest)(nil),       // 106: tank.agent.v1.SetWorkspaceDeliveryRequest
-	(*SetWorkspaceDeliveryResponse)(nil),      // 107: tank.agent.v1.SetWorkspaceDeliveryResponse
-	(*WorkspaceAuto)(nil),                     // 108: tank.agent.v1.WorkspaceAuto
-	(*GetWorkspaceAutoRequest)(nil),           // 109: tank.agent.v1.GetWorkspaceAutoRequest
-	(*GetWorkspaceAutoResponse)(nil),          // 110: tank.agent.v1.GetWorkspaceAutoResponse
-	(*SetWorkspaceAutoRequest)(nil),           // 111: tank.agent.v1.SetWorkspaceAutoRequest
-	(*SetWorkspaceAutoResponse)(nil),          // 112: tank.agent.v1.SetWorkspaceAutoResponse
-	(*PredictedWork)(nil),                     // 113: tank.agent.v1.PredictedWork
-	(*ListPredictedWorkRequest)(nil),          // 114: tank.agent.v1.ListPredictedWorkRequest
-	(*ListPredictedWorkResponse)(nil),         // 115: tank.agent.v1.ListPredictedWorkResponse
-	(*DismissPredictedWorkRequest)(nil),       // 116: tank.agent.v1.DismissPredictedWorkRequest
-	(*DismissPredictedWorkResponse)(nil),      // 117: tank.agent.v1.DismissPredictedWorkResponse
-	(*TakePredictedWorkRequest)(nil),          // 118: tank.agent.v1.TakePredictedWorkRequest
-	(*TakePredictedWorkResponse)(nil),         // 119: tank.agent.v1.TakePredictedWorkResponse
-	(*timestamppb.Timestamp)(nil),             // 120: google.protobuf.Timestamp
+	(*SpendByApplication)(nil),                // 67: tank.agent.v1.SpendByApplication
+	(*CostPerRunDay)(nil),                     // 68: tank.agent.v1.CostPerRunDay
+	(*GetWorkspaceSpendRequest)(nil),          // 69: tank.agent.v1.GetWorkspaceSpendRequest
+	(*GetWorkspaceSpendResponse)(nil),         // 70: tank.agent.v1.GetWorkspaceSpendResponse
+	(*GetTreadSwitchboardRequest)(nil),        // 71: tank.agent.v1.GetTreadSwitchboardRequest
+	(*GetTreadSwitchboardResponse)(nil),       // 72: tank.agent.v1.GetTreadSwitchboardResponse
+	(*SetTreadSettingsRequest)(nil),           // 73: tank.agent.v1.SetTreadSettingsRequest
+	(*SetTreadSettingsResponse)(nil),          // 74: tank.agent.v1.SetTreadSettingsResponse
+	(*GetRepoConnectionRequest)(nil),          // 75: tank.agent.v1.GetRepoConnectionRequest
+	(*GetRepoConnectionResponse)(nil),         // 76: tank.agent.v1.GetRepoConnectionResponse
+	(*StartGitHubConnectRequest)(nil),         // 77: tank.agent.v1.StartGitHubConnectRequest
+	(*StartGitHubConnectResponse)(nil),        // 78: tank.agent.v1.StartGitHubConnectResponse
+	(*BindRepoRequest)(nil),                   // 79: tank.agent.v1.BindRepoRequest
+	(*BindRepoResponse)(nil),                  // 80: tank.agent.v1.BindRepoResponse
+	(*UnbindRepoRequest)(nil),                 // 81: tank.agent.v1.UnbindRepoRequest
+	(*UnbindRepoResponse)(nil),                // 82: tank.agent.v1.UnbindRepoResponse
+	(*TreadSecurity)(nil),                     // 83: tank.agent.v1.TreadSecurity
+	(*WorkspaceDeployment)(nil),               // 84: tank.agent.v1.WorkspaceDeployment
+	(*ListWorkspaceDeploymentsRequest)(nil),   // 85: tank.agent.v1.ListWorkspaceDeploymentsRequest
+	(*ListWorkspaceDeploymentsResponse)(nil),  // 86: tank.agent.v1.ListWorkspaceDeploymentsResponse
+	(*ListTreadSecurityRequest)(nil),          // 87: tank.agent.v1.ListTreadSecurityRequest
+	(*ListTreadSecurityResponse)(nil),         // 88: tank.agent.v1.ListTreadSecurityResponse
+	(*TreadDeployment)(nil),                   // 89: tank.agent.v1.TreadDeployment
+	(*CreateTreadRepoRequest)(nil),            // 90: tank.agent.v1.CreateTreadRepoRequest
+	(*CreateTreadRepoResponse)(nil),           // 91: tank.agent.v1.CreateTreadRepoResponse
+	(*SetTreadDeploymentRequest)(nil),         // 92: tank.agent.v1.SetTreadDeploymentRequest
+	(*SetTreadDeploymentResponse)(nil),        // 93: tank.agent.v1.SetTreadDeploymentResponse
+	(*TreadPlanItem)(nil),                     // 94: tank.agent.v1.TreadPlanItem
+	(*TreadPlan)(nil),                         // 95: tank.agent.v1.TreadPlan
+	(*GetTreadPlanRequest)(nil),               // 96: tank.agent.v1.GetTreadPlanRequest
+	(*GetTreadPlanResponse)(nil),              // 97: tank.agent.v1.GetTreadPlanResponse
+	(*EnsureAgentTreadRequest)(nil),           // 98: tank.agent.v1.EnsureAgentTreadRequest
+	(*EnsureAgentTreadResponse)(nil),          // 99: tank.agent.v1.EnsureAgentTreadResponse
+	(*RepoDelivery)(nil),                      // 100: tank.agent.v1.RepoDelivery
+	(*ChecksReport)(nil),                      // 101: tank.agent.v1.ChecksReport
+	(*FlakyStep)(nil),                         // 102: tank.agent.v1.FlakyStep
+	(*ListRepoDeliveryRequest)(nil),           // 103: tank.agent.v1.ListRepoDeliveryRequest
+	(*ListRepoDeliveryResponse)(nil),          // 104: tank.agent.v1.ListRepoDeliveryResponse
+	(*SetRepoDeliveryRequest)(nil),            // 105: tank.agent.v1.SetRepoDeliveryRequest
+	(*SetRepoDeliveryResponse)(nil),           // 106: tank.agent.v1.SetRepoDeliveryResponse
+	(*SetWorkspaceDeliveryRequest)(nil),       // 107: tank.agent.v1.SetWorkspaceDeliveryRequest
+	(*SetWorkspaceDeliveryResponse)(nil),      // 108: tank.agent.v1.SetWorkspaceDeliveryResponse
+	(*WorkspaceAuto)(nil),                     // 109: tank.agent.v1.WorkspaceAuto
+	(*GetWorkspaceAutoRequest)(nil),           // 110: tank.agent.v1.GetWorkspaceAutoRequest
+	(*GetWorkspaceAutoResponse)(nil),          // 111: tank.agent.v1.GetWorkspaceAutoResponse
+	(*SetWorkspaceAutoRequest)(nil),           // 112: tank.agent.v1.SetWorkspaceAutoRequest
+	(*SetWorkspaceAutoResponse)(nil),          // 113: tank.agent.v1.SetWorkspaceAutoResponse
+	(*PredictedWork)(nil),                     // 114: tank.agent.v1.PredictedWork
+	(*ListPredictedWorkRequest)(nil),          // 115: tank.agent.v1.ListPredictedWorkRequest
+	(*ListPredictedWorkResponse)(nil),         // 116: tank.agent.v1.ListPredictedWorkResponse
+	(*DismissPredictedWorkRequest)(nil),       // 117: tank.agent.v1.DismissPredictedWorkRequest
+	(*DismissPredictedWorkResponse)(nil),      // 118: tank.agent.v1.DismissPredictedWorkResponse
+	(*TakePredictedWorkRequest)(nil),          // 119: tank.agent.v1.TakePredictedWorkRequest
+	(*TakePredictedWorkResponse)(nil),         // 120: tank.agent.v1.TakePredictedWorkResponse
+	(*timestamppb.Timestamp)(nil),             // 121: google.protobuf.Timestamp
 }
 var file_tank_agent_v1_agent_proto_depIdxs = []int32{
 	1,   // 0: tank.agent.v1.Agent.kind:type_name -> tank.agent.v1.AgentKind
 	0,   // 1: tank.agent.v1.Run.state:type_name -> tank.agent.v1.RunState
-	120, // 2: tank.agent.v1.Run.started_at:type_name -> google.protobuf.Timestamp
-	120, // 3: tank.agent.v1.Run.ended_at:type_name -> google.protobuf.Timestamp
-	120, // 4: tank.agent.v1.Run.acked_at:type_name -> google.protobuf.Timestamp
-	120, // 5: tank.agent.v1.Run.sandbox_ready_at:type_name -> google.protobuf.Timestamp
-	120, // 6: tank.agent.v1.Run.first_reply_at:type_name -> google.protobuf.Timestamp
-	120, // 7: tank.agent.v1.Run.state_changed_at:type_name -> google.protobuf.Timestamp
+	121, // 2: tank.agent.v1.Run.started_at:type_name -> google.protobuf.Timestamp
+	121, // 3: tank.agent.v1.Run.ended_at:type_name -> google.protobuf.Timestamp
+	121, // 4: tank.agent.v1.Run.acked_at:type_name -> google.protobuf.Timestamp
+	121, // 5: tank.agent.v1.Run.sandbox_ready_at:type_name -> google.protobuf.Timestamp
+	121, // 6: tank.agent.v1.Run.first_reply_at:type_name -> google.protobuf.Timestamp
+	121, // 7: tank.agent.v1.Run.state_changed_at:type_name -> google.protobuf.Timestamp
 	9,   // 8: tank.agent.v1.StartRunResponse.run:type_name -> tank.agent.v1.Run
-	120, // 9: tank.agent.v1.StartRunResponse.token_expires_at:type_name -> google.protobuf.Timestamp
+	121, // 9: tank.agent.v1.StartRunResponse.token_expires_at:type_name -> google.protobuf.Timestamp
 	12,  // 10: tank.agent.v1.StartRunResponse.refusal:type_name -> tank.agent.v1.RunRefusal
 	2,   // 11: tank.agent.v1.RunRefusal.reason:type_name -> tank.agent.v1.RunRefusalReason
 	3,   // 12: tank.agent.v1.RunRefusal.action:type_name -> tank.agent.v1.RunRefusalAction
@@ -9814,7 +9908,7 @@ var file_tank_agent_v1_agent_proto_depIdxs = []int32{
 	19,  // 14: tank.agent.v1.SetWorkspaceAgentSettingsRequest.settings:type_name -> tank.agent.v1.WorkspaceAgentSettings
 	19,  // 15: tank.agent.v1.SetWorkspaceAgentSettingsResponse.settings:type_name -> tank.agent.v1.WorkspaceAgentSettings
 	9,   // 16: tank.agent.v1.StopRunResponse.run:type_name -> tank.agent.v1.Run
-	120, // 17: tank.agent.v1.RenewRunTokenResponse.token_expires_at:type_name -> google.protobuf.Timestamp
+	121, // 17: tank.agent.v1.RenewRunTokenResponse.token_expires_at:type_name -> google.protobuf.Timestamp
 	4,   // 18: tank.agent.v1.PublishRunStreamRequest.kind:type_name -> tank.agent.v1.RunStreamKind
 	0,   // 19: tank.agent.v1.SetStatusRequest.state:type_name -> tank.agent.v1.RunState
 	9,   // 20: tank.agent.v1.SetStatusResponse.run:type_name -> tank.agent.v1.Run
@@ -9823,13 +9917,13 @@ var file_tank_agent_v1_agent_proto_depIdxs = []int32{
 	8,   // 23: tank.agent.v1.ListAgentsResponse.agents:type_name -> tank.agent.v1.Agent
 	48,  // 24: tank.agent.v1.RepoConnection.binding:type_name -> tank.agent.v1.RepoBinding
 	49,  // 25: tank.agent.v1.RepoConnection.access:type_name -> tank.agent.v1.RepoAccess
-	88,  // 26: tank.agent.v1.RepoConnection.deployment:type_name -> tank.agent.v1.TreadDeployment
+	89,  // 26: tank.agent.v1.RepoConnection.deployment:type_name -> tank.agent.v1.TreadDeployment
 	49,  // 27: tank.agent.v1.SetRepoAccessRequest.access:type_name -> tank.agent.v1.RepoAccess
 	49,  // 28: tank.agent.v1.SetRepoAccessResponse.access:type_name -> tank.agent.v1.RepoAccess
-	120, // 29: tank.agent.v1.RepoPreviewSetup.requested_at:type_name -> google.protobuf.Timestamp
+	121, // 29: tank.agent.v1.RepoPreviewSetup.requested_at:type_name -> google.protobuf.Timestamp
 	54,  // 30: tank.agent.v1.SetUpRepoPreviewsResponse.results:type_name -> tank.agent.v1.RepoPreviewSetup
 	54,  // 31: tank.agent.v1.ListRepoPreviewSetupsResponse.setups:type_name -> tank.agent.v1.RepoPreviewSetup
-	120, // 32: tank.agent.v1.HourBucket.hour:type_name -> google.protobuf.Timestamp
+	121, // 32: tank.agent.v1.HourBucket.hour:type_name -> google.protobuf.Timestamp
 	59,  // 33: tank.agent.v1.TreadMetrics.hours:type_name -> tank.agent.v1.HourBucket
 	61,  // 34: tank.agent.v1.TreadMetrics.people:type_name -> tank.agent.v1.SpendByPerson
 	62,  // 35: tank.agent.v1.TreadMetrics.treads:type_name -> tank.agent.v1.SpendByTread
@@ -9840,137 +9934,138 @@ var file_tank_agent_v1_agent_proto_depIdxs = []int32{
 	63,  // 40: tank.agent.v1.WorkspaceSpend.teams:type_name -> tank.agent.v1.SpendByTeam
 	65,  // 41: tank.agent.v1.WorkspaceSpend.kinds:type_name -> tank.agent.v1.SpendByKind
 	64,  // 42: tank.agent.v1.WorkspaceSpend.days:type_name -> tank.agent.v1.SpendByDay
-	67,  // 43: tank.agent.v1.WorkspaceSpend.cost_per_run:type_name -> tank.agent.v1.CostPerRunDay
-	66,  // 44: tank.agent.v1.GetWorkspaceSpendResponse.spend:type_name -> tank.agent.v1.WorkspaceSpend
-	60,  // 45: tank.agent.v1.GetTreadSwitchboardResponse.metrics:type_name -> tank.agent.v1.TreadMetrics
-	58,  // 46: tank.agent.v1.GetTreadSwitchboardResponse.settings:type_name -> tank.agent.v1.TreadSettings
-	108, // 47: tank.agent.v1.GetTreadSwitchboardResponse.workspace_auto:type_name -> tank.agent.v1.WorkspaceAuto
-	58,  // 48: tank.agent.v1.SetTreadSettingsRequest.settings:type_name -> tank.agent.v1.TreadSettings
-	58,  // 49: tank.agent.v1.SetTreadSettingsResponse.settings:type_name -> tank.agent.v1.TreadSettings
-	50,  // 50: tank.agent.v1.GetRepoConnectionResponse.connection:type_name -> tank.agent.v1.RepoConnection
-	48,  // 51: tank.agent.v1.BindRepoResponse.binding:type_name -> tank.agent.v1.RepoBinding
-	120, // 52: tank.agent.v1.TreadSecurity.scanned_at:type_name -> google.protobuf.Timestamp
-	88,  // 53: tank.agent.v1.WorkspaceDeployment.deployment:type_name -> tank.agent.v1.TreadDeployment
-	83,  // 54: tank.agent.v1.ListWorkspaceDeploymentsResponse.deployments:type_name -> tank.agent.v1.WorkspaceDeployment
-	82,  // 55: tank.agent.v1.ListTreadSecurityResponse.treads:type_name -> tank.agent.v1.TreadSecurity
-	120, // 56: tank.agent.v1.TreadDeployment.updated_at:type_name -> google.protobuf.Timestamp
-	48,  // 57: tank.agent.v1.CreateTreadRepoResponse.binding:type_name -> tank.agent.v1.RepoBinding
-	88,  // 58: tank.agent.v1.CreateTreadRepoResponse.deployment:type_name -> tank.agent.v1.TreadDeployment
-	88,  // 59: tank.agent.v1.SetTreadDeploymentResponse.deployment:type_name -> tank.agent.v1.TreadDeployment
-	5,   // 60: tank.agent.v1.TreadPlanItem.status:type_name -> tank.agent.v1.PlanItemStatus
-	93,  // 61: tank.agent.v1.TreadPlan.items:type_name -> tank.agent.v1.TreadPlanItem
-	120, // 62: tank.agent.v1.TreadPlan.updated_at:type_name -> google.protobuf.Timestamp
-	94,  // 63: tank.agent.v1.GetTreadPlanResponse.plan:type_name -> tank.agent.v1.TreadPlan
-	6,   // 64: tank.agent.v1.RepoDelivery.mode:type_name -> tank.agent.v1.DeliveryMode
-	120, // 65: tank.agent.v1.RepoDelivery.updated_at:type_name -> google.protobuf.Timestamp
-	7,   // 66: tank.agent.v1.RepoDelivery.checks_mode:type_name -> tank.agent.v1.ChecksMode
-	100, // 67: tank.agent.v1.RepoDelivery.checks_report:type_name -> tank.agent.v1.ChecksReport
-	101, // 68: tank.agent.v1.ChecksReport.flaky:type_name -> tank.agent.v1.FlakyStep
-	120, // 69: tank.agent.v1.ChecksReport.last_at:type_name -> google.protobuf.Timestamp
-	99,  // 70: tank.agent.v1.ListRepoDeliveryResponse.repos:type_name -> tank.agent.v1.RepoDelivery
-	6,   // 71: tank.agent.v1.ListRepoDeliveryResponse.workspace_default:type_name -> tank.agent.v1.DeliveryMode
-	7,   // 72: tank.agent.v1.ListRepoDeliveryResponse.workspace_checks_mode:type_name -> tank.agent.v1.ChecksMode
-	6,   // 73: tank.agent.v1.SetRepoDeliveryRequest.mode:type_name -> tank.agent.v1.DeliveryMode
-	7,   // 74: tank.agent.v1.SetRepoDeliveryRequest.checks_mode:type_name -> tank.agent.v1.ChecksMode
-	99,  // 75: tank.agent.v1.SetRepoDeliveryResponse.repo:type_name -> tank.agent.v1.RepoDelivery
-	6,   // 76: tank.agent.v1.SetWorkspaceDeliveryRequest.mode:type_name -> tank.agent.v1.DeliveryMode
-	7,   // 77: tank.agent.v1.SetWorkspaceDeliveryRequest.checks_mode:type_name -> tank.agent.v1.ChecksMode
-	103, // 78: tank.agent.v1.SetWorkspaceDeliveryResponse.delivery:type_name -> tank.agent.v1.ListRepoDeliveryResponse
-	120, // 79: tank.agent.v1.WorkspaceAuto.updated_at:type_name -> google.protobuf.Timestamp
-	108, // 80: tank.agent.v1.GetWorkspaceAutoResponse.auto:type_name -> tank.agent.v1.WorkspaceAuto
-	108, // 81: tank.agent.v1.SetWorkspaceAutoResponse.auto:type_name -> tank.agent.v1.WorkspaceAuto
-	120, // 82: tank.agent.v1.PredictedWork.created_at:type_name -> google.protobuf.Timestamp
-	120, // 83: tank.agent.v1.PredictedWork.ready_at:type_name -> google.protobuf.Timestamp
-	113, // 84: tank.agent.v1.ListPredictedWorkResponse.work:type_name -> tank.agent.v1.PredictedWork
-	10,  // 85: tank.agent.v1.AgentService.StartRun:input_type -> tank.agent.v1.StartRunRequest
-	13,  // 86: tank.agent.v1.AgentService.OpenThread:input_type -> tank.agent.v1.OpenThreadRequest
-	15,  // 87: tank.agent.v1.AgentService.Reply:input_type -> tank.agent.v1.ReplyRequest
-	17,  // 88: tank.agent.v1.AgentService.ShowWorking:input_type -> tank.agent.v1.ShowWorkingRequest
-	20,  // 89: tank.agent.v1.AgentService.GetWorkspaceAgentSettings:input_type -> tank.agent.v1.GetWorkspaceAgentSettingsRequest
-	22,  // 90: tank.agent.v1.AgentService.SetWorkspaceAgentSettings:input_type -> tank.agent.v1.SetWorkspaceAgentSettingsRequest
-	95,  // 91: tank.agent.v1.AgentService.GetTreadPlan:input_type -> tank.agent.v1.GetTreadPlanRequest
-	24,  // 92: tank.agent.v1.AgentService.StopRun:input_type -> tank.agent.v1.StopRunRequest
-	26,  // 93: tank.agent.v1.AgentService.Heartbeat:input_type -> tank.agent.v1.HeartbeatRequest
-	28,  // 94: tank.agent.v1.AgentService.RenewRunToken:input_type -> tank.agent.v1.RenewRunTokenRequest
-	32,  // 95: tank.agent.v1.AgentService.GetRunStreamTail:input_type -> tank.agent.v1.GetRunStreamTailRequest
-	30,  // 96: tank.agent.v1.AgentService.PublishRunStream:input_type -> tank.agent.v1.PublishRunStreamRequest
-	34,  // 97: tank.agent.v1.AgentService.SetStatus:input_type -> tank.agent.v1.SetStatusRequest
-	36,  // 98: tank.agent.v1.AgentService.SetProductBrand:input_type -> tank.agent.v1.SetProductBrandRequest
-	38,  // 99: tank.agent.v1.AgentService.SetProductLanding:input_type -> tank.agent.v1.SetProductLandingRequest
-	40,  // 100: tank.agent.v1.AgentService.RecordProductFinding:input_type -> tank.agent.v1.RecordProductFindingRequest
-	42,  // 101: tank.agent.v1.AgentService.GetRun:input_type -> tank.agent.v1.GetRunRequest
-	44,  // 102: tank.agent.v1.AgentService.ListRuns:input_type -> tank.agent.v1.ListRunsRequest
-	46,  // 103: tank.agent.v1.AgentService.ListAgents:input_type -> tank.agent.v1.ListAgentsRequest
-	74,  // 104: tank.agent.v1.AgentService.GetRepoConnection:input_type -> tank.agent.v1.GetRepoConnectionRequest
-	76,  // 105: tank.agent.v1.AgentService.StartGitHubConnect:input_type -> tank.agent.v1.StartGitHubConnectRequest
-	78,  // 106: tank.agent.v1.AgentService.BindRepo:input_type -> tank.agent.v1.BindRepoRequest
-	80,  // 107: tank.agent.v1.AgentService.UnbindRepo:input_type -> tank.agent.v1.UnbindRepoRequest
-	51,  // 108: tank.agent.v1.AgentService.SetRepoAccess:input_type -> tank.agent.v1.SetRepoAccessRequest
-	89,  // 109: tank.agent.v1.AgentService.CreateTreadRepo:input_type -> tank.agent.v1.CreateTreadRepoRequest
-	91,  // 110: tank.agent.v1.AgentService.SetTreadDeployment:input_type -> tank.agent.v1.SetTreadDeploymentRequest
-	53,  // 111: tank.agent.v1.AgentService.SetUpRepoPreviews:input_type -> tank.agent.v1.SetUpRepoPreviewsRequest
-	56,  // 112: tank.agent.v1.AgentService.ListRepoPreviewSetups:input_type -> tank.agent.v1.ListRepoPreviewSetupsRequest
-	102, // 113: tank.agent.v1.AgentService.ListRepoDelivery:input_type -> tank.agent.v1.ListRepoDeliveryRequest
-	104, // 114: tank.agent.v1.AgentService.SetRepoDelivery:input_type -> tank.agent.v1.SetRepoDeliveryRequest
-	106, // 115: tank.agent.v1.AgentService.SetWorkspaceDelivery:input_type -> tank.agent.v1.SetWorkspaceDeliveryRequest
-	114, // 116: tank.agent.v1.AgentService.ListPredictedWork:input_type -> tank.agent.v1.ListPredictedWorkRequest
-	116, // 117: tank.agent.v1.AgentService.DismissPredictedWork:input_type -> tank.agent.v1.DismissPredictedWorkRequest
-	118, // 118: tank.agent.v1.AgentService.TakePredictedWork:input_type -> tank.agent.v1.TakePredictedWorkRequest
-	70,  // 119: tank.agent.v1.AgentService.GetTreadSwitchboard:input_type -> tank.agent.v1.GetTreadSwitchboardRequest
-	72,  // 120: tank.agent.v1.AgentService.SetTreadSettings:input_type -> tank.agent.v1.SetTreadSettingsRequest
-	109, // 121: tank.agent.v1.AgentService.GetWorkspaceAuto:input_type -> tank.agent.v1.GetWorkspaceAutoRequest
-	111, // 122: tank.agent.v1.AgentService.SetWorkspaceAuto:input_type -> tank.agent.v1.SetWorkspaceAutoRequest
-	68,  // 123: tank.agent.v1.AgentService.GetWorkspaceSpend:input_type -> tank.agent.v1.GetWorkspaceSpendRequest
-	86,  // 124: tank.agent.v1.AgentService.ListTreadSecurity:input_type -> tank.agent.v1.ListTreadSecurityRequest
-	84,  // 125: tank.agent.v1.AgentService.ListWorkspaceDeployments:input_type -> tank.agent.v1.ListWorkspaceDeploymentsRequest
-	97,  // 126: tank.agent.v1.AgentService.EnsureAgentTread:input_type -> tank.agent.v1.EnsureAgentTreadRequest
-	11,  // 127: tank.agent.v1.AgentService.StartRun:output_type -> tank.agent.v1.StartRunResponse
-	14,  // 128: tank.agent.v1.AgentService.OpenThread:output_type -> tank.agent.v1.OpenThreadResponse
-	16,  // 129: tank.agent.v1.AgentService.Reply:output_type -> tank.agent.v1.ReplyResponse
-	18,  // 130: tank.agent.v1.AgentService.ShowWorking:output_type -> tank.agent.v1.ShowWorkingResponse
-	21,  // 131: tank.agent.v1.AgentService.GetWorkspaceAgentSettings:output_type -> tank.agent.v1.GetWorkspaceAgentSettingsResponse
-	23,  // 132: tank.agent.v1.AgentService.SetWorkspaceAgentSettings:output_type -> tank.agent.v1.SetWorkspaceAgentSettingsResponse
-	96,  // 133: tank.agent.v1.AgentService.GetTreadPlan:output_type -> tank.agent.v1.GetTreadPlanResponse
-	25,  // 134: tank.agent.v1.AgentService.StopRun:output_type -> tank.agent.v1.StopRunResponse
-	27,  // 135: tank.agent.v1.AgentService.Heartbeat:output_type -> tank.agent.v1.HeartbeatResponse
-	29,  // 136: tank.agent.v1.AgentService.RenewRunToken:output_type -> tank.agent.v1.RenewRunTokenResponse
-	33,  // 137: tank.agent.v1.AgentService.GetRunStreamTail:output_type -> tank.agent.v1.GetRunStreamTailResponse
-	31,  // 138: tank.agent.v1.AgentService.PublishRunStream:output_type -> tank.agent.v1.PublishRunStreamResponse
-	35,  // 139: tank.agent.v1.AgentService.SetStatus:output_type -> tank.agent.v1.SetStatusResponse
-	37,  // 140: tank.agent.v1.AgentService.SetProductBrand:output_type -> tank.agent.v1.SetProductBrandResponse
-	39,  // 141: tank.agent.v1.AgentService.SetProductLanding:output_type -> tank.agent.v1.SetProductLandingResponse
-	41,  // 142: tank.agent.v1.AgentService.RecordProductFinding:output_type -> tank.agent.v1.RecordProductFindingResponse
-	43,  // 143: tank.agent.v1.AgentService.GetRun:output_type -> tank.agent.v1.GetRunResponse
-	45,  // 144: tank.agent.v1.AgentService.ListRuns:output_type -> tank.agent.v1.ListRunsResponse
-	47,  // 145: tank.agent.v1.AgentService.ListAgents:output_type -> tank.agent.v1.ListAgentsResponse
-	75,  // 146: tank.agent.v1.AgentService.GetRepoConnection:output_type -> tank.agent.v1.GetRepoConnectionResponse
-	77,  // 147: tank.agent.v1.AgentService.StartGitHubConnect:output_type -> tank.agent.v1.StartGitHubConnectResponse
-	79,  // 148: tank.agent.v1.AgentService.BindRepo:output_type -> tank.agent.v1.BindRepoResponse
-	81,  // 149: tank.agent.v1.AgentService.UnbindRepo:output_type -> tank.agent.v1.UnbindRepoResponse
-	52,  // 150: tank.agent.v1.AgentService.SetRepoAccess:output_type -> tank.agent.v1.SetRepoAccessResponse
-	90,  // 151: tank.agent.v1.AgentService.CreateTreadRepo:output_type -> tank.agent.v1.CreateTreadRepoResponse
-	92,  // 152: tank.agent.v1.AgentService.SetTreadDeployment:output_type -> tank.agent.v1.SetTreadDeploymentResponse
-	55,  // 153: tank.agent.v1.AgentService.SetUpRepoPreviews:output_type -> tank.agent.v1.SetUpRepoPreviewsResponse
-	57,  // 154: tank.agent.v1.AgentService.ListRepoPreviewSetups:output_type -> tank.agent.v1.ListRepoPreviewSetupsResponse
-	103, // 155: tank.agent.v1.AgentService.ListRepoDelivery:output_type -> tank.agent.v1.ListRepoDeliveryResponse
-	105, // 156: tank.agent.v1.AgentService.SetRepoDelivery:output_type -> tank.agent.v1.SetRepoDeliveryResponse
-	107, // 157: tank.agent.v1.AgentService.SetWorkspaceDelivery:output_type -> tank.agent.v1.SetWorkspaceDeliveryResponse
-	115, // 158: tank.agent.v1.AgentService.ListPredictedWork:output_type -> tank.agent.v1.ListPredictedWorkResponse
-	117, // 159: tank.agent.v1.AgentService.DismissPredictedWork:output_type -> tank.agent.v1.DismissPredictedWorkResponse
-	119, // 160: tank.agent.v1.AgentService.TakePredictedWork:output_type -> tank.agent.v1.TakePredictedWorkResponse
-	71,  // 161: tank.agent.v1.AgentService.GetTreadSwitchboard:output_type -> tank.agent.v1.GetTreadSwitchboardResponse
-	73,  // 162: tank.agent.v1.AgentService.SetTreadSettings:output_type -> tank.agent.v1.SetTreadSettingsResponse
-	110, // 163: tank.agent.v1.AgentService.GetWorkspaceAuto:output_type -> tank.agent.v1.GetWorkspaceAutoResponse
-	112, // 164: tank.agent.v1.AgentService.SetWorkspaceAuto:output_type -> tank.agent.v1.SetWorkspaceAutoResponse
-	69,  // 165: tank.agent.v1.AgentService.GetWorkspaceSpend:output_type -> tank.agent.v1.GetWorkspaceSpendResponse
-	87,  // 166: tank.agent.v1.AgentService.ListTreadSecurity:output_type -> tank.agent.v1.ListTreadSecurityResponse
-	85,  // 167: tank.agent.v1.AgentService.ListWorkspaceDeployments:output_type -> tank.agent.v1.ListWorkspaceDeploymentsResponse
-	98,  // 168: tank.agent.v1.AgentService.EnsureAgentTread:output_type -> tank.agent.v1.EnsureAgentTreadResponse
-	127, // [127:169] is the sub-list for method output_type
-	85,  // [85:127] is the sub-list for method input_type
-	85,  // [85:85] is the sub-list for extension type_name
-	85,  // [85:85] is the sub-list for extension extendee
-	0,   // [0:85] is the sub-list for field type_name
+	68,  // 43: tank.agent.v1.WorkspaceSpend.cost_per_run:type_name -> tank.agent.v1.CostPerRunDay
+	67,  // 44: tank.agent.v1.WorkspaceSpend.neural_api_apps:type_name -> tank.agent.v1.SpendByApplication
+	66,  // 45: tank.agent.v1.GetWorkspaceSpendResponse.spend:type_name -> tank.agent.v1.WorkspaceSpend
+	60,  // 46: tank.agent.v1.GetTreadSwitchboardResponse.metrics:type_name -> tank.agent.v1.TreadMetrics
+	58,  // 47: tank.agent.v1.GetTreadSwitchboardResponse.settings:type_name -> tank.agent.v1.TreadSettings
+	109, // 48: tank.agent.v1.GetTreadSwitchboardResponse.workspace_auto:type_name -> tank.agent.v1.WorkspaceAuto
+	58,  // 49: tank.agent.v1.SetTreadSettingsRequest.settings:type_name -> tank.agent.v1.TreadSettings
+	58,  // 50: tank.agent.v1.SetTreadSettingsResponse.settings:type_name -> tank.agent.v1.TreadSettings
+	50,  // 51: tank.agent.v1.GetRepoConnectionResponse.connection:type_name -> tank.agent.v1.RepoConnection
+	48,  // 52: tank.agent.v1.BindRepoResponse.binding:type_name -> tank.agent.v1.RepoBinding
+	121, // 53: tank.agent.v1.TreadSecurity.scanned_at:type_name -> google.protobuf.Timestamp
+	89,  // 54: tank.agent.v1.WorkspaceDeployment.deployment:type_name -> tank.agent.v1.TreadDeployment
+	84,  // 55: tank.agent.v1.ListWorkspaceDeploymentsResponse.deployments:type_name -> tank.agent.v1.WorkspaceDeployment
+	83,  // 56: tank.agent.v1.ListTreadSecurityResponse.treads:type_name -> tank.agent.v1.TreadSecurity
+	121, // 57: tank.agent.v1.TreadDeployment.updated_at:type_name -> google.protobuf.Timestamp
+	48,  // 58: tank.agent.v1.CreateTreadRepoResponse.binding:type_name -> tank.agent.v1.RepoBinding
+	89,  // 59: tank.agent.v1.CreateTreadRepoResponse.deployment:type_name -> tank.agent.v1.TreadDeployment
+	89,  // 60: tank.agent.v1.SetTreadDeploymentResponse.deployment:type_name -> tank.agent.v1.TreadDeployment
+	5,   // 61: tank.agent.v1.TreadPlanItem.status:type_name -> tank.agent.v1.PlanItemStatus
+	94,  // 62: tank.agent.v1.TreadPlan.items:type_name -> tank.agent.v1.TreadPlanItem
+	121, // 63: tank.agent.v1.TreadPlan.updated_at:type_name -> google.protobuf.Timestamp
+	95,  // 64: tank.agent.v1.GetTreadPlanResponse.plan:type_name -> tank.agent.v1.TreadPlan
+	6,   // 65: tank.agent.v1.RepoDelivery.mode:type_name -> tank.agent.v1.DeliveryMode
+	121, // 66: tank.agent.v1.RepoDelivery.updated_at:type_name -> google.protobuf.Timestamp
+	7,   // 67: tank.agent.v1.RepoDelivery.checks_mode:type_name -> tank.agent.v1.ChecksMode
+	101, // 68: tank.agent.v1.RepoDelivery.checks_report:type_name -> tank.agent.v1.ChecksReport
+	102, // 69: tank.agent.v1.ChecksReport.flaky:type_name -> tank.agent.v1.FlakyStep
+	121, // 70: tank.agent.v1.ChecksReport.last_at:type_name -> google.protobuf.Timestamp
+	100, // 71: tank.agent.v1.ListRepoDeliveryResponse.repos:type_name -> tank.agent.v1.RepoDelivery
+	6,   // 72: tank.agent.v1.ListRepoDeliveryResponse.workspace_default:type_name -> tank.agent.v1.DeliveryMode
+	7,   // 73: tank.agent.v1.ListRepoDeliveryResponse.workspace_checks_mode:type_name -> tank.agent.v1.ChecksMode
+	6,   // 74: tank.agent.v1.SetRepoDeliveryRequest.mode:type_name -> tank.agent.v1.DeliveryMode
+	7,   // 75: tank.agent.v1.SetRepoDeliveryRequest.checks_mode:type_name -> tank.agent.v1.ChecksMode
+	100, // 76: tank.agent.v1.SetRepoDeliveryResponse.repo:type_name -> tank.agent.v1.RepoDelivery
+	6,   // 77: tank.agent.v1.SetWorkspaceDeliveryRequest.mode:type_name -> tank.agent.v1.DeliveryMode
+	7,   // 78: tank.agent.v1.SetWorkspaceDeliveryRequest.checks_mode:type_name -> tank.agent.v1.ChecksMode
+	104, // 79: tank.agent.v1.SetWorkspaceDeliveryResponse.delivery:type_name -> tank.agent.v1.ListRepoDeliveryResponse
+	121, // 80: tank.agent.v1.WorkspaceAuto.updated_at:type_name -> google.protobuf.Timestamp
+	109, // 81: tank.agent.v1.GetWorkspaceAutoResponse.auto:type_name -> tank.agent.v1.WorkspaceAuto
+	109, // 82: tank.agent.v1.SetWorkspaceAutoResponse.auto:type_name -> tank.agent.v1.WorkspaceAuto
+	121, // 83: tank.agent.v1.PredictedWork.created_at:type_name -> google.protobuf.Timestamp
+	121, // 84: tank.agent.v1.PredictedWork.ready_at:type_name -> google.protobuf.Timestamp
+	114, // 85: tank.agent.v1.ListPredictedWorkResponse.work:type_name -> tank.agent.v1.PredictedWork
+	10,  // 86: tank.agent.v1.AgentService.StartRun:input_type -> tank.agent.v1.StartRunRequest
+	13,  // 87: tank.agent.v1.AgentService.OpenThread:input_type -> tank.agent.v1.OpenThreadRequest
+	15,  // 88: tank.agent.v1.AgentService.Reply:input_type -> tank.agent.v1.ReplyRequest
+	17,  // 89: tank.agent.v1.AgentService.ShowWorking:input_type -> tank.agent.v1.ShowWorkingRequest
+	20,  // 90: tank.agent.v1.AgentService.GetWorkspaceAgentSettings:input_type -> tank.agent.v1.GetWorkspaceAgentSettingsRequest
+	22,  // 91: tank.agent.v1.AgentService.SetWorkspaceAgentSettings:input_type -> tank.agent.v1.SetWorkspaceAgentSettingsRequest
+	96,  // 92: tank.agent.v1.AgentService.GetTreadPlan:input_type -> tank.agent.v1.GetTreadPlanRequest
+	24,  // 93: tank.agent.v1.AgentService.StopRun:input_type -> tank.agent.v1.StopRunRequest
+	26,  // 94: tank.agent.v1.AgentService.Heartbeat:input_type -> tank.agent.v1.HeartbeatRequest
+	28,  // 95: tank.agent.v1.AgentService.RenewRunToken:input_type -> tank.agent.v1.RenewRunTokenRequest
+	32,  // 96: tank.agent.v1.AgentService.GetRunStreamTail:input_type -> tank.agent.v1.GetRunStreamTailRequest
+	30,  // 97: tank.agent.v1.AgentService.PublishRunStream:input_type -> tank.agent.v1.PublishRunStreamRequest
+	34,  // 98: tank.agent.v1.AgentService.SetStatus:input_type -> tank.agent.v1.SetStatusRequest
+	36,  // 99: tank.agent.v1.AgentService.SetProductBrand:input_type -> tank.agent.v1.SetProductBrandRequest
+	38,  // 100: tank.agent.v1.AgentService.SetProductLanding:input_type -> tank.agent.v1.SetProductLandingRequest
+	40,  // 101: tank.agent.v1.AgentService.RecordProductFinding:input_type -> tank.agent.v1.RecordProductFindingRequest
+	42,  // 102: tank.agent.v1.AgentService.GetRun:input_type -> tank.agent.v1.GetRunRequest
+	44,  // 103: tank.agent.v1.AgentService.ListRuns:input_type -> tank.agent.v1.ListRunsRequest
+	46,  // 104: tank.agent.v1.AgentService.ListAgents:input_type -> tank.agent.v1.ListAgentsRequest
+	75,  // 105: tank.agent.v1.AgentService.GetRepoConnection:input_type -> tank.agent.v1.GetRepoConnectionRequest
+	77,  // 106: tank.agent.v1.AgentService.StartGitHubConnect:input_type -> tank.agent.v1.StartGitHubConnectRequest
+	79,  // 107: tank.agent.v1.AgentService.BindRepo:input_type -> tank.agent.v1.BindRepoRequest
+	81,  // 108: tank.agent.v1.AgentService.UnbindRepo:input_type -> tank.agent.v1.UnbindRepoRequest
+	51,  // 109: tank.agent.v1.AgentService.SetRepoAccess:input_type -> tank.agent.v1.SetRepoAccessRequest
+	90,  // 110: tank.agent.v1.AgentService.CreateTreadRepo:input_type -> tank.agent.v1.CreateTreadRepoRequest
+	92,  // 111: tank.agent.v1.AgentService.SetTreadDeployment:input_type -> tank.agent.v1.SetTreadDeploymentRequest
+	53,  // 112: tank.agent.v1.AgentService.SetUpRepoPreviews:input_type -> tank.agent.v1.SetUpRepoPreviewsRequest
+	56,  // 113: tank.agent.v1.AgentService.ListRepoPreviewSetups:input_type -> tank.agent.v1.ListRepoPreviewSetupsRequest
+	103, // 114: tank.agent.v1.AgentService.ListRepoDelivery:input_type -> tank.agent.v1.ListRepoDeliveryRequest
+	105, // 115: tank.agent.v1.AgentService.SetRepoDelivery:input_type -> tank.agent.v1.SetRepoDeliveryRequest
+	107, // 116: tank.agent.v1.AgentService.SetWorkspaceDelivery:input_type -> tank.agent.v1.SetWorkspaceDeliveryRequest
+	115, // 117: tank.agent.v1.AgentService.ListPredictedWork:input_type -> tank.agent.v1.ListPredictedWorkRequest
+	117, // 118: tank.agent.v1.AgentService.DismissPredictedWork:input_type -> tank.agent.v1.DismissPredictedWorkRequest
+	119, // 119: tank.agent.v1.AgentService.TakePredictedWork:input_type -> tank.agent.v1.TakePredictedWorkRequest
+	71,  // 120: tank.agent.v1.AgentService.GetTreadSwitchboard:input_type -> tank.agent.v1.GetTreadSwitchboardRequest
+	73,  // 121: tank.agent.v1.AgentService.SetTreadSettings:input_type -> tank.agent.v1.SetTreadSettingsRequest
+	110, // 122: tank.agent.v1.AgentService.GetWorkspaceAuto:input_type -> tank.agent.v1.GetWorkspaceAutoRequest
+	112, // 123: tank.agent.v1.AgentService.SetWorkspaceAuto:input_type -> tank.agent.v1.SetWorkspaceAutoRequest
+	69,  // 124: tank.agent.v1.AgentService.GetWorkspaceSpend:input_type -> tank.agent.v1.GetWorkspaceSpendRequest
+	87,  // 125: tank.agent.v1.AgentService.ListTreadSecurity:input_type -> tank.agent.v1.ListTreadSecurityRequest
+	85,  // 126: tank.agent.v1.AgentService.ListWorkspaceDeployments:input_type -> tank.agent.v1.ListWorkspaceDeploymentsRequest
+	98,  // 127: tank.agent.v1.AgentService.EnsureAgentTread:input_type -> tank.agent.v1.EnsureAgentTreadRequest
+	11,  // 128: tank.agent.v1.AgentService.StartRun:output_type -> tank.agent.v1.StartRunResponse
+	14,  // 129: tank.agent.v1.AgentService.OpenThread:output_type -> tank.agent.v1.OpenThreadResponse
+	16,  // 130: tank.agent.v1.AgentService.Reply:output_type -> tank.agent.v1.ReplyResponse
+	18,  // 131: tank.agent.v1.AgentService.ShowWorking:output_type -> tank.agent.v1.ShowWorkingResponse
+	21,  // 132: tank.agent.v1.AgentService.GetWorkspaceAgentSettings:output_type -> tank.agent.v1.GetWorkspaceAgentSettingsResponse
+	23,  // 133: tank.agent.v1.AgentService.SetWorkspaceAgentSettings:output_type -> tank.agent.v1.SetWorkspaceAgentSettingsResponse
+	97,  // 134: tank.agent.v1.AgentService.GetTreadPlan:output_type -> tank.agent.v1.GetTreadPlanResponse
+	25,  // 135: tank.agent.v1.AgentService.StopRun:output_type -> tank.agent.v1.StopRunResponse
+	27,  // 136: tank.agent.v1.AgentService.Heartbeat:output_type -> tank.agent.v1.HeartbeatResponse
+	29,  // 137: tank.agent.v1.AgentService.RenewRunToken:output_type -> tank.agent.v1.RenewRunTokenResponse
+	33,  // 138: tank.agent.v1.AgentService.GetRunStreamTail:output_type -> tank.agent.v1.GetRunStreamTailResponse
+	31,  // 139: tank.agent.v1.AgentService.PublishRunStream:output_type -> tank.agent.v1.PublishRunStreamResponse
+	35,  // 140: tank.agent.v1.AgentService.SetStatus:output_type -> tank.agent.v1.SetStatusResponse
+	37,  // 141: tank.agent.v1.AgentService.SetProductBrand:output_type -> tank.agent.v1.SetProductBrandResponse
+	39,  // 142: tank.agent.v1.AgentService.SetProductLanding:output_type -> tank.agent.v1.SetProductLandingResponse
+	41,  // 143: tank.agent.v1.AgentService.RecordProductFinding:output_type -> tank.agent.v1.RecordProductFindingResponse
+	43,  // 144: tank.agent.v1.AgentService.GetRun:output_type -> tank.agent.v1.GetRunResponse
+	45,  // 145: tank.agent.v1.AgentService.ListRuns:output_type -> tank.agent.v1.ListRunsResponse
+	47,  // 146: tank.agent.v1.AgentService.ListAgents:output_type -> tank.agent.v1.ListAgentsResponse
+	76,  // 147: tank.agent.v1.AgentService.GetRepoConnection:output_type -> tank.agent.v1.GetRepoConnectionResponse
+	78,  // 148: tank.agent.v1.AgentService.StartGitHubConnect:output_type -> tank.agent.v1.StartGitHubConnectResponse
+	80,  // 149: tank.agent.v1.AgentService.BindRepo:output_type -> tank.agent.v1.BindRepoResponse
+	82,  // 150: tank.agent.v1.AgentService.UnbindRepo:output_type -> tank.agent.v1.UnbindRepoResponse
+	52,  // 151: tank.agent.v1.AgentService.SetRepoAccess:output_type -> tank.agent.v1.SetRepoAccessResponse
+	91,  // 152: tank.agent.v1.AgentService.CreateTreadRepo:output_type -> tank.agent.v1.CreateTreadRepoResponse
+	93,  // 153: tank.agent.v1.AgentService.SetTreadDeployment:output_type -> tank.agent.v1.SetTreadDeploymentResponse
+	55,  // 154: tank.agent.v1.AgentService.SetUpRepoPreviews:output_type -> tank.agent.v1.SetUpRepoPreviewsResponse
+	57,  // 155: tank.agent.v1.AgentService.ListRepoPreviewSetups:output_type -> tank.agent.v1.ListRepoPreviewSetupsResponse
+	104, // 156: tank.agent.v1.AgentService.ListRepoDelivery:output_type -> tank.agent.v1.ListRepoDeliveryResponse
+	106, // 157: tank.agent.v1.AgentService.SetRepoDelivery:output_type -> tank.agent.v1.SetRepoDeliveryResponse
+	108, // 158: tank.agent.v1.AgentService.SetWorkspaceDelivery:output_type -> tank.agent.v1.SetWorkspaceDeliveryResponse
+	116, // 159: tank.agent.v1.AgentService.ListPredictedWork:output_type -> tank.agent.v1.ListPredictedWorkResponse
+	118, // 160: tank.agent.v1.AgentService.DismissPredictedWork:output_type -> tank.agent.v1.DismissPredictedWorkResponse
+	120, // 161: tank.agent.v1.AgentService.TakePredictedWork:output_type -> tank.agent.v1.TakePredictedWorkResponse
+	72,  // 162: tank.agent.v1.AgentService.GetTreadSwitchboard:output_type -> tank.agent.v1.GetTreadSwitchboardResponse
+	74,  // 163: tank.agent.v1.AgentService.SetTreadSettings:output_type -> tank.agent.v1.SetTreadSettingsResponse
+	111, // 164: tank.agent.v1.AgentService.GetWorkspaceAuto:output_type -> tank.agent.v1.GetWorkspaceAutoResponse
+	113, // 165: tank.agent.v1.AgentService.SetWorkspaceAuto:output_type -> tank.agent.v1.SetWorkspaceAutoResponse
+	70,  // 166: tank.agent.v1.AgentService.GetWorkspaceSpend:output_type -> tank.agent.v1.GetWorkspaceSpendResponse
+	88,  // 167: tank.agent.v1.AgentService.ListTreadSecurity:output_type -> tank.agent.v1.ListTreadSecurityResponse
+	86,  // 168: tank.agent.v1.AgentService.ListWorkspaceDeployments:output_type -> tank.agent.v1.ListWorkspaceDeploymentsResponse
+	99,  // 169: tank.agent.v1.AgentService.EnsureAgentTread:output_type -> tank.agent.v1.EnsureAgentTreadResponse
+	128, // [128:170] is the sub-list for method output_type
+	86,  // [86:128] is the sub-list for method input_type
+	86,  // [86:86] is the sub-list for extension type_name
+	86,  // [86:86] is the sub-list for extension extendee
+	0,   // [0:86] is the sub-list for field type_name
 }
 
 func init() { file_tank_agent_v1_agent_proto_init() }
@@ -9984,7 +10079,7 @@ func file_tank_agent_v1_agent_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tank_agent_v1_agent_proto_rawDesc), len(file_tank_agent_v1_agent_proto_rawDesc)),
 			NumEnums:      8,
-			NumMessages:   112,
+			NumMessages:   113,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

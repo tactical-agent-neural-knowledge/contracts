@@ -804,7 +804,7 @@ class SpendByKind(_message.Message):
     def __init__(self, kind: _Optional[str] = ..., runs_month: _Optional[int] = ..., spend_month_usd: _Optional[float] = ..., runs_today: _Optional[int] = ..., spend_today_usd: _Optional[float] = ..., cap_month_usd: _Optional[float] = ...) -> None: ...
 
 class WorkspaceSpend(_message.Message):
-    __slots__ = ("spend_today_usd", "spend_month_usd", "runs_today", "runs_month", "running_now", "cap_month_usd", "booked_month_usd", "people", "treads", "teams", "kinds", "days", "books_on", "cost_per_run", "neural_saved_month_usd", "claude5_capped", "claude5_month_usd", "claude5_cap_month_usd")
+    __slots__ = ("spend_today_usd", "spend_month_usd", "runs_today", "runs_month", "running_now", "cap_month_usd", "booked_month_usd", "people", "treads", "teams", "kinds", "days", "books_on", "cost_per_run", "neural_saved_month_usd", "claude5_capped", "claude5_month_usd", "claude5_cap_month_usd", "neural_api_apps")
     SPEND_TODAY_USD_FIELD_NUMBER: _ClassVar[int]
     SPEND_MONTH_USD_FIELD_NUMBER: _ClassVar[int]
     RUNS_TODAY_FIELD_NUMBER: _ClassVar[int]
@@ -823,6 +823,7 @@ class WorkspaceSpend(_message.Message):
     CLAUDE5_CAPPED_FIELD_NUMBER: _ClassVar[int]
     CLAUDE5_MONTH_USD_FIELD_NUMBER: _ClassVar[int]
     CLAUDE5_CAP_MONTH_USD_FIELD_NUMBER: _ClassVar[int]
+    NEURAL_API_APPS_FIELD_NUMBER: _ClassVar[int]
     spend_today_usd: float
     spend_month_usd: float
     runs_today: int
@@ -841,7 +842,20 @@ class WorkspaceSpend(_message.Message):
     claude5_capped: bool
     claude5_month_usd: float
     claude5_cap_month_usd: float
-    def __init__(self, spend_today_usd: _Optional[float] = ..., spend_month_usd: _Optional[float] = ..., runs_today: _Optional[int] = ..., runs_month: _Optional[int] = ..., running_now: _Optional[int] = ..., cap_month_usd: _Optional[float] = ..., booked_month_usd: _Optional[float] = ..., people: _Optional[_Iterable[_Union[SpendByPerson, _Mapping]]] = ..., treads: _Optional[_Iterable[_Union[SpendByTread, _Mapping]]] = ..., teams: _Optional[_Iterable[_Union[SpendByTeam, _Mapping]]] = ..., kinds: _Optional[_Iterable[_Union[SpendByKind, _Mapping]]] = ..., days: _Optional[_Iterable[_Union[SpendByDay, _Mapping]]] = ..., books_on: bool = ..., cost_per_run: _Optional[_Iterable[_Union[CostPerRunDay, _Mapping]]] = ..., neural_saved_month_usd: _Optional[float] = ..., claude5_capped: bool = ..., claude5_month_usd: _Optional[float] = ..., claude5_cap_month_usd: _Optional[float] = ...) -> None: ...
+    neural_api_apps: _containers.RepeatedCompositeFieldContainer[SpendByApplication]
+    def __init__(self, spend_today_usd: _Optional[float] = ..., spend_month_usd: _Optional[float] = ..., runs_today: _Optional[int] = ..., runs_month: _Optional[int] = ..., running_now: _Optional[int] = ..., cap_month_usd: _Optional[float] = ..., booked_month_usd: _Optional[float] = ..., people: _Optional[_Iterable[_Union[SpendByPerson, _Mapping]]] = ..., treads: _Optional[_Iterable[_Union[SpendByTread, _Mapping]]] = ..., teams: _Optional[_Iterable[_Union[SpendByTeam, _Mapping]]] = ..., kinds: _Optional[_Iterable[_Union[SpendByKind, _Mapping]]] = ..., days: _Optional[_Iterable[_Union[SpendByDay, _Mapping]]] = ..., books_on: bool = ..., cost_per_run: _Optional[_Iterable[_Union[CostPerRunDay, _Mapping]]] = ..., neural_saved_month_usd: _Optional[float] = ..., claude5_capped: bool = ..., claude5_month_usd: _Optional[float] = ..., claude5_cap_month_usd: _Optional[float] = ..., neural_api_apps: _Optional[_Iterable[_Union[SpendByApplication, _Mapping]]] = ...) -> None: ...
+
+class SpendByApplication(_message.Message):
+    __slots__ = ("application", "requests", "spend_today_usd", "spend_month_usd")
+    APPLICATION_FIELD_NUMBER: _ClassVar[int]
+    REQUESTS_FIELD_NUMBER: _ClassVar[int]
+    SPEND_TODAY_USD_FIELD_NUMBER: _ClassVar[int]
+    SPEND_MONTH_USD_FIELD_NUMBER: _ClassVar[int]
+    application: str
+    requests: int
+    spend_today_usd: float
+    spend_month_usd: float
+    def __init__(self, application: _Optional[str] = ..., requests: _Optional[int] = ..., spend_today_usd: _Optional[float] = ..., spend_month_usd: _Optional[float] = ...) -> None: ...
 
 class CostPerRunDay(_message.Message):
     __slots__ = ("day", "runs", "spend_usd", "cost_per_run_usd", "trailing_7d_usd")

@@ -78,20 +78,22 @@ class RevokeApiKeyResponse(_message.Message):
     def __init__(self) -> None: ...
 
 class UsageDay(_message.Message):
-    __slots__ = ("day", "key_id", "requests", "input_tokens", "output_tokens", "charge_usd")
+    __slots__ = ("day", "key_id", "requests", "input_tokens", "output_tokens", "charge_usd", "application")
     DAY_FIELD_NUMBER: _ClassVar[int]
     KEY_ID_FIELD_NUMBER: _ClassVar[int]
     REQUESTS_FIELD_NUMBER: _ClassVar[int]
     INPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
     OUTPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
     CHARGE_USD_FIELD_NUMBER: _ClassVar[int]
+    APPLICATION_FIELD_NUMBER: _ClassVar[int]
     day: str
     key_id: str
     requests: int
     input_tokens: int
     output_tokens: int
     charge_usd: float
-    def __init__(self, day: _Optional[str] = ..., key_id: _Optional[str] = ..., requests: _Optional[int] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., charge_usd: _Optional[float] = ...) -> None: ...
+    application: str
+    def __init__(self, day: _Optional[str] = ..., key_id: _Optional[str] = ..., requests: _Optional[int] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., charge_usd: _Optional[float] = ..., application: _Optional[str] = ...) -> None: ...
 
 class GetApiUsageRequest(_message.Message):
     __slots__ = ("workspace_id",)
@@ -124,14 +126,16 @@ class ChatMessage(_message.Message):
     def __init__(self, role: _Optional[str] = ..., text: _Optional[str] = ..., attachments: _Optional[_Iterable[_Union[_ai_pb2.Attachment, _Mapping]]] = ...) -> None: ...
 
 class ChatRequest(_message.Message):
-    __slots__ = ("messages", "instructions", "look_up")
+    __slots__ = ("messages", "instructions", "look_up", "application")
     MESSAGES_FIELD_NUMBER: _ClassVar[int]
     INSTRUCTIONS_FIELD_NUMBER: _ClassVar[int]
     LOOK_UP_FIELD_NUMBER: _ClassVar[int]
+    APPLICATION_FIELD_NUMBER: _ClassVar[int]
     messages: _containers.RepeatedCompositeFieldContainer[ChatMessage]
     instructions: str
     look_up: bool
-    def __init__(self, messages: _Optional[_Iterable[_Union[ChatMessage, _Mapping]]] = ..., instructions: _Optional[str] = ..., look_up: bool = ...) -> None: ...
+    application: str
+    def __init__(self, messages: _Optional[_Iterable[_Union[ChatMessage, _Mapping]]] = ..., instructions: _Optional[str] = ..., look_up: bool = ..., application: _Optional[str] = ...) -> None: ...
 
 class ChatDone(_message.Message):
     __slots__ = ("id", "stop_reason", "input_tokens", "output_tokens", "charge_usd")

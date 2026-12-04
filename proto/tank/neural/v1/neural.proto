@@ -68,6 +68,7 @@ message UsageDay {
   int64 input_tokens = 4;
   int64 output_tokens = 5;
   double charge_usd = 6;
+  string application = 7;  // empty = calls that named none
 }
 
 message GetApiUsageRequest {
@@ -108,6 +109,9 @@ message ChatRequest {
   string instructions = 2;
   // Look the question up in TANK's own web index first, and cite what was used.
   bool look_up = 3;
+  // The application this call comes from, for the caller's own bookkeeping: Spend shows what
+  // each application cost. Optional; at most 64 characters, printable text.
+  string application = 4;
 }
 
 message ChatDone {
