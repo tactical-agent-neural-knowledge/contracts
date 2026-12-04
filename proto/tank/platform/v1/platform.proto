@@ -950,6 +950,38 @@ message PerformanceWindow {
   int32 approvals_decided = 23;
   double spend_usd = 24;                       // model calls at provider cost
   double failed_spend_usd = 25;                // of that, on runs that ended failed
+  // The bar: first try, and something to look at within 60 seconds. Counted by the control
+  // plane, one row per ask (agent.task_bar); an ask is the run that answered a person's
+  // message and the runs that carried it on. Asks still running are counted apart and are
+  // in none of the other figures.
+  int32 bar_tasks = 26;                        // asks judged
+  int32 bar_open = 27;                         // asks still running or waiting, not judged yet
+  int32 bar_first_try = 28;                    // reached their end state with nothing failed, retried, corrected or red on the record
+  int32 bar_under_minute = 29;                 // the person had something to look at within 60 seconds of the ask
+  int32 bar_met = 30;                          // both
+  optional double seen_median_s = 31;          // ask to the first preview, pull request or answer
+  optional double seen_p90_s = 32;
+  int32 seen_tasks = 33;                       // asks the two figures above are over
+  repeated BarMiss bar_misses = 34;            // asks that missed the bar by cause, most first
+}
+
+// BarMiss is the asks of a window that missed the bar for one cause.
+message BarMiss {
+  string cause = 1;                            // one of the control plane's closed list, e.g. "checks_red"
+  string owner = 2;                            // tank | person
+  int32 tasks = 3;
+  repeated BarTask examples = 4;               // the newest of them, at most ten
+}
+
+// BarTask names one ask so the console can link to its thread. No words of it.
+message BarTask {
+  string ask_run_id = 1;
+  string workspace_id = 2;
+  string workspace_slug = 3;
+  string channel_id = 4;
+  string thread_root_id = 5;
+  google.protobuf.Timestamp asked_at = 6;
+  optional double seen_s = 7;
 }
 
 // WorkspacePerformance is one workspace's three windows. In totals the identity fields
