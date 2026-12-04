@@ -22,6 +22,8 @@ message ApiKey {
   // Unset when the key has never been used.
   google.protobuf.Timestamp last_used_at = 5;
   string created_by = 6;
+  // Calls a minute this key may make. 0 = the default (60).
+  int32 calls_per_minute = 7;
 }
 
 message ListApiKeysRequest {
@@ -34,6 +36,8 @@ message ListApiKeysResponse {
 message CreateApiKeyRequest {
   string workspace_id = 1;
   string name = 2;
+  // Calls a minute the key may make; 0 = the default (60). For a caller that runs an agent loop.
+  int32 calls_per_minute = 3;
 }
 message CreateApiKeyResponse {
   ApiKey key = 1;
@@ -95,11 +99,37 @@ service NeuralKeyService {
 
 // One turn of a conversation the caller keeps.
 message ChatMessage {
-  string role = 1;  // "user" or "assistant"
+  // "user", "assistant" or "tool" (the result of a tool call the assistant made).
+  string role = 1;
   string text = 2;
   // Pictures and text files travel as bytes; a video is uploaded first (FilesService
   // CreateUpload / CompleteUpload, with the same key) and named by file_id.
   repeated tank.ai.v1.Attachment attachments = 3;
+  // On an assistant turn: the tool calls it made, so the caller can send the history back.
+  repeated ToolCall tool_calls = 4;
+  // On a "tool" turn: the id of the ToolCall this text is the result of.
+  string tool_call_id = 5;
+}
+
+// A tool the caller offers the model. The caller runs it; Neural only asks for it.
+message ToolSpec {
+  string name = 1;  // letters, digits, _ and -, at most 64
+  string description = 2;
+  // A JSON Schema (an object) for the arguments, as JSON text.
+  string input_schema = 3;
+}
+
+// One call the model asks the caller to make.
+message ToolCall {
+  string id = 1;
+  string name = 2;
+  string arguments = 3;  // JSON text, valid against the tool's input_schema
+}
+
+message ToolChoice {
+  // "auto" (default), "any" (some tool must be called), "none" or "tool" (the one named).
+  string mode = 1;
+  string name = 2;
 }
 
 message ChatRequest {
@@ -112,10 +142,23 @@ message ChatRequest {
   // The application this call comes from, for the caller's own bookkeeping: Spend shows what
   // each application cost. Optional; at most 64 characters, printable text.
   string application = 4;
+  // Tools the model may call. Their schemas count as input tokens.
+  repeated ToolSpec tools = 5;
+  ToolChoice tool_choice = 6;
+  // At most this many output tokens; 0 = the server's own limit.
+  int32 max_tokens = 7;
+  // 0 to 1; unset = the server's own.
+  optional double temperature = 8;
+  repeated string stop_sequences = 9;
+  // A JSON Schema the reply must follow, as JSON text; the reply is then one JSON object.
+  string response_schema = 10;
+  // HTTP route only: false answers with one JSON object instead of a stream. Unset = stream.
+  optional bool stream = 11;
 }
 
 message ChatDone {
   string id = 1;  // the reply's id, as it appears in usage
+  // "end_turn", "tool_use" (the reply is tool calls to run), "max_tokens" or "stop_sequence".
   string stop_reason = 2;
   int32 input_tokens = 3;
   int32 output_tokens = 4;
@@ -126,7 +169,15 @@ message ChatResponse {
   oneof event {
     string delta = 1;  // the next piece of the reply's text
     ChatDone done = 2; // last
+    ToolCall tool_call = 3;  // the model asks for a tool; done follows with stop_reason "tool_use"
   }
+}
+
+// The whole reply when a call asked for stream: false (HTTP route only).
+message ChatResult {
+  string text = 1;
+  repeated ToolCall tool_calls = 2;
+  ChatDone done = 3;
 }
 
 // Called with an API key: "Authorization: Bearer <key>".
