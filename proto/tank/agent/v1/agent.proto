@@ -585,7 +585,7 @@ message SpendByDay {
 }
 // Who ran it: the Tread's own agents, Crew members, or an Ops team.
 message SpendByKind {
-  string kind = 1;  // tread | crew | ops | neural | standing | warm | predicted | overdrive_fee
+  string kind = 1;  // tread | crew | ops | neural | neural_api | standing | warm | predicted | overdrive_fee
   int32 runs_month = 2;
   double spend_month_usd = 3;
   int32 runs_today = 4;
@@ -626,6 +626,15 @@ message WorkspaceSpend {
   bool claude5_capped = 16;
   double claude5_month_usd = 17;
   double claude5_cap_month_usd = 18;
+  // This month's Neural API calls (kind neural_api) by the application each named, largest
+  // first. Owners and admins only; empty application = calls that named none.
+  repeated SpendByApplication neural_api_apps = 19;
+}
+message SpendByApplication {
+  string application = 1;
+  int32 requests = 2;
+  double spend_today_usd = 3;
+  double spend_month_usd = 4;
 }
 // One UTC day of agent runs (Neural chats excluded: a reply is not a run). Dollars at the
 // Tread rate. cost_per_run_usd is the day's spend over its runs, 0 on a day with none;
