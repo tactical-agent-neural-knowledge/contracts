@@ -243,6 +243,8 @@ message WorkspaceRow {
   bool fee_waived = 20;                        // premium without a paid subscription: no agent time included each month
   bool agent_time_prepaid = 21;                // its agents run off a balance
   int64 agent_time_available_cents = 22;       // what its agents may still spend now; meaningful when prepaid
+  string segment = 23;                         // customer | trial | internal | test | unclassified
+  string segment_source = 24;                  // auto | manual
 }
 
 // MarkupChange is one row of a workspace's markup schedule (see SetWorkspaceMarkup).
@@ -1005,6 +1007,134 @@ message GetWorkspacePerformanceResponse {
   google.protobuf.Timestamp as_of = 4;
 }
 
+// Margin Radar (Robby, 2026-12-05): one row per workspace of what its agents cost TANK, what
+// the workspace was charged, and whether it is worth keeping an eye on. Super admins only,
+// figures only (no message, title or file), across every workspace. Every figure is the
+// server's. Values read from before the run facts were captured are estimates; a row says
+// how many of its runs those are in estimated_runs.
+message GetRadarRequest {
+  repeated string segments = 1;                // customer | trial | internal | test | unclassified; empty is all but test
+  int32 window_days = 2;                       // 7 or 30; 0 is 7. The prior window of the same length is what a jump is judged against
+  bool refresh = 3;                            // rebuild the rollups first instead of reading the daily ones
+}
+
+message RadarModelTokens {
+  string model = 1;
+  int64 input_tokens = 2;
+  int64 output_tokens = 3;
+  int64 cache_read_tokens = 4;
+  int64 cache_write_tokens = 5;
+  double cost_usd = 6;
+}
+
+message RadarRow {
+  string workspace_id = 1;
+  string slug = 2;
+  string name = 3;
+  string kind = 4;
+  string plan = 5;
+  string segment = 6;                          // customer | trial | internal | test | unclassified
+  string segment_source = 7;                   // auto | manual
+  string owner_email = 8;
+  int32 runs = 9;
+  int32 completed_runs = 10;
+  int32 failed_runs = 11;                      // failed, expired and abandoned
+  int32 tasks = 12;
+  optional double success_rate = 13;           // completed over runs that reached an end; unset with none
+  optional double runs_per_task = 14;
+  double cost_usd = 15;
+  double charge_usd = 16;
+  double margin_usd = 17;
+  optional double margin_pct = 18;             // unset when nothing was charged
+  int64 input_tokens = 19;
+  int64 output_tokens = 20;
+  int64 cache_read_tokens = 21;
+  int64 cache_write_tokens = 22;
+  repeated RadarModelTokens models = 23;
+  optional double cost_per_completed_run_usd = 24;
+  double sunk_cost_usd = 25;                   // cost of runs that failed, expired or were abandoned
+  bool prepaid = 26;
+  double credit_balance_usd = 27;
+  optional double burn_per_day_usd = 28;       // charge per day over the trailing 7 days
+  optional double runway_days = 29;            // balance over that burn; unset when not prepaid or nothing burnt
+  google.protobuf.Timestamp last_run_at = 30;
+  double prior_cost_usd = 31;                  // the same figure for the window before
+  int32 estimated_runs = 32;
+  repeated string flags = 33;                  // inactive_7d | spend_jump | no_credit_or_invoice | low_margin | low_runway
+  int64 neural_input_tokens = 34;              // Neural API use, from ai_usage
+  int64 neural_output_tokens = 35;
+  double neural_cost_usd = 36;
+  double neural_charge_usd = 37;
+  double neural_gpu_share_usd = 38;            // the monthly GPU figure allocated by token share
+}
+
+message RadarTotals {
+  int32 runs = 1;
+  int32 completed_runs = 2;
+  int32 failed_runs = 3;
+  double cost_usd = 4;
+  double charge_usd = 5;
+  double margin_usd = 6;
+  optional double margin_pct = 7;
+  double sunk_cost_usd = 8;
+  optional double cost_per_completed_run_usd = 9;
+  int64 input_tokens = 10;
+  int64 output_tokens = 11;
+  repeated RadarModelTokens models = 12;
+  int64 neural_tokens = 13;
+  double neural_cost_usd = 14;
+  double neural_charge_usd = 15;
+}
+
+// RadarWeek is one week of the platform trend, Monday to Sunday UTC, oldest first.
+message RadarWeek {
+  google.protobuf.Timestamp week_start = 1;
+  int32 runs = 2;
+  int32 completed_runs = 3;
+  double cost_usd = 4;
+  double charge_usd = 5;
+  optional double cost_per_completed_run_usd = 6;
+}
+
+message RadarAlert {
+  string workspace_id = 1;
+  string slug = 2;
+  string kind = 3;                             // no_credit_or_invoice | low_margin | low_runway
+  string message = 4;
+  google.protobuf.Timestamp fired_at = 5;
+  google.protobuf.Timestamp cleared_at = 6;    // unset while it still holds
+}
+
+message GetRadarResponse {
+  repeated RadarRow rows = 1;                  // most cost first
+  RadarTotals totals = 2;                      // over the rows shown
+  repeated RadarWeek trend = 3;                // the last 12 weeks, over the rows shown
+  repeated RadarAlert alerts = 4;              // those that hold now
+  int32 window_days = 5;
+  google.protobuf.Timestamp as_of = 6;         // when the rollups were last built
+  double gpu_monthly_usd = 7;                  // the operator's figure for the Neural GPUs; 0 is not set
+  optional double neural_internal_per_mtok_usd = 8; // that figure over the month's Neural tokens
+}
+
+message SetWorkspaceSegmentRequest {
+  string workspace_id = 1;
+  string segment = 2;                          // customer | trial | internal | test | unclassified
+  string reason = 3;                           // kept in the audit log
+}
+message SetWorkspaceSegmentResponse {
+  string segment = 1;
+  string segment_source = 2;                   // manual after this
+}
+
+message SetRadarSettingsRequest {
+  optional double neural_gpu_monthly_usd = 1;  // unset leaves it
+  optional string alert_channel_id = 2;        // the thread alerts are posted in; empty turns them off
+}
+message SetRadarSettingsResponse {
+  double neural_gpu_monthly_usd = 1;
+  string alert_channel_id = 2;
+}
+
 service PlatformService {
   rpc ListAgentures(ListAgenturesRequest) returns (ListAgenturesResponse);
   rpc SetAllocation(SetAllocationRequest) returns (SetAllocationResponse);
@@ -1043,4 +1173,8 @@ service PlatformService {
   rpc GetBenchmarks(GetBenchmarksRequest) returns (GetBenchmarksResponse);
 
   rpc GetWorkspacePerformance(GetWorkspacePerformanceRequest) returns (GetWorkspacePerformanceResponse);
+
+  rpc GetRadar(GetRadarRequest) returns (GetRadarResponse);
+  rpc SetWorkspaceSegment(SetWorkspaceSegmentRequest) returns (SetWorkspaceSegmentResponse);
+  rpc SetRadarSettings(SetRadarSettingsRequest) returns (SetRadarSettingsResponse);
 }
