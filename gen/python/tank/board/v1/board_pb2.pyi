@@ -795,7 +795,7 @@ class ListBoardSourcesResponse(_message.Message):
     def __init__(self, sources: _Optional[_Iterable[_Union[BoardSource, _Mapping]]] = ...) -> None: ...
 
 class Derivation(_message.Message):
-    __slots__ = ("kind", "source", "ref", "sha", "derived_at", "moved_on", "moved_note", "moved_to_sha")
+    __slots__ = ("kind", "source", "ref", "sha", "derived_at", "moved_on", "moved_note", "moved_to_sha", "from_repo")
     KIND_FIELD_NUMBER: _ClassVar[int]
     SOURCE_FIELD_NUMBER: _ClassVar[int]
     REF_FIELD_NUMBER: _ClassVar[int]
@@ -804,6 +804,7 @@ class Derivation(_message.Message):
     MOVED_ON_FIELD_NUMBER: _ClassVar[int]
     MOVED_NOTE_FIELD_NUMBER: _ClassVar[int]
     MOVED_TO_SHA_FIELD_NUMBER: _ClassVar[int]
+    FROM_REPO_FIELD_NUMBER: _ClassVar[int]
     kind: str
     source: str
     ref: str
@@ -812,7 +813,42 @@ class Derivation(_message.Message):
     moved_on: bool
     moved_note: str
     moved_to_sha: str
-    def __init__(self, kind: _Optional[str] = ..., source: _Optional[str] = ..., ref: _Optional[str] = ..., sha: _Optional[str] = ..., derived_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., moved_on: bool = ..., moved_note: _Optional[str] = ..., moved_to_sha: _Optional[str] = ...) -> None: ...
+    from_repo: bool
+    def __init__(self, kind: _Optional[str] = ..., source: _Optional[str] = ..., ref: _Optional[str] = ..., sha: _Optional[str] = ..., derived_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., moved_on: bool = ..., moved_note: _Optional[str] = ..., moved_to_sha: _Optional[str] = ..., from_repo: bool = ...) -> None: ...
+
+class DeriveDiagramFromRepoRequest(_message.Message):
+    __slots__ = ("workspace_id", "board_id", "kind", "repo", "ref", "frame_id", "x", "y")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    BOARD_ID_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    REPO_FIELD_NUMBER: _ClassVar[int]
+    REF_FIELD_NUMBER: _ClassVar[int]
+    FRAME_ID_FIELD_NUMBER: _ClassVar[int]
+    X_FIELD_NUMBER: _ClassVar[int]
+    Y_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    board_id: str
+    kind: str
+    repo: str
+    ref: str
+    frame_id: str
+    x: float
+    y: float
+    def __init__(self, workspace_id: _Optional[str] = ..., board_id: _Optional[str] = ..., kind: _Optional[str] = ..., repo: _Optional[str] = ..., ref: _Optional[str] = ..., frame_id: _Optional[str] = ..., x: _Optional[float] = ..., y: _Optional[float] = ...) -> None: ...
+
+class DeriveDiagramFromRepoResponse(_message.Message):
+    __slots__ = ("frame_id", "board", "derivation", "notes", "kind")
+    FRAME_ID_FIELD_NUMBER: _ClassVar[int]
+    BOARD_FIELD_NUMBER: _ClassVar[int]
+    DERIVATION_FIELD_NUMBER: _ClassVar[int]
+    NOTES_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    frame_id: str
+    board: Board
+    derivation: Derivation
+    notes: _containers.RepeatedScalarFieldContainer[str]
+    kind: str
+    def __init__(self, frame_id: _Optional[str] = ..., board: _Optional[_Union[Board, _Mapping]] = ..., derivation: _Optional[_Union[Derivation, _Mapping]] = ..., notes: _Optional[_Iterable[str]] = ..., kind: _Optional[str] = ...) -> None: ...
 
 class DeriveDiagramRequest(_message.Message):
     __slots__ = ("workspace_id", "board_id", "kind", "source", "ref", "frame_id", "x", "y")

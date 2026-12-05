@@ -91,6 +91,9 @@ const (
 	// BoardServiceDeriveDiagramProcedure is the fully-qualified name of the BoardService's
 	// DeriveDiagram RPC.
 	BoardServiceDeriveDiagramProcedure = "/tank.board.v1.BoardService/DeriveDiagram"
+	// BoardServiceDeriveDiagramFromRepoProcedure is the fully-qualified name of the BoardService's
+	// DeriveDiagramFromRepo RPC.
+	BoardServiceDeriveDiagramFromRepoProcedure = "/tank.board.v1.BoardService/DeriveDiagramFromRepo"
 	// BoardServiceListRepoEnvironmentsProcedure is the fully-qualified name of the BoardService's
 	// ListRepoEnvironments RPC.
 	BoardServiceListRepoEnvironmentsProcedure = "/tank.board.v1.BoardService/ListRepoEnvironments"
@@ -171,6 +174,7 @@ type BoardServiceClient interface {
 	ReportBoardSource(context.Context, *connect.Request[v1.ReportBoardSourceRequest]) (*connect.Response[v1.ReportBoardSourceResponse], error)
 	ListBoardSources(context.Context, *connect.Request[v1.ListBoardSourcesRequest]) (*connect.Response[v1.ListBoardSourcesResponse], error)
 	DeriveDiagram(context.Context, *connect.Request[v1.DeriveDiagramRequest]) (*connect.Response[v1.DeriveDiagramResponse], error)
+	DeriveDiagramFromRepo(context.Context, *connect.Request[v1.DeriveDiagramFromRepoRequest]) (*connect.Response[v1.DeriveDiagramFromRepoResponse], error)
 	ListRepoEnvironments(context.Context, *connect.Request[v1.ListRepoEnvironmentsRequest]) (*connect.Response[v1.ListRepoEnvironmentsResponse], error)
 	SetRepoEnvironment(context.Context, *connect.Request[v1.SetRepoEnvironmentRequest]) (*connect.Response[v1.SetRepoEnvironmentResponse], error)
 	VerifyRepoEnvironment(context.Context, *connect.Request[v1.VerifyRepoEnvironmentRequest]) (*connect.Response[v1.VerifyRepoEnvironmentResponse], error)
@@ -322,6 +326,12 @@ func NewBoardServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			connect.WithSchema(boardServiceMethods.ByName("DeriveDiagram")),
 			connect.WithClientOptions(opts...),
 		),
+		deriveDiagramFromRepo: connect.NewClient[v1.DeriveDiagramFromRepoRequest, v1.DeriveDiagramFromRepoResponse](
+			httpClient,
+			baseURL+BoardServiceDeriveDiagramFromRepoProcedure,
+			connect.WithSchema(boardServiceMethods.ByName("DeriveDiagramFromRepo")),
+			connect.WithClientOptions(opts...),
+		),
 		listRepoEnvironments: connect.NewClient[v1.ListRepoEnvironmentsRequest, v1.ListRepoEnvironmentsResponse](
 			httpClient,
 			baseURL+BoardServiceListRepoEnvironmentsProcedure,
@@ -437,6 +447,7 @@ type boardServiceClient struct {
 	reportBoardSource     *connect.Client[v1.ReportBoardSourceRequest, v1.ReportBoardSourceResponse]
 	listBoardSources      *connect.Client[v1.ListBoardSourcesRequest, v1.ListBoardSourcesResponse]
 	deriveDiagram         *connect.Client[v1.DeriveDiagramRequest, v1.DeriveDiagramResponse]
+	deriveDiagramFromRepo *connect.Client[v1.DeriveDiagramFromRepoRequest, v1.DeriveDiagramFromRepoResponse]
 	listRepoEnvironments  *connect.Client[v1.ListRepoEnvironmentsRequest, v1.ListRepoEnvironmentsResponse]
 	setRepoEnvironment    *connect.Client[v1.SetRepoEnvironmentRequest, v1.SetRepoEnvironmentResponse]
 	verifyRepoEnvironment *connect.Client[v1.VerifyRepoEnvironmentRequest, v1.VerifyRepoEnvironmentResponse]
@@ -554,6 +565,11 @@ func (c *boardServiceClient) DeriveDiagram(ctx context.Context, req *connect.Req
 	return c.deriveDiagram.CallUnary(ctx, req)
 }
 
+// DeriveDiagramFromRepo calls tank.board.v1.BoardService.DeriveDiagramFromRepo.
+func (c *boardServiceClient) DeriveDiagramFromRepo(ctx context.Context, req *connect.Request[v1.DeriveDiagramFromRepoRequest]) (*connect.Response[v1.DeriveDiagramFromRepoResponse], error) {
+	return c.deriveDiagramFromRepo.CallUnary(ctx, req)
+}
+
 // ListRepoEnvironments calls tank.board.v1.BoardService.ListRepoEnvironments.
 func (c *boardServiceClient) ListRepoEnvironments(ctx context.Context, req *connect.Request[v1.ListRepoEnvironmentsRequest]) (*connect.Response[v1.ListRepoEnvironmentsResponse], error) {
 	return c.listRepoEnvironments.CallUnary(ctx, req)
@@ -651,6 +667,7 @@ type BoardServiceHandler interface {
 	ReportBoardSource(context.Context, *connect.Request[v1.ReportBoardSourceRequest]) (*connect.Response[v1.ReportBoardSourceResponse], error)
 	ListBoardSources(context.Context, *connect.Request[v1.ListBoardSourcesRequest]) (*connect.Response[v1.ListBoardSourcesResponse], error)
 	DeriveDiagram(context.Context, *connect.Request[v1.DeriveDiagramRequest]) (*connect.Response[v1.DeriveDiagramResponse], error)
+	DeriveDiagramFromRepo(context.Context, *connect.Request[v1.DeriveDiagramFromRepoRequest]) (*connect.Response[v1.DeriveDiagramFromRepoResponse], error)
 	ListRepoEnvironments(context.Context, *connect.Request[v1.ListRepoEnvironmentsRequest]) (*connect.Response[v1.ListRepoEnvironmentsResponse], error)
 	SetRepoEnvironment(context.Context, *connect.Request[v1.SetRepoEnvironmentRequest]) (*connect.Response[v1.SetRepoEnvironmentResponse], error)
 	VerifyRepoEnvironment(context.Context, *connect.Request[v1.VerifyRepoEnvironmentRequest]) (*connect.Response[v1.VerifyRepoEnvironmentResponse], error)
@@ -798,6 +815,12 @@ func NewBoardServiceHandler(svc BoardServiceHandler, opts ...connect.HandlerOpti
 		connect.WithSchema(boardServiceMethods.ByName("DeriveDiagram")),
 		connect.WithHandlerOptions(opts...),
 	)
+	boardServiceDeriveDiagramFromRepoHandler := connect.NewUnaryHandler(
+		BoardServiceDeriveDiagramFromRepoProcedure,
+		svc.DeriveDiagramFromRepo,
+		connect.WithSchema(boardServiceMethods.ByName("DeriveDiagramFromRepo")),
+		connect.WithHandlerOptions(opts...),
+	)
 	boardServiceListRepoEnvironmentsHandler := connect.NewUnaryHandler(
 		BoardServiceListRepoEnvironmentsProcedure,
 		svc.ListRepoEnvironments,
@@ -930,6 +953,8 @@ func NewBoardServiceHandler(svc BoardServiceHandler, opts ...connect.HandlerOpti
 			boardServiceListBoardSourcesHandler.ServeHTTP(w, r)
 		case BoardServiceDeriveDiagramProcedure:
 			boardServiceDeriveDiagramHandler.ServeHTTP(w, r)
+		case BoardServiceDeriveDiagramFromRepoProcedure:
+			boardServiceDeriveDiagramFromRepoHandler.ServeHTTP(w, r)
 		case BoardServiceListRepoEnvironmentsProcedure:
 			boardServiceListRepoEnvironmentsHandler.ServeHTTP(w, r)
 		case BoardServiceSetRepoEnvironmentProcedure:
@@ -1047,6 +1072,10 @@ func (UnimplementedBoardServiceHandler) ListBoardSources(context.Context, *conne
 
 func (UnimplementedBoardServiceHandler) DeriveDiagram(context.Context, *connect.Request[v1.DeriveDiagramRequest]) (*connect.Response[v1.DeriveDiagramResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.board.v1.BoardService.DeriveDiagram is not implemented"))
+}
+
+func (UnimplementedBoardServiceHandler) DeriveDiagramFromRepo(context.Context, *connect.Request[v1.DeriveDiagramFromRepoRequest]) (*connect.Response[v1.DeriveDiagramFromRepoResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.board.v1.BoardService.DeriveDiagramFromRepo is not implemented"))
 }
 
 func (UnimplementedBoardServiceHandler) ListRepoEnvironments(context.Context, *connect.Request[v1.ListRepoEnvironmentsRequest]) (*connect.Response[v1.ListRepoEnvironmentsResponse], error) {
