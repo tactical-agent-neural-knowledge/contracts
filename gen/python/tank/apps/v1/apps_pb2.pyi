@@ -151,15 +151,53 @@ class CallToolRequest(_message.Message):
     def __init__(self, app_id: _Optional[str] = ..., tool: _Optional[str] = ..., arguments_json: _Optional[str] = ..., user_id: _Optional[str] = ...) -> None: ...
 
 class CallToolResponse(_message.Message):
-    __slots__ = ("text", "sources", "is_error", "marks", "needs_login")
+    __slots__ = ("text", "sources", "is_error", "marks", "needs_login", "parts")
     TEXT_FIELD_NUMBER: _ClassVar[int]
     SOURCES_FIELD_NUMBER: _ClassVar[int]
     IS_ERROR_FIELD_NUMBER: _ClassVar[int]
     MARKS_FIELD_NUMBER: _ClassVar[int]
     NEEDS_LOGIN_FIELD_NUMBER: _ClassVar[int]
+    PARTS_FIELD_NUMBER: _ClassVar[int]
     text: str
     sources: _containers.RepeatedCompositeFieldContainer[Source]
     is_error: bool
     marks: _containers.RepeatedCompositeFieldContainer[Mark]
     needs_login: bool
-    def __init__(self, text: _Optional[str] = ..., sources: _Optional[_Iterable[_Union[Source, _Mapping]]] = ..., is_error: bool = ..., marks: _Optional[_Iterable[_Union[Mark, _Mapping]]] = ..., needs_login: bool = ...) -> None: ...
+    parts: _containers.RepeatedCompositeFieldContainer[Part]
+    def __init__(self, text: _Optional[str] = ..., sources: _Optional[_Iterable[_Union[Source, _Mapping]]] = ..., is_error: bool = ..., marks: _Optional[_Iterable[_Union[Mark, _Mapping]]] = ..., needs_login: bool = ..., parts: _Optional[_Iterable[_Union[Part, _Mapping]]] = ...) -> None: ...
+
+class Part(_message.Message):
+    __slots__ = ("type", "title", "summary", "url", "mime_type", "blob", "data", "actions", "tools", "height")
+    TYPE_FIELD_NUMBER: _ClassVar[int]
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    SUMMARY_FIELD_NUMBER: _ClassVar[int]
+    URL_FIELD_NUMBER: _ClassVar[int]
+    MIME_TYPE_FIELD_NUMBER: _ClassVar[int]
+    BLOB_FIELD_NUMBER: _ClassVar[int]
+    DATA_FIELD_NUMBER: _ClassVar[int]
+    ACTIONS_FIELD_NUMBER: _ClassVar[int]
+    TOOLS_FIELD_NUMBER: _ClassVar[int]
+    HEIGHT_FIELD_NUMBER: _ClassVar[int]
+    type: str
+    title: str
+    summary: str
+    url: str
+    mime_type: str
+    blob: bytes
+    data: str
+    actions: _containers.RepeatedCompositeFieldContainer[PartAction]
+    tools: _containers.RepeatedScalarFieldContainer[str]
+    height: int
+    def __init__(self, type: _Optional[str] = ..., title: _Optional[str] = ..., summary: _Optional[str] = ..., url: _Optional[str] = ..., mime_type: _Optional[str] = ..., blob: _Optional[bytes] = ..., data: _Optional[str] = ..., actions: _Optional[_Iterable[_Union[PartAction, _Mapping]]] = ..., tools: _Optional[_Iterable[str]] = ..., height: _Optional[int] = ...) -> None: ...
+
+class PartAction(_message.Message):
+    __slots__ = ("label", "tool", "arguments_json", "confirm")
+    LABEL_FIELD_NUMBER: _ClassVar[int]
+    TOOL_FIELD_NUMBER: _ClassVar[int]
+    ARGUMENTS_JSON_FIELD_NUMBER: _ClassVar[int]
+    CONFIRM_FIELD_NUMBER: _ClassVar[int]
+    label: str
+    tool: str
+    arguments_json: str
+    confirm: bool
+    def __init__(self, label: _Optional[str] = ..., tool: _Optional[str] = ..., arguments_json: _Optional[str] = ..., confirm: bool = ...) -> None: ...

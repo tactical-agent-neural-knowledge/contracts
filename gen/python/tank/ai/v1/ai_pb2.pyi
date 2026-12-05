@@ -176,7 +176,7 @@ class Attachment(_message.Message):
     def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., mime: _Optional[str] = ..., data: _Optional[bytes] = ..., size: _Optional[int] = ..., file_id: _Optional[str] = ..., thumb: _Optional[bytes] = ...) -> None: ...
 
 class Message(_message.Message):
-    __slots__ = ("id", "conversation_id", "role", "text", "attachments", "created_at", "stop_reason", "input_tokens", "output_tokens", "rating", "as_of", "suggestions", "offers", "author_id", "author_name", "author_avatar_url", "reactions", "receipts")
+    __slots__ = ("id", "conversation_id", "role", "text", "attachments", "created_at", "stop_reason", "input_tokens", "output_tokens", "rating", "as_of", "suggestions", "offers", "author_id", "author_name", "author_avatar_url", "reactions", "receipts", "parts")
     ID_FIELD_NUMBER: _ClassVar[int]
     CONVERSATION_ID_FIELD_NUMBER: _ClassVar[int]
     ROLE_FIELD_NUMBER: _ClassVar[int]
@@ -195,6 +195,7 @@ class Message(_message.Message):
     AUTHOR_AVATAR_URL_FIELD_NUMBER: _ClassVar[int]
     REACTIONS_FIELD_NUMBER: _ClassVar[int]
     RECEIPTS_FIELD_NUMBER: _ClassVar[int]
+    PARTS_FIELD_NUMBER: _ClassVar[int]
     id: str
     conversation_id: str
     role: Role
@@ -213,7 +214,20 @@ class Message(_message.Message):
     author_avatar_url: str
     reactions: _containers.RepeatedCompositeFieldContainer[Reaction]
     receipts: Receipts
-    def __init__(self, id: _Optional[str] = ..., conversation_id: _Optional[str] = ..., role: _Optional[_Union[Role, str]] = ..., text: _Optional[str] = ..., attachments: _Optional[_Iterable[_Union[Attachment, _Mapping]]] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., stop_reason: _Optional[str] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., rating: _Optional[int] = ..., as_of: _Optional[str] = ..., suggestions: _Optional[_Iterable[str]] = ..., offers: _Optional[_Iterable[_Union[Offer, _Mapping]]] = ..., author_id: _Optional[str] = ..., author_name: _Optional[str] = ..., author_avatar_url: _Optional[str] = ..., reactions: _Optional[_Iterable[_Union[Reaction, _Mapping]]] = ..., receipts: _Optional[_Union[Receipts, _Mapping]] = ...) -> None: ...
+    parts: _containers.RepeatedCompositeFieldContainer[MessagePart]
+    def __init__(self, id: _Optional[str] = ..., conversation_id: _Optional[str] = ..., role: _Optional[_Union[Role, str]] = ..., text: _Optional[str] = ..., attachments: _Optional[_Iterable[_Union[Attachment, _Mapping]]] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., stop_reason: _Optional[str] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., rating: _Optional[int] = ..., as_of: _Optional[str] = ..., suggestions: _Optional[_Iterable[str]] = ..., offers: _Optional[_Iterable[_Union[Offer, _Mapping]]] = ..., author_id: _Optional[str] = ..., author_name: _Optional[str] = ..., author_avatar_url: _Optional[str] = ..., reactions: _Optional[_Iterable[_Union[Reaction, _Mapping]]] = ..., receipts: _Optional[_Union[Receipts, _Mapping]] = ..., parts: _Optional[_Iterable[_Union[MessagePart, _Mapping]]] = ...) -> None: ...
+
+class MessagePart(_message.Message):
+    __slots__ = ("app_id", "app_name", "app_logo_url", "part")
+    APP_ID_FIELD_NUMBER: _ClassVar[int]
+    APP_NAME_FIELD_NUMBER: _ClassVar[int]
+    APP_LOGO_URL_FIELD_NUMBER: _ClassVar[int]
+    PART_FIELD_NUMBER: _ClassVar[int]
+    app_id: str
+    app_name: str
+    app_logo_url: str
+    part: _apps_pb2.Part
+    def __init__(self, app_id: _Optional[str] = ..., app_name: _Optional[str] = ..., app_logo_url: _Optional[str] = ..., part: _Optional[_Union[_apps_pb2.Part, _Mapping]] = ...) -> None: ...
 
 class Receipts(_message.Message):
     __slots__ = ("state", "members")
@@ -892,6 +906,30 @@ class ConnectAppRequest(_message.Message):
     app_id: str
     connection: str
     def __init__(self, conversation_id: _Optional[str] = ..., app_id: _Optional[str] = ..., connection: _Optional[str] = ...) -> None: ...
+
+class CallAppPartToolRequest(_message.Message):
+    __slots__ = ("conversation_id", "message_id", "part_index", "tool", "arguments_json")
+    CONVERSATION_ID_FIELD_NUMBER: _ClassVar[int]
+    MESSAGE_ID_FIELD_NUMBER: _ClassVar[int]
+    PART_INDEX_FIELD_NUMBER: _ClassVar[int]
+    TOOL_FIELD_NUMBER: _ClassVar[int]
+    ARGUMENTS_JSON_FIELD_NUMBER: _ClassVar[int]
+    conversation_id: str
+    message_id: str
+    part_index: int
+    tool: str
+    arguments_json: str
+    def __init__(self, conversation_id: _Optional[str] = ..., message_id: _Optional[str] = ..., part_index: _Optional[int] = ..., tool: _Optional[str] = ..., arguments_json: _Optional[str] = ...) -> None: ...
+
+class CallAppPartToolResponse(_message.Message):
+    __slots__ = ("text", "is_error", "parts")
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    IS_ERROR_FIELD_NUMBER: _ClassVar[int]
+    PARTS_FIELD_NUMBER: _ClassVar[int]
+    text: str
+    is_error: bool
+    parts: _containers.RepeatedCompositeFieldContainer[_apps_pb2.Part]
+    def __init__(self, text: _Optional[str] = ..., is_error: bool = ..., parts: _Optional[_Iterable[_Union[_apps_pb2.Part, _Mapping]]] = ...) -> None: ...
 
 class ConnectAppResponse(_message.Message):
     __slots__ = ("conversation",)
