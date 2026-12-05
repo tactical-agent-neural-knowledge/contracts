@@ -313,6 +313,24 @@ message Preferences {
   // out agent_stream frames, and clients stop reading and writing it. It stays on the wire
   // until every client has shipped without it, then it is reserved in a later change.
   bool live_agent_stream = 14 [deprecated = true];
+  // How this person arranges their sidebar: channel groups and collapsed sections. Written
+  // only by SetSidebarLayout; UpdatePreferences keeps the stored value.
+  SidebarLayout sidebar = 15;
+}
+
+// A person's own grouping of channels in the sidebar, and what they collapsed.
+message SidebarLayout {
+  // In display order. A channel is in at most one group; a channel in none is ungrouped.
+  repeated ChannelGroup groups = 1;
+  // Collapsed sidebar sections ("starred", "radar", "channels", "threads", "dms", "neural",
+  // "automation", "armor", "quick") and collapsed group ids.
+  repeated string collapsed = 2;
+}
+
+message ChannelGroup {
+  string id = 1; // chosen by the client (a UUID); stable across renames and merges
+  string name = 2;
+  repeated string channel_ids = 3; // in display order
 }
 
 // A notification sound set, chosen from TANK's packs by a vibe. Each field names
@@ -414,6 +432,14 @@ message UpdatePreferencesRequest {
   Preferences preferences = 2; // replaces the stored preferences
 }
 message UpdatePreferencesResponse {
+  Preferences preferences = 1;
+}
+
+message SetSidebarLayoutRequest {
+  string workspace_id = 1;
+  SidebarLayout sidebar = 2; // replaces the stored layout; nothing else in Preferences changes
+}
+message SetSidebarLayoutResponse {
   Preferences preferences = 1;
 }
 
@@ -775,6 +801,7 @@ service WorkspaceService {
   rpc UpdateProfile(UpdateProfileRequest) returns (UpdateProfileResponse);
   rpc GetPreferences(GetPreferencesRequest) returns (GetPreferencesResponse);
   rpc UpdatePreferences(UpdatePreferencesRequest) returns (UpdatePreferencesResponse);
+  rpc SetSidebarLayout(SetSidebarLayoutRequest) returns (SetSidebarLayoutResponse);
   // Deprecated: the workspace-wide switch, ignored for fan-out. Use SetThreadLiveStream.
   rpc SetLiveAgentStream(SetLiveAgentStreamRequest) returns (SetLiveAgentStreamResponse) {
     option deprecated = true;
