@@ -333,7 +333,7 @@ class GetUserResponse(_message.Message):
     def __init__(self, user: _Optional[_Union[UserRow, _Mapping]] = ..., memberships: _Optional[_Iterable[_Union[Membership, _Mapping]]] = ..., logins: _Optional[_Iterable[_Union[LoginRow, _Mapping]]] = ...) -> None: ...
 
 class WorkspaceRow(_message.Message):
-    __slots__ = ("id", "slug", "name", "kind", "plan", "addons", "people", "created_at", "last_active_at", "owner_email", "agent_runs_30d", "agent_cost_usd_30d", "agent_billed_cents_month", "suspended_at", "suspended_reason", "no_charge", "markup", "markup_effective_from", "effective_markup", "fee_waived", "agent_time_prepaid", "agent_time_available_cents")
+    __slots__ = ("id", "slug", "name", "kind", "plan", "addons", "people", "created_at", "last_active_at", "owner_email", "agent_runs_30d", "agent_cost_usd_30d", "agent_billed_cents_month", "suspended_at", "suspended_reason", "no_charge", "markup", "markup_effective_from", "effective_markup", "fee_waived", "agent_time_prepaid", "agent_time_available_cents", "segment", "segment_source")
     ID_FIELD_NUMBER: _ClassVar[int]
     SLUG_FIELD_NUMBER: _ClassVar[int]
     NAME_FIELD_NUMBER: _ClassVar[int]
@@ -356,6 +356,8 @@ class WorkspaceRow(_message.Message):
     FEE_WAIVED_FIELD_NUMBER: _ClassVar[int]
     AGENT_TIME_PREPAID_FIELD_NUMBER: _ClassVar[int]
     AGENT_TIME_AVAILABLE_CENTS_FIELD_NUMBER: _ClassVar[int]
+    SEGMENT_FIELD_NUMBER: _ClassVar[int]
+    SEGMENT_SOURCE_FIELD_NUMBER: _ClassVar[int]
     id: str
     slug: str
     name: str
@@ -378,7 +380,9 @@ class WorkspaceRow(_message.Message):
     fee_waived: bool
     agent_time_prepaid: bool
     agent_time_available_cents: int
-    def __init__(self, id: _Optional[str] = ..., slug: _Optional[str] = ..., name: _Optional[str] = ..., kind: _Optional[str] = ..., plan: _Optional[str] = ..., addons: _Optional[_Iterable[str]] = ..., people: _Optional[int] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., last_active_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., owner_email: _Optional[str] = ..., agent_runs_30d: _Optional[int] = ..., agent_cost_usd_30d: _Optional[float] = ..., agent_billed_cents_month: _Optional[int] = ..., suspended_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., suspended_reason: _Optional[str] = ..., no_charge: bool = ..., markup: _Optional[float] = ..., markup_effective_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., effective_markup: _Optional[float] = ..., fee_waived: bool = ..., agent_time_prepaid: bool = ..., agent_time_available_cents: _Optional[int] = ...) -> None: ...
+    segment: str
+    segment_source: str
+    def __init__(self, id: _Optional[str] = ..., slug: _Optional[str] = ..., name: _Optional[str] = ..., kind: _Optional[str] = ..., plan: _Optional[str] = ..., addons: _Optional[_Iterable[str]] = ..., people: _Optional[int] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., last_active_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., owner_email: _Optional[str] = ..., agent_runs_30d: _Optional[int] = ..., agent_cost_usd_30d: _Optional[float] = ..., agent_billed_cents_month: _Optional[int] = ..., suspended_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., suspended_reason: _Optional[str] = ..., no_charge: bool = ..., markup: _Optional[float] = ..., markup_effective_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., effective_markup: _Optional[float] = ..., fee_waived: bool = ..., agent_time_prepaid: bool = ..., agent_time_available_cents: _Optional[int] = ..., segment: _Optional[str] = ..., segment_source: _Optional[str] = ...) -> None: ...
 
 class MarkupChange(_message.Message):
     __slots__ = ("markup", "effective_from", "reason", "set_by_email")

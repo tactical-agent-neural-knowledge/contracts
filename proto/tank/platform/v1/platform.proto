@@ -243,6 +243,8 @@ message WorkspaceRow {
   bool fee_waived = 20;                        // premium without a paid subscription: no agent time included each month
   bool agent_time_prepaid = 21;                // its agents run off a balance
   int64 agent_time_available_cents = 22;       // what its agents may still spend now; meaningful when prepaid
+  string segment = 23;                         // customer | trial | internal | test | unclassified
+  string segment_source = 24;                  // auto | manual
 }
 
 // MarkupChange is one row of a workspace's markup schedule (see SetWorkspaceMarkup).
