@@ -87,6 +87,9 @@ const (
 	// WorkspaceServiceUpdatePreferencesProcedure is the fully-qualified name of the WorkspaceService's
 	// UpdatePreferences RPC.
 	WorkspaceServiceUpdatePreferencesProcedure = "/tank.workspace.v1.WorkspaceService/UpdatePreferences"
+	// WorkspaceServiceSetSidebarLayoutProcedure is the fully-qualified name of the WorkspaceService's
+	// SetSidebarLayout RPC.
+	WorkspaceServiceSetSidebarLayoutProcedure = "/tank.workspace.v1.WorkspaceService/SetSidebarLayout"
 	// WorkspaceServiceSetLiveAgentStreamProcedure is the fully-qualified name of the WorkspaceService's
 	// SetLiveAgentStream RPC.
 	WorkspaceServiceSetLiveAgentStreamProcedure = "/tank.workspace.v1.WorkspaceService/SetLiveAgentStream"
@@ -207,6 +210,7 @@ type WorkspaceServiceClient interface {
 	UpdateProfile(context.Context, *connect.Request[v1.UpdateProfileRequest]) (*connect.Response[v1.UpdateProfileResponse], error)
 	GetPreferences(context.Context, *connect.Request[v1.GetPreferencesRequest]) (*connect.Response[v1.GetPreferencesResponse], error)
 	UpdatePreferences(context.Context, *connect.Request[v1.UpdatePreferencesRequest]) (*connect.Response[v1.UpdatePreferencesResponse], error)
+	SetSidebarLayout(context.Context, *connect.Request[v1.SetSidebarLayoutRequest]) (*connect.Response[v1.SetSidebarLayoutResponse], error)
 	// Deprecated: the workspace-wide switch, ignored for fan-out. Use SetThreadLiveStream.
 	//
 	// Deprecated: do not use.
@@ -372,6 +376,12 @@ func NewWorkspaceServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			httpClient,
 			baseURL+WorkspaceServiceUpdatePreferencesProcedure,
 			connect.WithSchema(workspaceServiceMethods.ByName("UpdatePreferences")),
+			connect.WithClientOptions(opts...),
+		),
+		setSidebarLayout: connect.NewClient[v1.SetSidebarLayoutRequest, v1.SetSidebarLayoutResponse](
+			httpClient,
+			baseURL+WorkspaceServiceSetSidebarLayoutProcedure,
+			connect.WithSchema(workspaceServiceMethods.ByName("SetSidebarLayout")),
 			connect.WithClientOptions(opts...),
 		),
 		setLiveAgentStream: connect.NewClient[v1.SetLiveAgentStreamRequest, v1.SetLiveAgentStreamResponse](
@@ -589,6 +599,7 @@ type workspaceServiceClient struct {
 	updateProfile          *connect.Client[v1.UpdateProfileRequest, v1.UpdateProfileResponse]
 	getPreferences         *connect.Client[v1.GetPreferencesRequest, v1.GetPreferencesResponse]
 	updatePreferences      *connect.Client[v1.UpdatePreferencesRequest, v1.UpdatePreferencesResponse]
+	setSidebarLayout       *connect.Client[v1.SetSidebarLayoutRequest, v1.SetSidebarLayoutResponse]
 	setLiveAgentStream     *connect.Client[v1.SetLiveAgentStreamRequest, v1.SetLiveAgentStreamResponse]
 	setThreadLiveStream    *connect.Client[v1.SetThreadLiveStreamRequest, v1.SetThreadLiveStreamResponse]
 	getThreadLiveStream    *connect.Client[v1.GetThreadLiveStreamRequest, v1.GetThreadLiveStreamResponse]
@@ -711,6 +722,11 @@ func (c *workspaceServiceClient) GetPreferences(ctx context.Context, req *connec
 // UpdatePreferences calls tank.workspace.v1.WorkspaceService.UpdatePreferences.
 func (c *workspaceServiceClient) UpdatePreferences(ctx context.Context, req *connect.Request[v1.UpdatePreferencesRequest]) (*connect.Response[v1.UpdatePreferencesResponse], error) {
 	return c.updatePreferences.CallUnary(ctx, req)
+}
+
+// SetSidebarLayout calls tank.workspace.v1.WorkspaceService.SetSidebarLayout.
+func (c *workspaceServiceClient) SetSidebarLayout(ctx context.Context, req *connect.Request[v1.SetSidebarLayoutRequest]) (*connect.Response[v1.SetSidebarLayoutResponse], error) {
+	return c.setSidebarLayout.CallUnary(ctx, req)
 }
 
 // SetLiveAgentStream calls tank.workspace.v1.WorkspaceService.SetLiveAgentStream.
@@ -897,6 +913,7 @@ type WorkspaceServiceHandler interface {
 	UpdateProfile(context.Context, *connect.Request[v1.UpdateProfileRequest]) (*connect.Response[v1.UpdateProfileResponse], error)
 	GetPreferences(context.Context, *connect.Request[v1.GetPreferencesRequest]) (*connect.Response[v1.GetPreferencesResponse], error)
 	UpdatePreferences(context.Context, *connect.Request[v1.UpdatePreferencesRequest]) (*connect.Response[v1.UpdatePreferencesResponse], error)
+	SetSidebarLayout(context.Context, *connect.Request[v1.SetSidebarLayoutRequest]) (*connect.Response[v1.SetSidebarLayoutResponse], error)
 	// Deprecated: the workspace-wide switch, ignored for fan-out. Use SetThreadLiveStream.
 	//
 	// Deprecated: do not use.
@@ -1058,6 +1075,12 @@ func NewWorkspaceServiceHandler(svc WorkspaceServiceHandler, opts ...connect.Han
 		WorkspaceServiceUpdatePreferencesProcedure,
 		svc.UpdatePreferences,
 		connect.WithSchema(workspaceServiceMethods.ByName("UpdatePreferences")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workspaceServiceSetSidebarLayoutHandler := connect.NewUnaryHandler(
+		WorkspaceServiceSetSidebarLayoutProcedure,
+		svc.SetSidebarLayout,
+		connect.WithSchema(workspaceServiceMethods.ByName("SetSidebarLayout")),
 		connect.WithHandlerOptions(opts...),
 	)
 	workspaceServiceSetLiveAgentStreamHandler := connect.NewUnaryHandler(
@@ -1290,6 +1313,8 @@ func NewWorkspaceServiceHandler(svc WorkspaceServiceHandler, opts ...connect.Han
 			workspaceServiceGetPreferencesHandler.ServeHTTP(w, r)
 		case WorkspaceServiceUpdatePreferencesProcedure:
 			workspaceServiceUpdatePreferencesHandler.ServeHTTP(w, r)
+		case WorkspaceServiceSetSidebarLayoutProcedure:
+			workspaceServiceSetSidebarLayoutHandler.ServeHTTP(w, r)
 		case WorkspaceServiceSetLiveAgentStreamProcedure:
 			workspaceServiceSetLiveAgentStreamHandler.ServeHTTP(w, r)
 		case WorkspaceServiceSetThreadLiveStreamProcedure:
@@ -1433,6 +1458,10 @@ func (UnimplementedWorkspaceServiceHandler) GetPreferences(context.Context, *con
 
 func (UnimplementedWorkspaceServiceHandler) UpdatePreferences(context.Context, *connect.Request[v1.UpdatePreferencesRequest]) (*connect.Response[v1.UpdatePreferencesResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.workspace.v1.WorkspaceService.UpdatePreferences is not implemented"))
+}
+
+func (UnimplementedWorkspaceServiceHandler) SetSidebarLayout(context.Context, *connect.Request[v1.SetSidebarLayoutRequest]) (*connect.Response[v1.SetSidebarLayoutResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.workspace.v1.WorkspaceService.SetSidebarLayout is not implemented"))
 }
 
 func (UnimplementedWorkspaceServiceHandler) SetLiveAgentStream(context.Context, *connect.Request[v1.SetLiveAgentStreamRequest]) (*connect.Response[v1.SetLiveAgentStreamResponse], error) {

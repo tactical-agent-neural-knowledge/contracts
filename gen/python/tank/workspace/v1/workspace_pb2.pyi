@@ -395,7 +395,7 @@ class ArmorModeSchedule(_message.Message):
     def __init__(self, enabled: bool = ..., start: _Optional[str] = ..., end: _Optional[str] = ..., days: _Optional[_Iterable[int]] = ..., timezone: _Optional[str] = ..., allow_critical: bool = ...) -> None: ...
 
 class Preferences(_message.Message):
-    __slots__ = ("notify_default", "dm_notify_default", "theme", "armor_mode_schedule", "email_digest", "desktop_sound", "push_on_mention_only", "topo", "custom_theme", "home", "digest_voice", "sounds", "timezone_from_device", "live_agent_stream")
+    __slots__ = ("notify_default", "dm_notify_default", "theme", "armor_mode_schedule", "email_digest", "desktop_sound", "push_on_mention_only", "topo", "custom_theme", "home", "digest_voice", "sounds", "timezone_from_device", "live_agent_stream", "sidebar")
     NOTIFY_DEFAULT_FIELD_NUMBER: _ClassVar[int]
     DM_NOTIFY_DEFAULT_FIELD_NUMBER: _ClassVar[int]
     THEME_FIELD_NUMBER: _ClassVar[int]
@@ -410,6 +410,7 @@ class Preferences(_message.Message):
     SOUNDS_FIELD_NUMBER: _ClassVar[int]
     TIMEZONE_FROM_DEVICE_FIELD_NUMBER: _ClassVar[int]
     LIVE_AGENT_STREAM_FIELD_NUMBER: _ClassVar[int]
+    SIDEBAR_FIELD_NUMBER: _ClassVar[int]
     notify_default: _channel_pb2.NotifyPref
     dm_notify_default: _channel_pb2.NotifyPref
     theme: str
@@ -424,7 +425,26 @@ class Preferences(_message.Message):
     sounds: SoundChoice
     timezone_from_device: bool
     live_agent_stream: bool
-    def __init__(self, notify_default: _Optional[_Union[_channel_pb2.NotifyPref, str]] = ..., dm_notify_default: _Optional[_Union[_channel_pb2.NotifyPref, str]] = ..., theme: _Optional[str] = ..., armor_mode_schedule: _Optional[_Union[ArmorModeSchedule, _Mapping]] = ..., email_digest: bool = ..., desktop_sound: bool = ..., push_on_mention_only: bool = ..., topo: _Optional[_Union[TopoPreferences, _Mapping]] = ..., custom_theme: _Optional[_Union[Theme, _Mapping]] = ..., home: _Optional[_Union[HomeLayout, _Mapping]] = ..., digest_voice: _Optional[str] = ..., sounds: _Optional[_Union[SoundChoice, _Mapping]] = ..., timezone_from_device: bool = ..., live_agent_stream: bool = ...) -> None: ...
+    sidebar: SidebarLayout
+    def __init__(self, notify_default: _Optional[_Union[_channel_pb2.NotifyPref, str]] = ..., dm_notify_default: _Optional[_Union[_channel_pb2.NotifyPref, str]] = ..., theme: _Optional[str] = ..., armor_mode_schedule: _Optional[_Union[ArmorModeSchedule, _Mapping]] = ..., email_digest: bool = ..., desktop_sound: bool = ..., push_on_mention_only: bool = ..., topo: _Optional[_Union[TopoPreferences, _Mapping]] = ..., custom_theme: _Optional[_Union[Theme, _Mapping]] = ..., home: _Optional[_Union[HomeLayout, _Mapping]] = ..., digest_voice: _Optional[str] = ..., sounds: _Optional[_Union[SoundChoice, _Mapping]] = ..., timezone_from_device: bool = ..., live_agent_stream: bool = ..., sidebar: _Optional[_Union[SidebarLayout, _Mapping]] = ...) -> None: ...
+
+class SidebarLayout(_message.Message):
+    __slots__ = ("groups", "collapsed")
+    GROUPS_FIELD_NUMBER: _ClassVar[int]
+    COLLAPSED_FIELD_NUMBER: _ClassVar[int]
+    groups: _containers.RepeatedCompositeFieldContainer[ChannelGroup]
+    collapsed: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, groups: _Optional[_Iterable[_Union[ChannelGroup, _Mapping]]] = ..., collapsed: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class ChannelGroup(_message.Message):
+    __slots__ = ("id", "name", "channel_ids")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    CHANNEL_IDS_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    name: str
+    channel_ids: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., channel_ids: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class SoundChoice(_message.Message):
     __slots__ = ("pack", "mention", "dm", "agent", "description")
@@ -541,6 +561,20 @@ class UpdatePreferencesRequest(_message.Message):
     def __init__(self, workspace_id: _Optional[str] = ..., preferences: _Optional[_Union[Preferences, _Mapping]] = ...) -> None: ...
 
 class UpdatePreferencesResponse(_message.Message):
+    __slots__ = ("preferences",)
+    PREFERENCES_FIELD_NUMBER: _ClassVar[int]
+    preferences: Preferences
+    def __init__(self, preferences: _Optional[_Union[Preferences, _Mapping]] = ...) -> None: ...
+
+class SetSidebarLayoutRequest(_message.Message):
+    __slots__ = ("workspace_id", "sidebar")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    SIDEBAR_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    sidebar: SidebarLayout
+    def __init__(self, workspace_id: _Optional[str] = ..., sidebar: _Optional[_Union[SidebarLayout, _Mapping]] = ...) -> None: ...
+
+class SetSidebarLayoutResponse(_message.Message):
     __slots__ = ("preferences",)
     PREFERENCES_FIELD_NUMBER: _ClassVar[int]
     preferences: Preferences
