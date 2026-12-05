@@ -1545,3 +1545,229 @@ class GetWorkspacePerformanceResponse(_message.Message):
     time_zone: str
     as_of: _timestamp_pb2.Timestamp
     def __init__(self, workspaces: _Optional[_Iterable[_Union[WorkspacePerformance, _Mapping]]] = ..., totals: _Optional[_Union[WorkspacePerformance, _Mapping]] = ..., time_zone: _Optional[str] = ..., as_of: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class GetRadarRequest(_message.Message):
+    __slots__ = ("segments", "window_days", "refresh")
+    SEGMENTS_FIELD_NUMBER: _ClassVar[int]
+    WINDOW_DAYS_FIELD_NUMBER: _ClassVar[int]
+    REFRESH_FIELD_NUMBER: _ClassVar[int]
+    segments: _containers.RepeatedScalarFieldContainer[str]
+    window_days: int
+    refresh: bool
+    def __init__(self, segments: _Optional[_Iterable[str]] = ..., window_days: _Optional[int] = ..., refresh: bool = ...) -> None: ...
+
+class RadarModelTokens(_message.Message):
+    __slots__ = ("model", "input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens", "cost_usd")
+    MODEL_FIELD_NUMBER: _ClassVar[int]
+    INPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    OUTPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    CACHE_READ_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    CACHE_WRITE_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    COST_USD_FIELD_NUMBER: _ClassVar[int]
+    model: str
+    input_tokens: int
+    output_tokens: int
+    cache_read_tokens: int
+    cache_write_tokens: int
+    cost_usd: float
+    def __init__(self, model: _Optional[str] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., cache_read_tokens: _Optional[int] = ..., cache_write_tokens: _Optional[int] = ..., cost_usd: _Optional[float] = ...) -> None: ...
+
+class RadarRow(_message.Message):
+    __slots__ = ("workspace_id", "slug", "name", "kind", "plan", "segment", "segment_source", "owner_email", "runs", "completed_runs", "failed_runs", "tasks", "success_rate", "runs_per_task", "cost_usd", "charge_usd", "margin_usd", "margin_pct", "input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens", "models", "cost_per_completed_run_usd", "sunk_cost_usd", "prepaid", "credit_balance_usd", "burn_per_day_usd", "runway_days", "last_run_at", "prior_cost_usd", "estimated_runs", "flags", "neural_input_tokens", "neural_output_tokens", "neural_cost_usd", "neural_charge_usd", "neural_gpu_share_usd")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    SLUG_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    PLAN_FIELD_NUMBER: _ClassVar[int]
+    SEGMENT_FIELD_NUMBER: _ClassVar[int]
+    SEGMENT_SOURCE_FIELD_NUMBER: _ClassVar[int]
+    OWNER_EMAIL_FIELD_NUMBER: _ClassVar[int]
+    RUNS_FIELD_NUMBER: _ClassVar[int]
+    COMPLETED_RUNS_FIELD_NUMBER: _ClassVar[int]
+    FAILED_RUNS_FIELD_NUMBER: _ClassVar[int]
+    TASKS_FIELD_NUMBER: _ClassVar[int]
+    SUCCESS_RATE_FIELD_NUMBER: _ClassVar[int]
+    RUNS_PER_TASK_FIELD_NUMBER: _ClassVar[int]
+    COST_USD_FIELD_NUMBER: _ClassVar[int]
+    CHARGE_USD_FIELD_NUMBER: _ClassVar[int]
+    MARGIN_USD_FIELD_NUMBER: _ClassVar[int]
+    MARGIN_PCT_FIELD_NUMBER: _ClassVar[int]
+    INPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    OUTPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    CACHE_READ_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    CACHE_WRITE_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    MODELS_FIELD_NUMBER: _ClassVar[int]
+    COST_PER_COMPLETED_RUN_USD_FIELD_NUMBER: _ClassVar[int]
+    SUNK_COST_USD_FIELD_NUMBER: _ClassVar[int]
+    PREPAID_FIELD_NUMBER: _ClassVar[int]
+    CREDIT_BALANCE_USD_FIELD_NUMBER: _ClassVar[int]
+    BURN_PER_DAY_USD_FIELD_NUMBER: _ClassVar[int]
+    RUNWAY_DAYS_FIELD_NUMBER: _ClassVar[int]
+    LAST_RUN_AT_FIELD_NUMBER: _ClassVar[int]
+    PRIOR_COST_USD_FIELD_NUMBER: _ClassVar[int]
+    ESTIMATED_RUNS_FIELD_NUMBER: _ClassVar[int]
+    FLAGS_FIELD_NUMBER: _ClassVar[int]
+    NEURAL_INPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    NEURAL_OUTPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    NEURAL_COST_USD_FIELD_NUMBER: _ClassVar[int]
+    NEURAL_CHARGE_USD_FIELD_NUMBER: _ClassVar[int]
+    NEURAL_GPU_SHARE_USD_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    slug: str
+    name: str
+    kind: str
+    plan: str
+    segment: str
+    segment_source: str
+    owner_email: str
+    runs: int
+    completed_runs: int
+    failed_runs: int
+    tasks: int
+    success_rate: float
+    runs_per_task: float
+    cost_usd: float
+    charge_usd: float
+    margin_usd: float
+    margin_pct: float
+    input_tokens: int
+    output_tokens: int
+    cache_read_tokens: int
+    cache_write_tokens: int
+    models: _containers.RepeatedCompositeFieldContainer[RadarModelTokens]
+    cost_per_completed_run_usd: float
+    sunk_cost_usd: float
+    prepaid: bool
+    credit_balance_usd: float
+    burn_per_day_usd: float
+    runway_days: float
+    last_run_at: _timestamp_pb2.Timestamp
+    prior_cost_usd: float
+    estimated_runs: int
+    flags: _containers.RepeatedScalarFieldContainer[str]
+    neural_input_tokens: int
+    neural_output_tokens: int
+    neural_cost_usd: float
+    neural_charge_usd: float
+    neural_gpu_share_usd: float
+    def __init__(self, workspace_id: _Optional[str] = ..., slug: _Optional[str] = ..., name: _Optional[str] = ..., kind: _Optional[str] = ..., plan: _Optional[str] = ..., segment: _Optional[str] = ..., segment_source: _Optional[str] = ..., owner_email: _Optional[str] = ..., runs: _Optional[int] = ..., completed_runs: _Optional[int] = ..., failed_runs: _Optional[int] = ..., tasks: _Optional[int] = ..., success_rate: _Optional[float] = ..., runs_per_task: _Optional[float] = ..., cost_usd: _Optional[float] = ..., charge_usd: _Optional[float] = ..., margin_usd: _Optional[float] = ..., margin_pct: _Optional[float] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., cache_read_tokens: _Optional[int] = ..., cache_write_tokens: _Optional[int] = ..., models: _Optional[_Iterable[_Union[RadarModelTokens, _Mapping]]] = ..., cost_per_completed_run_usd: _Optional[float] = ..., sunk_cost_usd: _Optional[float] = ..., prepaid: bool = ..., credit_balance_usd: _Optional[float] = ..., burn_per_day_usd: _Optional[float] = ..., runway_days: _Optional[float] = ..., last_run_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., prior_cost_usd: _Optional[float] = ..., estimated_runs: _Optional[int] = ..., flags: _Optional[_Iterable[str]] = ..., neural_input_tokens: _Optional[int] = ..., neural_output_tokens: _Optional[int] = ..., neural_cost_usd: _Optional[float] = ..., neural_charge_usd: _Optional[float] = ..., neural_gpu_share_usd: _Optional[float] = ...) -> None: ...
+
+class RadarTotals(_message.Message):
+    __slots__ = ("runs", "completed_runs", "failed_runs", "cost_usd", "charge_usd", "margin_usd", "margin_pct", "sunk_cost_usd", "cost_per_completed_run_usd", "input_tokens", "output_tokens", "models", "neural_tokens", "neural_cost_usd", "neural_charge_usd")
+    RUNS_FIELD_NUMBER: _ClassVar[int]
+    COMPLETED_RUNS_FIELD_NUMBER: _ClassVar[int]
+    FAILED_RUNS_FIELD_NUMBER: _ClassVar[int]
+    COST_USD_FIELD_NUMBER: _ClassVar[int]
+    CHARGE_USD_FIELD_NUMBER: _ClassVar[int]
+    MARGIN_USD_FIELD_NUMBER: _ClassVar[int]
+    MARGIN_PCT_FIELD_NUMBER: _ClassVar[int]
+    SUNK_COST_USD_FIELD_NUMBER: _ClassVar[int]
+    COST_PER_COMPLETED_RUN_USD_FIELD_NUMBER: _ClassVar[int]
+    INPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    OUTPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    MODELS_FIELD_NUMBER: _ClassVar[int]
+    NEURAL_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    NEURAL_COST_USD_FIELD_NUMBER: _ClassVar[int]
+    NEURAL_CHARGE_USD_FIELD_NUMBER: _ClassVar[int]
+    runs: int
+    completed_runs: int
+    failed_runs: int
+    cost_usd: float
+    charge_usd: float
+    margin_usd: float
+    margin_pct: float
+    sunk_cost_usd: float
+    cost_per_completed_run_usd: float
+    input_tokens: int
+    output_tokens: int
+    models: _containers.RepeatedCompositeFieldContainer[RadarModelTokens]
+    neural_tokens: int
+    neural_cost_usd: float
+    neural_charge_usd: float
+    def __init__(self, runs: _Optional[int] = ..., completed_runs: _Optional[int] = ..., failed_runs: _Optional[int] = ..., cost_usd: _Optional[float] = ..., charge_usd: _Optional[float] = ..., margin_usd: _Optional[float] = ..., margin_pct: _Optional[float] = ..., sunk_cost_usd: _Optional[float] = ..., cost_per_completed_run_usd: _Optional[float] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., models: _Optional[_Iterable[_Union[RadarModelTokens, _Mapping]]] = ..., neural_tokens: _Optional[int] = ..., neural_cost_usd: _Optional[float] = ..., neural_charge_usd: _Optional[float] = ...) -> None: ...
+
+class RadarWeek(_message.Message):
+    __slots__ = ("week_start", "runs", "completed_runs", "cost_usd", "charge_usd", "cost_per_completed_run_usd")
+    WEEK_START_FIELD_NUMBER: _ClassVar[int]
+    RUNS_FIELD_NUMBER: _ClassVar[int]
+    COMPLETED_RUNS_FIELD_NUMBER: _ClassVar[int]
+    COST_USD_FIELD_NUMBER: _ClassVar[int]
+    CHARGE_USD_FIELD_NUMBER: _ClassVar[int]
+    COST_PER_COMPLETED_RUN_USD_FIELD_NUMBER: _ClassVar[int]
+    week_start: _timestamp_pb2.Timestamp
+    runs: int
+    completed_runs: int
+    cost_usd: float
+    charge_usd: float
+    cost_per_completed_run_usd: float
+    def __init__(self, week_start: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., runs: _Optional[int] = ..., completed_runs: _Optional[int] = ..., cost_usd: _Optional[float] = ..., charge_usd: _Optional[float] = ..., cost_per_completed_run_usd: _Optional[float] = ...) -> None: ...
+
+class RadarAlert(_message.Message):
+    __slots__ = ("workspace_id", "slug", "kind", "message", "fired_at", "cleared_at")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    SLUG_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    MESSAGE_FIELD_NUMBER: _ClassVar[int]
+    FIRED_AT_FIELD_NUMBER: _ClassVar[int]
+    CLEARED_AT_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    slug: str
+    kind: str
+    message: str
+    fired_at: _timestamp_pb2.Timestamp
+    cleared_at: _timestamp_pb2.Timestamp
+    def __init__(self, workspace_id: _Optional[str] = ..., slug: _Optional[str] = ..., kind: _Optional[str] = ..., message: _Optional[str] = ..., fired_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., cleared_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class GetRadarResponse(_message.Message):
+    __slots__ = ("rows", "totals", "trend", "alerts", "window_days", "as_of", "gpu_monthly_usd", "neural_internal_per_mtok_usd")
+    ROWS_FIELD_NUMBER: _ClassVar[int]
+    TOTALS_FIELD_NUMBER: _ClassVar[int]
+    TREND_FIELD_NUMBER: _ClassVar[int]
+    ALERTS_FIELD_NUMBER: _ClassVar[int]
+    WINDOW_DAYS_FIELD_NUMBER: _ClassVar[int]
+    AS_OF_FIELD_NUMBER: _ClassVar[int]
+    GPU_MONTHLY_USD_FIELD_NUMBER: _ClassVar[int]
+    NEURAL_INTERNAL_PER_MTOK_USD_FIELD_NUMBER: _ClassVar[int]
+    rows: _containers.RepeatedCompositeFieldContainer[RadarRow]
+    totals: RadarTotals
+    trend: _containers.RepeatedCompositeFieldContainer[RadarWeek]
+    alerts: _containers.RepeatedCompositeFieldContainer[RadarAlert]
+    window_days: int
+    as_of: _timestamp_pb2.Timestamp
+    gpu_monthly_usd: float
+    neural_internal_per_mtok_usd: float
+    def __init__(self, rows: _Optional[_Iterable[_Union[RadarRow, _Mapping]]] = ..., totals: _Optional[_Union[RadarTotals, _Mapping]] = ..., trend: _Optional[_Iterable[_Union[RadarWeek, _Mapping]]] = ..., alerts: _Optional[_Iterable[_Union[RadarAlert, _Mapping]]] = ..., window_days: _Optional[int] = ..., as_of: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., gpu_monthly_usd: _Optional[float] = ..., neural_internal_per_mtok_usd: _Optional[float] = ...) -> None: ...
+
+class SetWorkspaceSegmentRequest(_message.Message):
+    __slots__ = ("workspace_id", "segment", "reason")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    SEGMENT_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    segment: str
+    reason: str
+    def __init__(self, workspace_id: _Optional[str] = ..., segment: _Optional[str] = ..., reason: _Optional[str] = ...) -> None: ...
+
+class SetWorkspaceSegmentResponse(_message.Message):
+    __slots__ = ("segment", "segment_source")
+    SEGMENT_FIELD_NUMBER: _ClassVar[int]
+    SEGMENT_SOURCE_FIELD_NUMBER: _ClassVar[int]
+    segment: str
+    segment_source: str
+    def __init__(self, segment: _Optional[str] = ..., segment_source: _Optional[str] = ...) -> None: ...
+
+class SetRadarSettingsRequest(_message.Message):
+    __slots__ = ("neural_gpu_monthly_usd", "alert_channel_id")
+    NEURAL_GPU_MONTHLY_USD_FIELD_NUMBER: _ClassVar[int]
+    ALERT_CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    neural_gpu_monthly_usd: float
+    alert_channel_id: str
+    def __init__(self, neural_gpu_monthly_usd: _Optional[float] = ..., alert_channel_id: _Optional[str] = ...) -> None: ...
+
+class SetRadarSettingsResponse(_message.Message):
+    __slots__ = ("neural_gpu_monthly_usd", "alert_channel_id")
+    NEURAL_GPU_MONTHLY_USD_FIELD_NUMBER: _ClassVar[int]
+    ALERT_CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    neural_gpu_monthly_usd: float
+    alert_channel_id: str
+    def __init__(self, neural_gpu_monthly_usd: _Optional[float] = ..., alert_channel_id: _Optional[str] = ...) -> None: ...

@@ -124,6 +124,15 @@ const (
 	// PlatformServiceGetWorkspacePerformanceProcedure is the fully-qualified name of the
 	// PlatformService's GetWorkspacePerformance RPC.
 	PlatformServiceGetWorkspacePerformanceProcedure = "/tank.platform.v1.PlatformService/GetWorkspacePerformance"
+	// PlatformServiceGetRadarProcedure is the fully-qualified name of the PlatformService's GetRadar
+	// RPC.
+	PlatformServiceGetRadarProcedure = "/tank.platform.v1.PlatformService/GetRadar"
+	// PlatformServiceSetWorkspaceSegmentProcedure is the fully-qualified name of the PlatformService's
+	// SetWorkspaceSegment RPC.
+	PlatformServiceSetWorkspaceSegmentProcedure = "/tank.platform.v1.PlatformService/SetWorkspaceSegment"
+	// PlatformServiceSetRadarSettingsProcedure is the fully-qualified name of the PlatformService's
+	// SetRadarSettings RPC.
+	PlatformServiceSetRadarSettingsProcedure = "/tank.platform.v1.PlatformService/SetRadarSettings"
 )
 
 // PlatformServiceClient is a client for the tank.platform.v1.PlatformService service.
@@ -159,6 +168,9 @@ type PlatformServiceClient interface {
 	StartEvalRun(context.Context, *connect.Request[v1.StartEvalRunRequest]) (*connect.Response[v1.StartEvalRunResponse], error)
 	GetBenchmarks(context.Context, *connect.Request[v1.GetBenchmarksRequest]) (*connect.Response[v1.GetBenchmarksResponse], error)
 	GetWorkspacePerformance(context.Context, *connect.Request[v1.GetWorkspacePerformanceRequest]) (*connect.Response[v1.GetWorkspacePerformanceResponse], error)
+	GetRadar(context.Context, *connect.Request[v1.GetRadarRequest]) (*connect.Response[v1.GetRadarResponse], error)
+	SetWorkspaceSegment(context.Context, *connect.Request[v1.SetWorkspaceSegmentRequest]) (*connect.Response[v1.SetWorkspaceSegmentResponse], error)
+	SetRadarSettings(context.Context, *connect.Request[v1.SetRadarSettingsRequest]) (*connect.Response[v1.SetRadarSettingsResponse], error)
 }
 
 // NewPlatformServiceClient constructs a client for the tank.platform.v1.PlatformService service. By
@@ -358,6 +370,24 @@ func NewPlatformServiceClient(httpClient connect.HTTPClient, baseURL string, opt
 			connect.WithSchema(platformServiceMethods.ByName("GetWorkspacePerformance")),
 			connect.WithClientOptions(opts...),
 		),
+		getRadar: connect.NewClient[v1.GetRadarRequest, v1.GetRadarResponse](
+			httpClient,
+			baseURL+PlatformServiceGetRadarProcedure,
+			connect.WithSchema(platformServiceMethods.ByName("GetRadar")),
+			connect.WithClientOptions(opts...),
+		),
+		setWorkspaceSegment: connect.NewClient[v1.SetWorkspaceSegmentRequest, v1.SetWorkspaceSegmentResponse](
+			httpClient,
+			baseURL+PlatformServiceSetWorkspaceSegmentProcedure,
+			connect.WithSchema(platformServiceMethods.ByName("SetWorkspaceSegment")),
+			connect.WithClientOptions(opts...),
+		),
+		setRadarSettings: connect.NewClient[v1.SetRadarSettingsRequest, v1.SetRadarSettingsResponse](
+			httpClient,
+			baseURL+PlatformServiceSetRadarSettingsProcedure,
+			connect.WithSchema(platformServiceMethods.ByName("SetRadarSettings")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -394,6 +424,9 @@ type platformServiceClient struct {
 	startEvalRun            *connect.Client[v1.StartEvalRunRequest, v1.StartEvalRunResponse]
 	getBenchmarks           *connect.Client[v1.GetBenchmarksRequest, v1.GetBenchmarksResponse]
 	getWorkspacePerformance *connect.Client[v1.GetWorkspacePerformanceRequest, v1.GetWorkspacePerformanceResponse]
+	getRadar                *connect.Client[v1.GetRadarRequest, v1.GetRadarResponse]
+	setWorkspaceSegment     *connect.Client[v1.SetWorkspaceSegmentRequest, v1.SetWorkspaceSegmentResponse]
+	setRadarSettings        *connect.Client[v1.SetRadarSettingsRequest, v1.SetRadarSettingsResponse]
 }
 
 // ListAgentures calls tank.platform.v1.PlatformService.ListAgentures.
@@ -551,6 +584,21 @@ func (c *platformServiceClient) GetWorkspacePerformance(ctx context.Context, req
 	return c.getWorkspacePerformance.CallUnary(ctx, req)
 }
 
+// GetRadar calls tank.platform.v1.PlatformService.GetRadar.
+func (c *platformServiceClient) GetRadar(ctx context.Context, req *connect.Request[v1.GetRadarRequest]) (*connect.Response[v1.GetRadarResponse], error) {
+	return c.getRadar.CallUnary(ctx, req)
+}
+
+// SetWorkspaceSegment calls tank.platform.v1.PlatformService.SetWorkspaceSegment.
+func (c *platformServiceClient) SetWorkspaceSegment(ctx context.Context, req *connect.Request[v1.SetWorkspaceSegmentRequest]) (*connect.Response[v1.SetWorkspaceSegmentResponse], error) {
+	return c.setWorkspaceSegment.CallUnary(ctx, req)
+}
+
+// SetRadarSettings calls tank.platform.v1.PlatformService.SetRadarSettings.
+func (c *platformServiceClient) SetRadarSettings(ctx context.Context, req *connect.Request[v1.SetRadarSettingsRequest]) (*connect.Response[v1.SetRadarSettingsResponse], error) {
+	return c.setRadarSettings.CallUnary(ctx, req)
+}
+
 // PlatformServiceHandler is an implementation of the tank.platform.v1.PlatformService service.
 type PlatformServiceHandler interface {
 	ListAgentures(context.Context, *connect.Request[v1.ListAgenturesRequest]) (*connect.Response[v1.ListAgenturesResponse], error)
@@ -584,6 +632,9 @@ type PlatformServiceHandler interface {
 	StartEvalRun(context.Context, *connect.Request[v1.StartEvalRunRequest]) (*connect.Response[v1.StartEvalRunResponse], error)
 	GetBenchmarks(context.Context, *connect.Request[v1.GetBenchmarksRequest]) (*connect.Response[v1.GetBenchmarksResponse], error)
 	GetWorkspacePerformance(context.Context, *connect.Request[v1.GetWorkspacePerformanceRequest]) (*connect.Response[v1.GetWorkspacePerformanceResponse], error)
+	GetRadar(context.Context, *connect.Request[v1.GetRadarRequest]) (*connect.Response[v1.GetRadarResponse], error)
+	SetWorkspaceSegment(context.Context, *connect.Request[v1.SetWorkspaceSegmentRequest]) (*connect.Response[v1.SetWorkspaceSegmentResponse], error)
+	SetRadarSettings(context.Context, *connect.Request[v1.SetRadarSettingsRequest]) (*connect.Response[v1.SetRadarSettingsResponse], error)
 }
 
 // NewPlatformServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -779,6 +830,24 @@ func NewPlatformServiceHandler(svc PlatformServiceHandler, opts ...connect.Handl
 		connect.WithSchema(platformServiceMethods.ByName("GetWorkspacePerformance")),
 		connect.WithHandlerOptions(opts...),
 	)
+	platformServiceGetRadarHandler := connect.NewUnaryHandler(
+		PlatformServiceGetRadarProcedure,
+		svc.GetRadar,
+		connect.WithSchema(platformServiceMethods.ByName("GetRadar")),
+		connect.WithHandlerOptions(opts...),
+	)
+	platformServiceSetWorkspaceSegmentHandler := connect.NewUnaryHandler(
+		PlatformServiceSetWorkspaceSegmentProcedure,
+		svc.SetWorkspaceSegment,
+		connect.WithSchema(platformServiceMethods.ByName("SetWorkspaceSegment")),
+		connect.WithHandlerOptions(opts...),
+	)
+	platformServiceSetRadarSettingsHandler := connect.NewUnaryHandler(
+		PlatformServiceSetRadarSettingsProcedure,
+		svc.SetRadarSettings,
+		connect.WithSchema(platformServiceMethods.ByName("SetRadarSettings")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.platform.v1.PlatformService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case PlatformServiceListAgenturesProcedure:
@@ -843,6 +912,12 @@ func NewPlatformServiceHandler(svc PlatformServiceHandler, opts ...connect.Handl
 			platformServiceGetBenchmarksHandler.ServeHTTP(w, r)
 		case PlatformServiceGetWorkspacePerformanceProcedure:
 			platformServiceGetWorkspacePerformanceHandler.ServeHTTP(w, r)
+		case PlatformServiceGetRadarProcedure:
+			platformServiceGetRadarHandler.ServeHTTP(w, r)
+		case PlatformServiceSetWorkspaceSegmentProcedure:
+			platformServiceSetWorkspaceSegmentHandler.ServeHTTP(w, r)
+		case PlatformServiceSetRadarSettingsProcedure:
+			platformServiceSetRadarSettingsHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -974,4 +1049,16 @@ func (UnimplementedPlatformServiceHandler) GetBenchmarks(context.Context, *conne
 
 func (UnimplementedPlatformServiceHandler) GetWorkspacePerformance(context.Context, *connect.Request[v1.GetWorkspacePerformanceRequest]) (*connect.Response[v1.GetWorkspacePerformanceResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.platform.v1.PlatformService.GetWorkspacePerformance is not implemented"))
+}
+
+func (UnimplementedPlatformServiceHandler) GetRadar(context.Context, *connect.Request[v1.GetRadarRequest]) (*connect.Response[v1.GetRadarResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.platform.v1.PlatformService.GetRadar is not implemented"))
+}
+
+func (UnimplementedPlatformServiceHandler) SetWorkspaceSegment(context.Context, *connect.Request[v1.SetWorkspaceSegmentRequest]) (*connect.Response[v1.SetWorkspaceSegmentResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.platform.v1.PlatformService.SetWorkspaceSegment is not implemented"))
+}
+
+func (UnimplementedPlatformServiceHandler) SetRadarSettings(context.Context, *connect.Request[v1.SetRadarSettingsRequest]) (*connect.Response[v1.SetRadarSettingsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.platform.v1.PlatformService.SetRadarSettings is not implemented"))
 }
