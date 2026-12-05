@@ -573,6 +573,36 @@ message Derivation {
   bool moved_on = 6;
   string moved_note = 7;
   string moved_to_sha = 8;
+  // Read from the repository's own files by DeriveDiagramFromRepo rather than from
+  // something its CI reported: `source` is then owner/name and `sha` the commit read.
+  bool from_repo = 9;
+}
+
+// Draw a diagram of a repository without its CI having to report anything: TANK reads
+// the repository's own migrations (kind "erd") or infrastructure files ("architecture")
+// through the GitHub connection the workspace already granted. Still never a database
+// connection; only files that are in the repository.
+message DeriveDiagramFromRepoRequest {
+  string workspace_id = 1;
+  string board_id = 2;
+  // "erd" | "architecture" | "" to draw whichever the repository has (schema first).
+  string kind = 3;
+  string repo = 4;          // owner/name, granted to the workspace
+  string ref = 5;           // branch or commit; "" is the default branch
+  // Redraw a frame drawn this way earlier; repo, ref and kind come from the frame.
+  string frame_id = 6;
+  double x = 7;
+  double y = 8;
+}
+
+message DeriveDiagramFromRepoResponse {
+  string frame_id = 1;
+  Board board = 2;
+  Derivation derivation = 3;
+  // What the files did not say, and what was read: "Read 14 migration files."
+  repeated string notes = 4;
+  // The kind that was drawn, which matters when the request left it empty.
+  string kind = 5;
 }
 
 message DeriveDiagramRequest {
@@ -770,6 +800,7 @@ service BoardService {
   rpc ReportBoardSource(ReportBoardSourceRequest) returns (ReportBoardSourceResponse);
   rpc ListBoardSources(ListBoardSourcesRequest) returns (ListBoardSourcesResponse);
   rpc DeriveDiagram(DeriveDiagramRequest) returns (DeriveDiagramResponse);
+  rpc DeriveDiagramFromRepo(DeriveDiagramFromRepoRequest) returns (DeriveDiagramFromRepoResponse);
   rpc ListRepoEnvironments(ListRepoEnvironmentsRequest) returns (ListRepoEnvironmentsResponse);
   rpc SetRepoEnvironment(SetRepoEnvironmentRequest) returns (SetRepoEnvironmentResponse);
   rpc VerifyRepoEnvironment(VerifyRepoEnvironmentRequest) returns (VerifyRepoEnvironmentResponse);
