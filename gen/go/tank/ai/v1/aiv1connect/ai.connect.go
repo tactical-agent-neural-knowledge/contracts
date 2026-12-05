@@ -69,6 +69,9 @@ const (
 	AiServiceConnectAppProcedure = "/tank.ai.v1.AiService/ConnectApp"
 	// AiServiceDisconnectAppProcedure is the fully-qualified name of the AiService's DisconnectApp RPC.
 	AiServiceDisconnectAppProcedure = "/tank.ai.v1.AiService/DisconnectApp"
+	// AiServiceCallAppPartToolProcedure is the fully-qualified name of the AiService's CallAppPartTool
+	// RPC.
+	AiServiceCallAppPartToolProcedure = "/tank.ai.v1.AiService/CallAppPartTool"
 	// AiServiceStartAppLoginProcedure is the fully-qualified name of the AiService's StartAppLogin RPC.
 	AiServiceStartAppLoginProcedure = "/tank.ai.v1.AiService/StartAppLogin"
 	// AiServiceListAppAccountsProcedure is the fully-qualified name of the AiService's ListAppAccounts
@@ -152,6 +155,9 @@ type AiServiceClient interface {
 	ListApps(context.Context, *connect.Request[v1.ListAppsRequest]) (*connect.Response[v1.ListAppsResponse], error)
 	ConnectApp(context.Context, *connect.Request[v1.ConnectAppRequest]) (*connect.Response[v1.ConnectAppResponse], error)
 	DisconnectApp(context.Context, *connect.Request[v1.DisconnectAppRequest]) (*connect.Response[v1.DisconnectAppResponse], error)
+	// A tap or a call from an app's part: runs one tool the part named, as the caller, and says
+	// what it answered (and any new parts).
+	CallAppPartTool(context.Context, *connect.Request[v1.CallAppPartToolRequest]) (*connect.Response[v1.CallAppPartToolResponse], error)
 	// Signing in to an app that requires it: the address of the app's own sign-in page, which
 	// the client opens in the system browser; it comes back to return_to when done.
 	StartAppLogin(context.Context, *connect.Request[v1.StartAppLoginRequest]) (*connect.Response[v1.StartAppLoginResponse], error)
@@ -331,6 +337,12 @@ func NewAiServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...c
 			httpClient,
 			baseURL+AiServiceDisconnectAppProcedure,
 			connect.WithSchema(aiServiceMethods.ByName("DisconnectApp")),
+			connect.WithClientOptions(opts...),
+		),
+		callAppPartTool: connect.NewClient[v1.CallAppPartToolRequest, v1.CallAppPartToolResponse](
+			httpClient,
+			baseURL+AiServiceCallAppPartToolProcedure,
+			connect.WithSchema(aiServiceMethods.ByName("CallAppPartTool")),
 			connect.WithClientOptions(opts...),
 		),
 		startAppLogin: connect.NewClient[v1.StartAppLoginRequest, v1.StartAppLoginResponse](
@@ -521,6 +533,7 @@ type aiServiceClient struct {
 	listApps           *connect.Client[v1.ListAppsRequest, v1.ListAppsResponse]
 	connectApp         *connect.Client[v1.ConnectAppRequest, v1.ConnectAppResponse]
 	disconnectApp      *connect.Client[v1.DisconnectAppRequest, v1.DisconnectAppResponse]
+	callAppPartTool    *connect.Client[v1.CallAppPartToolRequest, v1.CallAppPartToolResponse]
 	startAppLogin      *connect.Client[v1.StartAppLoginRequest, v1.StartAppLoginResponse]
 	listAppAccounts    *connect.Client[v1.ListAppAccountsRequest, v1.ListAppAccountsResponse]
 	signOutOfApp       *connect.Client[v1.SignOutOfAppRequest, v1.SignOutOfAppResponse]
@@ -624,6 +637,11 @@ func (c *aiServiceClient) ConnectApp(ctx context.Context, req *connect.Request[v
 // DisconnectApp calls tank.ai.v1.AiService.DisconnectApp.
 func (c *aiServiceClient) DisconnectApp(ctx context.Context, req *connect.Request[v1.DisconnectAppRequest]) (*connect.Response[v1.DisconnectAppResponse], error) {
 	return c.disconnectApp.CallUnary(ctx, req)
+}
+
+// CallAppPartTool calls tank.ai.v1.AiService.CallAppPartTool.
+func (c *aiServiceClient) CallAppPartTool(ctx context.Context, req *connect.Request[v1.CallAppPartToolRequest]) (*connect.Response[v1.CallAppPartToolResponse], error) {
+	return c.callAppPartTool.CallUnary(ctx, req)
 }
 
 // StartAppLogin calls tank.ai.v1.AiService.StartAppLogin.
@@ -784,6 +802,9 @@ type AiServiceHandler interface {
 	ListApps(context.Context, *connect.Request[v1.ListAppsRequest]) (*connect.Response[v1.ListAppsResponse], error)
 	ConnectApp(context.Context, *connect.Request[v1.ConnectAppRequest]) (*connect.Response[v1.ConnectAppResponse], error)
 	DisconnectApp(context.Context, *connect.Request[v1.DisconnectAppRequest]) (*connect.Response[v1.DisconnectAppResponse], error)
+	// A tap or a call from an app's part: runs one tool the part named, as the caller, and says
+	// what it answered (and any new parts).
+	CallAppPartTool(context.Context, *connect.Request[v1.CallAppPartToolRequest]) (*connect.Response[v1.CallAppPartToolResponse], error)
 	// Signing in to an app that requires it: the address of the app's own sign-in page, which
 	// the client opens in the system browser; it comes back to return_to when done.
 	StartAppLogin(context.Context, *connect.Request[v1.StartAppLoginRequest]) (*connect.Response[v1.StartAppLoginResponse], error)
@@ -959,6 +980,12 @@ func NewAiServiceHandler(svc AiServiceHandler, opts ...connect.HandlerOption) (s
 		AiServiceDisconnectAppProcedure,
 		svc.DisconnectApp,
 		connect.WithSchema(aiServiceMethods.ByName("DisconnectApp")),
+		connect.WithHandlerOptions(opts...),
+	)
+	aiServiceCallAppPartToolHandler := connect.NewUnaryHandler(
+		AiServiceCallAppPartToolProcedure,
+		svc.CallAppPartTool,
+		connect.WithSchema(aiServiceMethods.ByName("CallAppPartTool")),
 		connect.WithHandlerOptions(opts...),
 	)
 	aiServiceStartAppLoginHandler := connect.NewUnaryHandler(
@@ -1161,6 +1188,8 @@ func NewAiServiceHandler(svc AiServiceHandler, opts ...connect.HandlerOption) (s
 			aiServiceConnectAppHandler.ServeHTTP(w, r)
 		case AiServiceDisconnectAppProcedure:
 			aiServiceDisconnectAppHandler.ServeHTTP(w, r)
+		case AiServiceCallAppPartToolProcedure:
+			aiServiceCallAppPartToolHandler.ServeHTTP(w, r)
 		case AiServiceStartAppLoginProcedure:
 			aiServiceStartAppLoginHandler.ServeHTTP(w, r)
 		case AiServiceListAppAccountsProcedure:
@@ -1284,6 +1313,10 @@ func (UnimplementedAiServiceHandler) ConnectApp(context.Context, *connect.Reques
 
 func (UnimplementedAiServiceHandler) DisconnectApp(context.Context, *connect.Request[v1.DisconnectAppRequest]) (*connect.Response[v1.DisconnectAppResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.ai.v1.AiService.DisconnectApp is not implemented"))
+}
+
+func (UnimplementedAiServiceHandler) CallAppPartTool(context.Context, *connect.Request[v1.CallAppPartToolRequest]) (*connect.Response[v1.CallAppPartToolResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.ai.v1.AiService.CallAppPartTool is not implemented"))
 }
 
 func (UnimplementedAiServiceHandler) StartAppLogin(context.Context, *connect.Request[v1.StartAppLoginRequest]) (*connect.Response[v1.StartAppLoginResponse], error) {

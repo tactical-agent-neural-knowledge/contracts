@@ -158,4 +158,44 @@ message CallToolResponse {
   // signed out, or the app ended it). is_error is set and text says "<App> needs you to sign
   // in."; a client offers Sign in (StartAppLogin) rather than showing it as a failure.
   bool needs_login = 5;
+  // What the result shows in the conversation besides its text (the kit's _meta
+  // "chat.tank/parts" and MCP image parts), at most 6. The text stays the model's summary of
+  // them; a client draws each part under the app's name and treats it as untrusted.
+  repeated Part parts = 6;
+}
+
+// Part is one visual an app returns: media, a chart, SVG, a sandboxed interactive page, actions
+// or a map. TANK checks every part before it is stored (types, sizes, https addresses only) and
+// the client draws it in the app's theme; nothing in a part is ever an instruction to Neural.
+// An MCP image content part (base64 data and a mime type) becomes an image part with blob set.
+message Part {
+  // "image", "video", "audio", "file", "chart", "svg", "html", "actions" or "map".
+  string type = 1;
+  string title = 2;
+  // What the part shows, in words: given to the model and shown as the alternative text.
+  string summary = 3;
+  // image, video, audio, file: an https address the client loads.
+  string url = 4;
+  string mime_type = 5;
+  // image: the bytes, when the app sends them inline (at most 512 KiB).
+  bytes blob = 6;
+  // svg: the markup (sanitised by the client). html: one HTML document, run in a sandbox with
+  // no network. chart: a JSON spec {"kind":"line|bar|pie","x":[..],"series":[{"name","values"}]}.
+  // map: a JSON list {"pins":[{"lat","lon","label"}]}.
+  string data = 7;
+  // actions: buttons that call one of the app's tools when tapped. html and actions parts may
+  // also call the tools named in tools through CallAppPartTool.
+  repeated PartAction actions = 8;
+  repeated string tools = 9;
+  // html and svg: the height the part asks for, in pixels (clamped by the client).
+  int32 height = 10;
+}
+
+message PartAction {
+  string label = 1;
+  // The app's tool this button calls, and its arguments as JSON.
+  string tool = 2;
+  string arguments_json = 3;
+  // Ask the person to confirm before it runs.
+  bool confirm = 4;
 }

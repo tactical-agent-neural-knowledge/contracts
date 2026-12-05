@@ -204,6 +204,17 @@ message Message {
   // Ticks, on the caller's own messages only, when the caller's read receipts are on and someone
   // else was in the conversation when it was sent. Unset otherwise.
   Receipts receipts = 18;
+  // Visuals an app returned for this answer, drawn under the text. Assistant turns only.
+  repeated MessagePart parts = 19;
+}
+
+// MessagePart is one visual from a connected app, with who it came from so the client can show
+// the app's name and logo on it.
+message MessagePart {
+  string app_id = 1;
+  string app_name = 2;
+  string app_logo_url = 3;
+  tank.apps.v1.Part part = 4;
 }
 
 // Receipts is how far one of the caller's messages has got, worked out by the server.
@@ -566,6 +577,9 @@ service AiService {
   rpc ListApps(ListAppsRequest) returns (ListAppsResponse);
   rpc ConnectApp(ConnectAppRequest) returns (ConnectAppResponse);
   rpc DisconnectApp(DisconnectAppRequest) returns (DisconnectAppResponse);
+  // A tap or a call from an app's part: runs one tool the part named, as the caller, and says
+  // what it answered (and any new parts).
+  rpc CallAppPartTool(CallAppPartToolRequest) returns (CallAppPartToolResponse);
   // Signing in to an app that requires it: the address of the app's own sign-in page, which
   // the client opens in the system browser; it comes back to return_to when done.
   rpc StartAppLogin(StartAppLoginRequest) returns (StartAppLoginResponse);
@@ -803,6 +817,20 @@ message ConnectAppRequest {
   // Attach one of the app's connections (tank.apps.v1.App.connections) instead of the whole
   // app. Empty connects the whole app. Connecting the whole app after a connection widens it.
   string connection = 3;
+}
+message CallAppPartToolRequest {
+  string conversation_id = 1;
+  string message_id = 2;
+  // Index into Message.parts; the tool must be one that part names (an action's tool or tools).
+  int32 part_index = 3;
+  string tool = 4;
+  string arguments_json = 5;
+}
+message CallAppPartToolResponse {
+  string text = 1;
+  bool is_error = 2;
+  // Parts the tool returned, to show in place of the part that asked.
+  repeated tank.apps.v1.Part parts = 3;
 }
 message ConnectAppResponse {
   Conversation conversation = 1;
