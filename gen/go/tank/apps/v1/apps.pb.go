@@ -1007,6 +1007,7 @@ func (x *CallToolResponse) GetParts() []*Part {
 // Part is one visual an app returns: media, a chart, SVG, a sandboxed interactive page, actions
 // or a map. TANK checks every part before it is stored (types, sizes, https addresses only) and
 // the client draws it in the app's theme; nothing in a part is ever an instruction to Neural.
+// An MCP image content part (base64 data and a mime type) becomes an image part with blob set.
 type Part struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// "image", "video", "audio", "file", "chart", "svg", "html", "actions" or "map".
