@@ -1,0 +1,160 @@
+syntax = "proto3";
+
+package tank.calendar.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// A person's calendar inside a workspace: meetings, appointments, out-of-office and
+// reminders, the way Outlook, Teams and Google Calendar hold them. A Think Tank is one
+// option on an event, not a separate thing: an event can carry a video meeting, and the
+// room starts from it through ThinkTankService.StartThinkTank with scheduled_id.
+//
+// An event is invited either to a channel (everyone in it) or to people directly, never
+// a mix. Invitees answer with RespondToEvent.
+enum EventKind {
+  EVENT_KIND_UNSPECIFIED = 0;
+  EVENT_KIND_APPOINTMENT = 1; // a meeting or appointment
+  EVENT_KIND_OUT_OF_OFFICE = 2;
+  EVENT_KIND_REMINDER = 3;    // a block for oneself; never has invitees
+}
+
+// How the time shows to others who can see it.
+enum Availability {
+  AVAILABILITY_UNSPECIFIED = 0; // the kind decides: busy, out of office for OUT_OF_OFFICE
+  AVAILABILITY_BUSY = 1;
+  AVAILABILITY_FREE = 2;
+  AVAILABILITY_TENTATIVE = 3;
+  AVAILABILITY_OUT_OF_OFFICE = 4;
+}
+
+enum Audience {
+  AUDIENCE_UNSPECIFIED = 0;
+  AUDIENCE_NONE = 1;     // only the organizer
+  AUDIENCE_CHANNEL = 2;  // everyone in channel_id
+  AUDIENCE_PEOPLE = 3;   // the listed attendees
+}
+
+enum Response {
+  RESPONSE_UNSPECIFIED = 0; // no answer yet
+  RESPONSE_ACCEPTED = 1;
+  RESPONSE_TENTATIVE = 2;
+  RESPONSE_DECLINED = 3;
+}
+
+enum Frequency {
+  FREQUENCY_UNSPECIFIED = 0; // does not repeat
+  FREQUENCY_DAILY = 1;
+  FREQUENCY_WEEKLY = 2;
+  FREQUENCY_MONTHLY = 3;
+  FREQUENCY_YEARLY = 4;
+}
+
+message Recurrence {
+  Frequency frequency = 1;
+  int32 interval = 2;                     // every N units; 0 means 1
+  google.protobuf.Timestamp until = 3;    // last day it can start; unset repeats for up to two years
+}
+
+message Attendee {
+  string user_id = 1;
+  Response response = 2;
+}
+
+message CalendarEvent {
+  string id = 1;
+  string workspace_id = 2;
+  string organizer_id = 3;
+  EventKind kind = 4;
+  string title = 5;
+  string description = 6;
+  string location = 7;
+  google.protobuf.Timestamp starts_at = 8;  // for a repeating event, the first occurrence's start; in a list, this occurrence's
+  google.protobuf.Timestamp ends_at = 9;
+  bool all_day = 10;                        // whole days; starts_at is midnight of the first day in the organizer's time zone
+  Availability availability = 11;
+  Audience audience = 12;
+  string channel_id = 13;                   // AUDIENCE_CHANNEL: the channel invited. Otherwise the conversation a think tank runs in, when it has one
+  repeated Attendee attendees = 14;         // AUDIENCE_PEOPLE: the people invited; AUDIENCE_CHANNEL: those who have answered
+  bool think_tank = 15;                     // the event carries a video meeting
+  string scheduled_id = 16;                 // the ScheduledThinkTank behind it, for StartThinkTank
+  string think_tank_id = 17;                // set once someone started it
+  bool neural_enabled = 18;                 // Neural joins the think tank when it starts
+  Recurrence recurrence = 19;
+  Response my_response = 20;                // the caller's own answer
+  google.protobuf.Timestamp occurrence_start = 21; // which occurrence of a repeating event this row is; equals starts_at for a single one
+  string time_zone = 22;                    // IANA name the organizer made it in; only for display
+  bool cancelled = 23;
+}
+
+message CreateEventRequest {
+  string workspace_id = 1;
+  EventKind kind = 2;
+  string title = 3;
+  string description = 4;
+  string location = 5;
+  google.protobuf.Timestamp starts_at = 6;
+  google.protobuf.Timestamp ends_at = 7;     // after starts_at
+  bool all_day = 8;
+  Availability availability = 9;
+  Audience audience = 10;
+  string channel_id = 11;                    // required for AUDIENCE_CHANNEL
+  repeated string attendee_ids = 12;         // for AUDIENCE_PEOPLE; at most 8 people besides the organizer
+  bool think_tank = 13;                      // add a think tank; not for out-of-office
+  bool neural_enabled = 14;
+  Recurrence recurrence = 15;
+  string time_zone = 16;
+}
+message CreateEventResponse { CalendarEvent event = 1; }
+
+// Organizer only. The event becomes exactly what the request describes. The audience can
+// change; people newly invited are told, people removed are not.
+message UpdateEventRequest {
+  string event_id = 1;
+  EventKind kind = 2;
+  string title = 3;
+  string description = 4;
+  string location = 5;
+  google.protobuf.Timestamp starts_at = 6;
+  google.protobuf.Timestamp ends_at = 7;
+  bool all_day = 8;
+  Availability availability = 9;
+  Audience audience = 10;
+  string channel_id = 11;
+  repeated string attendee_ids = 12;
+  bool think_tank = 13;
+  bool neural_enabled = 14;
+  Recurrence recurrence = 15;
+  string time_zone = 16;
+}
+message UpdateEventResponse { CalendarEvent event = 1; }
+
+// Organizer or a workspace admin. A cancelled event leaves every list.
+message CancelEventRequest { string event_id = 1; }
+message CancelEventResponse {}
+
+message GetEventRequest { string event_id = 1; }
+message GetEventResponse { CalendarEvent event = 1; }
+
+// Every occurrence that overlaps [from, to) of the events the caller organizes, is invited
+// to directly, or reaches through a channel they are in. At most 62 days at a time.
+message ListEventsRequest {
+  string workspace_id = 1;
+  google.protobuf.Timestamp from = 2;
+  google.protobuf.Timestamp to = 3;
+}
+message ListEventsResponse { repeated CalendarEvent events = 1; }
+
+message RespondToEventRequest {
+  string event_id = 1;
+  Response response = 2;
+}
+message RespondToEventResponse { CalendarEvent event = 1; }
+
+service CalendarService {
+  rpc CreateEvent(CreateEventRequest) returns (CreateEventResponse);
+  rpc UpdateEvent(UpdateEventRequest) returns (UpdateEventResponse);
+  rpc CancelEvent(CancelEventRequest) returns (CancelEventResponse);
+  rpc GetEvent(GetEventRequest) returns (GetEventResponse);
+  rpc ListEvents(ListEventsRequest) returns (ListEventsResponse);
+  rpc RespondToEvent(RespondToEventRequest) returns (RespondToEventResponse);
+}
