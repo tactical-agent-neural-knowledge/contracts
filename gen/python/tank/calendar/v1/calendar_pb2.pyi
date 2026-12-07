@@ -13,6 +13,7 @@ class EventKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     EVENT_KIND_APPOINTMENT: _ClassVar[EventKind]
     EVENT_KIND_OUT_OF_OFFICE: _ClassVar[EventKind]
     EVENT_KIND_REMINDER: _ClassVar[EventKind]
+    EVENT_KIND_MEETING: _ClassVar[EventKind]
 
 class Availability(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -47,6 +48,7 @@ EVENT_KIND_UNSPECIFIED: EventKind
 EVENT_KIND_APPOINTMENT: EventKind
 EVENT_KIND_OUT_OF_OFFICE: EventKind
 EVENT_KIND_REMINDER: EventKind
+EVENT_KIND_MEETING: EventKind
 AVAILABILITY_UNSPECIFIED: Availability
 AVAILABILITY_BUSY: Availability
 AVAILABILITY_FREE: Availability
