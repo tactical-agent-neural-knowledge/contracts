@@ -1,7 +1,7 @@
 {
   "generated_by": "TANK Neural Knowledge",
-  "commit": "0a1e99adecc5b773ad732a1c60ef7d5b4ef36704",
-  "refreshed_at": "2026-11-30T00:17:30.986Z",
+  "commit": "fb0e6d6d2d8a2e9b72acc23f2ddd81ba2f22ada8",
+  "refreshed_at": "2026-12-07T00:07:17.266Z",
   "areas": {
     ".": {
       "neurons": ".neural/neurons/root.md",
@@ -22,15 +22,6 @@
         "buf.yaml",
         "go.mod",
         "go.sum"
-      ]
-    },
-    ".github": {
-      "neurons": ".neural/neurons/github.md",
-      "hot": [
-        ".github/workflows/ci.yml"
-      ],
-      "files": [
-        ".github/workflows/ci.yml"
       ]
     },
     "proto": {
@@ -57,6 +48,7 @@
         "proto/tank/board/v1/board.proto",
         "proto/tank/books/v1/books.proto",
         "proto/tank/browse/v1/browse.proto",
+        "proto/tank/calendar/v1/calendar.proto",
         "proto/tank/canvas/v1/canvas.proto",
         "proto/tank/catalog/v1/catalog.proto",
         "proto/tank/channel/v1/channel.proto",
@@ -68,6 +60,7 @@
         "proto/tank/events/v1/events.proto",
         "proto/tank/files/v1/files.proto",
         "proto/tank/guardrails/v1/guardrails.proto",
+        "proto/tank/guide/v1/guide.proto",
         "proto/tank/hosting/v1/hosting.proto",
         "proto/tank/huddle/v1/huddle.proto",
         "proto/tank/infra/v1/infra.proto",
@@ -85,8 +78,20 @@
         "proto/tank/site/v1/site.proto",
         "proto/tank/social/v1/social.proto",
         "proto/tank/task/v1/task.proto",
+        "proto/tank/thinktank/v1/thinktank.proto",
         "proto/tank/topo/v1/topo.proto",
         "proto/tank/workspace/v1/workspace.proto"
+      ]
+    },
+    "wire": {
+      "neurons": ".neural/neurons/wire.md",
+      "hot": [
+        "wire/sidebar_test.go",
+        "wire/theme_test.go"
+      ],
+      "files": [
+        "wire/sidebar_test.go",
+        "wire/theme_test.go"
       ]
     }
   }
