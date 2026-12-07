@@ -32,6 +32,10 @@ enum RunState {
   // reported such a run as RUN_STATE_AWAITING_PLAN_APPROVAL, so a client read "waiting for
   // your go on the plan" for a run that had no plan waiting.
   RUN_STATE_AWAITING_ANSWER = 20;
+  // Waiting for a turn: the workspace already has as many runs holding a sandbox as its
+  // plan allows. Not terminal. Run.status carries the line people see, with how many asks
+  // are ahead of this one in the workspace (a count only, never what they are).
+  RUN_STATE_QUEUED = 21;
 }
 
 message Agent {
@@ -103,6 +107,10 @@ message Run {
   // person ("waiting since 7:38") rather than its whole age (cache7, 2026-11-24: "3h 04m"
   // under a merge waiting for a yes).
   google.protobuf.Timestamp state_changed_at = 20;
+  // The line the control plane wrote for people about where the run is (SetStatus.status),
+  // empty once the run has ended. Clients show it for RUN_STATE_QUEUED, where it says how
+  // many asks are ahead ("Queued: 2 ahead of this in your workspace.").
+  string status = 21;
 }
 
 message StartRunRequest {
