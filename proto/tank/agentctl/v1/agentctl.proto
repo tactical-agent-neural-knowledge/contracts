@@ -1786,6 +1786,10 @@ service ControlService {
   rpc UpdateInfraConnection(UpdateInfraConnectionRequest) returns (UpdateInfraConnectionResponse);
   rpc DeleteInfraConnection(DeleteInfraConnectionRequest) returns (DeleteInfraConnectionResponse);
   rpc TestInfraConnection(TestInfraConnectionRequest) returns (TestInfraConnectionResponse);
+  // What api needs to sign a board frame in as a test login (infra.v1 SignInTestLogin): the
+  // control plane checks the member may use the login and opens its Lockbox item; api checks
+  // the password and code against the test account and issues the frame's credentials.
+  rpc OpenTestLoginCredentials(OpenTestLoginCredentialsRequest) returns (OpenTestLoginCredentialsResponse);
   rpc GetInfraSetupGuide(GetInfraSetupGuideRequest) returns (GetInfraSetupGuideResponse);
   rpc ListInfraUses(ListInfraUsesRequest) returns (ListInfraUsesResponse);
   rpc ListInfraRunbooks(ListInfraRunbooksRequest) returns (ListInfraRunbooksResponse);
@@ -2696,6 +2700,16 @@ message DeleteInfraConnectionRequest { tank.infra.v1.DeleteConnectionRequest req
 message DeleteInfraConnectionResponse { tank.infra.v1.DeleteConnectionResponse response = 1; }
 message TestInfraConnectionRequest { tank.infra.v1.TestConnectionRequest request = 1; }
 message TestInfraConnectionResponse { tank.infra.v1.TestConnectionResponse response = 1; }
+message OpenTestLoginCredentialsRequest { tank.infra.v1.SignInTestLoginRequest request = 1; }
+message OpenTestLoginCredentialsResponse {
+  // Empty with refused set when the member may not use the login.
+  string username = 1;
+  string password = 2;
+  // The one-time codes for now and the next window; empty when the login has no seed.
+  repeated string codes = 3;
+  // One sentence a person reads when the login cannot be used.
+  string refused = 4;
+}
 message GetInfraSetupGuideRequest { tank.infra.v1.GetSetupGuideRequest request = 1; }
 message GetInfraSetupGuideResponse { tank.infra.v1.GetSetupGuideResponse response = 1; }
 message ListInfraUsesRequest { tank.infra.v1.ListUsesRequest request = 1; }

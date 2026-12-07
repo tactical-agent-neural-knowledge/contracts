@@ -362,6 +362,9 @@ const (
 	// ControlServiceTestInfraConnectionProcedure is the fully-qualified name of the ControlService's
 	// TestInfraConnection RPC.
 	ControlServiceTestInfraConnectionProcedure = "/tank.agentctl.v1.ControlService/TestInfraConnection"
+	// ControlServiceOpenTestLoginCredentialsProcedure is the fully-qualified name of the
+	// ControlService's OpenTestLoginCredentials RPC.
+	ControlServiceOpenTestLoginCredentialsProcedure = "/tank.agentctl.v1.ControlService/OpenTestLoginCredentials"
 	// ControlServiceGetInfraSetupGuideProcedure is the fully-qualified name of the ControlService's
 	// GetInfraSetupGuide RPC.
 	ControlServiceGetInfraSetupGuideProcedure = "/tank.agentctl.v1.ControlService/GetInfraSetupGuide"
@@ -3053,6 +3056,10 @@ type ControlServiceClient interface {
 	UpdateInfraConnection(context.Context, *connect.Request[v1.UpdateInfraConnectionRequest]) (*connect.Response[v1.UpdateInfraConnectionResponse], error)
 	DeleteInfraConnection(context.Context, *connect.Request[v1.DeleteInfraConnectionRequest]) (*connect.Response[v1.DeleteInfraConnectionResponse], error)
 	TestInfraConnection(context.Context, *connect.Request[v1.TestInfraConnectionRequest]) (*connect.Response[v1.TestInfraConnectionResponse], error)
+	// What api needs to sign a board frame in as a test login (infra.v1 SignInTestLogin): the
+	// control plane checks the member may use the login and opens its Lockbox item; api checks
+	// the password and code against the test account and issues the frame's credentials.
+	OpenTestLoginCredentials(context.Context, *connect.Request[v1.OpenTestLoginCredentialsRequest]) (*connect.Response[v1.OpenTestLoginCredentialsResponse], error)
 	GetInfraSetupGuide(context.Context, *connect.Request[v1.GetInfraSetupGuideRequest]) (*connect.Response[v1.GetInfraSetupGuideResponse], error)
 	ListInfraUses(context.Context, *connect.Request[v1.ListInfraUsesRequest]) (*connect.Response[v1.ListInfraUsesResponse], error)
 	ListInfraRunbooks(context.Context, *connect.Request[v1.ListInfraRunbooksRequest]) (*connect.Response[v1.ListInfraRunbooksResponse], error)
@@ -3316,6 +3323,12 @@ func NewControlServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			httpClient,
 			baseURL+ControlServiceTestInfraConnectionProcedure,
 			connect.WithSchema(controlServiceMethods.ByName("TestInfraConnection")),
+			connect.WithClientOptions(opts...),
+		),
+		openTestLoginCredentials: connect.NewClient[v1.OpenTestLoginCredentialsRequest, v1.OpenTestLoginCredentialsResponse](
+			httpClient,
+			baseURL+ControlServiceOpenTestLoginCredentialsProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("OpenTestLoginCredentials")),
 			connect.WithClientOptions(opts...),
 		),
 		getInfraSetupGuide: connect.NewClient[v1.GetInfraSetupGuideRequest, v1.GetInfraSetupGuideResponse](
@@ -3717,6 +3730,7 @@ type controlServiceClient struct {
 	updateInfraConnection         *connect.Client[v1.UpdateInfraConnectionRequest, v1.UpdateInfraConnectionResponse]
 	deleteInfraConnection         *connect.Client[v1.DeleteInfraConnectionRequest, v1.DeleteInfraConnectionResponse]
 	testInfraConnection           *connect.Client[v1.TestInfraConnectionRequest, v1.TestInfraConnectionResponse]
+	openTestLoginCredentials      *connect.Client[v1.OpenTestLoginCredentialsRequest, v1.OpenTestLoginCredentialsResponse]
 	getInfraSetupGuide            *connect.Client[v1.GetInfraSetupGuideRequest, v1.GetInfraSetupGuideResponse]
 	listInfraUses                 *connect.Client[v1.ListInfraUsesRequest, v1.ListInfraUsesResponse]
 	listInfraRunbooks             *connect.Client[v1.ListInfraRunbooksRequest, v1.ListInfraRunbooksResponse]
@@ -3889,6 +3903,11 @@ func (c *controlServiceClient) DeleteInfraConnection(ctx context.Context, req *c
 // TestInfraConnection calls tank.agentctl.v1.ControlService.TestInfraConnection.
 func (c *controlServiceClient) TestInfraConnection(ctx context.Context, req *connect.Request[v1.TestInfraConnectionRequest]) (*connect.Response[v1.TestInfraConnectionResponse], error) {
 	return c.testInfraConnection.CallUnary(ctx, req)
+}
+
+// OpenTestLoginCredentials calls tank.agentctl.v1.ControlService.OpenTestLoginCredentials.
+func (c *controlServiceClient) OpenTestLoginCredentials(ctx context.Context, req *connect.Request[v1.OpenTestLoginCredentialsRequest]) (*connect.Response[v1.OpenTestLoginCredentialsResponse], error) {
+	return c.openTestLoginCredentials.CallUnary(ctx, req)
 }
 
 // GetInfraSetupGuide calls tank.agentctl.v1.ControlService.GetInfraSetupGuide.
@@ -4241,6 +4260,10 @@ type ControlServiceHandler interface {
 	UpdateInfraConnection(context.Context, *connect.Request[v1.UpdateInfraConnectionRequest]) (*connect.Response[v1.UpdateInfraConnectionResponse], error)
 	DeleteInfraConnection(context.Context, *connect.Request[v1.DeleteInfraConnectionRequest]) (*connect.Response[v1.DeleteInfraConnectionResponse], error)
 	TestInfraConnection(context.Context, *connect.Request[v1.TestInfraConnectionRequest]) (*connect.Response[v1.TestInfraConnectionResponse], error)
+	// What api needs to sign a board frame in as a test login (infra.v1 SignInTestLogin): the
+	// control plane checks the member may use the login and opens its Lockbox item; api checks
+	// the password and code against the test account and issues the frame's credentials.
+	OpenTestLoginCredentials(context.Context, *connect.Request[v1.OpenTestLoginCredentialsRequest]) (*connect.Response[v1.OpenTestLoginCredentialsResponse], error)
 	GetInfraSetupGuide(context.Context, *connect.Request[v1.GetInfraSetupGuideRequest]) (*connect.Response[v1.GetInfraSetupGuideResponse], error)
 	ListInfraUses(context.Context, *connect.Request[v1.ListInfraUsesRequest]) (*connect.Response[v1.ListInfraUsesResponse], error)
 	ListInfraRunbooks(context.Context, *connect.Request[v1.ListInfraRunbooksRequest]) (*connect.Response[v1.ListInfraRunbooksResponse], error)
@@ -4500,6 +4523,12 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 		ControlServiceTestInfraConnectionProcedure,
 		svc.TestInfraConnection,
 		connect.WithSchema(controlServiceMethods.ByName("TestInfraConnection")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceOpenTestLoginCredentialsHandler := connect.NewUnaryHandler(
+		ControlServiceOpenTestLoginCredentialsProcedure,
+		svc.OpenTestLoginCredentials,
+		connect.WithSchema(controlServiceMethods.ByName("OpenTestLoginCredentials")),
 		connect.WithHandlerOptions(opts...),
 	)
 	controlServiceGetInfraSetupGuideHandler := connect.NewUnaryHandler(
@@ -4920,6 +4949,8 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 			controlServiceDeleteInfraConnectionHandler.ServeHTTP(w, r)
 		case ControlServiceTestInfraConnectionProcedure:
 			controlServiceTestInfraConnectionHandler.ServeHTTP(w, r)
+		case ControlServiceOpenTestLoginCredentialsProcedure:
+			controlServiceOpenTestLoginCredentialsHandler.ServeHTTP(w, r)
 		case ControlServiceGetInfraSetupGuideProcedure:
 			controlServiceGetInfraSetupGuideHandler.ServeHTTP(w, r)
 		case ControlServiceListInfraUsesProcedure:
@@ -5139,6 +5170,10 @@ func (UnimplementedControlServiceHandler) DeleteInfraConnection(context.Context,
 
 func (UnimplementedControlServiceHandler) TestInfraConnection(context.Context, *connect.Request[v1.TestInfraConnectionRequest]) (*connect.Response[v1.TestInfraConnectionResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.TestInfraConnection is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) OpenTestLoginCredentials(context.Context, *connect.Request[v1.OpenTestLoginCredentialsRequest]) (*connect.Response[v1.OpenTestLoginCredentialsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.OpenTestLoginCredentials is not implemented"))
 }
 
 func (UnimplementedControlServiceHandler) GetInfraSetupGuide(context.Context, *connect.Request[v1.GetInfraSetupGuideRequest]) (*connect.Response[v1.GetInfraSetupGuideResponse], error) {

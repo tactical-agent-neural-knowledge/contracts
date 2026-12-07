@@ -3910,6 +3910,24 @@ class TestInfraConnectionResponse(_message.Message):
     response: _infra_pb2.TestConnectionResponse
     def __init__(self, response: _Optional[_Union[_infra_pb2.TestConnectionResponse, _Mapping]] = ...) -> None: ...
 
+class OpenTestLoginCredentialsRequest(_message.Message):
+    __slots__ = ("request",)
+    REQUEST_FIELD_NUMBER: _ClassVar[int]
+    request: _infra_pb2.SignInTestLoginRequest
+    def __init__(self, request: _Optional[_Union[_infra_pb2.SignInTestLoginRequest, _Mapping]] = ...) -> None: ...
+
+class OpenTestLoginCredentialsResponse(_message.Message):
+    __slots__ = ("username", "password", "codes", "refused")
+    USERNAME_FIELD_NUMBER: _ClassVar[int]
+    PASSWORD_FIELD_NUMBER: _ClassVar[int]
+    CODES_FIELD_NUMBER: _ClassVar[int]
+    REFUSED_FIELD_NUMBER: _ClassVar[int]
+    username: str
+    password: str
+    codes: _containers.RepeatedScalarFieldContainer[str]
+    refused: str
+    def __init__(self, username: _Optional[str] = ..., password: _Optional[str] = ..., codes: _Optional[_Iterable[str]] = ..., refused: _Optional[str] = ...) -> None: ...
+
 class GetInfraSetupGuideRequest(_message.Message):
     __slots__ = ("request",)
     REQUEST_FIELD_NUMBER: _ClassVar[int]
