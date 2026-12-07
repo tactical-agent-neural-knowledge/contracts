@@ -13,9 +13,10 @@ import "google/protobuf/timestamp.proto";
 // a mix. Invitees answer with RespondToEvent.
 enum EventKind {
   EVENT_KIND_UNSPECIFIED = 0;
-  EVENT_KIND_APPOINTMENT = 1; // a meeting or appointment
+  EVENT_KIND_APPOINTMENT = 1; // an appointment: a doctor, a call, a block with others or not
   EVENT_KIND_OUT_OF_OFFICE = 2;
   EVENT_KIND_REMINDER = 3;    // a block for oneself; never has invitees
+  EVENT_KIND_MEETING = 4;     // a meeting with invitees (a channel or people), a Think Tank by default
 }
 
 // How the time shows to others who can see it.
