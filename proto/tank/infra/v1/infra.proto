@@ -321,6 +321,30 @@ message TestConnectionRequest {
   // and make one harmless call per listed resource.
   bool deploy = 4;
 }
+// A Blueprint frame of TANK's own app signed in as a test login's account (2026-12-07,
+// Robby: "a preview of app.tank.chat logged in with the test login that I can open in
+// blueprint"). The frame shares app.tank.chat's cookie with the person looking at it, so it
+// holds the test account's bearer credentials in memory instead: that frame acts as the
+// test account and every other tab stays the person. The password and one-time code never
+// leave the server; only an account test_accounts marks as a test account signs in this way.
+message SignInTestLoginRequest {
+  string workspace_id = 1;
+  // The test login connection, by id or by name.
+  string id = 2;
+  // The Tread the board belongs to, when known: a test login kept for some Treads is refused
+  // in the others.
+  string channel_id = 3;
+  // Set by api: the member asking.
+  string requested_by = 4;
+}
+message SignInTestLoginResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  google.protobuf.Timestamp access_expires_at = 3;
+  // The test account the credentials are for.
+  string user_id = 4;
+}
+
 message TestConnectionResponse {
   ConnectionState state = 1;
   // One line a person reads: what TANK could read, or what stopped it.
@@ -451,6 +475,7 @@ service InfraService {
   rpc UpdateConnection(UpdateConnectionRequest) returns (UpdateConnectionResponse);
   rpc DeleteConnection(DeleteConnectionRequest) returns (DeleteConnectionResponse);
   rpc TestConnection(TestConnectionRequest) returns (TestConnectionResponse);
+  rpc SignInTestLogin(SignInTestLoginRequest) returns (SignInTestLoginResponse);
   rpc GetSetupGuide(GetSetupGuideRequest) returns (GetSetupGuideResponse);
   rpc ListUses(ListUsesRequest) returns (ListUsesResponse);
   rpc ListRunbooks(ListRunbooksRequest) returns (ListRunbooksResponse);

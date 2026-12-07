@@ -51,6 +51,9 @@ const (
 	// InfraServiceTestConnectionProcedure is the fully-qualified name of the InfraService's
 	// TestConnection RPC.
 	InfraServiceTestConnectionProcedure = "/tank.infra.v1.InfraService/TestConnection"
+	// InfraServiceSignInTestLoginProcedure is the fully-qualified name of the InfraService's
+	// SignInTestLogin RPC.
+	InfraServiceSignInTestLoginProcedure = "/tank.infra.v1.InfraService/SignInTestLogin"
 	// InfraServiceGetSetupGuideProcedure is the fully-qualified name of the InfraService's
 	// GetSetupGuide RPC.
 	InfraServiceGetSetupGuideProcedure = "/tank.infra.v1.InfraService/GetSetupGuide"
@@ -94,6 +97,7 @@ type InfraServiceClient interface {
 	UpdateConnection(context.Context, *connect.Request[v1.UpdateConnectionRequest]) (*connect.Response[v1.UpdateConnectionResponse], error)
 	DeleteConnection(context.Context, *connect.Request[v1.DeleteConnectionRequest]) (*connect.Response[v1.DeleteConnectionResponse], error)
 	TestConnection(context.Context, *connect.Request[v1.TestConnectionRequest]) (*connect.Response[v1.TestConnectionResponse], error)
+	SignInTestLogin(context.Context, *connect.Request[v1.SignInTestLoginRequest]) (*connect.Response[v1.SignInTestLoginResponse], error)
 	GetSetupGuide(context.Context, *connect.Request[v1.GetSetupGuideRequest]) (*connect.Response[v1.GetSetupGuideResponse], error)
 	ListUses(context.Context, *connect.Request[v1.ListUsesRequest]) (*connect.Response[v1.ListUsesResponse], error)
 	ListRunbooks(context.Context, *connect.Request[v1.ListRunbooksRequest]) (*connect.Response[v1.ListRunbooksResponse], error)
@@ -153,6 +157,12 @@ func NewInfraServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			httpClient,
 			baseURL+InfraServiceTestConnectionProcedure,
 			connect.WithSchema(infraServiceMethods.ByName("TestConnection")),
+			connect.WithClientOptions(opts...),
+		),
+		signInTestLogin: connect.NewClient[v1.SignInTestLoginRequest, v1.SignInTestLoginResponse](
+			httpClient,
+			baseURL+InfraServiceSignInTestLoginProcedure,
+			connect.WithSchema(infraServiceMethods.ByName("SignInTestLogin")),
 			connect.WithClientOptions(opts...),
 		),
 		getSetupGuide: connect.NewClient[v1.GetSetupGuideRequest, v1.GetSetupGuideResponse](
@@ -238,6 +248,7 @@ type infraServiceClient struct {
 	updateConnection       *connect.Client[v1.UpdateConnectionRequest, v1.UpdateConnectionResponse]
 	deleteConnection       *connect.Client[v1.DeleteConnectionRequest, v1.DeleteConnectionResponse]
 	testConnection         *connect.Client[v1.TestConnectionRequest, v1.TestConnectionResponse]
+	signInTestLogin        *connect.Client[v1.SignInTestLoginRequest, v1.SignInTestLoginResponse]
 	getSetupGuide          *connect.Client[v1.GetSetupGuideRequest, v1.GetSetupGuideResponse]
 	listUses               *connect.Client[v1.ListUsesRequest, v1.ListUsesResponse]
 	listRunbooks           *connect.Client[v1.ListRunbooksRequest, v1.ListRunbooksResponse]
@@ -280,6 +291,11 @@ func (c *infraServiceClient) DeleteConnection(ctx context.Context, req *connect.
 // TestConnection calls tank.infra.v1.InfraService.TestConnection.
 func (c *infraServiceClient) TestConnection(ctx context.Context, req *connect.Request[v1.TestConnectionRequest]) (*connect.Response[v1.TestConnectionResponse], error) {
 	return c.testConnection.CallUnary(ctx, req)
+}
+
+// SignInTestLogin calls tank.infra.v1.InfraService.SignInTestLogin.
+func (c *infraServiceClient) SignInTestLogin(ctx context.Context, req *connect.Request[v1.SignInTestLoginRequest]) (*connect.Response[v1.SignInTestLoginResponse], error) {
+	return c.signInTestLogin.CallUnary(ctx, req)
 }
 
 // GetSetupGuide calls tank.infra.v1.InfraService.GetSetupGuide.
@@ -350,6 +366,7 @@ type InfraServiceHandler interface {
 	UpdateConnection(context.Context, *connect.Request[v1.UpdateConnectionRequest]) (*connect.Response[v1.UpdateConnectionResponse], error)
 	DeleteConnection(context.Context, *connect.Request[v1.DeleteConnectionRequest]) (*connect.Response[v1.DeleteConnectionResponse], error)
 	TestConnection(context.Context, *connect.Request[v1.TestConnectionRequest]) (*connect.Response[v1.TestConnectionResponse], error)
+	SignInTestLogin(context.Context, *connect.Request[v1.SignInTestLoginRequest]) (*connect.Response[v1.SignInTestLoginResponse], error)
 	GetSetupGuide(context.Context, *connect.Request[v1.GetSetupGuideRequest]) (*connect.Response[v1.GetSetupGuideResponse], error)
 	ListUses(context.Context, *connect.Request[v1.ListUsesRequest]) (*connect.Response[v1.ListUsesResponse], error)
 	ListRunbooks(context.Context, *connect.Request[v1.ListRunbooksRequest]) (*connect.Response[v1.ListRunbooksResponse], error)
@@ -405,6 +422,12 @@ func NewInfraServiceHandler(svc InfraServiceHandler, opts ...connect.HandlerOpti
 		InfraServiceTestConnectionProcedure,
 		svc.TestConnection,
 		connect.WithSchema(infraServiceMethods.ByName("TestConnection")),
+		connect.WithHandlerOptions(opts...),
+	)
+	infraServiceSignInTestLoginHandler := connect.NewUnaryHandler(
+		InfraServiceSignInTestLoginProcedure,
+		svc.SignInTestLogin,
+		connect.WithSchema(infraServiceMethods.ByName("SignInTestLogin")),
 		connect.WithHandlerOptions(opts...),
 	)
 	infraServiceGetSetupGuideHandler := connect.NewUnaryHandler(
@@ -493,6 +516,8 @@ func NewInfraServiceHandler(svc InfraServiceHandler, opts ...connect.HandlerOpti
 			infraServiceDeleteConnectionHandler.ServeHTTP(w, r)
 		case InfraServiceTestConnectionProcedure:
 			infraServiceTestConnectionHandler.ServeHTTP(w, r)
+		case InfraServiceSignInTestLoginProcedure:
+			infraServiceSignInTestLoginHandler.ServeHTTP(w, r)
 		case InfraServiceGetSetupGuideProcedure:
 			infraServiceGetSetupGuideHandler.ServeHTTP(w, r)
 		case InfraServiceListUsesProcedure:
@@ -548,6 +573,10 @@ func (UnimplementedInfraServiceHandler) DeleteConnection(context.Context, *conne
 
 func (UnimplementedInfraServiceHandler) TestConnection(context.Context, *connect.Request[v1.TestConnectionRequest]) (*connect.Response[v1.TestConnectionResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.infra.v1.InfraService.TestConnection is not implemented"))
+}
+
+func (UnimplementedInfraServiceHandler) SignInTestLogin(context.Context, *connect.Request[v1.SignInTestLoginRequest]) (*connect.Response[v1.SignInTestLoginResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.infra.v1.InfraService.SignInTestLogin is not implemented"))
 }
 
 func (UnimplementedInfraServiceHandler) GetSetupGuide(context.Context, *connect.Request[v1.GetSetupGuideRequest]) (*connect.Response[v1.GetSetupGuideResponse], error) {

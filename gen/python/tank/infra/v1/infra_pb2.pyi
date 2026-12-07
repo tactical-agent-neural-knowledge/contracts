@@ -445,6 +445,30 @@ class TestConnectionRequest(_message.Message):
     deploy: bool
     def __init__(self, workspace_id: _Optional[str] = ..., id: _Optional[str] = ..., requested_by: _Optional[str] = ..., deploy: bool = ...) -> None: ...
 
+class SignInTestLoginRequest(_message.Message):
+    __slots__ = ("workspace_id", "id", "channel_id", "requested_by")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    ID_FIELD_NUMBER: _ClassVar[int]
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    REQUESTED_BY_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    id: str
+    channel_id: str
+    requested_by: str
+    def __init__(self, workspace_id: _Optional[str] = ..., id: _Optional[str] = ..., channel_id: _Optional[str] = ..., requested_by: _Optional[str] = ...) -> None: ...
+
+class SignInTestLoginResponse(_message.Message):
+    __slots__ = ("access_token", "refresh_token", "access_expires_at", "user_id")
+    ACCESS_TOKEN_FIELD_NUMBER: _ClassVar[int]
+    REFRESH_TOKEN_FIELD_NUMBER: _ClassVar[int]
+    ACCESS_EXPIRES_AT_FIELD_NUMBER: _ClassVar[int]
+    USER_ID_FIELD_NUMBER: _ClassVar[int]
+    access_token: str
+    refresh_token: str
+    access_expires_at: _timestamp_pb2.Timestamp
+    user_id: str
+    def __init__(self, access_token: _Optional[str] = ..., refresh_token: _Optional[str] = ..., access_expires_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., user_id: _Optional[str] = ...) -> None: ...
+
 class TestConnectionResponse(_message.Message):
     __slots__ = ("state", "detail", "output", "warning", "deploy")
     STATE_FIELD_NUMBER: _ClassVar[int]
