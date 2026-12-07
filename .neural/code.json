@@ -1,1 +1,1 @@
-{"version":1,"routes":{},"tests":{},"checks":[{"workflow":"ci.yml","jobs":["publish-ts"],"paths":[],"pathsIgnore":[]}],"symbols":{},"markup":[]}
+{"version":1,"routes":{},"tests":{},"checks":[],"symbols":{},"markup":[]}
