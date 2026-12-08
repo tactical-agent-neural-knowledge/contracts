@@ -779,6 +779,72 @@ message ConnectAppRequest {
 }
 message ConnectAppResponse { AppSetup setup = 1; }
 
+// The community library: pieces of board somebody published for anybody on TANK to use,
+// in any workspace. The workspace-scoped template above is a starting point for one
+// team; an item here is public on purpose, so the server strips everything that means
+// something only where it was made (app frames and their repositories, code frames,
+// file ids, revisions, derivations) before it is stored, and renumbers the ids.
+message LibraryItem {
+  string id = 1;
+  string name = 2;
+  string about = 3;                      // one sentence: what it is for
+  string credit = 4;                     // who made it, as the publisher wants it said
+  repeated string tags = 5;
+  repeated BoardObject objects = 6;      // sitting at the origin
+  Rect viewbox = 7;
+  string thumbnail_svg = 8;              // filled only when ListLibraryItemsRequest asked
+  string published_by = 9;               // user id
+  string publisher_name = 10;
+  google.protobuf.Timestamp published_at = 11;
+  google.protobuf.Timestamp updated_at = 12;
+  int32 uses = 13;                       // how many times somebody placed it
+  int32 version = 14;                    // bumped each time it is published again
+  bool mine = 15;                        // the caller published it, so may change or remove it
+}
+
+message PublishLibraryItemRequest {
+  string workspace_id = 1;
+  string board_id = 2;
+  repeated string object_ids = 3;        // the selection; empty refuses rather than publishing a board
+  string name = 4;
+  string about = 5;
+  string credit = 6;
+  repeated string tags = 7;
+  // Publish a new version of one of the caller's own items instead of a new item.
+  string replace_id = 8;
+}
+message PublishLibraryItemResponse { LibraryItem item = 1; }
+
+message ListLibraryItemsRequest {
+  string workspace_id = 1;               // who is asking; the library itself is not a workspace's
+  string query = 2;                      // matches name, about, credit and tags
+  string tag = 3;
+  string sort = 4;                       // "popular" (default) | "new"
+  bool mine = 5;                         // only what the caller published
+  bool thumbnails = 6;
+  int32 limit = 7;                       // 30 when 0, at most 100
+  string cursor = 8;
+}
+message ListLibraryItemsResponse {
+  repeated LibraryItem items = 1;
+  string next_cursor = 2;
+  repeated string tags = 3;              // the most used tags, for the filter row
+}
+
+// Placing an item counts a use and answers with fresh ids, so two places it lands never
+// share object ids.
+message UseLibraryItemRequest {
+  string workspace_id = 1;
+  string id = 2;
+}
+message UseLibraryItemResponse { LibraryItem item = 1; }
+
+message UnpublishLibraryItemRequest {
+  string workspace_id = 1;
+  string id = 2;
+}
+message UnpublishLibraryItemResponse {}
+
 service BoardService {
   rpc ListBoards(ListBoardsRequest) returns (ListBoardsResponse);
   rpc GetBoard(GetBoardRequest) returns (GetBoardResponse);
@@ -819,6 +885,10 @@ service BoardService {
   // Take an invited person off. The owner, admins and Tread members cannot be removed.
   rpc RemoveBoardAccess(RemoveBoardAccessRequest) returns (RemoveBoardAccessResponse);
   rpc ApproveChange(ApproveChangeRequest) returns (ApproveChangeResponse);
+  rpc PublishLibraryItem(PublishLibraryItemRequest) returns (PublishLibraryItemResponse);
+  rpc ListLibraryItems(ListLibraryItemsRequest) returns (ListLibraryItemsResponse);
+  rpc UseLibraryItem(UseLibraryItemRequest) returns (UseLibraryItemResponse);
+  rpc UnpublishLibraryItem(UnpublishLibraryItemRequest) returns (UnpublishLibraryItemResponse);
 }
 
 message ListBoardAccessRequest {
