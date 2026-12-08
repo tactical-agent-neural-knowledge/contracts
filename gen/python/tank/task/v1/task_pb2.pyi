@@ -18,6 +18,7 @@ class TaskStage(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     TASK_STAGE_STUCK: _ClassVar[TaskStage]
     TASK_STAGE_CANCELLED: _ClassVar[TaskStage]
     TASK_STAGE_WAITING_DEPLOY: _ClassVar[TaskStage]
+    TASK_STAGE_WAITING_ON_YOU: _ClassVar[TaskStage]
 
 class TaskSurface(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -57,6 +58,7 @@ class TaskRunEvent(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     TASK_RUN_EVENT_STUCK: _ClassVar[TaskRunEvent]
     TASK_RUN_EVENT_DONE: _ClassVar[TaskRunEvent]
     TASK_RUN_EVENT_SURFACES: _ClassVar[TaskRunEvent]
+    TASK_RUN_EVENT_WAITING_ON_YOU: _ClassVar[TaskRunEvent]
 TASK_STAGE_UNSPECIFIED: TaskStage
 TASK_STAGE_QUEUED: TaskStage
 TASK_STAGE_IN_PROGRESS: TaskStage
@@ -65,6 +67,7 @@ TASK_STAGE_DONE: TaskStage
 TASK_STAGE_STUCK: TaskStage
 TASK_STAGE_CANCELLED: TaskStage
 TASK_STAGE_WAITING_DEPLOY: TaskStage
+TASK_STAGE_WAITING_ON_YOU: TaskStage
 TASK_SURFACE_UNSPECIFIED: TaskSurface
 TASK_SURFACE_WEB: TaskSurface
 TASK_SURFACE_MOBILE: TaskSurface
@@ -89,6 +92,7 @@ TASK_RUN_EVENT_READY: TaskRunEvent
 TASK_RUN_EVENT_STUCK: TaskRunEvent
 TASK_RUN_EVENT_DONE: TaskRunEvent
 TASK_RUN_EVENT_SURFACES: TaskRunEvent
+TASK_RUN_EVENT_WAITING_ON_YOU: TaskRunEvent
 
 class SurfaceCheck(_message.Message):
     __slots__ = ("surface", "state", "state_at", "waiting_on", "checked_by", "checked_at", "pull_request_url")
