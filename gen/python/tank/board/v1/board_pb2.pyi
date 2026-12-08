@@ -1150,6 +1150,122 @@ class ConnectAppResponse(_message.Message):
     setup: AppSetup
     def __init__(self, setup: _Optional[_Union[AppSetup, _Mapping]] = ...) -> None: ...
 
+class LibraryItem(_message.Message):
+    __slots__ = ("id", "name", "about", "credit", "tags", "objects", "viewbox", "thumbnail_svg", "published_by", "publisher_name", "published_at", "updated_at", "uses", "version", "mine")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    ABOUT_FIELD_NUMBER: _ClassVar[int]
+    CREDIT_FIELD_NUMBER: _ClassVar[int]
+    TAGS_FIELD_NUMBER: _ClassVar[int]
+    OBJECTS_FIELD_NUMBER: _ClassVar[int]
+    VIEWBOX_FIELD_NUMBER: _ClassVar[int]
+    THUMBNAIL_SVG_FIELD_NUMBER: _ClassVar[int]
+    PUBLISHED_BY_FIELD_NUMBER: _ClassVar[int]
+    PUBLISHER_NAME_FIELD_NUMBER: _ClassVar[int]
+    PUBLISHED_AT_FIELD_NUMBER: _ClassVar[int]
+    UPDATED_AT_FIELD_NUMBER: _ClassVar[int]
+    USES_FIELD_NUMBER: _ClassVar[int]
+    VERSION_FIELD_NUMBER: _ClassVar[int]
+    MINE_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    name: str
+    about: str
+    credit: str
+    tags: _containers.RepeatedScalarFieldContainer[str]
+    objects: _containers.RepeatedCompositeFieldContainer[BoardObject]
+    viewbox: Rect
+    thumbnail_svg: str
+    published_by: str
+    publisher_name: str
+    published_at: _timestamp_pb2.Timestamp
+    updated_at: _timestamp_pb2.Timestamp
+    uses: int
+    version: int
+    mine: bool
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., about: _Optional[str] = ..., credit: _Optional[str] = ..., tags: _Optional[_Iterable[str]] = ..., objects: _Optional[_Iterable[_Union[BoardObject, _Mapping]]] = ..., viewbox: _Optional[_Union[Rect, _Mapping]] = ..., thumbnail_svg: _Optional[str] = ..., published_by: _Optional[str] = ..., publisher_name: _Optional[str] = ..., published_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., uses: _Optional[int] = ..., version: _Optional[int] = ..., mine: bool = ...) -> None: ...
+
+class PublishLibraryItemRequest(_message.Message):
+    __slots__ = ("workspace_id", "board_id", "object_ids", "name", "about", "credit", "tags", "replace_id")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    BOARD_ID_FIELD_NUMBER: _ClassVar[int]
+    OBJECT_IDS_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    ABOUT_FIELD_NUMBER: _ClassVar[int]
+    CREDIT_FIELD_NUMBER: _ClassVar[int]
+    TAGS_FIELD_NUMBER: _ClassVar[int]
+    REPLACE_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    board_id: str
+    object_ids: _containers.RepeatedScalarFieldContainer[str]
+    name: str
+    about: str
+    credit: str
+    tags: _containers.RepeatedScalarFieldContainer[str]
+    replace_id: str
+    def __init__(self, workspace_id: _Optional[str] = ..., board_id: _Optional[str] = ..., object_ids: _Optional[_Iterable[str]] = ..., name: _Optional[str] = ..., about: _Optional[str] = ..., credit: _Optional[str] = ..., tags: _Optional[_Iterable[str]] = ..., replace_id: _Optional[str] = ...) -> None: ...
+
+class PublishLibraryItemResponse(_message.Message):
+    __slots__ = ("item",)
+    ITEM_FIELD_NUMBER: _ClassVar[int]
+    item: LibraryItem
+    def __init__(self, item: _Optional[_Union[LibraryItem, _Mapping]] = ...) -> None: ...
+
+class ListLibraryItemsRequest(_message.Message):
+    __slots__ = ("workspace_id", "query", "tag", "sort", "mine", "thumbnails", "limit", "cursor")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    QUERY_FIELD_NUMBER: _ClassVar[int]
+    TAG_FIELD_NUMBER: _ClassVar[int]
+    SORT_FIELD_NUMBER: _ClassVar[int]
+    MINE_FIELD_NUMBER: _ClassVar[int]
+    THUMBNAILS_FIELD_NUMBER: _ClassVar[int]
+    LIMIT_FIELD_NUMBER: _ClassVar[int]
+    CURSOR_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    query: str
+    tag: str
+    sort: str
+    mine: bool
+    thumbnails: bool
+    limit: int
+    cursor: str
+    def __init__(self, workspace_id: _Optional[str] = ..., query: _Optional[str] = ..., tag: _Optional[str] = ..., sort: _Optional[str] = ..., mine: bool = ..., thumbnails: bool = ..., limit: _Optional[int] = ..., cursor: _Optional[str] = ...) -> None: ...
+
+class ListLibraryItemsResponse(_message.Message):
+    __slots__ = ("items", "next_cursor", "tags")
+    ITEMS_FIELD_NUMBER: _ClassVar[int]
+    NEXT_CURSOR_FIELD_NUMBER: _ClassVar[int]
+    TAGS_FIELD_NUMBER: _ClassVar[int]
+    items: _containers.RepeatedCompositeFieldContainer[LibraryItem]
+    next_cursor: str
+    tags: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, items: _Optional[_Iterable[_Union[LibraryItem, _Mapping]]] = ..., next_cursor: _Optional[str] = ..., tags: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class UseLibraryItemRequest(_message.Message):
+    __slots__ = ("workspace_id", "id")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    id: str
+    def __init__(self, workspace_id: _Optional[str] = ..., id: _Optional[str] = ...) -> None: ...
+
+class UseLibraryItemResponse(_message.Message):
+    __slots__ = ("item",)
+    ITEM_FIELD_NUMBER: _ClassVar[int]
+    item: LibraryItem
+    def __init__(self, item: _Optional[_Union[LibraryItem, _Mapping]] = ...) -> None: ...
+
+class UnpublishLibraryItemRequest(_message.Message):
+    __slots__ = ("workspace_id", "id")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    id: str
+    def __init__(self, workspace_id: _Optional[str] = ..., id: _Optional[str] = ...) -> None: ...
+
+class UnpublishLibraryItemResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
 class ListBoardAccessRequest(_message.Message):
     __slots__ = ("workspace_id", "board_id")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]

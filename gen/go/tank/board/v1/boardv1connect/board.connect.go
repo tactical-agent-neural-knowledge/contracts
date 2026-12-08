@@ -138,6 +138,18 @@ const (
 	// BoardServiceApproveChangeProcedure is the fully-qualified name of the BoardService's
 	// ApproveChange RPC.
 	BoardServiceApproveChangeProcedure = "/tank.board.v1.BoardService/ApproveChange"
+	// BoardServicePublishLibraryItemProcedure is the fully-qualified name of the BoardService's
+	// PublishLibraryItem RPC.
+	BoardServicePublishLibraryItemProcedure = "/tank.board.v1.BoardService/PublishLibraryItem"
+	// BoardServiceListLibraryItemsProcedure is the fully-qualified name of the BoardService's
+	// ListLibraryItems RPC.
+	BoardServiceListLibraryItemsProcedure = "/tank.board.v1.BoardService/ListLibraryItems"
+	// BoardServiceUseLibraryItemProcedure is the fully-qualified name of the BoardService's
+	// UseLibraryItem RPC.
+	BoardServiceUseLibraryItemProcedure = "/tank.board.v1.BoardService/UseLibraryItem"
+	// BoardServiceUnpublishLibraryItemProcedure is the fully-qualified name of the BoardService's
+	// UnpublishLibraryItem RPC.
+	BoardServiceUnpublishLibraryItemProcedure = "/tank.board.v1.BoardService/UnpublishLibraryItem"
 	// RunReplayServiceGetRunReplayProcedure is the fully-qualified name of the RunReplayService's
 	// GetRunReplay RPC.
 	RunReplayServiceGetRunReplayProcedure = "/tank.board.v1.RunReplayService/GetRunReplay"
@@ -193,6 +205,10 @@ type BoardServiceClient interface {
 	// Take an invited person off. The owner, admins and Tread members cannot be removed.
 	RemoveBoardAccess(context.Context, *connect.Request[v1.RemoveBoardAccessRequest]) (*connect.Response[v1.RemoveBoardAccessResponse], error)
 	ApproveChange(context.Context, *connect.Request[v1.ApproveChangeRequest]) (*connect.Response[v1.ApproveChangeResponse], error)
+	PublishLibraryItem(context.Context, *connect.Request[v1.PublishLibraryItemRequest]) (*connect.Response[v1.PublishLibraryItemResponse], error)
+	ListLibraryItems(context.Context, *connect.Request[v1.ListLibraryItemsRequest]) (*connect.Response[v1.ListLibraryItemsResponse], error)
+	UseLibraryItem(context.Context, *connect.Request[v1.UseLibraryItemRequest]) (*connect.Response[v1.UseLibraryItemResponse], error)
+	UnpublishLibraryItem(context.Context, *connect.Request[v1.UnpublishLibraryItemRequest]) (*connect.Response[v1.UnpublishLibraryItemResponse], error)
 }
 
 // NewBoardServiceClient constructs a client for the tank.board.v1.BoardService service. By default,
@@ -422,6 +438,30 @@ func NewBoardServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			connect.WithSchema(boardServiceMethods.ByName("ApproveChange")),
 			connect.WithClientOptions(opts...),
 		),
+		publishLibraryItem: connect.NewClient[v1.PublishLibraryItemRequest, v1.PublishLibraryItemResponse](
+			httpClient,
+			baseURL+BoardServicePublishLibraryItemProcedure,
+			connect.WithSchema(boardServiceMethods.ByName("PublishLibraryItem")),
+			connect.WithClientOptions(opts...),
+		),
+		listLibraryItems: connect.NewClient[v1.ListLibraryItemsRequest, v1.ListLibraryItemsResponse](
+			httpClient,
+			baseURL+BoardServiceListLibraryItemsProcedure,
+			connect.WithSchema(boardServiceMethods.ByName("ListLibraryItems")),
+			connect.WithClientOptions(opts...),
+		),
+		useLibraryItem: connect.NewClient[v1.UseLibraryItemRequest, v1.UseLibraryItemResponse](
+			httpClient,
+			baseURL+BoardServiceUseLibraryItemProcedure,
+			connect.WithSchema(boardServiceMethods.ByName("UseLibraryItem")),
+			connect.WithClientOptions(opts...),
+		),
+		unpublishLibraryItem: connect.NewClient[v1.UnpublishLibraryItemRequest, v1.UnpublishLibraryItemResponse](
+			httpClient,
+			baseURL+BoardServiceUnpublishLibraryItemProcedure,
+			connect.WithSchema(boardServiceMethods.ByName("UnpublishLibraryItem")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -463,6 +503,10 @@ type boardServiceClient struct {
 	setBoardAccess        *connect.Client[v1.SetBoardAccessRequest, v1.SetBoardAccessResponse]
 	removeBoardAccess     *connect.Client[v1.RemoveBoardAccessRequest, v1.RemoveBoardAccessResponse]
 	approveChange         *connect.Client[v1.ApproveChangeRequest, v1.ApproveChangeResponse]
+	publishLibraryItem    *connect.Client[v1.PublishLibraryItemRequest, v1.PublishLibraryItemResponse]
+	listLibraryItems      *connect.Client[v1.ListLibraryItemsRequest, v1.ListLibraryItemsResponse]
+	useLibraryItem        *connect.Client[v1.UseLibraryItemRequest, v1.UseLibraryItemResponse]
+	unpublishLibraryItem  *connect.Client[v1.UnpublishLibraryItemRequest, v1.UnpublishLibraryItemResponse]
 }
 
 // ListBoards calls tank.board.v1.BoardService.ListBoards.
@@ -645,6 +689,26 @@ func (c *boardServiceClient) ApproveChange(ctx context.Context, req *connect.Req
 	return c.approveChange.CallUnary(ctx, req)
 }
 
+// PublishLibraryItem calls tank.board.v1.BoardService.PublishLibraryItem.
+func (c *boardServiceClient) PublishLibraryItem(ctx context.Context, req *connect.Request[v1.PublishLibraryItemRequest]) (*connect.Response[v1.PublishLibraryItemResponse], error) {
+	return c.publishLibraryItem.CallUnary(ctx, req)
+}
+
+// ListLibraryItems calls tank.board.v1.BoardService.ListLibraryItems.
+func (c *boardServiceClient) ListLibraryItems(ctx context.Context, req *connect.Request[v1.ListLibraryItemsRequest]) (*connect.Response[v1.ListLibraryItemsResponse], error) {
+	return c.listLibraryItems.CallUnary(ctx, req)
+}
+
+// UseLibraryItem calls tank.board.v1.BoardService.UseLibraryItem.
+func (c *boardServiceClient) UseLibraryItem(ctx context.Context, req *connect.Request[v1.UseLibraryItemRequest]) (*connect.Response[v1.UseLibraryItemResponse], error) {
+	return c.useLibraryItem.CallUnary(ctx, req)
+}
+
+// UnpublishLibraryItem calls tank.board.v1.BoardService.UnpublishLibraryItem.
+func (c *boardServiceClient) UnpublishLibraryItem(ctx context.Context, req *connect.Request[v1.UnpublishLibraryItemRequest]) (*connect.Response[v1.UnpublishLibraryItemResponse], error) {
+	return c.unpublishLibraryItem.CallUnary(ctx, req)
+}
+
 // BoardServiceHandler is an implementation of the tank.board.v1.BoardService service.
 type BoardServiceHandler interface {
 	ListBoards(context.Context, *connect.Request[v1.ListBoardsRequest]) (*connect.Response[v1.ListBoardsResponse], error)
@@ -686,6 +750,10 @@ type BoardServiceHandler interface {
 	// Take an invited person off. The owner, admins and Tread members cannot be removed.
 	RemoveBoardAccess(context.Context, *connect.Request[v1.RemoveBoardAccessRequest]) (*connect.Response[v1.RemoveBoardAccessResponse], error)
 	ApproveChange(context.Context, *connect.Request[v1.ApproveChangeRequest]) (*connect.Response[v1.ApproveChangeResponse], error)
+	PublishLibraryItem(context.Context, *connect.Request[v1.PublishLibraryItemRequest]) (*connect.Response[v1.PublishLibraryItemResponse], error)
+	ListLibraryItems(context.Context, *connect.Request[v1.ListLibraryItemsRequest]) (*connect.Response[v1.ListLibraryItemsResponse], error)
+	UseLibraryItem(context.Context, *connect.Request[v1.UseLibraryItemRequest]) (*connect.Response[v1.UseLibraryItemResponse], error)
+	UnpublishLibraryItem(context.Context, *connect.Request[v1.UnpublishLibraryItemRequest]) (*connect.Response[v1.UnpublishLibraryItemResponse], error)
 }
 
 // NewBoardServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -911,6 +979,30 @@ func NewBoardServiceHandler(svc BoardServiceHandler, opts ...connect.HandlerOpti
 		connect.WithSchema(boardServiceMethods.ByName("ApproveChange")),
 		connect.WithHandlerOptions(opts...),
 	)
+	boardServicePublishLibraryItemHandler := connect.NewUnaryHandler(
+		BoardServicePublishLibraryItemProcedure,
+		svc.PublishLibraryItem,
+		connect.WithSchema(boardServiceMethods.ByName("PublishLibraryItem")),
+		connect.WithHandlerOptions(opts...),
+	)
+	boardServiceListLibraryItemsHandler := connect.NewUnaryHandler(
+		BoardServiceListLibraryItemsProcedure,
+		svc.ListLibraryItems,
+		connect.WithSchema(boardServiceMethods.ByName("ListLibraryItems")),
+		connect.WithHandlerOptions(opts...),
+	)
+	boardServiceUseLibraryItemHandler := connect.NewUnaryHandler(
+		BoardServiceUseLibraryItemProcedure,
+		svc.UseLibraryItem,
+		connect.WithSchema(boardServiceMethods.ByName("UseLibraryItem")),
+		connect.WithHandlerOptions(opts...),
+	)
+	boardServiceUnpublishLibraryItemHandler := connect.NewUnaryHandler(
+		BoardServiceUnpublishLibraryItemProcedure,
+		svc.UnpublishLibraryItem,
+		connect.WithSchema(boardServiceMethods.ByName("UnpublishLibraryItem")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.board.v1.BoardService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case BoardServiceListBoardsProcedure:
@@ -985,6 +1077,14 @@ func NewBoardServiceHandler(svc BoardServiceHandler, opts ...connect.HandlerOpti
 			boardServiceRemoveBoardAccessHandler.ServeHTTP(w, r)
 		case BoardServiceApproveChangeProcedure:
 			boardServiceApproveChangeHandler.ServeHTTP(w, r)
+		case BoardServicePublishLibraryItemProcedure:
+			boardServicePublishLibraryItemHandler.ServeHTTP(w, r)
+		case BoardServiceListLibraryItemsProcedure:
+			boardServiceListLibraryItemsHandler.ServeHTTP(w, r)
+		case BoardServiceUseLibraryItemProcedure:
+			boardServiceUseLibraryItemHandler.ServeHTTP(w, r)
+		case BoardServiceUnpublishLibraryItemProcedure:
+			boardServiceUnpublishLibraryItemHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -1136,6 +1236,22 @@ func (UnimplementedBoardServiceHandler) RemoveBoardAccess(context.Context, *conn
 
 func (UnimplementedBoardServiceHandler) ApproveChange(context.Context, *connect.Request[v1.ApproveChangeRequest]) (*connect.Response[v1.ApproveChangeResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.board.v1.BoardService.ApproveChange is not implemented"))
+}
+
+func (UnimplementedBoardServiceHandler) PublishLibraryItem(context.Context, *connect.Request[v1.PublishLibraryItemRequest]) (*connect.Response[v1.PublishLibraryItemResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.board.v1.BoardService.PublishLibraryItem is not implemented"))
+}
+
+func (UnimplementedBoardServiceHandler) ListLibraryItems(context.Context, *connect.Request[v1.ListLibraryItemsRequest]) (*connect.Response[v1.ListLibraryItemsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.board.v1.BoardService.ListLibraryItems is not implemented"))
+}
+
+func (UnimplementedBoardServiceHandler) UseLibraryItem(context.Context, *connect.Request[v1.UseLibraryItemRequest]) (*connect.Response[v1.UseLibraryItemResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.board.v1.BoardService.UseLibraryItem is not implemented"))
+}
+
+func (UnimplementedBoardServiceHandler) UnpublishLibraryItem(context.Context, *connect.Request[v1.UnpublishLibraryItemRequest]) (*connect.Response[v1.UnpublishLibraryItemResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.board.v1.BoardService.UnpublishLibraryItem is not implemented"))
 }
 
 // RunReplayServiceClient is a client for the tank.board.v1.RunReplayService service.
