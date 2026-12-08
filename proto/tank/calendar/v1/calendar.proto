@@ -85,6 +85,9 @@ message CalendarEvent {
   google.protobuf.Timestamp occurrence_start = 21; // which occurrence of a repeating event this row is; equals starts_at for a single one
   string time_zone = 22;                    // IANA name the organizer made it in; only for display
   bool cancelled = 23;
+  // Notifications to the event's channel or conversation, each in minutes before the start
+  // (0 = when it starts), ascending. Not for out-of-office or reminders.
+  repeated int32 reminder_minutes = 24;
 }
 
 message CreateEventRequest {
@@ -104,6 +107,7 @@ message CreateEventRequest {
   bool neural_enabled = 14;
   Recurrence recurrence = 15;
   string time_zone = 16;
+  repeated int32 reminder_minutes = 17;      // at most 10, each 0..40320 (4 weeks), no repeats
 }
 message CreateEventResponse { CalendarEvent event = 1; }
 
@@ -126,6 +130,7 @@ message UpdateEventRequest {
   bool neural_enabled = 14;
   Recurrence recurrence = 15;
   string time_zone = 16;
+  repeated int32 reminder_minutes = 17;      // replaces the whole list
 }
 message UpdateEventResponse { CalendarEvent event = 1; }
 
