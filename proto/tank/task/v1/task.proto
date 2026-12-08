@@ -22,6 +22,10 @@ enum TaskStage {
   // surface goes live, and to DONE when the last one is checked. Never a spinner: the task
   // says what it waits on (SurfaceCheck.waiting_on).
   TASK_STAGE_WAITING_DEPLOY = 7;
+  // The task's agent asked a person something and is waiting for the answer (2026-12-08).
+  // Not stuck: nothing failed. Task.stuck_reason carries what it waits for ("Waiting for
+  // your answer: …"). Moves back to IN_PROGRESS when the run carries on.
+  TASK_STAGE_WAITING_ON_YOU = 8;
 }
 
 // Where a task's change can be tried. A task has only the surfaces it touched: none for work
@@ -112,7 +116,7 @@ message Task {
   TaskProof proof = 14; // READY_TO_CHECK and DONE
   string checked_by = 15;
   google.protobuf.Timestamp checked_at = 16;
-  string stuck_reason = 17; // STUCK: one sentence
+  string stuck_reason = 17; // STUCK: one sentence; WAITING_ON_YOU: what it waits for
   // The task's own picks plus the workspace's rules (from_workspace).
   repeated TaskNotify notify = 18;
   // The asker hears about READY_TO_CHECK and STUCK unless they turned it off.
@@ -332,6 +336,9 @@ enum TaskRunEvent {
   // reached TestFlight (WAITING_DEPLOY → READY), or a surface was found to be waiting on a
   // deploy. Moves the task between READY_TO_CHECK and WAITING_DEPLOY; never to DONE.
   TASK_RUN_EVENT_SURFACES = 7;
+  // The run is held on a person's answer (a question it asked, 2026-12-08). → WAITING_ON_YOU,
+  // with RecordTaskRunRequest.reason saying what it waits for.
+  TASK_RUN_EVENT_WAITING_ON_YOU = 8;
 }
 
 // Control plane only: the run's own token or the control plane's bot token with
