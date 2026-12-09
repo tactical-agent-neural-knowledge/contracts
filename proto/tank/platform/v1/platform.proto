@@ -3,6 +3,7 @@ syntax = "proto3";
 package tank.platform.v1;
 
 import "google/protobuf/timestamp.proto";
+import "tank/gallery/v1/gallery.proto";
 
 option go_package = "github.com/tactical-agent-neural-knowledge/contracts/gen/go/tank/platform/v1;platformv1";
 
@@ -1135,6 +1136,43 @@ message SetRadarSettingsResponse {
   string alert_channel_id = 2;
 }
 
+// Gallery: the design library behind Neural and the Blueprint tools. Super-admin only;
+// the console is the only place its name appears.
+message GallerySource {
+  string key = 1;
+  string title = 2;
+  string author = 3;
+  string license = 4;
+  string url = 5;
+  bool train_allowed = 6;     // false: retrieval only, never in a Neural training set
+  int32 documents = 7;
+  int32 passages = 8;
+  int32 images = 9;
+  google.protobuf.Timestamp ingested_at = 10;
+  string revision = 11;       // the copy of record (sha or archive id)
+  string note = 12;           // why train_allowed is false, licensing notes
+}
+message GetGalleryRequest {}
+message GetGalleryResponse {
+  repeated GallerySource sources = 1;
+  int32 rules_proposed = 2;
+  int32 rules_approved = 3;
+  int32 rules_rejected = 4;
+  int32 passages = 5;
+  int32 images = 6;
+  int32 embedded = 7;         // passages with an embedding
+}
+message ListGalleryRulesRequest { string status = 1; }   // proposed | approved | rejected | "" all
+message ListGalleryRulesResponse { repeated tank.gallery.v1.Rule rules = 1; }
+message ReviewGalleryRulesRequest {
+  repeated string rule_ids = 1;
+  string decision = 2;        // approve | reject | propose (undo)
+  string note = 3;
+}
+message ReviewGalleryRulesResponse { int32 changed = 1; }
+message SearchGalleryRequest { string query = 1; int32 limit = 2; }
+message SearchGalleryResponse { tank.gallery.v1.SearchResponse result = 1; }
+
 service PlatformService {
   rpc ListAgentures(ListAgenturesRequest) returns (ListAgenturesResponse);
   rpc SetAllocation(SetAllocationRequest) returns (SetAllocationResponse);
@@ -1177,4 +1215,8 @@ service PlatformService {
   rpc GetRadar(GetRadarRequest) returns (GetRadarResponse);
   rpc SetWorkspaceSegment(SetWorkspaceSegmentRequest) returns (SetWorkspaceSegmentResponse);
   rpc SetRadarSettings(SetRadarSettingsRequest) returns (SetRadarSettingsResponse);
+  rpc GetGallery(GetGalleryRequest) returns (GetGalleryResponse);
+  rpc ListGalleryRules(ListGalleryRulesRequest) returns (ListGalleryRulesResponse);
+  rpc ReviewGalleryRules(ReviewGalleryRulesRequest) returns (ReviewGalleryRulesResponse);
+  rpc SearchGallery(SearchGalleryRequest) returns (SearchGalleryResponse);
 }

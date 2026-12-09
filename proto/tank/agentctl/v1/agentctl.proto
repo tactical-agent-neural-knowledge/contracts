@@ -10,6 +10,7 @@ import "tank/blocks/v1/blocks.proto";
 import "tank/board/v1/board.proto";
 import "tank/books/v1/books.proto";
 import "tank/canvas/v1/canvas.proto";
+import "tank/gallery/v1/gallery.proto";
 import "tank/guardrails/v1/guardrails.proto";
 import "tank/infra/v1/infra.proto";
 import "tank/neural/v1/neural.proto";
@@ -927,6 +928,25 @@ message BoardListing {
 }
 message ListBoardsResponse { repeated BoardListing boards = 1; }
 
+// Design knowledge for board work: cited passages, approved design rules, and a
+// critique of a board against those rules. Read-only; runs as the run's principal.
+message DesignSearchRequest {
+  string query = 1;
+  int32 limit = 2;
+  bool images = 3;
+}
+message DesignSearchResponse { tank.gallery.v1.SearchResponse result = 1; }
+message DesignRulesRequest {
+  string category = 1;
+  string query = 2;
+}
+message DesignRulesResponse { repeated tank.gallery.v1.Rule rules = 1; }
+message DesignCritiqueRequest {
+  string board_id = 1;
+  string frame_id = 2;
+}
+message DesignCritiqueResponse { tank.gallery.v1.CritiqueResponse result = 1; }
+
 message ReadBoardRequest { string board_id = 1; }
 message ReadBoardResponse {
   tank.board.v1.Board board = 1;
@@ -1516,6 +1536,9 @@ service RunnerService {
   rpc ApiUsage(ApiUsageRequest) returns (ApiUsageResponse);
   rpc ListBoards(ListBoardsRequest) returns (ListBoardsResponse);
   rpc ReadBoard(ReadBoardRequest) returns (ReadBoardResponse);
+  rpc DesignSearch(DesignSearchRequest) returns (DesignSearchResponse);
+  rpc DesignRules(DesignRulesRequest) returns (DesignRulesResponse);
+  rpc DesignCritique(DesignCritiqueRequest) returns (DesignCritiqueResponse);
   rpc DrawOnBoard(DrawOnBoardRequest) returns (DrawOnBoardResponse);
   rpc ArrangeBoard(ArrangeBoardRequest) returns (ArrangeBoardResponse);
   rpc WorkbenchSteps(WorkbenchStepsRequest) returns (WorkbenchStepsResponse);

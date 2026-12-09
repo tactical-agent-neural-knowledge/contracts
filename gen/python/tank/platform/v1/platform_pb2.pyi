@@ -1,4 +1,5 @@
 from google.protobuf import timestamp_pb2 as _timestamp_pb2
+from tank.gallery.v1 import gallery_pb2 as _gallery_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
@@ -1775,3 +1776,95 @@ class SetRadarSettingsResponse(_message.Message):
     neural_gpu_monthly_usd: float
     alert_channel_id: str
     def __init__(self, neural_gpu_monthly_usd: _Optional[float] = ..., alert_channel_id: _Optional[str] = ...) -> None: ...
+
+class GallerySource(_message.Message):
+    __slots__ = ("key", "title", "author", "license", "url", "train_allowed", "documents", "passages", "images", "ingested_at", "revision", "note")
+    KEY_FIELD_NUMBER: _ClassVar[int]
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    AUTHOR_FIELD_NUMBER: _ClassVar[int]
+    LICENSE_FIELD_NUMBER: _ClassVar[int]
+    URL_FIELD_NUMBER: _ClassVar[int]
+    TRAIN_ALLOWED_FIELD_NUMBER: _ClassVar[int]
+    DOCUMENTS_FIELD_NUMBER: _ClassVar[int]
+    PASSAGES_FIELD_NUMBER: _ClassVar[int]
+    IMAGES_FIELD_NUMBER: _ClassVar[int]
+    INGESTED_AT_FIELD_NUMBER: _ClassVar[int]
+    REVISION_FIELD_NUMBER: _ClassVar[int]
+    NOTE_FIELD_NUMBER: _ClassVar[int]
+    key: str
+    title: str
+    author: str
+    license: str
+    url: str
+    train_allowed: bool
+    documents: int
+    passages: int
+    images: int
+    ingested_at: _timestamp_pb2.Timestamp
+    revision: str
+    note: str
+    def __init__(self, key: _Optional[str] = ..., title: _Optional[str] = ..., author: _Optional[str] = ..., license: _Optional[str] = ..., url: _Optional[str] = ..., train_allowed: bool = ..., documents: _Optional[int] = ..., passages: _Optional[int] = ..., images: _Optional[int] = ..., ingested_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., revision: _Optional[str] = ..., note: _Optional[str] = ...) -> None: ...
+
+class GetGalleryRequest(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class GetGalleryResponse(_message.Message):
+    __slots__ = ("sources", "rules_proposed", "rules_approved", "rules_rejected", "passages", "images", "embedded")
+    SOURCES_FIELD_NUMBER: _ClassVar[int]
+    RULES_PROPOSED_FIELD_NUMBER: _ClassVar[int]
+    RULES_APPROVED_FIELD_NUMBER: _ClassVar[int]
+    RULES_REJECTED_FIELD_NUMBER: _ClassVar[int]
+    PASSAGES_FIELD_NUMBER: _ClassVar[int]
+    IMAGES_FIELD_NUMBER: _ClassVar[int]
+    EMBEDDED_FIELD_NUMBER: _ClassVar[int]
+    sources: _containers.RepeatedCompositeFieldContainer[GallerySource]
+    rules_proposed: int
+    rules_approved: int
+    rules_rejected: int
+    passages: int
+    images: int
+    embedded: int
+    def __init__(self, sources: _Optional[_Iterable[_Union[GallerySource, _Mapping]]] = ..., rules_proposed: _Optional[int] = ..., rules_approved: _Optional[int] = ..., rules_rejected: _Optional[int] = ..., passages: _Optional[int] = ..., images: _Optional[int] = ..., embedded: _Optional[int] = ...) -> None: ...
+
+class ListGalleryRulesRequest(_message.Message):
+    __slots__ = ("status",)
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    status: str
+    def __init__(self, status: _Optional[str] = ...) -> None: ...
+
+class ListGalleryRulesResponse(_message.Message):
+    __slots__ = ("rules",)
+    RULES_FIELD_NUMBER: _ClassVar[int]
+    rules: _containers.RepeatedCompositeFieldContainer[_gallery_pb2.Rule]
+    def __init__(self, rules: _Optional[_Iterable[_Union[_gallery_pb2.Rule, _Mapping]]] = ...) -> None: ...
+
+class ReviewGalleryRulesRequest(_message.Message):
+    __slots__ = ("rule_ids", "decision", "note")
+    RULE_IDS_FIELD_NUMBER: _ClassVar[int]
+    DECISION_FIELD_NUMBER: _ClassVar[int]
+    NOTE_FIELD_NUMBER: _ClassVar[int]
+    rule_ids: _containers.RepeatedScalarFieldContainer[str]
+    decision: str
+    note: str
+    def __init__(self, rule_ids: _Optional[_Iterable[str]] = ..., decision: _Optional[str] = ..., note: _Optional[str] = ...) -> None: ...
+
+class ReviewGalleryRulesResponse(_message.Message):
+    __slots__ = ("changed",)
+    CHANGED_FIELD_NUMBER: _ClassVar[int]
+    changed: int
+    def __init__(self, changed: _Optional[int] = ...) -> None: ...
+
+class SearchGalleryRequest(_message.Message):
+    __slots__ = ("query", "limit")
+    QUERY_FIELD_NUMBER: _ClassVar[int]
+    LIMIT_FIELD_NUMBER: _ClassVar[int]
+    query: str
+    limit: int
+    def __init__(self, query: _Optional[str] = ..., limit: _Optional[int] = ...) -> None: ...
+
+class SearchGalleryResponse(_message.Message):
+    __slots__ = ("result",)
+    RESULT_FIELD_NUMBER: _ClassVar[int]
+    result: _gallery_pb2.SearchResponse
+    def __init__(self, result: _Optional[_Union[_gallery_pb2.SearchResponse, _Mapping]] = ...) -> None: ...

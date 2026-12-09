@@ -133,6 +133,18 @@ const (
 	// PlatformServiceSetRadarSettingsProcedure is the fully-qualified name of the PlatformService's
 	// SetRadarSettings RPC.
 	PlatformServiceSetRadarSettingsProcedure = "/tank.platform.v1.PlatformService/SetRadarSettings"
+	// PlatformServiceGetGalleryProcedure is the fully-qualified name of the PlatformService's
+	// GetGallery RPC.
+	PlatformServiceGetGalleryProcedure = "/tank.platform.v1.PlatformService/GetGallery"
+	// PlatformServiceListGalleryRulesProcedure is the fully-qualified name of the PlatformService's
+	// ListGalleryRules RPC.
+	PlatformServiceListGalleryRulesProcedure = "/tank.platform.v1.PlatformService/ListGalleryRules"
+	// PlatformServiceReviewGalleryRulesProcedure is the fully-qualified name of the PlatformService's
+	// ReviewGalleryRules RPC.
+	PlatformServiceReviewGalleryRulesProcedure = "/tank.platform.v1.PlatformService/ReviewGalleryRules"
+	// PlatformServiceSearchGalleryProcedure is the fully-qualified name of the PlatformService's
+	// SearchGallery RPC.
+	PlatformServiceSearchGalleryProcedure = "/tank.platform.v1.PlatformService/SearchGallery"
 )
 
 // PlatformServiceClient is a client for the tank.platform.v1.PlatformService service.
@@ -171,6 +183,10 @@ type PlatformServiceClient interface {
 	GetRadar(context.Context, *connect.Request[v1.GetRadarRequest]) (*connect.Response[v1.GetRadarResponse], error)
 	SetWorkspaceSegment(context.Context, *connect.Request[v1.SetWorkspaceSegmentRequest]) (*connect.Response[v1.SetWorkspaceSegmentResponse], error)
 	SetRadarSettings(context.Context, *connect.Request[v1.SetRadarSettingsRequest]) (*connect.Response[v1.SetRadarSettingsResponse], error)
+	GetGallery(context.Context, *connect.Request[v1.GetGalleryRequest]) (*connect.Response[v1.GetGalleryResponse], error)
+	ListGalleryRules(context.Context, *connect.Request[v1.ListGalleryRulesRequest]) (*connect.Response[v1.ListGalleryRulesResponse], error)
+	ReviewGalleryRules(context.Context, *connect.Request[v1.ReviewGalleryRulesRequest]) (*connect.Response[v1.ReviewGalleryRulesResponse], error)
+	SearchGallery(context.Context, *connect.Request[v1.SearchGalleryRequest]) (*connect.Response[v1.SearchGalleryResponse], error)
 }
 
 // NewPlatformServiceClient constructs a client for the tank.platform.v1.PlatformService service. By
@@ -388,6 +404,30 @@ func NewPlatformServiceClient(httpClient connect.HTTPClient, baseURL string, opt
 			connect.WithSchema(platformServiceMethods.ByName("SetRadarSettings")),
 			connect.WithClientOptions(opts...),
 		),
+		getGallery: connect.NewClient[v1.GetGalleryRequest, v1.GetGalleryResponse](
+			httpClient,
+			baseURL+PlatformServiceGetGalleryProcedure,
+			connect.WithSchema(platformServiceMethods.ByName("GetGallery")),
+			connect.WithClientOptions(opts...),
+		),
+		listGalleryRules: connect.NewClient[v1.ListGalleryRulesRequest, v1.ListGalleryRulesResponse](
+			httpClient,
+			baseURL+PlatformServiceListGalleryRulesProcedure,
+			connect.WithSchema(platformServiceMethods.ByName("ListGalleryRules")),
+			connect.WithClientOptions(opts...),
+		),
+		reviewGalleryRules: connect.NewClient[v1.ReviewGalleryRulesRequest, v1.ReviewGalleryRulesResponse](
+			httpClient,
+			baseURL+PlatformServiceReviewGalleryRulesProcedure,
+			connect.WithSchema(platformServiceMethods.ByName("ReviewGalleryRules")),
+			connect.WithClientOptions(opts...),
+		),
+		searchGallery: connect.NewClient[v1.SearchGalleryRequest, v1.SearchGalleryResponse](
+			httpClient,
+			baseURL+PlatformServiceSearchGalleryProcedure,
+			connect.WithSchema(platformServiceMethods.ByName("SearchGallery")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -427,6 +467,10 @@ type platformServiceClient struct {
 	getRadar                *connect.Client[v1.GetRadarRequest, v1.GetRadarResponse]
 	setWorkspaceSegment     *connect.Client[v1.SetWorkspaceSegmentRequest, v1.SetWorkspaceSegmentResponse]
 	setRadarSettings        *connect.Client[v1.SetRadarSettingsRequest, v1.SetRadarSettingsResponse]
+	getGallery              *connect.Client[v1.GetGalleryRequest, v1.GetGalleryResponse]
+	listGalleryRules        *connect.Client[v1.ListGalleryRulesRequest, v1.ListGalleryRulesResponse]
+	reviewGalleryRules      *connect.Client[v1.ReviewGalleryRulesRequest, v1.ReviewGalleryRulesResponse]
+	searchGallery           *connect.Client[v1.SearchGalleryRequest, v1.SearchGalleryResponse]
 }
 
 // ListAgentures calls tank.platform.v1.PlatformService.ListAgentures.
@@ -599,6 +643,26 @@ func (c *platformServiceClient) SetRadarSettings(ctx context.Context, req *conne
 	return c.setRadarSettings.CallUnary(ctx, req)
 }
 
+// GetGallery calls tank.platform.v1.PlatformService.GetGallery.
+func (c *platformServiceClient) GetGallery(ctx context.Context, req *connect.Request[v1.GetGalleryRequest]) (*connect.Response[v1.GetGalleryResponse], error) {
+	return c.getGallery.CallUnary(ctx, req)
+}
+
+// ListGalleryRules calls tank.platform.v1.PlatformService.ListGalleryRules.
+func (c *platformServiceClient) ListGalleryRules(ctx context.Context, req *connect.Request[v1.ListGalleryRulesRequest]) (*connect.Response[v1.ListGalleryRulesResponse], error) {
+	return c.listGalleryRules.CallUnary(ctx, req)
+}
+
+// ReviewGalleryRules calls tank.platform.v1.PlatformService.ReviewGalleryRules.
+func (c *platformServiceClient) ReviewGalleryRules(ctx context.Context, req *connect.Request[v1.ReviewGalleryRulesRequest]) (*connect.Response[v1.ReviewGalleryRulesResponse], error) {
+	return c.reviewGalleryRules.CallUnary(ctx, req)
+}
+
+// SearchGallery calls tank.platform.v1.PlatformService.SearchGallery.
+func (c *platformServiceClient) SearchGallery(ctx context.Context, req *connect.Request[v1.SearchGalleryRequest]) (*connect.Response[v1.SearchGalleryResponse], error) {
+	return c.searchGallery.CallUnary(ctx, req)
+}
+
 // PlatformServiceHandler is an implementation of the tank.platform.v1.PlatformService service.
 type PlatformServiceHandler interface {
 	ListAgentures(context.Context, *connect.Request[v1.ListAgenturesRequest]) (*connect.Response[v1.ListAgenturesResponse], error)
@@ -635,6 +699,10 @@ type PlatformServiceHandler interface {
 	GetRadar(context.Context, *connect.Request[v1.GetRadarRequest]) (*connect.Response[v1.GetRadarResponse], error)
 	SetWorkspaceSegment(context.Context, *connect.Request[v1.SetWorkspaceSegmentRequest]) (*connect.Response[v1.SetWorkspaceSegmentResponse], error)
 	SetRadarSettings(context.Context, *connect.Request[v1.SetRadarSettingsRequest]) (*connect.Response[v1.SetRadarSettingsResponse], error)
+	GetGallery(context.Context, *connect.Request[v1.GetGalleryRequest]) (*connect.Response[v1.GetGalleryResponse], error)
+	ListGalleryRules(context.Context, *connect.Request[v1.ListGalleryRulesRequest]) (*connect.Response[v1.ListGalleryRulesResponse], error)
+	ReviewGalleryRules(context.Context, *connect.Request[v1.ReviewGalleryRulesRequest]) (*connect.Response[v1.ReviewGalleryRulesResponse], error)
+	SearchGallery(context.Context, *connect.Request[v1.SearchGalleryRequest]) (*connect.Response[v1.SearchGalleryResponse], error)
 }
 
 // NewPlatformServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -848,6 +916,30 @@ func NewPlatformServiceHandler(svc PlatformServiceHandler, opts ...connect.Handl
 		connect.WithSchema(platformServiceMethods.ByName("SetRadarSettings")),
 		connect.WithHandlerOptions(opts...),
 	)
+	platformServiceGetGalleryHandler := connect.NewUnaryHandler(
+		PlatformServiceGetGalleryProcedure,
+		svc.GetGallery,
+		connect.WithSchema(platformServiceMethods.ByName("GetGallery")),
+		connect.WithHandlerOptions(opts...),
+	)
+	platformServiceListGalleryRulesHandler := connect.NewUnaryHandler(
+		PlatformServiceListGalleryRulesProcedure,
+		svc.ListGalleryRules,
+		connect.WithSchema(platformServiceMethods.ByName("ListGalleryRules")),
+		connect.WithHandlerOptions(opts...),
+	)
+	platformServiceReviewGalleryRulesHandler := connect.NewUnaryHandler(
+		PlatformServiceReviewGalleryRulesProcedure,
+		svc.ReviewGalleryRules,
+		connect.WithSchema(platformServiceMethods.ByName("ReviewGalleryRules")),
+		connect.WithHandlerOptions(opts...),
+	)
+	platformServiceSearchGalleryHandler := connect.NewUnaryHandler(
+		PlatformServiceSearchGalleryProcedure,
+		svc.SearchGallery,
+		connect.WithSchema(platformServiceMethods.ByName("SearchGallery")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.platform.v1.PlatformService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case PlatformServiceListAgenturesProcedure:
@@ -918,6 +1010,14 @@ func NewPlatformServiceHandler(svc PlatformServiceHandler, opts ...connect.Handl
 			platformServiceSetWorkspaceSegmentHandler.ServeHTTP(w, r)
 		case PlatformServiceSetRadarSettingsProcedure:
 			platformServiceSetRadarSettingsHandler.ServeHTTP(w, r)
+		case PlatformServiceGetGalleryProcedure:
+			platformServiceGetGalleryHandler.ServeHTTP(w, r)
+		case PlatformServiceListGalleryRulesProcedure:
+			platformServiceListGalleryRulesHandler.ServeHTTP(w, r)
+		case PlatformServiceReviewGalleryRulesProcedure:
+			platformServiceReviewGalleryRulesHandler.ServeHTTP(w, r)
+		case PlatformServiceSearchGalleryProcedure:
+			platformServiceSearchGalleryHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -1061,4 +1161,20 @@ func (UnimplementedPlatformServiceHandler) SetWorkspaceSegment(context.Context, 
 
 func (UnimplementedPlatformServiceHandler) SetRadarSettings(context.Context, *connect.Request[v1.SetRadarSettingsRequest]) (*connect.Response[v1.SetRadarSettingsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.platform.v1.PlatformService.SetRadarSettings is not implemented"))
+}
+
+func (UnimplementedPlatformServiceHandler) GetGallery(context.Context, *connect.Request[v1.GetGalleryRequest]) (*connect.Response[v1.GetGalleryResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.platform.v1.PlatformService.GetGallery is not implemented"))
+}
+
+func (UnimplementedPlatformServiceHandler) ListGalleryRules(context.Context, *connect.Request[v1.ListGalleryRulesRequest]) (*connect.Response[v1.ListGalleryRulesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.platform.v1.PlatformService.ListGalleryRules is not implemented"))
+}
+
+func (UnimplementedPlatformServiceHandler) ReviewGalleryRules(context.Context, *connect.Request[v1.ReviewGalleryRulesRequest]) (*connect.Response[v1.ReviewGalleryRulesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.platform.v1.PlatformService.ReviewGalleryRules is not implemented"))
+}
+
+func (UnimplementedPlatformServiceHandler) SearchGallery(context.Context, *connect.Request[v1.SearchGalleryRequest]) (*connect.Response[v1.SearchGalleryResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.platform.v1.PlatformService.SearchGallery is not implemented"))
 }
