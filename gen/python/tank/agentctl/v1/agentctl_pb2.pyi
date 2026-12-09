@@ -6,6 +6,7 @@ from tank.blocks.v1 import blocks_pb2 as _blocks_pb2
 from tank.board.v1 import board_pb2 as _board_pb2
 from tank.books.v1 import books_pb2 as _books_pb2
 from tank.canvas.v1 import canvas_pb2 as _canvas_pb2
+from tank.gallery.v1 import gallery_pb2 as _gallery_pb2
 from tank.guardrails.v1 import guardrails_pb2 as _guardrails_pb2
 from tank.infra.v1 import infra_pb2 as _infra_pb2
 from tank.neural.v1 import neural_pb2 as _neural_pb2
@@ -1443,6 +1444,50 @@ class ListBoardsResponse(_message.Message):
     BOARDS_FIELD_NUMBER: _ClassVar[int]
     boards: _containers.RepeatedCompositeFieldContainer[BoardListing]
     def __init__(self, boards: _Optional[_Iterable[_Union[BoardListing, _Mapping]]] = ...) -> None: ...
+
+class DesignSearchRequest(_message.Message):
+    __slots__ = ("query", "limit", "images")
+    QUERY_FIELD_NUMBER: _ClassVar[int]
+    LIMIT_FIELD_NUMBER: _ClassVar[int]
+    IMAGES_FIELD_NUMBER: _ClassVar[int]
+    query: str
+    limit: int
+    images: bool
+    def __init__(self, query: _Optional[str] = ..., limit: _Optional[int] = ..., images: bool = ...) -> None: ...
+
+class DesignSearchResponse(_message.Message):
+    __slots__ = ("result",)
+    RESULT_FIELD_NUMBER: _ClassVar[int]
+    result: _gallery_pb2.SearchResponse
+    def __init__(self, result: _Optional[_Union[_gallery_pb2.SearchResponse, _Mapping]] = ...) -> None: ...
+
+class DesignRulesRequest(_message.Message):
+    __slots__ = ("category", "query")
+    CATEGORY_FIELD_NUMBER: _ClassVar[int]
+    QUERY_FIELD_NUMBER: _ClassVar[int]
+    category: str
+    query: str
+    def __init__(self, category: _Optional[str] = ..., query: _Optional[str] = ...) -> None: ...
+
+class DesignRulesResponse(_message.Message):
+    __slots__ = ("rules",)
+    RULES_FIELD_NUMBER: _ClassVar[int]
+    rules: _containers.RepeatedCompositeFieldContainer[_gallery_pb2.Rule]
+    def __init__(self, rules: _Optional[_Iterable[_Union[_gallery_pb2.Rule, _Mapping]]] = ...) -> None: ...
+
+class DesignCritiqueRequest(_message.Message):
+    __slots__ = ("board_id", "frame_id")
+    BOARD_ID_FIELD_NUMBER: _ClassVar[int]
+    FRAME_ID_FIELD_NUMBER: _ClassVar[int]
+    board_id: str
+    frame_id: str
+    def __init__(self, board_id: _Optional[str] = ..., frame_id: _Optional[str] = ...) -> None: ...
+
+class DesignCritiqueResponse(_message.Message):
+    __slots__ = ("result",)
+    RESULT_FIELD_NUMBER: _ClassVar[int]
+    result: _gallery_pb2.CritiqueResponse
+    def __init__(self, result: _Optional[_Union[_gallery_pb2.CritiqueResponse, _Mapping]] = ...) -> None: ...
 
 class ReadBoardRequest(_message.Message):
     __slots__ = ("board_id",)

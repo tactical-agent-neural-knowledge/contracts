@@ -227,6 +227,15 @@ const (
 	RunnerServiceListBoardsProcedure = "/tank.agentctl.v1.RunnerService/ListBoards"
 	// RunnerServiceReadBoardProcedure is the fully-qualified name of the RunnerService's ReadBoard RPC.
 	RunnerServiceReadBoardProcedure = "/tank.agentctl.v1.RunnerService/ReadBoard"
+	// RunnerServiceDesignSearchProcedure is the fully-qualified name of the RunnerService's
+	// DesignSearch RPC.
+	RunnerServiceDesignSearchProcedure = "/tank.agentctl.v1.RunnerService/DesignSearch"
+	// RunnerServiceDesignRulesProcedure is the fully-qualified name of the RunnerService's DesignRules
+	// RPC.
+	RunnerServiceDesignRulesProcedure = "/tank.agentctl.v1.RunnerService/DesignRules"
+	// RunnerServiceDesignCritiqueProcedure is the fully-qualified name of the RunnerService's
+	// DesignCritique RPC.
+	RunnerServiceDesignCritiqueProcedure = "/tank.agentctl.v1.RunnerService/DesignCritique"
 	// RunnerServiceDrawOnBoardProcedure is the fully-qualified name of the RunnerService's DrawOnBoard
 	// RPC.
 	RunnerServiceDrawOnBoardProcedure = "/tank.agentctl.v1.RunnerService/DrawOnBoard"
@@ -646,6 +655,9 @@ type RunnerServiceClient interface {
 	ApiUsage(context.Context, *connect.Request[v1.ApiUsageRequest]) (*connect.Response[v1.ApiUsageResponse], error)
 	ListBoards(context.Context, *connect.Request[v1.ListBoardsRequest]) (*connect.Response[v1.ListBoardsResponse], error)
 	ReadBoard(context.Context, *connect.Request[v1.ReadBoardRequest]) (*connect.Response[v1.ReadBoardResponse], error)
+	DesignSearch(context.Context, *connect.Request[v1.DesignSearchRequest]) (*connect.Response[v1.DesignSearchResponse], error)
+	DesignRules(context.Context, *connect.Request[v1.DesignRulesRequest]) (*connect.Response[v1.DesignRulesResponse], error)
+	DesignCritique(context.Context, *connect.Request[v1.DesignCritiqueRequest]) (*connect.Response[v1.DesignCritiqueResponse], error)
 	DrawOnBoard(context.Context, *connect.Request[v1.DrawOnBoardRequest]) (*connect.Response[v1.DrawOnBoardResponse], error)
 	ArrangeBoard(context.Context, *connect.Request[v1.ArrangeBoardRequest]) (*connect.Response[v1.ArrangeBoardResponse], error)
 	WorkbenchSteps(context.Context, *connect.Request[v1.WorkbenchStepsRequest]) (*connect.Response[v1.WorkbenchStepsResponse], error)
@@ -1101,6 +1113,24 @@ func NewRunnerServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(runnerServiceMethods.ByName("ReadBoard")),
 			connect.WithClientOptions(opts...),
 		),
+		designSearch: connect.NewClient[v1.DesignSearchRequest, v1.DesignSearchResponse](
+			httpClient,
+			baseURL+RunnerServiceDesignSearchProcedure,
+			connect.WithSchema(runnerServiceMethods.ByName("DesignSearch")),
+			connect.WithClientOptions(opts...),
+		),
+		designRules: connect.NewClient[v1.DesignRulesRequest, v1.DesignRulesResponse](
+			httpClient,
+			baseURL+RunnerServiceDesignRulesProcedure,
+			connect.WithSchema(runnerServiceMethods.ByName("DesignRules")),
+			connect.WithClientOptions(opts...),
+		),
+		designCritique: connect.NewClient[v1.DesignCritiqueRequest, v1.DesignCritiqueResponse](
+			httpClient,
+			baseURL+RunnerServiceDesignCritiqueProcedure,
+			connect.WithSchema(runnerServiceMethods.ByName("DesignCritique")),
+			connect.WithClientOptions(opts...),
+		),
 		drawOnBoard: connect.NewClient[v1.DrawOnBoardRequest, v1.DrawOnBoardResponse](
 			httpClient,
 			baseURL+RunnerServiceDrawOnBoardProcedure,
@@ -1322,6 +1352,9 @@ type runnerServiceClient struct {
 	apiUsage                 *connect.Client[v1.ApiUsageRequest, v1.ApiUsageResponse]
 	listBoards               *connect.Client[v1.ListBoardsRequest, v1.ListBoardsResponse]
 	readBoard                *connect.Client[v1.ReadBoardRequest, v1.ReadBoardResponse]
+	designSearch             *connect.Client[v1.DesignSearchRequest, v1.DesignSearchResponse]
+	designRules              *connect.Client[v1.DesignRulesRequest, v1.DesignRulesResponse]
+	designCritique           *connect.Client[v1.DesignCritiqueRequest, v1.DesignCritiqueResponse]
 	drawOnBoard              *connect.Client[v1.DrawOnBoardRequest, v1.DrawOnBoardResponse]
 	arrangeBoard             *connect.Client[v1.ArrangeBoardRequest, v1.ArrangeBoardResponse]
 	workbenchSteps           *connect.Client[v1.WorkbenchStepsRequest, v1.WorkbenchStepsResponse]
@@ -1679,6 +1712,21 @@ func (c *runnerServiceClient) ReadBoard(ctx context.Context, req *connect.Reques
 	return c.readBoard.CallUnary(ctx, req)
 }
 
+// DesignSearch calls tank.agentctl.v1.RunnerService.DesignSearch.
+func (c *runnerServiceClient) DesignSearch(ctx context.Context, req *connect.Request[v1.DesignSearchRequest]) (*connect.Response[v1.DesignSearchResponse], error) {
+	return c.designSearch.CallUnary(ctx, req)
+}
+
+// DesignRules calls tank.agentctl.v1.RunnerService.DesignRules.
+func (c *runnerServiceClient) DesignRules(ctx context.Context, req *connect.Request[v1.DesignRulesRequest]) (*connect.Response[v1.DesignRulesResponse], error) {
+	return c.designRules.CallUnary(ctx, req)
+}
+
+// DesignCritique calls tank.agentctl.v1.RunnerService.DesignCritique.
+func (c *runnerServiceClient) DesignCritique(ctx context.Context, req *connect.Request[v1.DesignCritiqueRequest]) (*connect.Response[v1.DesignCritiqueResponse], error) {
+	return c.designCritique.CallUnary(ctx, req)
+}
+
 // DrawOnBoard calls tank.agentctl.v1.RunnerService.DrawOnBoard.
 func (c *runnerServiceClient) DrawOnBoard(ctx context.Context, req *connect.Request[v1.DrawOnBoardRequest]) (*connect.Response[v1.DrawOnBoardResponse], error) {
 	return c.drawOnBoard.CallUnary(ctx, req)
@@ -1894,6 +1942,9 @@ type RunnerServiceHandler interface {
 	ApiUsage(context.Context, *connect.Request[v1.ApiUsageRequest]) (*connect.Response[v1.ApiUsageResponse], error)
 	ListBoards(context.Context, *connect.Request[v1.ListBoardsRequest]) (*connect.Response[v1.ListBoardsResponse], error)
 	ReadBoard(context.Context, *connect.Request[v1.ReadBoardRequest]) (*connect.Response[v1.ReadBoardResponse], error)
+	DesignSearch(context.Context, *connect.Request[v1.DesignSearchRequest]) (*connect.Response[v1.DesignSearchResponse], error)
+	DesignRules(context.Context, *connect.Request[v1.DesignRulesRequest]) (*connect.Response[v1.DesignRulesResponse], error)
+	DesignCritique(context.Context, *connect.Request[v1.DesignCritiqueRequest]) (*connect.Response[v1.DesignCritiqueResponse], error)
 	DrawOnBoard(context.Context, *connect.Request[v1.DrawOnBoardRequest]) (*connect.Response[v1.DrawOnBoardResponse], error)
 	ArrangeBoard(context.Context, *connect.Request[v1.ArrangeBoardRequest]) (*connect.Response[v1.ArrangeBoardResponse], error)
 	WorkbenchSteps(context.Context, *connect.Request[v1.WorkbenchStepsRequest]) (*connect.Response[v1.WorkbenchStepsResponse], error)
@@ -2345,6 +2396,24 @@ func NewRunnerServiceHandler(svc RunnerServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(runnerServiceMethods.ByName("ReadBoard")),
 		connect.WithHandlerOptions(opts...),
 	)
+	runnerServiceDesignSearchHandler := connect.NewUnaryHandler(
+		RunnerServiceDesignSearchProcedure,
+		svc.DesignSearch,
+		connect.WithSchema(runnerServiceMethods.ByName("DesignSearch")),
+		connect.WithHandlerOptions(opts...),
+	)
+	runnerServiceDesignRulesHandler := connect.NewUnaryHandler(
+		RunnerServiceDesignRulesProcedure,
+		svc.DesignRules,
+		connect.WithSchema(runnerServiceMethods.ByName("DesignRules")),
+		connect.WithHandlerOptions(opts...),
+	)
+	runnerServiceDesignCritiqueHandler := connect.NewUnaryHandler(
+		RunnerServiceDesignCritiqueProcedure,
+		svc.DesignCritique,
+		connect.WithSchema(runnerServiceMethods.ByName("DesignCritique")),
+		connect.WithHandlerOptions(opts...),
+	)
 	runnerServiceDrawOnBoardHandler := connect.NewUnaryHandler(
 		RunnerServiceDrawOnBoardProcedure,
 		svc.DrawOnBoard,
@@ -2629,6 +2698,12 @@ func NewRunnerServiceHandler(svc RunnerServiceHandler, opts ...connect.HandlerOp
 			runnerServiceListBoardsHandler.ServeHTTP(w, r)
 		case RunnerServiceReadBoardProcedure:
 			runnerServiceReadBoardHandler.ServeHTTP(w, r)
+		case RunnerServiceDesignSearchProcedure:
+			runnerServiceDesignSearchHandler.ServeHTTP(w, r)
+		case RunnerServiceDesignRulesProcedure:
+			runnerServiceDesignRulesHandler.ServeHTTP(w, r)
+		case RunnerServiceDesignCritiqueProcedure:
+			runnerServiceDesignCritiqueHandler.ServeHTTP(w, r)
 		case RunnerServiceDrawOnBoardProcedure:
 			runnerServiceDrawOnBoardHandler.ServeHTTP(w, r)
 		case RunnerServiceArrangeBoardProcedure:
@@ -2950,6 +3025,18 @@ func (UnimplementedRunnerServiceHandler) ListBoards(context.Context, *connect.Re
 
 func (UnimplementedRunnerServiceHandler) ReadBoard(context.Context, *connect.Request[v1.ReadBoardRequest]) (*connect.Response[v1.ReadBoardResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.ReadBoard is not implemented"))
+}
+
+func (UnimplementedRunnerServiceHandler) DesignSearch(context.Context, *connect.Request[v1.DesignSearchRequest]) (*connect.Response[v1.DesignSearchResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.DesignSearch is not implemented"))
+}
+
+func (UnimplementedRunnerServiceHandler) DesignRules(context.Context, *connect.Request[v1.DesignRulesRequest]) (*connect.Response[v1.DesignRulesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.DesignRules is not implemented"))
+}
+
+func (UnimplementedRunnerServiceHandler) DesignCritique(context.Context, *connect.Request[v1.DesignCritiqueRequest]) (*connect.Response[v1.DesignCritiqueResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.DesignCritique is not implemented"))
 }
 
 func (UnimplementedRunnerServiceHandler) DrawOnBoard(context.Context, *connect.Request[v1.DrawOnBoardRequest]) (*connect.Response[v1.DrawOnBoardResponse], error) {

@@ -1,0 +1,107 @@
+syntax = "proto3";
+
+package tank.gallery.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// Design knowledge for TANK Neural and the agents that work on Blueprint boards:
+// passages from openly licensed design texts, design rules held as data with a
+// check the server can run, and images paired with their captions. Every answer
+// carries the citation of the work it came from; the library itself is internal and
+// is never named to people.
+
+// Where a passage, image or rule came from. Attribution is the exact credit line the
+// work's license asks for (CC BY), shown with the answer.
+message Citation {
+  string source_key = 1;   // stable key, e.g. "bccampus-gdppf"
+  string title = 2;        // the work
+  string author = 3;
+  string license = 4;      // "CC BY 3.0", "Public domain", "CC BY-SA 4.0", "CC0 1.0"
+  string url = 5;          // the source page or the copy of record
+  string locator = 6;      // chapter, section or page inside the work
+  string attribution = 7;
+}
+
+message Image {
+  string id = 1;
+  string caption = 2;
+  string url = 3;          // short-lived signed link
+  string context = 4;      // the paragraph around the image
+  Citation citation = 5;
+}
+
+message Passage {
+  string id = 1;
+  string heading = 2;
+  string text = 3;
+  Citation citation = 4;
+  double score = 5;
+  repeated Image images = 6;
+}
+
+// A design rule as data. `check` names the deterministic check the server runs
+// (contrast, min_font_size, type_scale, spacing_grid, line_length, color_count,
+// alignment) and `params_json` its thresholds. Only rules a person approved are used
+// by Critique.
+message Rule {
+  string id = 1;
+  string key = 2;
+  string title = 3;
+  string statement = 4;
+  string category = 5;      // color, typography, spacing, layout, accessibility
+  string check = 6;         // empty when the rule is guidance only
+  string params_json = 7;
+  string severity = 8;      // must, should
+  string status = 9;        // proposed, approved, rejected
+  string quote = 10;        // the source sentence the rule is taken from, verbatim
+  Citation citation = 11;
+  string reviewed_by = 12;
+  google.protobuf.Timestamp reviewed_at = 13;
+  repeated string concepts = 14;
+}
+
+// One problem found on a board, with the rule it breaks and where the rule comes from.
+message Finding {
+  string rule_key = 1;
+  string rule_title = 2;
+  string severity = 3;
+  string object_id = 4;
+  string message = 5;
+  string measured = 6;
+  string expected = 7;
+  Citation citation = 8;
+}
+
+message SearchRequest {
+  string query = 1;
+  int32 limit = 2;           // passages, default 5, at most 12
+  bool images = 3;           // also return matching images
+  repeated string categories = 4;
+}
+message SearchResponse {
+  repeated Passage passages = 1;
+  repeated Image images = 2;
+  repeated Rule rules = 3;   // approved rules that match the query
+}
+
+message ListRulesRequest {
+  string category = 1;
+  string query = 2;
+}
+message ListRulesResponse { repeated Rule rules = 1; }
+
+message CritiqueRequest {
+  string board_id = 1;       // a board in a workspace the caller belongs to
+  string frame_id = 2;       // optional: only objects inside this frame
+}
+message CritiqueResponse {
+  repeated Finding findings = 1;
+  int32 objects_checked = 2;
+  int32 rules_applied = 3;
+}
+
+service GalleryService {
+  rpc Search(SearchRequest) returns (SearchResponse);
+  rpc ListRules(ListRulesRequest) returns (ListRulesResponse);
+  rpc Critique(CritiqueRequest) returns (CritiqueResponse);
+}
