@@ -957,7 +957,7 @@ message ReadBoardResponse {
 // sticky note is expected to have.
 message BoardShape {
   string id = 1;            // empty draws a new one; an id from read_board changes that one
-  string kind = 2;          // frame | rect | ellipse | line | arrow | text | sticky | connector
+  string kind = 2;          // frame | rect | ellipse | line | arrow | text | sticky | connector | image | draw
   double x = 3;
   double y = 4;
   double w = 5;
@@ -973,6 +973,52 @@ message BoardShape {
   string status = 13;
   // kind "frame": the frame shows a running app; the server resolves where it is served.
   AppFrameSpec app = 14;
+  // The rest of the style the board's editor has. Zero and empty leave what is there, or
+  // take the kind's default on a new shape.
+  string stroke = 15;            // #rrggbb, or "none"
+  double stroke_width = 16;
+  double opacity = 17;           // 0..1; 0 leaves it alone
+  double corner_radius = 18;
+  string dash = 19;              // "" solid | "dash" | "dot"
+  int32 font_size = 20;
+  string font_weight = 21;       // "normal" | "bold" | "500" ...
+  string align = 22;             // left | center | right
+  string shadow = 23;            // as the inspector writes it, e.g. "0 8 24 #00000066"
+  double blur = 24;
+  double rotation = 25;          // degrees, clockwise
+  int32 z = 26;                  // paint order; 0 leaves it to the server
+  // kind "draw" (a freehand or vector path), "line" and "arrow": x,y pairs in board
+  // coordinates.
+  repeated double points = 27;
+  // A gradient fill, as the editor's gradient tool writes it (meta "gr"). The plain fill
+  // stays as the colour a renderer that knows no gradients draws.
+  BoardGradient gradient = 28;
+  bool clear_gradient = 29;      // take the gradient off
+  string blend = 30;             // a Photoshop blend mode: multiply, screen, overlay ...
+  // How the asset browser files it (meta "tg", "crd", "cap").
+  repeated string tags = 31;
+  string credit = 32;
+  string caption = 33;
+}
+// Coordinates are fractions of the shape's own box, so the gradient moves and stretches
+// with it.
+message BoardGradient {
+  string kind = 1;               // linear | radial | freeform
+  double angle = 2;              // linear: degrees, 0 left to right, 90 top to bottom
+  double cx = 3;                 // radial: the centre
+  double cy = 4;
+  double r = 5;                  // radial: a fraction of the box's longer side
+  repeated GradientStop stops = 6;     // linear and radial: at least two
+  repeated GradientPoint points = 7;   // freeform: at least one
+}
+message GradientStop {
+  double at = 1;                 // 0..1 along the gradient
+  string color = 2;
+}
+message GradientPoint {
+  double x = 1;
+  double y = 2;
+  string color = 3;
 }
 message AppFrameSpec {
   string repo = 1;               // owner/name
@@ -1063,6 +1109,109 @@ message DrawOnBoardResponse {
   int32 objects = 2;                 // how many are on the board now
   repeated string conflict_ids = 3;  // left alone because somebody else had moved them
   string conflict_note = 4;
+}
+
+// Media the board's editors open: a 3D model, a motion composition, a video sequence, an
+// audio session, a PDF, a laid-out document. The agent writes the same document the editor
+// saves; the control plane checks it, stores it, and places the object the editor would
+// have placed, so the person opens it in that editor and the board plays it.
+message PlaceMediaRequest {
+  string board_id = 1;
+  string kind = 2;               // model | motion | video | audio | pdf | layout
+  double x = 3;
+  double y = 4;
+  double w = 5;                  // 0 takes the size the editor would have used
+  double h = 6;
+  string parent_id = 7;
+  string name = 8;
+  // model: the glTF/GLB/OBJ/FBX file; pdf: the PDF. One of this run's own files
+  // (upload_board_file returns the id).
+  string file_id = 9;
+  // model: {materials, textures}; motion: the Animation; video: the Sequence; audio: the
+  // AudioSession; layout: the LayoutDoc. JSON, in the editor's own shape.
+  string document_json = 10;
+  // model: a rendered view of it, placed beside it as a picture.
+  string render_file_id = 11;
+  // An object already on the board to put this media on instead of placing a new one.
+  string target_id = 12;
+}
+message PlaceMediaResponse {
+  repeated string object_ids = 1;
+  string document_file_id = 2;   // where the document is stored
+  string note = 3;               // what was placed, in a sentence
+}
+
+// A frame turned into a web page, the way the editor's "Export as web page" does.
+message ExportFrameWebRequest {
+  string board_id = 1;
+  string frame_id = 2;
+  string title = 3;              // the page's <title>; empty takes the frame's name
+}
+message ExportFrameWebResponse {
+  string html = 1;               // the body markup, linking styles.css
+  string css = 2;
+  string standalone_html = 3;    // one file with the styles inlined
+  repeated WebExportAsset assets = 4;   // pictures the page uses
+}
+message WebExportAsset {
+  string path = 1;               // as the html refers to it
+  string file_id = 2;
+  string url = 3;
+}
+
+// The asset browser: everything on the workspace's boards worth reusing.
+message SearchAssetsRequest {
+  string query = 1;              // matches the name, tags, credit and caption
+  string kind = 2;               // image | video | audio | model | pdf | component | "" for any
+  int32 limit = 3;               // 30 when 0, at most 100
+}
+message SearchAssetsResponse {
+  repeated BoardAsset assets = 1;
+}
+message BoardAsset {
+  string board_id = 1;
+  string board_name = 2;
+  string object_id = 3;
+  string kind = 4;
+  string name = 5;
+  string file_id = 6;
+  repeated string tags = 7;
+  string credit = 8;
+  string caption = 9;
+  double w = 10;
+  double h = 11;
+}
+
+// The shared library: components and styles published for anybody to place.
+message AgentListLibraryItemsRequest {
+  string query = 1;
+  string tag = 2;
+  int32 limit = 3;
+}
+message AgentListLibraryItemsResponse {
+  repeated AgentLibraryItem items = 1;
+}
+message AgentLibraryItem {
+  string id = 1;
+  string name = 2;
+  string about = 3;
+  string credit = 4;
+  repeated string tags = 5;
+  double w = 6;
+  double h = 7;
+  int32 objects = 8;
+  int32 uses = 9;
+}
+message AgentUseLibraryItemRequest {
+  string board_id = 1;
+  string id = 2;
+  double x = 3;
+  double y = 4;
+  string parent_id = 5;
+}
+message AgentUseLibraryItemResponse {
+  repeated string object_ids = 1;
+  string note = 2;
 }
 
 message ArrangeBoardRequest {
@@ -1541,6 +1690,11 @@ service RunnerService {
   rpc DesignCritique(DesignCritiqueRequest) returns (DesignCritiqueResponse);
   rpc DrawOnBoard(DrawOnBoardRequest) returns (DrawOnBoardResponse);
   rpc ArrangeBoard(ArrangeBoardRequest) returns (ArrangeBoardResponse);
+  rpc PlaceMedia(PlaceMediaRequest) returns (PlaceMediaResponse);
+  rpc ExportFrameWeb(ExportFrameWebRequest) returns (ExportFrameWebResponse);
+  rpc SearchAssets(SearchAssetsRequest) returns (SearchAssetsResponse);
+  rpc AgentListLibraryItems(AgentListLibraryItemsRequest) returns (AgentListLibraryItemsResponse);
+  rpc AgentUseLibraryItem(AgentUseLibraryItemRequest) returns (AgentUseLibraryItemResponse);
   rpc WorkbenchSteps(WorkbenchStepsRequest) returns (WorkbenchStepsResponse);
   rpc WorkbenchShow(WorkbenchShowRequest) returns (WorkbenchShowResponse);
   rpc PollInbox(PollInboxRequest) returns (PollInboxResponse);

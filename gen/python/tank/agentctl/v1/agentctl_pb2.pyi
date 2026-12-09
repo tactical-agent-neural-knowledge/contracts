@@ -1502,7 +1502,7 @@ class ReadBoardResponse(_message.Message):
     def __init__(self, board: _Optional[_Union[_board_pb2.Board, _Mapping]] = ...) -> None: ...
 
 class BoardShape(_message.Message):
-    __slots__ = ("id", "kind", "x", "y", "w", "h", "text", "fill", "parent_id", "from_id", "to_id", "file_id", "status", "app")
+    __slots__ = ("id", "kind", "x", "y", "w", "h", "text", "fill", "parent_id", "from_id", "to_id", "file_id", "status", "app", "stroke", "stroke_width", "opacity", "corner_radius", "dash", "font_size", "font_weight", "align", "shadow", "blur", "rotation", "z", "points", "gradient", "clear_gradient", "blend", "tags", "credit", "caption")
     ID_FIELD_NUMBER: _ClassVar[int]
     KIND_FIELD_NUMBER: _ClassVar[int]
     X_FIELD_NUMBER: _ClassVar[int]
@@ -1517,6 +1517,25 @@ class BoardShape(_message.Message):
     FILE_ID_FIELD_NUMBER: _ClassVar[int]
     STATUS_FIELD_NUMBER: _ClassVar[int]
     APP_FIELD_NUMBER: _ClassVar[int]
+    STROKE_FIELD_NUMBER: _ClassVar[int]
+    STROKE_WIDTH_FIELD_NUMBER: _ClassVar[int]
+    OPACITY_FIELD_NUMBER: _ClassVar[int]
+    CORNER_RADIUS_FIELD_NUMBER: _ClassVar[int]
+    DASH_FIELD_NUMBER: _ClassVar[int]
+    FONT_SIZE_FIELD_NUMBER: _ClassVar[int]
+    FONT_WEIGHT_FIELD_NUMBER: _ClassVar[int]
+    ALIGN_FIELD_NUMBER: _ClassVar[int]
+    SHADOW_FIELD_NUMBER: _ClassVar[int]
+    BLUR_FIELD_NUMBER: _ClassVar[int]
+    ROTATION_FIELD_NUMBER: _ClassVar[int]
+    Z_FIELD_NUMBER: _ClassVar[int]
+    POINTS_FIELD_NUMBER: _ClassVar[int]
+    GRADIENT_FIELD_NUMBER: _ClassVar[int]
+    CLEAR_GRADIENT_FIELD_NUMBER: _ClassVar[int]
+    BLEND_FIELD_NUMBER: _ClassVar[int]
+    TAGS_FIELD_NUMBER: _ClassVar[int]
+    CREDIT_FIELD_NUMBER: _ClassVar[int]
+    CAPTION_FIELD_NUMBER: _ClassVar[int]
     id: str
     kind: str
     x: float
@@ -1531,7 +1550,62 @@ class BoardShape(_message.Message):
     file_id: str
     status: str
     app: AppFrameSpec
-    def __init__(self, id: _Optional[str] = ..., kind: _Optional[str] = ..., x: _Optional[float] = ..., y: _Optional[float] = ..., w: _Optional[float] = ..., h: _Optional[float] = ..., text: _Optional[str] = ..., fill: _Optional[str] = ..., parent_id: _Optional[str] = ..., from_id: _Optional[str] = ..., to_id: _Optional[str] = ..., file_id: _Optional[str] = ..., status: _Optional[str] = ..., app: _Optional[_Union[AppFrameSpec, _Mapping]] = ...) -> None: ...
+    stroke: str
+    stroke_width: float
+    opacity: float
+    corner_radius: float
+    dash: str
+    font_size: int
+    font_weight: str
+    align: str
+    shadow: str
+    blur: float
+    rotation: float
+    z: int
+    points: _containers.RepeatedScalarFieldContainer[float]
+    gradient: BoardGradient
+    clear_gradient: bool
+    blend: str
+    tags: _containers.RepeatedScalarFieldContainer[str]
+    credit: str
+    caption: str
+    def __init__(self, id: _Optional[str] = ..., kind: _Optional[str] = ..., x: _Optional[float] = ..., y: _Optional[float] = ..., w: _Optional[float] = ..., h: _Optional[float] = ..., text: _Optional[str] = ..., fill: _Optional[str] = ..., parent_id: _Optional[str] = ..., from_id: _Optional[str] = ..., to_id: _Optional[str] = ..., file_id: _Optional[str] = ..., status: _Optional[str] = ..., app: _Optional[_Union[AppFrameSpec, _Mapping]] = ..., stroke: _Optional[str] = ..., stroke_width: _Optional[float] = ..., opacity: _Optional[float] = ..., corner_radius: _Optional[float] = ..., dash: _Optional[str] = ..., font_size: _Optional[int] = ..., font_weight: _Optional[str] = ..., align: _Optional[str] = ..., shadow: _Optional[str] = ..., blur: _Optional[float] = ..., rotation: _Optional[float] = ..., z: _Optional[int] = ..., points: _Optional[_Iterable[float]] = ..., gradient: _Optional[_Union[BoardGradient, _Mapping]] = ..., clear_gradient: bool = ..., blend: _Optional[str] = ..., tags: _Optional[_Iterable[str]] = ..., credit: _Optional[str] = ..., caption: _Optional[str] = ...) -> None: ...
+
+class BoardGradient(_message.Message):
+    __slots__ = ("kind", "angle", "cx", "cy", "r", "stops", "points")
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    ANGLE_FIELD_NUMBER: _ClassVar[int]
+    CX_FIELD_NUMBER: _ClassVar[int]
+    CY_FIELD_NUMBER: _ClassVar[int]
+    R_FIELD_NUMBER: _ClassVar[int]
+    STOPS_FIELD_NUMBER: _ClassVar[int]
+    POINTS_FIELD_NUMBER: _ClassVar[int]
+    kind: str
+    angle: float
+    cx: float
+    cy: float
+    r: float
+    stops: _containers.RepeatedCompositeFieldContainer[GradientStop]
+    points: _containers.RepeatedCompositeFieldContainer[GradientPoint]
+    def __init__(self, kind: _Optional[str] = ..., angle: _Optional[float] = ..., cx: _Optional[float] = ..., cy: _Optional[float] = ..., r: _Optional[float] = ..., stops: _Optional[_Iterable[_Union[GradientStop, _Mapping]]] = ..., points: _Optional[_Iterable[_Union[GradientPoint, _Mapping]]] = ...) -> None: ...
+
+class GradientStop(_message.Message):
+    __slots__ = ("at", "color")
+    AT_FIELD_NUMBER: _ClassVar[int]
+    COLOR_FIELD_NUMBER: _ClassVar[int]
+    at: float
+    color: str
+    def __init__(self, at: _Optional[float] = ..., color: _Optional[str] = ...) -> None: ...
+
+class GradientPoint(_message.Message):
+    __slots__ = ("x", "y", "color")
+    X_FIELD_NUMBER: _ClassVar[int]
+    Y_FIELD_NUMBER: _ClassVar[int]
+    COLOR_FIELD_NUMBER: _ClassVar[int]
+    x: float
+    y: float
+    color: str
+    def __init__(self, x: _Optional[float] = ..., y: _Optional[float] = ..., color: _Optional[str] = ...) -> None: ...
 
 class AppFrameSpec(_message.Message):
     __slots__ = ("repo", "ref", "path", "viewport_width", "viewport_height")
@@ -1693,6 +1767,178 @@ class DrawOnBoardResponse(_message.Message):
     conflict_ids: _containers.RepeatedScalarFieldContainer[str]
     conflict_note: str
     def __init__(self, object_ids: _Optional[_Iterable[str]] = ..., objects: _Optional[int] = ..., conflict_ids: _Optional[_Iterable[str]] = ..., conflict_note: _Optional[str] = ...) -> None: ...
+
+class PlaceMediaRequest(_message.Message):
+    __slots__ = ("board_id", "kind", "x", "y", "w", "h", "parent_id", "name", "file_id", "document_json", "render_file_id", "target_id")
+    BOARD_ID_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    X_FIELD_NUMBER: _ClassVar[int]
+    Y_FIELD_NUMBER: _ClassVar[int]
+    W_FIELD_NUMBER: _ClassVar[int]
+    H_FIELD_NUMBER: _ClassVar[int]
+    PARENT_ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    FILE_ID_FIELD_NUMBER: _ClassVar[int]
+    DOCUMENT_JSON_FIELD_NUMBER: _ClassVar[int]
+    RENDER_FILE_ID_FIELD_NUMBER: _ClassVar[int]
+    TARGET_ID_FIELD_NUMBER: _ClassVar[int]
+    board_id: str
+    kind: str
+    x: float
+    y: float
+    w: float
+    h: float
+    parent_id: str
+    name: str
+    file_id: str
+    document_json: str
+    render_file_id: str
+    target_id: str
+    def __init__(self, board_id: _Optional[str] = ..., kind: _Optional[str] = ..., x: _Optional[float] = ..., y: _Optional[float] = ..., w: _Optional[float] = ..., h: _Optional[float] = ..., parent_id: _Optional[str] = ..., name: _Optional[str] = ..., file_id: _Optional[str] = ..., document_json: _Optional[str] = ..., render_file_id: _Optional[str] = ..., target_id: _Optional[str] = ...) -> None: ...
+
+class PlaceMediaResponse(_message.Message):
+    __slots__ = ("object_ids", "document_file_id", "note")
+    OBJECT_IDS_FIELD_NUMBER: _ClassVar[int]
+    DOCUMENT_FILE_ID_FIELD_NUMBER: _ClassVar[int]
+    NOTE_FIELD_NUMBER: _ClassVar[int]
+    object_ids: _containers.RepeatedScalarFieldContainer[str]
+    document_file_id: str
+    note: str
+    def __init__(self, object_ids: _Optional[_Iterable[str]] = ..., document_file_id: _Optional[str] = ..., note: _Optional[str] = ...) -> None: ...
+
+class ExportFrameWebRequest(_message.Message):
+    __slots__ = ("board_id", "frame_id", "title")
+    BOARD_ID_FIELD_NUMBER: _ClassVar[int]
+    FRAME_ID_FIELD_NUMBER: _ClassVar[int]
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    board_id: str
+    frame_id: str
+    title: str
+    def __init__(self, board_id: _Optional[str] = ..., frame_id: _Optional[str] = ..., title: _Optional[str] = ...) -> None: ...
+
+class ExportFrameWebResponse(_message.Message):
+    __slots__ = ("html", "css", "standalone_html", "assets")
+    HTML_FIELD_NUMBER: _ClassVar[int]
+    CSS_FIELD_NUMBER: _ClassVar[int]
+    STANDALONE_HTML_FIELD_NUMBER: _ClassVar[int]
+    ASSETS_FIELD_NUMBER: _ClassVar[int]
+    html: str
+    css: str
+    standalone_html: str
+    assets: _containers.RepeatedCompositeFieldContainer[WebExportAsset]
+    def __init__(self, html: _Optional[str] = ..., css: _Optional[str] = ..., standalone_html: _Optional[str] = ..., assets: _Optional[_Iterable[_Union[WebExportAsset, _Mapping]]] = ...) -> None: ...
+
+class WebExportAsset(_message.Message):
+    __slots__ = ("path", "file_id", "url")
+    PATH_FIELD_NUMBER: _ClassVar[int]
+    FILE_ID_FIELD_NUMBER: _ClassVar[int]
+    URL_FIELD_NUMBER: _ClassVar[int]
+    path: str
+    file_id: str
+    url: str
+    def __init__(self, path: _Optional[str] = ..., file_id: _Optional[str] = ..., url: _Optional[str] = ...) -> None: ...
+
+class SearchAssetsRequest(_message.Message):
+    __slots__ = ("query", "kind", "limit")
+    QUERY_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    LIMIT_FIELD_NUMBER: _ClassVar[int]
+    query: str
+    kind: str
+    limit: int
+    def __init__(self, query: _Optional[str] = ..., kind: _Optional[str] = ..., limit: _Optional[int] = ...) -> None: ...
+
+class SearchAssetsResponse(_message.Message):
+    __slots__ = ("assets",)
+    ASSETS_FIELD_NUMBER: _ClassVar[int]
+    assets: _containers.RepeatedCompositeFieldContainer[BoardAsset]
+    def __init__(self, assets: _Optional[_Iterable[_Union[BoardAsset, _Mapping]]] = ...) -> None: ...
+
+class BoardAsset(_message.Message):
+    __slots__ = ("board_id", "board_name", "object_id", "kind", "name", "file_id", "tags", "credit", "caption", "w", "h")
+    BOARD_ID_FIELD_NUMBER: _ClassVar[int]
+    BOARD_NAME_FIELD_NUMBER: _ClassVar[int]
+    OBJECT_ID_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    FILE_ID_FIELD_NUMBER: _ClassVar[int]
+    TAGS_FIELD_NUMBER: _ClassVar[int]
+    CREDIT_FIELD_NUMBER: _ClassVar[int]
+    CAPTION_FIELD_NUMBER: _ClassVar[int]
+    W_FIELD_NUMBER: _ClassVar[int]
+    H_FIELD_NUMBER: _ClassVar[int]
+    board_id: str
+    board_name: str
+    object_id: str
+    kind: str
+    name: str
+    file_id: str
+    tags: _containers.RepeatedScalarFieldContainer[str]
+    credit: str
+    caption: str
+    w: float
+    h: float
+    def __init__(self, board_id: _Optional[str] = ..., board_name: _Optional[str] = ..., object_id: _Optional[str] = ..., kind: _Optional[str] = ..., name: _Optional[str] = ..., file_id: _Optional[str] = ..., tags: _Optional[_Iterable[str]] = ..., credit: _Optional[str] = ..., caption: _Optional[str] = ..., w: _Optional[float] = ..., h: _Optional[float] = ...) -> None: ...
+
+class AgentListLibraryItemsRequest(_message.Message):
+    __slots__ = ("query", "tag", "limit")
+    QUERY_FIELD_NUMBER: _ClassVar[int]
+    TAG_FIELD_NUMBER: _ClassVar[int]
+    LIMIT_FIELD_NUMBER: _ClassVar[int]
+    query: str
+    tag: str
+    limit: int
+    def __init__(self, query: _Optional[str] = ..., tag: _Optional[str] = ..., limit: _Optional[int] = ...) -> None: ...
+
+class AgentListLibraryItemsResponse(_message.Message):
+    __slots__ = ("items",)
+    ITEMS_FIELD_NUMBER: _ClassVar[int]
+    items: _containers.RepeatedCompositeFieldContainer[AgentLibraryItem]
+    def __init__(self, items: _Optional[_Iterable[_Union[AgentLibraryItem, _Mapping]]] = ...) -> None: ...
+
+class AgentLibraryItem(_message.Message):
+    __slots__ = ("id", "name", "about", "credit", "tags", "w", "h", "objects", "uses")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    ABOUT_FIELD_NUMBER: _ClassVar[int]
+    CREDIT_FIELD_NUMBER: _ClassVar[int]
+    TAGS_FIELD_NUMBER: _ClassVar[int]
+    W_FIELD_NUMBER: _ClassVar[int]
+    H_FIELD_NUMBER: _ClassVar[int]
+    OBJECTS_FIELD_NUMBER: _ClassVar[int]
+    USES_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    name: str
+    about: str
+    credit: str
+    tags: _containers.RepeatedScalarFieldContainer[str]
+    w: float
+    h: float
+    objects: int
+    uses: int
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., about: _Optional[str] = ..., credit: _Optional[str] = ..., tags: _Optional[_Iterable[str]] = ..., w: _Optional[float] = ..., h: _Optional[float] = ..., objects: _Optional[int] = ..., uses: _Optional[int] = ...) -> None: ...
+
+class AgentUseLibraryItemRequest(_message.Message):
+    __slots__ = ("board_id", "id", "x", "y", "parent_id")
+    BOARD_ID_FIELD_NUMBER: _ClassVar[int]
+    ID_FIELD_NUMBER: _ClassVar[int]
+    X_FIELD_NUMBER: _ClassVar[int]
+    Y_FIELD_NUMBER: _ClassVar[int]
+    PARENT_ID_FIELD_NUMBER: _ClassVar[int]
+    board_id: str
+    id: str
+    x: float
+    y: float
+    parent_id: str
+    def __init__(self, board_id: _Optional[str] = ..., id: _Optional[str] = ..., x: _Optional[float] = ..., y: _Optional[float] = ..., parent_id: _Optional[str] = ...) -> None: ...
+
+class AgentUseLibraryItemResponse(_message.Message):
+    __slots__ = ("object_ids", "note")
+    OBJECT_IDS_FIELD_NUMBER: _ClassVar[int]
+    NOTE_FIELD_NUMBER: _ClassVar[int]
+    object_ids: _containers.RepeatedScalarFieldContainer[str]
+    note: str
+    def __init__(self, object_ids: _Optional[_Iterable[str]] = ..., note: _Optional[str] = ...) -> None: ...
 
 class ArrangeBoardRequest(_message.Message):
     __slots__ = ("board_id", "object_ids", "layout", "gap", "columns", "base_revs")
