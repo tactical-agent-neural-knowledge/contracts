@@ -36,6 +36,13 @@ class ArtKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     ART_KIND_UNSPECIFIED: _ClassVar[ArtKind]
     ART_KIND_ICON: _ClassVar[ArtKind]
     ART_KIND_EMOJI: _ClassVar[ArtKind]
+
+class ImageTask(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    IMAGE_TASK_UNSPECIFIED: _ClassVar[ImageTask]
+    IMAGE_TASK_TEXT_TO_IMAGE: _ClassVar[ImageTask]
+    IMAGE_TASK_FILL: _ClassVar[ImageTask]
+    IMAGE_TASK_EXPAND: _ClassVar[ImageTask]
 ROLE_UNSPECIFIED: Role
 ROLE_OWNER: Role
 ROLE_ADMIN: Role
@@ -53,6 +60,10 @@ PREPARATION_STATE_CANCELLED_SENT_ELSEWHERE: PreparationState
 ART_KIND_UNSPECIFIED: ArtKind
 ART_KIND_ICON: ArtKind
 ART_KIND_EMOJI: ArtKind
+IMAGE_TASK_UNSPECIFIED: ImageTask
+IMAGE_TASK_TEXT_TO_IMAGE: ImageTask
+IMAGE_TASK_FILL: ImageTask
+IMAGE_TASK_EXPAND: ImageTask
 
 class Workspace(_message.Message):
     __slots__ = ("id", "slug", "name", "icon_url", "created_at", "theme", "icon_file_id", "neural_involvement")
@@ -1127,6 +1138,40 @@ class GenerateArtResponse(_message.Message):
     file_id: str
     svg: str
     def __init__(self, file_id: _Optional[str] = ..., svg: _Optional[str] = ...) -> None: ...
+
+class GenerateImageRequest(_message.Message):
+    __slots__ = ("workspace_id", "task", "prompt", "negative_prompt", "width", "height", "image", "mask", "seed")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    TASK_FIELD_NUMBER: _ClassVar[int]
+    PROMPT_FIELD_NUMBER: _ClassVar[int]
+    NEGATIVE_PROMPT_FIELD_NUMBER: _ClassVar[int]
+    WIDTH_FIELD_NUMBER: _ClassVar[int]
+    HEIGHT_FIELD_NUMBER: _ClassVar[int]
+    IMAGE_FIELD_NUMBER: _ClassVar[int]
+    MASK_FIELD_NUMBER: _ClassVar[int]
+    SEED_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    task: ImageTask
+    prompt: str
+    negative_prompt: str
+    width: int
+    height: int
+    image: bytes
+    mask: bytes
+    seed: int
+    def __init__(self, workspace_id: _Optional[str] = ..., task: _Optional[_Union[ImageTask, str]] = ..., prompt: _Optional[str] = ..., negative_prompt: _Optional[str] = ..., width: _Optional[int] = ..., height: _Optional[int] = ..., image: _Optional[bytes] = ..., mask: _Optional[bytes] = ..., seed: _Optional[int] = ...) -> None: ...
+
+class GenerateImageResponse(_message.Message):
+    __slots__ = ("file_id", "png", "width", "height")
+    FILE_ID_FIELD_NUMBER: _ClassVar[int]
+    PNG_FIELD_NUMBER: _ClassVar[int]
+    WIDTH_FIELD_NUMBER: _ClassVar[int]
+    HEIGHT_FIELD_NUMBER: _ClassVar[int]
+    file_id: str
+    png: bytes
+    width: int
+    height: int
+    def __init__(self, file_id: _Optional[str] = ..., png: _Optional[bytes] = ..., width: _Optional[int] = ..., height: _Optional[int] = ...) -> None: ...
 
 class SetWorkspaceIconRequest(_message.Message):
     __slots__ = ("workspace_id", "file_id")

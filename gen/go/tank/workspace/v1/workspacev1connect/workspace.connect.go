@@ -120,6 +120,9 @@ const (
 	// WorkspaceServiceGenerateArtProcedure is the fully-qualified name of the WorkspaceService's
 	// GenerateArt RPC.
 	WorkspaceServiceGenerateArtProcedure = "/tank.workspace.v1.WorkspaceService/GenerateArt"
+	// WorkspaceServiceGenerateImageProcedure is the fully-qualified name of the WorkspaceService's
+	// GenerateImage RPC.
+	WorkspaceServiceGenerateImageProcedure = "/tank.workspace.v1.WorkspaceService/GenerateImage"
 	// WorkspaceServiceSetWorkspaceIconProcedure is the fully-qualified name of the WorkspaceService's
 	// SetWorkspaceIcon RPC.
 	WorkspaceServiceSetWorkspaceIconProcedure = "/tank.workspace.v1.WorkspaceService/SetWorkspaceIcon"
@@ -234,6 +237,9 @@ type WorkspaceServiceClient interface {
 	SetNeuralInvolvement(context.Context, *connect.Request[v1.SetNeuralInvolvementRequest]) (*connect.Response[v1.SetNeuralInvolvementResponse], error)
 	// Turn up to fifteen words into an icon or emoji picture. The file is saved; nothing is applied.
 	GenerateArt(context.Context, *connect.Request[v1.GenerateArtRequest]) (*connect.Response[v1.GenerateArtResponse], error)
+	// A photo-style picture from a written prompt (Amazon Nova Canvas): new, or a fill or an
+	// expansion of a picture the caller sends. The file is saved; nothing is placed.
+	GenerateImage(context.Context, *connect.Request[v1.GenerateImageRequest]) (*connect.Response[v1.GenerateImageResponse], error)
 	// Admins only: the workspace icon, or a reset when file_id is empty.
 	SetWorkspaceIcon(context.Context, *connect.Request[v1.SetWorkspaceIconRequest]) (*connect.Response[v1.SetWorkspaceIconResponse], error)
 	DescribeHomeLayout(context.Context, *connect.Request[v1.DescribeHomeLayoutRequest]) (*connect.Response[v1.DescribeHomeLayoutResponse], error)
@@ -444,6 +450,12 @@ func NewWorkspaceServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			connect.WithSchema(workspaceServiceMethods.ByName("GenerateArt")),
 			connect.WithClientOptions(opts...),
 		),
+		generateImage: connect.NewClient[v1.GenerateImageRequest, v1.GenerateImageResponse](
+			httpClient,
+			baseURL+WorkspaceServiceGenerateImageProcedure,
+			connect.WithSchema(workspaceServiceMethods.ByName("GenerateImage")),
+			connect.WithClientOptions(opts...),
+		),
 		setWorkspaceIcon: connect.NewClient[v1.SetWorkspaceIconRequest, v1.SetWorkspaceIconResponse](
 			httpClient,
 			baseURL+WorkspaceServiceSetWorkspaceIconProcedure,
@@ -610,6 +622,7 @@ type workspaceServiceClient struct {
 	setWorkspaceTheme      *connect.Client[v1.SetWorkspaceThemeRequest, v1.SetWorkspaceThemeResponse]
 	setNeuralInvolvement   *connect.Client[v1.SetNeuralInvolvementRequest, v1.SetNeuralInvolvementResponse]
 	generateArt            *connect.Client[v1.GenerateArtRequest, v1.GenerateArtResponse]
+	generateImage          *connect.Client[v1.GenerateImageRequest, v1.GenerateImageResponse]
 	setWorkspaceIcon       *connect.Client[v1.SetWorkspaceIconRequest, v1.SetWorkspaceIconResponse]
 	describeHomeLayout     *connect.Client[v1.DescribeHomeLayoutRequest, v1.DescribeHomeLayoutResponse]
 	rewriteText            *connect.Client[v1.RewriteTextRequest, v1.RewriteTextResponse]
@@ -781,6 +794,11 @@ func (c *workspaceServiceClient) GenerateArt(ctx context.Context, req *connect.R
 	return c.generateArt.CallUnary(ctx, req)
 }
 
+// GenerateImage calls tank.workspace.v1.WorkspaceService.GenerateImage.
+func (c *workspaceServiceClient) GenerateImage(ctx context.Context, req *connect.Request[v1.GenerateImageRequest]) (*connect.Response[v1.GenerateImageResponse], error) {
+	return c.generateImage.CallUnary(ctx, req)
+}
+
 // SetWorkspaceIcon calls tank.workspace.v1.WorkspaceService.SetWorkspaceIcon.
 func (c *workspaceServiceClient) SetWorkspaceIcon(ctx context.Context, req *connect.Request[v1.SetWorkspaceIconRequest]) (*connect.Response[v1.SetWorkspaceIconResponse], error) {
 	return c.setWorkspaceIcon.CallUnary(ctx, req)
@@ -937,6 +955,9 @@ type WorkspaceServiceHandler interface {
 	SetNeuralInvolvement(context.Context, *connect.Request[v1.SetNeuralInvolvementRequest]) (*connect.Response[v1.SetNeuralInvolvementResponse], error)
 	// Turn up to fifteen words into an icon or emoji picture. The file is saved; nothing is applied.
 	GenerateArt(context.Context, *connect.Request[v1.GenerateArtRequest]) (*connect.Response[v1.GenerateArtResponse], error)
+	// A photo-style picture from a written prompt (Amazon Nova Canvas): new, or a fill or an
+	// expansion of a picture the caller sends. The file is saved; nothing is placed.
+	GenerateImage(context.Context, *connect.Request[v1.GenerateImageRequest]) (*connect.Response[v1.GenerateImageResponse], error)
 	// Admins only: the workspace icon, or a reset when file_id is empty.
 	SetWorkspaceIcon(context.Context, *connect.Request[v1.SetWorkspaceIconRequest]) (*connect.Response[v1.SetWorkspaceIconResponse], error)
 	DescribeHomeLayout(context.Context, *connect.Request[v1.DescribeHomeLayoutRequest]) (*connect.Response[v1.DescribeHomeLayoutResponse], error)
@@ -1143,6 +1164,12 @@ func NewWorkspaceServiceHandler(svc WorkspaceServiceHandler, opts ...connect.Han
 		connect.WithSchema(workspaceServiceMethods.ByName("GenerateArt")),
 		connect.WithHandlerOptions(opts...),
 	)
+	workspaceServiceGenerateImageHandler := connect.NewUnaryHandler(
+		WorkspaceServiceGenerateImageProcedure,
+		svc.GenerateImage,
+		connect.WithSchema(workspaceServiceMethods.ByName("GenerateImage")),
+		connect.WithHandlerOptions(opts...),
+	)
 	workspaceServiceSetWorkspaceIconHandler := connect.NewUnaryHandler(
 		WorkspaceServiceSetWorkspaceIconProcedure,
 		svc.SetWorkspaceIcon,
@@ -1335,6 +1362,8 @@ func NewWorkspaceServiceHandler(svc WorkspaceServiceHandler, opts ...connect.Han
 			workspaceServiceSetNeuralInvolvementHandler.ServeHTTP(w, r)
 		case WorkspaceServiceGenerateArtProcedure:
 			workspaceServiceGenerateArtHandler.ServeHTTP(w, r)
+		case WorkspaceServiceGenerateImageProcedure:
+			workspaceServiceGenerateImageHandler.ServeHTTP(w, r)
 		case WorkspaceServiceSetWorkspaceIconProcedure:
 			workspaceServiceSetWorkspaceIconHandler.ServeHTTP(w, r)
 		case WorkspaceServiceDescribeHomeLayoutProcedure:
@@ -1502,6 +1531,10 @@ func (UnimplementedWorkspaceServiceHandler) SetNeuralInvolvement(context.Context
 
 func (UnimplementedWorkspaceServiceHandler) GenerateArt(context.Context, *connect.Request[v1.GenerateArtRequest]) (*connect.Response[v1.GenerateArtResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.workspace.v1.WorkspaceService.GenerateArt is not implemented"))
+}
+
+func (UnimplementedWorkspaceServiceHandler) GenerateImage(context.Context, *connect.Request[v1.GenerateImageRequest]) (*connect.Response[v1.GenerateImageResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.workspace.v1.WorkspaceService.GenerateImage is not implemented"))
 }
 
 func (UnimplementedWorkspaceServiceHandler) SetWorkspaceIcon(context.Context, *connect.Request[v1.SetWorkspaceIconRequest]) (*connect.Response[v1.SetWorkspaceIconResponse], error) {

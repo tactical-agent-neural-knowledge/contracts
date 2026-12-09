@@ -825,6 +825,9 @@ service WorkspaceService {
   rpc SetNeuralInvolvement(SetNeuralInvolvementRequest) returns (SetNeuralInvolvementResponse);
   // Turn up to fifteen words into an icon or emoji picture. The file is saved; nothing is applied.
   rpc GenerateArt(GenerateArtRequest) returns (GenerateArtResponse);
+  // A photo-style picture from a written prompt (Amazon Nova Canvas): new, or a fill or an
+  // expansion of a picture the caller sends. The file is saved; nothing is placed.
+  rpc GenerateImage(GenerateImageRequest) returns (GenerateImageResponse);
   // Admins only: the workspace icon, or a reset when file_id is empty.
   rpc SetWorkspaceIcon(SetWorkspaceIconRequest) returns (SetWorkspaceIconResponse);
   rpc DescribeHomeLayout(DescribeHomeLayoutRequest) returns (DescribeHomeLayoutResponse);
@@ -892,6 +895,34 @@ message GenerateArtResponse {
   string file_id = 1;
   // The sanitised SVG, for an instant preview.
   string svg = 2;
+}
+enum ImageTask {
+  IMAGE_TASK_UNSPECIFIED = 0;
+  IMAGE_TASK_TEXT_TO_IMAGE = 1; // a new picture of width x height
+  IMAGE_TASK_FILL = 2;          // paint the masked part of image from the prompt
+  IMAGE_TASK_EXPAND = 3;        // image already padded to its new size; paint the masked border
+}
+// "A misty pine forest at dawn" → a PNG, stored as a file the caller owns.
+message GenerateImageRequest {
+  string workspace_id = 1;
+  ImageTask task = 2;
+  string prompt = 3;          // what to paint, at most 1,000 characters
+  string negative_prompt = 4; // what to leave out, at most 1,000 characters
+  // Text to image only: each 320 to 4096 and a multiple of 16; 1024 when zero.
+  int32 width = 5;
+  int32 height = 6;
+  // Fill and expand: the picture as PNG or JPEG, each side 320 to 4096.
+  bytes image = 7;
+  // Fill and expand: a PNG the size of image, black where it paints and white where it keeps.
+  bytes mask = 8;
+  // The same seed and prompt give the same picture; zero picks one.
+  int32 seed = 9;
+}
+message GenerateImageResponse {
+  string file_id = 1;
+  bytes png = 2;
+  int32 width = 3;
+  int32 height = 4;
 }
 // Admins only: the workspace icon, or a reset when file_id is empty.
 message SetWorkspaceIconRequest {
