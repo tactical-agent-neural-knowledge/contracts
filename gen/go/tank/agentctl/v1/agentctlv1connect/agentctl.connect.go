@@ -242,6 +242,21 @@ const (
 	// RunnerServiceArrangeBoardProcedure is the fully-qualified name of the RunnerService's
 	// ArrangeBoard RPC.
 	RunnerServiceArrangeBoardProcedure = "/tank.agentctl.v1.RunnerService/ArrangeBoard"
+	// RunnerServicePlaceMediaProcedure is the fully-qualified name of the RunnerService's PlaceMedia
+	// RPC.
+	RunnerServicePlaceMediaProcedure = "/tank.agentctl.v1.RunnerService/PlaceMedia"
+	// RunnerServiceExportFrameWebProcedure is the fully-qualified name of the RunnerService's
+	// ExportFrameWeb RPC.
+	RunnerServiceExportFrameWebProcedure = "/tank.agentctl.v1.RunnerService/ExportFrameWeb"
+	// RunnerServiceSearchAssetsProcedure is the fully-qualified name of the RunnerService's
+	// SearchAssets RPC.
+	RunnerServiceSearchAssetsProcedure = "/tank.agentctl.v1.RunnerService/SearchAssets"
+	// RunnerServiceAgentListLibraryItemsProcedure is the fully-qualified name of the RunnerService's
+	// AgentListLibraryItems RPC.
+	RunnerServiceAgentListLibraryItemsProcedure = "/tank.agentctl.v1.RunnerService/AgentListLibraryItems"
+	// RunnerServiceAgentUseLibraryItemProcedure is the fully-qualified name of the RunnerService's
+	// AgentUseLibraryItem RPC.
+	RunnerServiceAgentUseLibraryItemProcedure = "/tank.agentctl.v1.RunnerService/AgentUseLibraryItem"
 	// RunnerServiceWorkbenchStepsProcedure is the fully-qualified name of the RunnerService's
 	// WorkbenchSteps RPC.
 	RunnerServiceWorkbenchStepsProcedure = "/tank.agentctl.v1.RunnerService/WorkbenchSteps"
@@ -660,6 +675,11 @@ type RunnerServiceClient interface {
 	DesignCritique(context.Context, *connect.Request[v1.DesignCritiqueRequest]) (*connect.Response[v1.DesignCritiqueResponse], error)
 	DrawOnBoard(context.Context, *connect.Request[v1.DrawOnBoardRequest]) (*connect.Response[v1.DrawOnBoardResponse], error)
 	ArrangeBoard(context.Context, *connect.Request[v1.ArrangeBoardRequest]) (*connect.Response[v1.ArrangeBoardResponse], error)
+	PlaceMedia(context.Context, *connect.Request[v1.PlaceMediaRequest]) (*connect.Response[v1.PlaceMediaResponse], error)
+	ExportFrameWeb(context.Context, *connect.Request[v1.ExportFrameWebRequest]) (*connect.Response[v1.ExportFrameWebResponse], error)
+	SearchAssets(context.Context, *connect.Request[v1.SearchAssetsRequest]) (*connect.Response[v1.SearchAssetsResponse], error)
+	AgentListLibraryItems(context.Context, *connect.Request[v1.AgentListLibraryItemsRequest]) (*connect.Response[v1.AgentListLibraryItemsResponse], error)
+	AgentUseLibraryItem(context.Context, *connect.Request[v1.AgentUseLibraryItemRequest]) (*connect.Response[v1.AgentUseLibraryItemResponse], error)
 	WorkbenchSteps(context.Context, *connect.Request[v1.WorkbenchStepsRequest]) (*connect.Response[v1.WorkbenchStepsResponse], error)
 	WorkbenchShow(context.Context, *connect.Request[v1.WorkbenchShowRequest]) (*connect.Response[v1.WorkbenchShowResponse], error)
 	PollInbox(context.Context, *connect.Request[v1.PollInboxRequest]) (*connect.Response[v1.PollInboxResponse], error)
@@ -1143,6 +1163,36 @@ func NewRunnerServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(runnerServiceMethods.ByName("ArrangeBoard")),
 			connect.WithClientOptions(opts...),
 		),
+		placeMedia: connect.NewClient[v1.PlaceMediaRequest, v1.PlaceMediaResponse](
+			httpClient,
+			baseURL+RunnerServicePlaceMediaProcedure,
+			connect.WithSchema(runnerServiceMethods.ByName("PlaceMedia")),
+			connect.WithClientOptions(opts...),
+		),
+		exportFrameWeb: connect.NewClient[v1.ExportFrameWebRequest, v1.ExportFrameWebResponse](
+			httpClient,
+			baseURL+RunnerServiceExportFrameWebProcedure,
+			connect.WithSchema(runnerServiceMethods.ByName("ExportFrameWeb")),
+			connect.WithClientOptions(opts...),
+		),
+		searchAssets: connect.NewClient[v1.SearchAssetsRequest, v1.SearchAssetsResponse](
+			httpClient,
+			baseURL+RunnerServiceSearchAssetsProcedure,
+			connect.WithSchema(runnerServiceMethods.ByName("SearchAssets")),
+			connect.WithClientOptions(opts...),
+		),
+		agentListLibraryItems: connect.NewClient[v1.AgentListLibraryItemsRequest, v1.AgentListLibraryItemsResponse](
+			httpClient,
+			baseURL+RunnerServiceAgentListLibraryItemsProcedure,
+			connect.WithSchema(runnerServiceMethods.ByName("AgentListLibraryItems")),
+			connect.WithClientOptions(opts...),
+		),
+		agentUseLibraryItem: connect.NewClient[v1.AgentUseLibraryItemRequest, v1.AgentUseLibraryItemResponse](
+			httpClient,
+			baseURL+RunnerServiceAgentUseLibraryItemProcedure,
+			connect.WithSchema(runnerServiceMethods.ByName("AgentUseLibraryItem")),
+			connect.WithClientOptions(opts...),
+		),
 		workbenchSteps: connect.NewClient[v1.WorkbenchStepsRequest, v1.WorkbenchStepsResponse](
 			httpClient,
 			baseURL+RunnerServiceWorkbenchStepsProcedure,
@@ -1357,6 +1407,11 @@ type runnerServiceClient struct {
 	designCritique           *connect.Client[v1.DesignCritiqueRequest, v1.DesignCritiqueResponse]
 	drawOnBoard              *connect.Client[v1.DrawOnBoardRequest, v1.DrawOnBoardResponse]
 	arrangeBoard             *connect.Client[v1.ArrangeBoardRequest, v1.ArrangeBoardResponse]
+	placeMedia               *connect.Client[v1.PlaceMediaRequest, v1.PlaceMediaResponse]
+	exportFrameWeb           *connect.Client[v1.ExportFrameWebRequest, v1.ExportFrameWebResponse]
+	searchAssets             *connect.Client[v1.SearchAssetsRequest, v1.SearchAssetsResponse]
+	agentListLibraryItems    *connect.Client[v1.AgentListLibraryItemsRequest, v1.AgentListLibraryItemsResponse]
+	agentUseLibraryItem      *connect.Client[v1.AgentUseLibraryItemRequest, v1.AgentUseLibraryItemResponse]
 	workbenchSteps           *connect.Client[v1.WorkbenchStepsRequest, v1.WorkbenchStepsResponse]
 	workbenchShow            *connect.Client[v1.WorkbenchShowRequest, v1.WorkbenchShowResponse]
 	pollInbox                *connect.Client[v1.PollInboxRequest, v1.PollInboxResponse]
@@ -1737,6 +1792,31 @@ func (c *runnerServiceClient) ArrangeBoard(ctx context.Context, req *connect.Req
 	return c.arrangeBoard.CallUnary(ctx, req)
 }
 
+// PlaceMedia calls tank.agentctl.v1.RunnerService.PlaceMedia.
+func (c *runnerServiceClient) PlaceMedia(ctx context.Context, req *connect.Request[v1.PlaceMediaRequest]) (*connect.Response[v1.PlaceMediaResponse], error) {
+	return c.placeMedia.CallUnary(ctx, req)
+}
+
+// ExportFrameWeb calls tank.agentctl.v1.RunnerService.ExportFrameWeb.
+func (c *runnerServiceClient) ExportFrameWeb(ctx context.Context, req *connect.Request[v1.ExportFrameWebRequest]) (*connect.Response[v1.ExportFrameWebResponse], error) {
+	return c.exportFrameWeb.CallUnary(ctx, req)
+}
+
+// SearchAssets calls tank.agentctl.v1.RunnerService.SearchAssets.
+func (c *runnerServiceClient) SearchAssets(ctx context.Context, req *connect.Request[v1.SearchAssetsRequest]) (*connect.Response[v1.SearchAssetsResponse], error) {
+	return c.searchAssets.CallUnary(ctx, req)
+}
+
+// AgentListLibraryItems calls tank.agentctl.v1.RunnerService.AgentListLibraryItems.
+func (c *runnerServiceClient) AgentListLibraryItems(ctx context.Context, req *connect.Request[v1.AgentListLibraryItemsRequest]) (*connect.Response[v1.AgentListLibraryItemsResponse], error) {
+	return c.agentListLibraryItems.CallUnary(ctx, req)
+}
+
+// AgentUseLibraryItem calls tank.agentctl.v1.RunnerService.AgentUseLibraryItem.
+func (c *runnerServiceClient) AgentUseLibraryItem(ctx context.Context, req *connect.Request[v1.AgentUseLibraryItemRequest]) (*connect.Response[v1.AgentUseLibraryItemResponse], error) {
+	return c.agentUseLibraryItem.CallUnary(ctx, req)
+}
+
 // WorkbenchSteps calls tank.agentctl.v1.RunnerService.WorkbenchSteps.
 func (c *runnerServiceClient) WorkbenchSteps(ctx context.Context, req *connect.Request[v1.WorkbenchStepsRequest]) (*connect.Response[v1.WorkbenchStepsResponse], error) {
 	return c.workbenchSteps.CallUnary(ctx, req)
@@ -1947,6 +2027,11 @@ type RunnerServiceHandler interface {
 	DesignCritique(context.Context, *connect.Request[v1.DesignCritiqueRequest]) (*connect.Response[v1.DesignCritiqueResponse], error)
 	DrawOnBoard(context.Context, *connect.Request[v1.DrawOnBoardRequest]) (*connect.Response[v1.DrawOnBoardResponse], error)
 	ArrangeBoard(context.Context, *connect.Request[v1.ArrangeBoardRequest]) (*connect.Response[v1.ArrangeBoardResponse], error)
+	PlaceMedia(context.Context, *connect.Request[v1.PlaceMediaRequest]) (*connect.Response[v1.PlaceMediaResponse], error)
+	ExportFrameWeb(context.Context, *connect.Request[v1.ExportFrameWebRequest]) (*connect.Response[v1.ExportFrameWebResponse], error)
+	SearchAssets(context.Context, *connect.Request[v1.SearchAssetsRequest]) (*connect.Response[v1.SearchAssetsResponse], error)
+	AgentListLibraryItems(context.Context, *connect.Request[v1.AgentListLibraryItemsRequest]) (*connect.Response[v1.AgentListLibraryItemsResponse], error)
+	AgentUseLibraryItem(context.Context, *connect.Request[v1.AgentUseLibraryItemRequest]) (*connect.Response[v1.AgentUseLibraryItemResponse], error)
 	WorkbenchSteps(context.Context, *connect.Request[v1.WorkbenchStepsRequest]) (*connect.Response[v1.WorkbenchStepsResponse], error)
 	WorkbenchShow(context.Context, *connect.Request[v1.WorkbenchShowRequest]) (*connect.Response[v1.WorkbenchShowResponse], error)
 	PollInbox(context.Context, *connect.Request[v1.PollInboxRequest]) (*connect.Response[v1.PollInboxResponse], error)
@@ -2426,6 +2511,36 @@ func NewRunnerServiceHandler(svc RunnerServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(runnerServiceMethods.ByName("ArrangeBoard")),
 		connect.WithHandlerOptions(opts...),
 	)
+	runnerServicePlaceMediaHandler := connect.NewUnaryHandler(
+		RunnerServicePlaceMediaProcedure,
+		svc.PlaceMedia,
+		connect.WithSchema(runnerServiceMethods.ByName("PlaceMedia")),
+		connect.WithHandlerOptions(opts...),
+	)
+	runnerServiceExportFrameWebHandler := connect.NewUnaryHandler(
+		RunnerServiceExportFrameWebProcedure,
+		svc.ExportFrameWeb,
+		connect.WithSchema(runnerServiceMethods.ByName("ExportFrameWeb")),
+		connect.WithHandlerOptions(opts...),
+	)
+	runnerServiceSearchAssetsHandler := connect.NewUnaryHandler(
+		RunnerServiceSearchAssetsProcedure,
+		svc.SearchAssets,
+		connect.WithSchema(runnerServiceMethods.ByName("SearchAssets")),
+		connect.WithHandlerOptions(opts...),
+	)
+	runnerServiceAgentListLibraryItemsHandler := connect.NewUnaryHandler(
+		RunnerServiceAgentListLibraryItemsProcedure,
+		svc.AgentListLibraryItems,
+		connect.WithSchema(runnerServiceMethods.ByName("AgentListLibraryItems")),
+		connect.WithHandlerOptions(opts...),
+	)
+	runnerServiceAgentUseLibraryItemHandler := connect.NewUnaryHandler(
+		RunnerServiceAgentUseLibraryItemProcedure,
+		svc.AgentUseLibraryItem,
+		connect.WithSchema(runnerServiceMethods.ByName("AgentUseLibraryItem")),
+		connect.WithHandlerOptions(opts...),
+	)
 	runnerServiceWorkbenchStepsHandler := connect.NewUnaryHandler(
 		RunnerServiceWorkbenchStepsProcedure,
 		svc.WorkbenchSteps,
@@ -2708,6 +2823,16 @@ func NewRunnerServiceHandler(svc RunnerServiceHandler, opts ...connect.HandlerOp
 			runnerServiceDrawOnBoardHandler.ServeHTTP(w, r)
 		case RunnerServiceArrangeBoardProcedure:
 			runnerServiceArrangeBoardHandler.ServeHTTP(w, r)
+		case RunnerServicePlaceMediaProcedure:
+			runnerServicePlaceMediaHandler.ServeHTTP(w, r)
+		case RunnerServiceExportFrameWebProcedure:
+			runnerServiceExportFrameWebHandler.ServeHTTP(w, r)
+		case RunnerServiceSearchAssetsProcedure:
+			runnerServiceSearchAssetsHandler.ServeHTTP(w, r)
+		case RunnerServiceAgentListLibraryItemsProcedure:
+			runnerServiceAgentListLibraryItemsHandler.ServeHTTP(w, r)
+		case RunnerServiceAgentUseLibraryItemProcedure:
+			runnerServiceAgentUseLibraryItemHandler.ServeHTTP(w, r)
 		case RunnerServiceWorkbenchStepsProcedure:
 			runnerServiceWorkbenchStepsHandler.ServeHTTP(w, r)
 		case RunnerServiceWorkbenchShowProcedure:
@@ -3045,6 +3170,26 @@ func (UnimplementedRunnerServiceHandler) DrawOnBoard(context.Context, *connect.R
 
 func (UnimplementedRunnerServiceHandler) ArrangeBoard(context.Context, *connect.Request[v1.ArrangeBoardRequest]) (*connect.Response[v1.ArrangeBoardResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.ArrangeBoard is not implemented"))
+}
+
+func (UnimplementedRunnerServiceHandler) PlaceMedia(context.Context, *connect.Request[v1.PlaceMediaRequest]) (*connect.Response[v1.PlaceMediaResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.PlaceMedia is not implemented"))
+}
+
+func (UnimplementedRunnerServiceHandler) ExportFrameWeb(context.Context, *connect.Request[v1.ExportFrameWebRequest]) (*connect.Response[v1.ExportFrameWebResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.ExportFrameWeb is not implemented"))
+}
+
+func (UnimplementedRunnerServiceHandler) SearchAssets(context.Context, *connect.Request[v1.SearchAssetsRequest]) (*connect.Response[v1.SearchAssetsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.SearchAssets is not implemented"))
+}
+
+func (UnimplementedRunnerServiceHandler) AgentListLibraryItems(context.Context, *connect.Request[v1.AgentListLibraryItemsRequest]) (*connect.Response[v1.AgentListLibraryItemsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.AgentListLibraryItems is not implemented"))
+}
+
+func (UnimplementedRunnerServiceHandler) AgentUseLibraryItem(context.Context, *connect.Request[v1.AgentUseLibraryItemRequest]) (*connect.Response[v1.AgentUseLibraryItemResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.AgentUseLibraryItem is not implemented"))
 }
 
 func (UnimplementedRunnerServiceHandler) WorkbenchSteps(context.Context, *connect.Request[v1.WorkbenchStepsRequest]) (*connect.Response[v1.WorkbenchStepsResponse], error) {
