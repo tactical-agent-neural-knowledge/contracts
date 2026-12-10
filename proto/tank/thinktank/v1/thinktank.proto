@@ -21,12 +21,14 @@ message ThinkTankParticipant {
   bool sharing = 5;    // screen share published
   bool hand_raised = 6;
   bool is_host = 7;
+  string guest_id = 8; // a guest from outside the workspace (user_id empty)
+  string name = 9;     // a guest's name as they gave it
 }
 
 message ThinkTank {
   string id = 1;
   string workspace_id = 2;
-  string channel_id = 3; // the DM or channel it was started from
+  string channel_id = 3; // the DM or channel it was started from; empty for a meeting with guests
   string title = 4;
   string room_name = 5;
   string started_by = 6;
@@ -38,7 +40,30 @@ message ThinkTank {
   Recording recording = 12;                    // the meeting's recording; state NONE when never started
   bool neural_enabled = 13;                    // the host invited Neural into the meeting
   string scheduled_id = 14;                    // the ScheduledThinkTank this was started from; empty for instant ones
+  string calendar_event_id = 15;               // the calendar event it runs for, when it has guests
+  repeated LobbyGuest lobby = 16;              // for hosts: guests waiting to be let in
 }
+
+// A guest's place at the door of a meeting.
+enum GuestState {
+  GUEST_STATE_UNSPECIFIED = 0;
+  GUEST_STATE_INVITED = 1;   // has the link, has not asked to come in
+  GUEST_STATE_WAITING = 2;   // in the lobby
+  GUEST_STATE_ADMITTED = 3;  // the host let them in
+  GUEST_STATE_DENIED = 4;    // the host turned them away
+}
+
+message LobbyGuest {
+  string guest_id = 1;
+  string name = 2;           // the name they gave at the door
+  string email = 3;          // the address they were invited at
+  GuestState state = 4;
+  google.protobuf.Timestamp asked_at = 5;
+}
+
+// Host only. Lets a waiting guest in, or turns them away.
+message AdmitGuestRequest { string think_tank_id = 1; string guest_id = 2; bool admit = 3; }
+message AdmitGuestResponse { LobbyGuest guest = 1; }
 
 message StartThinkTankRequest {
   string channel_id = 1;
@@ -132,7 +157,9 @@ message Recording {
   string skipped_reason = 6;
   string failure_reason = 7;                  // set when state is FAILED
   // The Atlas page the meeting's notes were written to once the recording was processed:
-  // in the think tank's channel, or the participants' conversation when it has none.
+  // in the think tank's channel, or the participants' conversation when it has none. A
+  // meeting with guests has neither: its page belongs to its calendar event, shared with its
+  // workspace attendees only.
   string canvas_id = 8;
   // Neural's summary of the meeting, a few short lines, once the transcript is processed.
   repeated string summary = 9;
@@ -150,11 +177,12 @@ message MeetingTodo {
 
 message TranscriptSegment {
   string id = 1;
-  string speaker_user_id = 2; // empty when the speaker could not be matched to a participant
+  string speaker_user_id = 2; // empty when the speaker could not be matched to a participant, or is a guest
   string speaker_name = 3;
   int64 start_ms = 4;         // offset from the start of the recording
   int64 end_ms = 5;
   string text = 6;
+  string speaker_guest_id = 7; // the guest who spoke, for a guest from outside the workspace
 }
 
 enum TaskCandidateStatus {
@@ -349,6 +377,43 @@ message CalendarConnection {
 }
 message StartCalendarConnectRequest { CalendarProvider provider = 1; string return_to = 2; }
 message StartCalendarConnectResponse { string url = 1; } // the provider's consent page
+// What a guest's link opens, with no sign-in: the token in the link is the only credential,
+// good for one meeting until a day after it ends.
+message GetGuestInviteRequest { string token = 1; }
+message GetGuestInviteResponse {
+  string title = 1;
+  google.protobuf.Timestamp starts_at = 2;
+  google.protobuf.Timestamp ends_at = 3;
+  string organizer_name = 4;
+  string workspace_name = 5;
+  bool started = 6;          // a host is in the room
+  bool ended = 7;
+  string name = 8;           // the name the guest was invited under, to fill the form
+  GuestState state = 9;
+}
+// The guest gives a name and waits in the lobby.
+message AskToJoinRequest { string token = 1; string name = 2; }
+message AskToJoinResponse { GuestState state = 1; }
+// Polled by a waiting guest. Once admitted, carries the room token.
+message GetAdmissionRequest { string token = 1; bool audio_only = 2; }
+message GetAdmissionResponse {
+  GuestState state = 1;
+  string url = 2;
+  string token = 3;
+  google.protobuf.Timestamp expires_at = 4;
+  string think_tank_id = 5;
+  bool recording = 6;        // the meeting is being recorded: an admitted guest sends its audio for the live transcript
+}
+// An admitted guest's microphone while the meeting is recorded, for the live transcript,
+// as SendLiveAudio is for people in the workspace.
+message SendGuestLiveAudioRequest {
+  string token = 1;
+  bytes audio = 2;
+  string mime_type = 3;
+  google.protobuf.Timestamp started_at = 4;
+}
+message SendGuestLiveAudioResponse { TranscriptSegment segment = 1; }
+
 message ListCalendarConnectionsRequest {}
 message ListCalendarConnectionsResponse { repeated CalendarConnection connections = 1; }
 message DisconnectCalendarRequest { string connection_id = 1; }
@@ -367,6 +432,7 @@ service ThinkTankService {
   rpc RemoveParticipant(RemoveParticipantRequest) returns (RemoveParticipantResponse);
   rpc SetLocked(SetLockedRequest) returns (SetLockedResponse);
   rpc PromoteHost(PromoteHostRequest) returns (PromoteHostResponse);
+  rpc AdmitGuest(AdmitGuestRequest) returns (AdmitGuestResponse);
   rpc GetEntitlement(GetEntitlementRequest) returns (GetEntitlementResponse);
   rpc StartRecording(StartRecordingRequest) returns (StartRecordingResponse);
   rpc StopRecording(StopRecordingRequest) returns (StopRecordingResponse);
@@ -397,4 +463,13 @@ service ThinkTankService {
   rpc StartCalendarConnect(StartCalendarConnectRequest) returns (StartCalendarConnectResponse);
   rpc ListCalendarConnections(ListCalendarConnectionsRequest) returns (ListCalendarConnectionsResponse);
   rpc DisconnectCalendar(DisconnectCalendarRequest) returns (DisconnectCalendarResponse);
+}
+
+// For guests from outside the workspace, who have no account and no session: every call
+// takes the token from their emailed link.
+service GuestService {
+  rpc GetGuestInvite(GetGuestInviteRequest) returns (GetGuestInviteResponse);
+  rpc AskToJoin(AskToJoinRequest) returns (AskToJoinResponse);
+  rpc GetAdmission(GetAdmissionRequest) returns (GetAdmissionResponse);
+  rpc SendGuestLiveAudio(SendGuestLiveAudioRequest) returns (SendGuestLiveAudioResponse);
 }
