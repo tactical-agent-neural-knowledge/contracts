@@ -44,6 +44,7 @@ class Frequency(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     FREQUENCY_WEEKLY: _ClassVar[Frequency]
     FREQUENCY_MONTHLY: _ClassVar[Frequency]
     FREQUENCY_YEARLY: _ClassVar[Frequency]
+    FREQUENCY_WEEKDAYS: _ClassVar[Frequency]
 EVENT_KIND_UNSPECIFIED: EventKind
 EVENT_KIND_APPOINTMENT: EventKind
 EVENT_KIND_OUT_OF_OFFICE: EventKind
@@ -67,6 +68,7 @@ FREQUENCY_DAILY: Frequency
 FREQUENCY_WEEKLY: Frequency
 FREQUENCY_MONTHLY: Frequency
 FREQUENCY_YEARLY: Frequency
+FREQUENCY_WEEKDAYS: Frequency
 
 class Recurrence(_message.Message):
     __slots__ = ("frequency", "interval", "until")
