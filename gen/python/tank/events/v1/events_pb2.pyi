@@ -271,6 +271,12 @@ class EmojiChanged(_message.Message):
     hash: str
     def __init__(self, emoji: _Optional[_Union[_workspace_pb2.CustomEmoji, _Mapping]] = ..., deleted: bool = ..., hash: _Optional[str] = ...) -> None: ...
 
+class WorkspaceChannelGroupsUpdated(_message.Message):
+    __slots__ = ("workspace_id",)
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    def __init__(self, workspace_id: _Optional[str] = ...) -> None: ...
+
 class PreferencesUpdated(_message.Message):
     __slots__ = ("user_id", "preferences")
     USER_ID_FIELD_NUMBER: _ClassVar[int]
