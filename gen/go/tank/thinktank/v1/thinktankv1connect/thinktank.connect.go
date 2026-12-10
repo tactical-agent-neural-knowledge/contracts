@@ -172,6 +172,9 @@ const (
 	// GuestServiceGetAdmissionProcedure is the fully-qualified name of the GuestService's GetAdmission
 	// RPC.
 	GuestServiceGetAdmissionProcedure = "/tank.thinktank.v1.GuestService/GetAdmission"
+	// GuestServiceSendGuestLiveAudioProcedure is the fully-qualified name of the GuestService's
+	// SendGuestLiveAudio RPC.
+	GuestServiceSendGuestLiveAudioProcedure = "/tank.thinktank.v1.GuestService/SendGuestLiveAudio"
 )
 
 // ThinkTankServiceClient is a client for the tank.thinktank.v1.ThinkTankService service.
@@ -1341,6 +1344,7 @@ type GuestServiceClient interface {
 	GetGuestInvite(context.Context, *connect.Request[v1.GetGuestInviteRequest]) (*connect.Response[v1.GetGuestInviteResponse], error)
 	AskToJoin(context.Context, *connect.Request[v1.AskToJoinRequest]) (*connect.Response[v1.AskToJoinResponse], error)
 	GetAdmission(context.Context, *connect.Request[v1.GetAdmissionRequest]) (*connect.Response[v1.GetAdmissionResponse], error)
+	SendGuestLiveAudio(context.Context, *connect.Request[v1.SendGuestLiveAudioRequest]) (*connect.Response[v1.SendGuestLiveAudioResponse], error)
 }
 
 // NewGuestServiceClient constructs a client for the tank.thinktank.v1.GuestService service. By
@@ -1372,14 +1376,21 @@ func NewGuestServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			connect.WithSchema(guestServiceMethods.ByName("GetAdmission")),
 			connect.WithClientOptions(opts...),
 		),
+		sendGuestLiveAudio: connect.NewClient[v1.SendGuestLiveAudioRequest, v1.SendGuestLiveAudioResponse](
+			httpClient,
+			baseURL+GuestServiceSendGuestLiveAudioProcedure,
+			connect.WithSchema(guestServiceMethods.ByName("SendGuestLiveAudio")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // guestServiceClient implements GuestServiceClient.
 type guestServiceClient struct {
-	getGuestInvite *connect.Client[v1.GetGuestInviteRequest, v1.GetGuestInviteResponse]
-	askToJoin      *connect.Client[v1.AskToJoinRequest, v1.AskToJoinResponse]
-	getAdmission   *connect.Client[v1.GetAdmissionRequest, v1.GetAdmissionResponse]
+	getGuestInvite     *connect.Client[v1.GetGuestInviteRequest, v1.GetGuestInviteResponse]
+	askToJoin          *connect.Client[v1.AskToJoinRequest, v1.AskToJoinResponse]
+	getAdmission       *connect.Client[v1.GetAdmissionRequest, v1.GetAdmissionResponse]
+	sendGuestLiveAudio *connect.Client[v1.SendGuestLiveAudioRequest, v1.SendGuestLiveAudioResponse]
 }
 
 // GetGuestInvite calls tank.thinktank.v1.GuestService.GetGuestInvite.
@@ -1397,11 +1408,17 @@ func (c *guestServiceClient) GetAdmission(ctx context.Context, req *connect.Requ
 	return c.getAdmission.CallUnary(ctx, req)
 }
 
+// SendGuestLiveAudio calls tank.thinktank.v1.GuestService.SendGuestLiveAudio.
+func (c *guestServiceClient) SendGuestLiveAudio(ctx context.Context, req *connect.Request[v1.SendGuestLiveAudioRequest]) (*connect.Response[v1.SendGuestLiveAudioResponse], error) {
+	return c.sendGuestLiveAudio.CallUnary(ctx, req)
+}
+
 // GuestServiceHandler is an implementation of the tank.thinktank.v1.GuestService service.
 type GuestServiceHandler interface {
 	GetGuestInvite(context.Context, *connect.Request[v1.GetGuestInviteRequest]) (*connect.Response[v1.GetGuestInviteResponse], error)
 	AskToJoin(context.Context, *connect.Request[v1.AskToJoinRequest]) (*connect.Response[v1.AskToJoinResponse], error)
 	GetAdmission(context.Context, *connect.Request[v1.GetAdmissionRequest]) (*connect.Response[v1.GetAdmissionResponse], error)
+	SendGuestLiveAudio(context.Context, *connect.Request[v1.SendGuestLiveAudioRequest]) (*connect.Response[v1.SendGuestLiveAudioResponse], error)
 }
 
 // NewGuestServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -1429,6 +1446,12 @@ func NewGuestServiceHandler(svc GuestServiceHandler, opts ...connect.HandlerOpti
 		connect.WithSchema(guestServiceMethods.ByName("GetAdmission")),
 		connect.WithHandlerOptions(opts...),
 	)
+	guestServiceSendGuestLiveAudioHandler := connect.NewUnaryHandler(
+		GuestServiceSendGuestLiveAudioProcedure,
+		svc.SendGuestLiveAudio,
+		connect.WithSchema(guestServiceMethods.ByName("SendGuestLiveAudio")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.thinktank.v1.GuestService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case GuestServiceGetGuestInviteProcedure:
@@ -1437,6 +1460,8 @@ func NewGuestServiceHandler(svc GuestServiceHandler, opts ...connect.HandlerOpti
 			guestServiceAskToJoinHandler.ServeHTTP(w, r)
 		case GuestServiceGetAdmissionProcedure:
 			guestServiceGetAdmissionHandler.ServeHTTP(w, r)
+		case GuestServiceSendGuestLiveAudioProcedure:
+			guestServiceSendGuestLiveAudioHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -1456,4 +1481,8 @@ func (UnimplementedGuestServiceHandler) AskToJoin(context.Context, *connect.Requ
 
 func (UnimplementedGuestServiceHandler) GetAdmission(context.Context, *connect.Request[v1.GetAdmissionRequest]) (*connect.Response[v1.GetAdmissionResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.GuestService.GetAdmission is not implemented"))
+}
+
+func (UnimplementedGuestServiceHandler) SendGuestLiveAudio(context.Context, *connect.Request[v1.SendGuestLiveAudioRequest]) (*connect.Response[v1.SendGuestLiveAudioResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.GuestService.SendGuestLiveAudio is not implemented"))
 }

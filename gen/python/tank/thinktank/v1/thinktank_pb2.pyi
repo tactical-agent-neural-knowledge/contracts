@@ -946,18 +946,38 @@ class GetAdmissionRequest(_message.Message):
     def __init__(self, token: _Optional[str] = ..., audio_only: bool = ...) -> None: ...
 
 class GetAdmissionResponse(_message.Message):
-    __slots__ = ("state", "url", "token", "expires_at", "think_tank_id")
+    __slots__ = ("state", "url", "token", "expires_at", "think_tank_id", "recording")
     STATE_FIELD_NUMBER: _ClassVar[int]
     URL_FIELD_NUMBER: _ClassVar[int]
     TOKEN_FIELD_NUMBER: _ClassVar[int]
     EXPIRES_AT_FIELD_NUMBER: _ClassVar[int]
     THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    RECORDING_FIELD_NUMBER: _ClassVar[int]
     state: GuestState
     url: str
     token: str
     expires_at: _timestamp_pb2.Timestamp
     think_tank_id: str
-    def __init__(self, state: _Optional[_Union[GuestState, str]] = ..., url: _Optional[str] = ..., token: _Optional[str] = ..., expires_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., think_tank_id: _Optional[str] = ...) -> None: ...
+    recording: bool
+    def __init__(self, state: _Optional[_Union[GuestState, str]] = ..., url: _Optional[str] = ..., token: _Optional[str] = ..., expires_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., think_tank_id: _Optional[str] = ..., recording: bool = ...) -> None: ...
+
+class SendGuestLiveAudioRequest(_message.Message):
+    __slots__ = ("token", "audio", "mime_type", "started_at")
+    TOKEN_FIELD_NUMBER: _ClassVar[int]
+    AUDIO_FIELD_NUMBER: _ClassVar[int]
+    MIME_TYPE_FIELD_NUMBER: _ClassVar[int]
+    STARTED_AT_FIELD_NUMBER: _ClassVar[int]
+    token: str
+    audio: bytes
+    mime_type: str
+    started_at: _timestamp_pb2.Timestamp
+    def __init__(self, token: _Optional[str] = ..., audio: _Optional[bytes] = ..., mime_type: _Optional[str] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class SendGuestLiveAudioResponse(_message.Message):
+    __slots__ = ("segment",)
+    SEGMENT_FIELD_NUMBER: _ClassVar[int]
+    segment: TranscriptSegment
+    def __init__(self, segment: _Optional[_Union[TranscriptSegment, _Mapping]] = ...) -> None: ...
 
 class ListCalendarConnectionsRequest(_message.Message):
     __slots__ = ()

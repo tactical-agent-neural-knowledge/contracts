@@ -390,7 +390,17 @@ message GetAdmissionResponse {
   string token = 3;
   google.protobuf.Timestamp expires_at = 4;
   string think_tank_id = 5;
+  bool recording = 6;        // the meeting is being recorded: an admitted guest sends its audio for the live transcript
 }
+// An admitted guest's microphone while the meeting is recorded, for the live transcript,
+// as SendLiveAudio is for people in the workspace.
+message SendGuestLiveAudioRequest {
+  string token = 1;
+  bytes audio = 2;
+  string mime_type = 3;
+  google.protobuf.Timestamp started_at = 4;
+}
+message SendGuestLiveAudioResponse { TranscriptSegment segment = 1; }
 
 message ListCalendarConnectionsRequest {}
 message ListCalendarConnectionsResponse { repeated CalendarConnection connections = 1; }
@@ -449,4 +459,5 @@ service GuestService {
   rpc GetGuestInvite(GetGuestInviteRequest) returns (GetGuestInviteResponse);
   rpc AskToJoin(AskToJoinRequest) returns (AskToJoinResponse);
   rpc GetAdmission(GetAdmissionRequest) returns (GetAdmissionResponse);
+  rpc SendGuestLiveAudio(SendGuestLiveAudioRequest) returns (SendGuestLiveAudioResponse);
 }
