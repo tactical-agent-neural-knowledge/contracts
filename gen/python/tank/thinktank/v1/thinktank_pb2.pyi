@@ -13,6 +13,14 @@ class ThinkTankState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     THINK_TANK_STATE_LIVE: _ClassVar[ThinkTankState]
     THINK_TANK_STATE_ENDED: _ClassVar[ThinkTankState]
 
+class GuestState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    GUEST_STATE_UNSPECIFIED: _ClassVar[GuestState]
+    GUEST_STATE_INVITED: _ClassVar[GuestState]
+    GUEST_STATE_WAITING: _ClassVar[GuestState]
+    GUEST_STATE_ADMITTED: _ClassVar[GuestState]
+    GUEST_STATE_DENIED: _ClassVar[GuestState]
+
 class RecordingState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     RECORDING_STATE_UNSPECIFIED: _ClassVar[RecordingState]
@@ -44,6 +52,11 @@ class CalendarProvider(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
 THINK_TANK_STATE_UNSPECIFIED: ThinkTankState
 THINK_TANK_STATE_LIVE: ThinkTankState
 THINK_TANK_STATE_ENDED: ThinkTankState
+GUEST_STATE_UNSPECIFIED: GuestState
+GUEST_STATE_INVITED: GuestState
+GUEST_STATE_WAITING: GuestState
+GUEST_STATE_ADMITTED: GuestState
+GUEST_STATE_DENIED: GuestState
 RECORDING_STATE_UNSPECIFIED: RecordingState
 RECORDING_STATE_NONE: RecordingState
 RECORDING_STATE_RECORDING: RecordingState
@@ -63,7 +76,7 @@ CALENDAR_PROVIDER_GOOGLE: CalendarProvider
 CALENDAR_PROVIDER_OUTLOOK: CalendarProvider
 
 class ThinkTankParticipant(_message.Message):
-    __slots__ = ("user_id", "joined_at", "muted", "video_on", "sharing", "hand_raised", "is_host")
+    __slots__ = ("user_id", "joined_at", "muted", "video_on", "sharing", "hand_raised", "is_host", "guest_id", "name")
     USER_ID_FIELD_NUMBER: _ClassVar[int]
     JOINED_AT_FIELD_NUMBER: _ClassVar[int]
     MUTED_FIELD_NUMBER: _ClassVar[int]
@@ -71,6 +84,8 @@ class ThinkTankParticipant(_message.Message):
     SHARING_FIELD_NUMBER: _ClassVar[int]
     HAND_RAISED_FIELD_NUMBER: _ClassVar[int]
     IS_HOST_FIELD_NUMBER: _ClassVar[int]
+    GUEST_ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
     user_id: str
     joined_at: _timestamp_pb2.Timestamp
     muted: bool
@@ -78,10 +93,12 @@ class ThinkTankParticipant(_message.Message):
     sharing: bool
     hand_raised: bool
     is_host: bool
-    def __init__(self, user_id: _Optional[str] = ..., joined_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., muted: bool = ..., video_on: bool = ..., sharing: bool = ..., hand_raised: bool = ..., is_host: bool = ...) -> None: ...
+    guest_id: str
+    name: str
+    def __init__(self, user_id: _Optional[str] = ..., joined_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., muted: bool = ..., video_on: bool = ..., sharing: bool = ..., hand_raised: bool = ..., is_host: bool = ..., guest_id: _Optional[str] = ..., name: _Optional[str] = ...) -> None: ...
 
 class ThinkTank(_message.Message):
-    __slots__ = ("id", "workspace_id", "channel_id", "title", "room_name", "started_by", "state", "started_at", "ended_at", "participants", "locked", "recording", "neural_enabled", "scheduled_id")
+    __slots__ = ("id", "workspace_id", "channel_id", "title", "room_name", "started_by", "state", "started_at", "ended_at", "participants", "locked", "recording", "neural_enabled", "scheduled_id", "calendar_event_id", "lobby")
     ID_FIELD_NUMBER: _ClassVar[int]
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
@@ -96,6 +113,8 @@ class ThinkTank(_message.Message):
     RECORDING_FIELD_NUMBER: _ClassVar[int]
     NEURAL_ENABLED_FIELD_NUMBER: _ClassVar[int]
     SCHEDULED_ID_FIELD_NUMBER: _ClassVar[int]
+    CALENDAR_EVENT_ID_FIELD_NUMBER: _ClassVar[int]
+    LOBBY_FIELD_NUMBER: _ClassVar[int]
     id: str
     workspace_id: str
     channel_id: str
@@ -110,7 +129,39 @@ class ThinkTank(_message.Message):
     recording: Recording
     neural_enabled: bool
     scheduled_id: str
-    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., title: _Optional[str] = ..., room_name: _Optional[str] = ..., started_by: _Optional[str] = ..., state: _Optional[_Union[ThinkTankState, str]] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ended_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., participants: _Optional[_Iterable[_Union[ThinkTankParticipant, _Mapping]]] = ..., locked: bool = ..., recording: _Optional[_Union[Recording, _Mapping]] = ..., neural_enabled: bool = ..., scheduled_id: _Optional[str] = ...) -> None: ...
+    calendar_event_id: str
+    lobby: _containers.RepeatedCompositeFieldContainer[LobbyGuest]
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., title: _Optional[str] = ..., room_name: _Optional[str] = ..., started_by: _Optional[str] = ..., state: _Optional[_Union[ThinkTankState, str]] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ended_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., participants: _Optional[_Iterable[_Union[ThinkTankParticipant, _Mapping]]] = ..., locked: bool = ..., recording: _Optional[_Union[Recording, _Mapping]] = ..., neural_enabled: bool = ..., scheduled_id: _Optional[str] = ..., calendar_event_id: _Optional[str] = ..., lobby: _Optional[_Iterable[_Union[LobbyGuest, _Mapping]]] = ...) -> None: ...
+
+class LobbyGuest(_message.Message):
+    __slots__ = ("guest_id", "name", "email", "state", "asked_at")
+    GUEST_ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    EMAIL_FIELD_NUMBER: _ClassVar[int]
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    ASKED_AT_FIELD_NUMBER: _ClassVar[int]
+    guest_id: str
+    name: str
+    email: str
+    state: GuestState
+    asked_at: _timestamp_pb2.Timestamp
+    def __init__(self, guest_id: _Optional[str] = ..., name: _Optional[str] = ..., email: _Optional[str] = ..., state: _Optional[_Union[GuestState, str]] = ..., asked_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class AdmitGuestRequest(_message.Message):
+    __slots__ = ("think_tank_id", "guest_id", "admit")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    GUEST_ID_FIELD_NUMBER: _ClassVar[int]
+    ADMIT_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    guest_id: str
+    admit: bool
+    def __init__(self, think_tank_id: _Optional[str] = ..., guest_id: _Optional[str] = ..., admit: bool = ...) -> None: ...
+
+class AdmitGuestResponse(_message.Message):
+    __slots__ = ("guest",)
+    GUEST_FIELD_NUMBER: _ClassVar[int]
+    guest: LobbyGuest
+    def __init__(self, guest: _Optional[_Union[LobbyGuest, _Mapping]] = ...) -> None: ...
 
 class StartThinkTankRequest(_message.Message):
     __slots__ = ("channel_id", "title", "audio_only", "scheduled_id")
@@ -321,20 +372,22 @@ class Recording(_message.Message):
     def __init__(self, state: _Optional[_Union[RecordingState, str]] = ..., started_by: _Optional[str] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., stopped_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., duration_seconds: _Optional[int] = ..., skipped_reason: _Optional[str] = ..., failure_reason: _Optional[str] = ..., canvas_id: _Optional[str] = ...) -> None: ...
 
 class TranscriptSegment(_message.Message):
-    __slots__ = ("id", "speaker_user_id", "speaker_name", "start_ms", "end_ms", "text")
+    __slots__ = ("id", "speaker_user_id", "speaker_name", "start_ms", "end_ms", "text", "speaker_guest_id")
     ID_FIELD_NUMBER: _ClassVar[int]
     SPEAKER_USER_ID_FIELD_NUMBER: _ClassVar[int]
     SPEAKER_NAME_FIELD_NUMBER: _ClassVar[int]
     START_MS_FIELD_NUMBER: _ClassVar[int]
     END_MS_FIELD_NUMBER: _ClassVar[int]
     TEXT_FIELD_NUMBER: _ClassVar[int]
+    SPEAKER_GUEST_ID_FIELD_NUMBER: _ClassVar[int]
     id: str
     speaker_user_id: str
     speaker_name: str
     start_ms: int
     end_ms: int
     text: str
-    def __init__(self, id: _Optional[str] = ..., speaker_user_id: _Optional[str] = ..., speaker_name: _Optional[str] = ..., start_ms: _Optional[int] = ..., end_ms: _Optional[int] = ..., text: _Optional[str] = ...) -> None: ...
+    speaker_guest_id: str
+    def __init__(self, id: _Optional[str] = ..., speaker_user_id: _Optional[str] = ..., speaker_name: _Optional[str] = ..., start_ms: _Optional[int] = ..., end_ms: _Optional[int] = ..., text: _Optional[str] = ..., speaker_guest_id: _Optional[str] = ...) -> None: ...
 
 class TaskApproval(_message.Message):
     __slots__ = ("user_id", "decision", "decided_at")
@@ -841,6 +894,70 @@ class StartCalendarConnectResponse(_message.Message):
     URL_FIELD_NUMBER: _ClassVar[int]
     url: str
     def __init__(self, url: _Optional[str] = ...) -> None: ...
+
+class GetGuestInviteRequest(_message.Message):
+    __slots__ = ("token",)
+    TOKEN_FIELD_NUMBER: _ClassVar[int]
+    token: str
+    def __init__(self, token: _Optional[str] = ...) -> None: ...
+
+class GetGuestInviteResponse(_message.Message):
+    __slots__ = ("title", "starts_at", "ends_at", "organizer_name", "workspace_name", "started", "ended", "name", "state")
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    STARTS_AT_FIELD_NUMBER: _ClassVar[int]
+    ENDS_AT_FIELD_NUMBER: _ClassVar[int]
+    ORGANIZER_NAME_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_NAME_FIELD_NUMBER: _ClassVar[int]
+    STARTED_FIELD_NUMBER: _ClassVar[int]
+    ENDED_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    title: str
+    starts_at: _timestamp_pb2.Timestamp
+    ends_at: _timestamp_pb2.Timestamp
+    organizer_name: str
+    workspace_name: str
+    started: bool
+    ended: bool
+    name: str
+    state: GuestState
+    def __init__(self, title: _Optional[str] = ..., starts_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ends_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., organizer_name: _Optional[str] = ..., workspace_name: _Optional[str] = ..., started: bool = ..., ended: bool = ..., name: _Optional[str] = ..., state: _Optional[_Union[GuestState, str]] = ...) -> None: ...
+
+class AskToJoinRequest(_message.Message):
+    __slots__ = ("token", "name")
+    TOKEN_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    token: str
+    name: str
+    def __init__(self, token: _Optional[str] = ..., name: _Optional[str] = ...) -> None: ...
+
+class AskToJoinResponse(_message.Message):
+    __slots__ = ("state",)
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    state: GuestState
+    def __init__(self, state: _Optional[_Union[GuestState, str]] = ...) -> None: ...
+
+class GetAdmissionRequest(_message.Message):
+    __slots__ = ("token", "audio_only")
+    TOKEN_FIELD_NUMBER: _ClassVar[int]
+    AUDIO_ONLY_FIELD_NUMBER: _ClassVar[int]
+    token: str
+    audio_only: bool
+    def __init__(self, token: _Optional[str] = ..., audio_only: bool = ...) -> None: ...
+
+class GetAdmissionResponse(_message.Message):
+    __slots__ = ("state", "url", "token", "expires_at", "think_tank_id")
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    URL_FIELD_NUMBER: _ClassVar[int]
+    TOKEN_FIELD_NUMBER: _ClassVar[int]
+    EXPIRES_AT_FIELD_NUMBER: _ClassVar[int]
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    state: GuestState
+    url: str
+    token: str
+    expires_at: _timestamp_pb2.Timestamp
+    think_tank_id: str
+    def __init__(self, state: _Optional[_Union[GuestState, str]] = ..., url: _Optional[str] = ..., token: _Optional[str] = ..., expires_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., think_tank_id: _Optional[str] = ...) -> None: ...
 
 class ListCalendarConnectionsRequest(_message.Message):
     __slots__ = ()

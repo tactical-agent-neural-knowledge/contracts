@@ -23,6 +23,8 @@ const _ = connect.IsAtLeastVersion1_13_0
 const (
 	// ThinkTankServiceName is the fully-qualified name of the ThinkTankService service.
 	ThinkTankServiceName = "tank.thinktank.v1.ThinkTankService"
+	// GuestServiceName is the fully-qualified name of the GuestService service.
+	GuestServiceName = "tank.thinktank.v1.GuestService"
 )
 
 // These constants are the fully-qualified names of the RPCs defined in this package. They're
@@ -69,6 +71,9 @@ const (
 	// ThinkTankServicePromoteHostProcedure is the fully-qualified name of the ThinkTankService's
 	// PromoteHost RPC.
 	ThinkTankServicePromoteHostProcedure = "/tank.thinktank.v1.ThinkTankService/PromoteHost"
+	// ThinkTankServiceAdmitGuestProcedure is the fully-qualified name of the ThinkTankService's
+	// AdmitGuest RPC.
+	ThinkTankServiceAdmitGuestProcedure = "/tank.thinktank.v1.ThinkTankService/AdmitGuest"
 	// ThinkTankServiceGetEntitlementProcedure is the fully-qualified name of the ThinkTankService's
 	// GetEntitlement RPC.
 	ThinkTankServiceGetEntitlementProcedure = "/tank.thinktank.v1.ThinkTankService/GetEntitlement"
@@ -159,6 +164,14 @@ const (
 	// ThinkTankServiceDisconnectCalendarProcedure is the fully-qualified name of the ThinkTankService's
 	// DisconnectCalendar RPC.
 	ThinkTankServiceDisconnectCalendarProcedure = "/tank.thinktank.v1.ThinkTankService/DisconnectCalendar"
+	// GuestServiceGetGuestInviteProcedure is the fully-qualified name of the GuestService's
+	// GetGuestInvite RPC.
+	GuestServiceGetGuestInviteProcedure = "/tank.thinktank.v1.GuestService/GetGuestInvite"
+	// GuestServiceAskToJoinProcedure is the fully-qualified name of the GuestService's AskToJoin RPC.
+	GuestServiceAskToJoinProcedure = "/tank.thinktank.v1.GuestService/AskToJoin"
+	// GuestServiceGetAdmissionProcedure is the fully-qualified name of the GuestService's GetAdmission
+	// RPC.
+	GuestServiceGetAdmissionProcedure = "/tank.thinktank.v1.GuestService/GetAdmission"
 )
 
 // ThinkTankServiceClient is a client for the tank.thinktank.v1.ThinkTankService service.
@@ -175,6 +188,7 @@ type ThinkTankServiceClient interface {
 	RemoveParticipant(context.Context, *connect.Request[v1.RemoveParticipantRequest]) (*connect.Response[v1.RemoveParticipantResponse], error)
 	SetLocked(context.Context, *connect.Request[v1.SetLockedRequest]) (*connect.Response[v1.SetLockedResponse], error)
 	PromoteHost(context.Context, *connect.Request[v1.PromoteHostRequest]) (*connect.Response[v1.PromoteHostResponse], error)
+	AdmitGuest(context.Context, *connect.Request[v1.AdmitGuestRequest]) (*connect.Response[v1.AdmitGuestResponse], error)
 	GetEntitlement(context.Context, *connect.Request[v1.GetEntitlementRequest]) (*connect.Response[v1.GetEntitlementResponse], error)
 	StartRecording(context.Context, *connect.Request[v1.StartRecordingRequest]) (*connect.Response[v1.StartRecordingResponse], error)
 	StopRecording(context.Context, *connect.Request[v1.StopRecordingRequest]) (*connect.Response[v1.StopRecordingResponse], error)
@@ -288,6 +302,12 @@ func NewThinkTankServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			httpClient,
 			baseURL+ThinkTankServicePromoteHostProcedure,
 			connect.WithSchema(thinkTankServiceMethods.ByName("PromoteHost")),
+			connect.WithClientOptions(opts...),
+		),
+		admitGuest: connect.NewClient[v1.AdmitGuestRequest, v1.AdmitGuestResponse](
+			httpClient,
+			baseURL+ThinkTankServiceAdmitGuestProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("AdmitGuest")),
 			connect.WithClientOptions(opts...),
 		),
 		getEntitlement: connect.NewClient[v1.GetEntitlementRequest, v1.GetEntitlementResponse](
@@ -487,6 +507,7 @@ type thinkTankServiceClient struct {
 	removeParticipant        *connect.Client[v1.RemoveParticipantRequest, v1.RemoveParticipantResponse]
 	setLocked                *connect.Client[v1.SetLockedRequest, v1.SetLockedResponse]
 	promoteHost              *connect.Client[v1.PromoteHostRequest, v1.PromoteHostResponse]
+	admitGuest               *connect.Client[v1.AdmitGuestRequest, v1.AdmitGuestResponse]
 	getEntitlement           *connect.Client[v1.GetEntitlementRequest, v1.GetEntitlementResponse]
 	startRecording           *connect.Client[v1.StartRecordingRequest, v1.StartRecordingResponse]
 	stopRecording            *connect.Client[v1.StopRecordingRequest, v1.StopRecordingResponse]
@@ -577,6 +598,11 @@ func (c *thinkTankServiceClient) SetLocked(ctx context.Context, req *connect.Req
 // PromoteHost calls tank.thinktank.v1.ThinkTankService.PromoteHost.
 func (c *thinkTankServiceClient) PromoteHost(ctx context.Context, req *connect.Request[v1.PromoteHostRequest]) (*connect.Response[v1.PromoteHostResponse], error) {
 	return c.promoteHost.CallUnary(ctx, req)
+}
+
+// AdmitGuest calls tank.thinktank.v1.ThinkTankService.AdmitGuest.
+func (c *thinkTankServiceClient) AdmitGuest(ctx context.Context, req *connect.Request[v1.AdmitGuestRequest]) (*connect.Response[v1.AdmitGuestResponse], error) {
+	return c.admitGuest.CallUnary(ctx, req)
 }
 
 // GetEntitlement calls tank.thinktank.v1.ThinkTankService.GetEntitlement.
@@ -743,6 +769,7 @@ type ThinkTankServiceHandler interface {
 	RemoveParticipant(context.Context, *connect.Request[v1.RemoveParticipantRequest]) (*connect.Response[v1.RemoveParticipantResponse], error)
 	SetLocked(context.Context, *connect.Request[v1.SetLockedRequest]) (*connect.Response[v1.SetLockedResponse], error)
 	PromoteHost(context.Context, *connect.Request[v1.PromoteHostRequest]) (*connect.Response[v1.PromoteHostResponse], error)
+	AdmitGuest(context.Context, *connect.Request[v1.AdmitGuestRequest]) (*connect.Response[v1.AdmitGuestResponse], error)
 	GetEntitlement(context.Context, *connect.Request[v1.GetEntitlementRequest]) (*connect.Response[v1.GetEntitlementResponse], error)
 	StartRecording(context.Context, *connect.Request[v1.StartRecordingRequest]) (*connect.Response[v1.StartRecordingResponse], error)
 	StopRecording(context.Context, *connect.Request[v1.StopRecordingRequest]) (*connect.Response[v1.StopRecordingResponse], error)
@@ -852,6 +879,12 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 		ThinkTankServicePromoteHostProcedure,
 		svc.PromoteHost,
 		connect.WithSchema(thinkTankServiceMethods.ByName("PromoteHost")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceAdmitGuestHandler := connect.NewUnaryHandler(
+		ThinkTankServiceAdmitGuestProcedure,
+		svc.AdmitGuest,
+		connect.WithSchema(thinkTankServiceMethods.ByName("AdmitGuest")),
 		connect.WithHandlerOptions(opts...),
 	)
 	thinkTankServiceGetEntitlementHandler := connect.NewUnaryHandler(
@@ -1060,6 +1093,8 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 			thinkTankServiceSetLockedHandler.ServeHTTP(w, r)
 		case ThinkTankServicePromoteHostProcedure:
 			thinkTankServicePromoteHostHandler.ServeHTTP(w, r)
+		case ThinkTankServiceAdmitGuestProcedure:
+			thinkTankServiceAdmitGuestHandler.ServeHTTP(w, r)
 		case ThinkTankServiceGetEntitlementProcedure:
 			thinkTankServiceGetEntitlementHandler.ServeHTTP(w, r)
 		case ThinkTankServiceStartRecordingProcedure:
@@ -1175,6 +1210,10 @@ func (UnimplementedThinkTankServiceHandler) SetLocked(context.Context, *connect.
 
 func (UnimplementedThinkTankServiceHandler) PromoteHost(context.Context, *connect.Request[v1.PromoteHostRequest]) (*connect.Response[v1.PromoteHostResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.PromoteHost is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) AdmitGuest(context.Context, *connect.Request[v1.AdmitGuestRequest]) (*connect.Response[v1.AdmitGuestResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.AdmitGuest is not implemented"))
 }
 
 func (UnimplementedThinkTankServiceHandler) GetEntitlement(context.Context, *connect.Request[v1.GetEntitlementRequest]) (*connect.Response[v1.GetEntitlementResponse], error) {
@@ -1295,4 +1334,126 @@ func (UnimplementedThinkTankServiceHandler) ListCalendarConnections(context.Cont
 
 func (UnimplementedThinkTankServiceHandler) DisconnectCalendar(context.Context, *connect.Request[v1.DisconnectCalendarRequest]) (*connect.Response[v1.DisconnectCalendarResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.DisconnectCalendar is not implemented"))
+}
+
+// GuestServiceClient is a client for the tank.thinktank.v1.GuestService service.
+type GuestServiceClient interface {
+	GetGuestInvite(context.Context, *connect.Request[v1.GetGuestInviteRequest]) (*connect.Response[v1.GetGuestInviteResponse], error)
+	AskToJoin(context.Context, *connect.Request[v1.AskToJoinRequest]) (*connect.Response[v1.AskToJoinResponse], error)
+	GetAdmission(context.Context, *connect.Request[v1.GetAdmissionRequest]) (*connect.Response[v1.GetAdmissionResponse], error)
+}
+
+// NewGuestServiceClient constructs a client for the tank.thinktank.v1.GuestService service. By
+// default, it uses the Connect protocol with the binary Protobuf Codec, asks for gzipped responses,
+// and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply the
+// connect.WithGRPC() or connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewGuestServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) GuestServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	guestServiceMethods := v1.File_tank_thinktank_v1_thinktank_proto.Services().ByName("GuestService").Methods()
+	return &guestServiceClient{
+		getGuestInvite: connect.NewClient[v1.GetGuestInviteRequest, v1.GetGuestInviteResponse](
+			httpClient,
+			baseURL+GuestServiceGetGuestInviteProcedure,
+			connect.WithSchema(guestServiceMethods.ByName("GetGuestInvite")),
+			connect.WithClientOptions(opts...),
+		),
+		askToJoin: connect.NewClient[v1.AskToJoinRequest, v1.AskToJoinResponse](
+			httpClient,
+			baseURL+GuestServiceAskToJoinProcedure,
+			connect.WithSchema(guestServiceMethods.ByName("AskToJoin")),
+			connect.WithClientOptions(opts...),
+		),
+		getAdmission: connect.NewClient[v1.GetAdmissionRequest, v1.GetAdmissionResponse](
+			httpClient,
+			baseURL+GuestServiceGetAdmissionProcedure,
+			connect.WithSchema(guestServiceMethods.ByName("GetAdmission")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// guestServiceClient implements GuestServiceClient.
+type guestServiceClient struct {
+	getGuestInvite *connect.Client[v1.GetGuestInviteRequest, v1.GetGuestInviteResponse]
+	askToJoin      *connect.Client[v1.AskToJoinRequest, v1.AskToJoinResponse]
+	getAdmission   *connect.Client[v1.GetAdmissionRequest, v1.GetAdmissionResponse]
+}
+
+// GetGuestInvite calls tank.thinktank.v1.GuestService.GetGuestInvite.
+func (c *guestServiceClient) GetGuestInvite(ctx context.Context, req *connect.Request[v1.GetGuestInviteRequest]) (*connect.Response[v1.GetGuestInviteResponse], error) {
+	return c.getGuestInvite.CallUnary(ctx, req)
+}
+
+// AskToJoin calls tank.thinktank.v1.GuestService.AskToJoin.
+func (c *guestServiceClient) AskToJoin(ctx context.Context, req *connect.Request[v1.AskToJoinRequest]) (*connect.Response[v1.AskToJoinResponse], error) {
+	return c.askToJoin.CallUnary(ctx, req)
+}
+
+// GetAdmission calls tank.thinktank.v1.GuestService.GetAdmission.
+func (c *guestServiceClient) GetAdmission(ctx context.Context, req *connect.Request[v1.GetAdmissionRequest]) (*connect.Response[v1.GetAdmissionResponse], error) {
+	return c.getAdmission.CallUnary(ctx, req)
+}
+
+// GuestServiceHandler is an implementation of the tank.thinktank.v1.GuestService service.
+type GuestServiceHandler interface {
+	GetGuestInvite(context.Context, *connect.Request[v1.GetGuestInviteRequest]) (*connect.Response[v1.GetGuestInviteResponse], error)
+	AskToJoin(context.Context, *connect.Request[v1.AskToJoinRequest]) (*connect.Response[v1.AskToJoinResponse], error)
+	GetAdmission(context.Context, *connect.Request[v1.GetAdmissionRequest]) (*connect.Response[v1.GetAdmissionResponse], error)
+}
+
+// NewGuestServiceHandler builds an HTTP handler from the service implementation. It returns the
+// path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewGuestServiceHandler(svc GuestServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	guestServiceMethods := v1.File_tank_thinktank_v1_thinktank_proto.Services().ByName("GuestService").Methods()
+	guestServiceGetGuestInviteHandler := connect.NewUnaryHandler(
+		GuestServiceGetGuestInviteProcedure,
+		svc.GetGuestInvite,
+		connect.WithSchema(guestServiceMethods.ByName("GetGuestInvite")),
+		connect.WithHandlerOptions(opts...),
+	)
+	guestServiceAskToJoinHandler := connect.NewUnaryHandler(
+		GuestServiceAskToJoinProcedure,
+		svc.AskToJoin,
+		connect.WithSchema(guestServiceMethods.ByName("AskToJoin")),
+		connect.WithHandlerOptions(opts...),
+	)
+	guestServiceGetAdmissionHandler := connect.NewUnaryHandler(
+		GuestServiceGetAdmissionProcedure,
+		svc.GetAdmission,
+		connect.WithSchema(guestServiceMethods.ByName("GetAdmission")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/tank.thinktank.v1.GuestService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case GuestServiceGetGuestInviteProcedure:
+			guestServiceGetGuestInviteHandler.ServeHTTP(w, r)
+		case GuestServiceAskToJoinProcedure:
+			guestServiceAskToJoinHandler.ServeHTTP(w, r)
+		case GuestServiceGetAdmissionProcedure:
+			guestServiceGetAdmissionHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedGuestServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedGuestServiceHandler struct{}
+
+func (UnimplementedGuestServiceHandler) GetGuestInvite(context.Context, *connect.Request[v1.GetGuestInviteRequest]) (*connect.Response[v1.GetGuestInviteResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.GuestService.GetGuestInvite is not implemented"))
+}
+
+func (UnimplementedGuestServiceHandler) AskToJoin(context.Context, *connect.Request[v1.AskToJoinRequest]) (*connect.Response[v1.AskToJoinResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.GuestService.AskToJoin is not implemented"))
+}
+
+func (UnimplementedGuestServiceHandler) GetAdmission(context.Context, *connect.Request[v1.GetAdmissionRequest]) (*connect.Response[v1.GetAdmissionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.GuestService.GetAdmission is not implemented"))
 }

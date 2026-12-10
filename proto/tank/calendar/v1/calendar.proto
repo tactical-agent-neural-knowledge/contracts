@@ -11,6 +11,11 @@ import "google/protobuf/timestamp.proto";
 //
 // An event is invited either to a channel (everyone in it) or to people directly, never
 // a mix. Invitees answer with RespondToEvent.
+//
+// A meeting may also invite guests: people outside the workspace, by email. A meeting with
+// a guest belongs to no channel and no DM (AUDIENCE_PEOPLE, channel_id empty): its people
+// are told through their calendars and the guests by email, and its think tank's notes go
+// to one Atlas page that only its workspace attendees may open (notes_canvas_id).
 enum EventKind {
   EVENT_KIND_UNSPECIFIED = 0;
   EVENT_KIND_APPOINTMENT = 1; // an appointment: a doctor, a call, a block with others or not
@@ -61,6 +66,18 @@ message Attendee {
   Response response = 2;
 }
 
+// A guest outside the workspace, invited by email. Guests have no account: each gets a link
+// to the think tank (tank.thinktank.v1.GuestService) and waits in its lobby for the host.
+message Guest {
+  string id = 1;
+  string email = 2;
+  string name = 3;   // as the organizer typed it; may be empty
+}
+message GuestInvite {
+  string email = 1;
+  string name = 2;
+}
+
 message CalendarEvent {
   string id = 1;
   string workspace_id = 2;
@@ -88,6 +105,8 @@ message CalendarEvent {
   // Notifications to the event's channel or conversation, each in minutes before the start
   // (0 = when it starts), ascending. Not for out-of-office or reminders.
   repeated int32 reminder_minutes = 24;
+  repeated Guest guests = 25;               // guests outside the workspace; the event then has no channel
+  string notes_canvas_id = 26;              // a guest meeting's Atlas notes page, once written
 }
 
 message CreateEventRequest {
@@ -108,6 +127,9 @@ message CreateEventRequest {
   Recurrence recurrence = 15;
   string time_zone = 16;
   repeated int32 reminder_minutes = 17;      // at most 10, each 0..40320 (4 weeks), no repeats
+  // Meetings only, with a think tank, at most 20. Any guest makes the audience AUDIENCE_PEOPLE
+  // with no channel: channel_id must be empty.
+  repeated GuestInvite guests = 18;
 }
 message CreateEventResponse { CalendarEvent event = 1; }
 
@@ -131,6 +153,7 @@ message UpdateEventRequest {
   Recurrence recurrence = 15;
   string time_zone = 16;
   repeated int32 reminder_minutes = 17;      // replaces the whole list
+  repeated GuestInvite guests = 18;          // replaces the whole list; guests newly added are emailed
 }
 message UpdateEventResponse { CalendarEvent event = 1; }
 
