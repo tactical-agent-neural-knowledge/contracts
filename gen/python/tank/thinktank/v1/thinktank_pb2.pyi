@@ -301,7 +301,7 @@ class GetEntitlementResponse(_message.Message):
     def __init__(self, enabled: bool = ..., audio_only_free: bool = ..., included_minutes: _Optional[int] = ..., used_minutes: _Optional[int] = ...) -> None: ...
 
 class Recording(_message.Message):
-    __slots__ = ("state", "started_by", "started_at", "stopped_at", "duration_seconds", "skipped_reason", "failure_reason", "canvas_id")
+    __slots__ = ("state", "started_by", "started_at", "stopped_at", "duration_seconds", "skipped_reason", "failure_reason", "canvas_id", "summary", "todos")
     STATE_FIELD_NUMBER: _ClassVar[int]
     STARTED_BY_FIELD_NUMBER: _ClassVar[int]
     STARTED_AT_FIELD_NUMBER: _ClassVar[int]
@@ -310,6 +310,8 @@ class Recording(_message.Message):
     SKIPPED_REASON_FIELD_NUMBER: _ClassVar[int]
     FAILURE_REASON_FIELD_NUMBER: _ClassVar[int]
     CANVAS_ID_FIELD_NUMBER: _ClassVar[int]
+    SUMMARY_FIELD_NUMBER: _ClassVar[int]
+    TODOS_FIELD_NUMBER: _ClassVar[int]
     state: RecordingState
     started_by: str
     started_at: _timestamp_pb2.Timestamp
@@ -318,7 +320,19 @@ class Recording(_message.Message):
     skipped_reason: str
     failure_reason: str
     canvas_id: str
-    def __init__(self, state: _Optional[_Union[RecordingState, str]] = ..., started_by: _Optional[str] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., stopped_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., duration_seconds: _Optional[int] = ..., skipped_reason: _Optional[str] = ..., failure_reason: _Optional[str] = ..., canvas_id: _Optional[str] = ...) -> None: ...
+    summary: _containers.RepeatedScalarFieldContainer[str]
+    todos: _containers.RepeatedCompositeFieldContainer[MeetingTodo]
+    def __init__(self, state: _Optional[_Union[RecordingState, str]] = ..., started_by: _Optional[str] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., stopped_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., duration_seconds: _Optional[int] = ..., skipped_reason: _Optional[str] = ..., failure_reason: _Optional[str] = ..., canvas_id: _Optional[str] = ..., summary: _Optional[_Iterable[str]] = ..., todos: _Optional[_Iterable[_Union[MeetingTodo, _Mapping]]] = ...) -> None: ...
+
+class MeetingTodo(_message.Message):
+    __slots__ = ("text", "owner_user_id", "owner_name")
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    OWNER_USER_ID_FIELD_NUMBER: _ClassVar[int]
+    OWNER_NAME_FIELD_NUMBER: _ClassVar[int]
+    text: str
+    owner_user_id: str
+    owner_name: str
+    def __init__(self, text: _Optional[str] = ..., owner_user_id: _Optional[str] = ..., owner_name: _Optional[str] = ...) -> None: ...
 
 class TranscriptSegment(_message.Message):
     __slots__ = ("id", "speaker_user_id", "speaker_name", "start_ms", "end_ms", "text")
