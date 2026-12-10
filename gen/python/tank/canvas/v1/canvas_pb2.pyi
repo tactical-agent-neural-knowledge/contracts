@@ -24,6 +24,15 @@ class BlockKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     BLOCK_KIND_MESSAGE: _ClassVar[BlockKind]
     BLOCK_KIND_IMAGE: _ClassVar[BlockKind]
     BLOCK_KIND_TABLE: _ClassVar[BlockKind]
+    BLOCK_KIND_TASK: _ClassVar[BlockKind]
+
+class TaskProposalStatus(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    TASK_PROPOSAL_STATUS_UNSPECIFIED: _ClassVar[TaskProposalStatus]
+    TASK_PROPOSAL_STATUS_PROPOSED: _ClassVar[TaskProposalStatus]
+    TASK_PROPOSAL_STATUS_APPROVED: _ClassVar[TaskProposalStatus]
+    TASK_PROPOSAL_STATUS_DECLINED: _ClassVar[TaskProposalStatus]
+    TASK_PROPOSAL_STATUS_CREATED: _ClassVar[TaskProposalStatus]
 BLOCK_KIND_UNSPECIFIED: BlockKind
 BLOCK_KIND_HEADING: BlockKind
 BLOCK_KIND_TEXT: BlockKind
@@ -38,6 +47,34 @@ BLOCK_KIND_LIVE: BlockKind
 BLOCK_KIND_MESSAGE: BlockKind
 BLOCK_KIND_IMAGE: BlockKind
 BLOCK_KIND_TABLE: BlockKind
+BLOCK_KIND_TASK: BlockKind
+TASK_PROPOSAL_STATUS_UNSPECIFIED: TaskProposalStatus
+TASK_PROPOSAL_STATUS_PROPOSED: TaskProposalStatus
+TASK_PROPOSAL_STATUS_APPROVED: TaskProposalStatus
+TASK_PROPOSAL_STATUS_DECLINED: TaskProposalStatus
+TASK_PROPOSAL_STATUS_CREATED: TaskProposalStatus
+
+class TaskProposal(_message.Message):
+    __slots__ = ("candidate_id", "title", "detail", "source_quote", "status", "decider_user_ids", "approved_by", "declined_by", "task_id")
+    CANDIDATE_ID_FIELD_NUMBER: _ClassVar[int]
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    DETAIL_FIELD_NUMBER: _ClassVar[int]
+    SOURCE_QUOTE_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    DECIDER_USER_IDS_FIELD_NUMBER: _ClassVar[int]
+    APPROVED_BY_FIELD_NUMBER: _ClassVar[int]
+    DECLINED_BY_FIELD_NUMBER: _ClassVar[int]
+    TASK_ID_FIELD_NUMBER: _ClassVar[int]
+    candidate_id: str
+    title: str
+    detail: str
+    source_quote: str
+    status: TaskProposalStatus
+    decider_user_ids: _containers.RepeatedScalarFieldContainer[str]
+    approved_by: _containers.RepeatedScalarFieldContainer[str]
+    declined_by: _containers.RepeatedScalarFieldContainer[str]
+    task_id: str
+    def __init__(self, candidate_id: _Optional[str] = ..., title: _Optional[str] = ..., detail: _Optional[str] = ..., source_quote: _Optional[str] = ..., status: _Optional[_Union[TaskProposalStatus, str]] = ..., decider_user_ids: _Optional[_Iterable[str]] = ..., approved_by: _Optional[_Iterable[str]] = ..., declined_by: _Optional[_Iterable[str]] = ..., task_id: _Optional[str] = ...) -> None: ...
 
 class TableRow(_message.Message):
     __slots__ = ("cells",)
@@ -92,7 +129,7 @@ class Live(_message.Message):
     def __init__(self, kind: _Optional[str] = ..., ref: _Optional[str] = ..., label: _Optional[str] = ..., value: _Optional[str] = ..., detail: _Optional[str] = ..., as_of: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., error: _Optional[str] = ...) -> None: ...
 
 class Block(_message.Message):
-    __slots__ = ("id", "kind", "text", "depth", "checked", "lang", "decision", "live", "message_id", "file_id", "table", "file_url", "rev", "mentions")
+    __slots__ = ("id", "kind", "text", "depth", "checked", "lang", "decision", "live", "message_id", "file_id", "table", "file_url", "rev", "mentions", "task")
     ID_FIELD_NUMBER: _ClassVar[int]
     KIND_FIELD_NUMBER: _ClassVar[int]
     TEXT_FIELD_NUMBER: _ClassVar[int]
@@ -107,6 +144,7 @@ class Block(_message.Message):
     FILE_URL_FIELD_NUMBER: _ClassVar[int]
     REV_FIELD_NUMBER: _ClassVar[int]
     MENTIONS_FIELD_NUMBER: _ClassVar[int]
+    TASK_FIELD_NUMBER: _ClassVar[int]
     id: str
     kind: BlockKind
     text: str
@@ -121,7 +159,8 @@ class Block(_message.Message):
     file_url: str
     rev: int
     mentions: _containers.RepeatedCompositeFieldContainer[BlockMention]
-    def __init__(self, id: _Optional[str] = ..., kind: _Optional[_Union[BlockKind, str]] = ..., text: _Optional[str] = ..., depth: _Optional[int] = ..., checked: bool = ..., lang: _Optional[str] = ..., decision: _Optional[_Union[Decision, _Mapping]] = ..., live: _Optional[_Union[Live, _Mapping]] = ..., message_id: _Optional[str] = ..., file_id: _Optional[str] = ..., table: _Optional[_Union[Table, _Mapping]] = ..., file_url: _Optional[str] = ..., rev: _Optional[int] = ..., mentions: _Optional[_Iterable[_Union[BlockMention, _Mapping]]] = ...) -> None: ...
+    task: TaskProposal
+    def __init__(self, id: _Optional[str] = ..., kind: _Optional[_Union[BlockKind, str]] = ..., text: _Optional[str] = ..., depth: _Optional[int] = ..., checked: bool = ..., lang: _Optional[str] = ..., decision: _Optional[_Union[Decision, _Mapping]] = ..., live: _Optional[_Union[Live, _Mapping]] = ..., message_id: _Optional[str] = ..., file_id: _Optional[str] = ..., table: _Optional[_Union[Table, _Mapping]] = ..., file_url: _Optional[str] = ..., rev: _Optional[int] = ..., mentions: _Optional[_Iterable[_Union[BlockMention, _Mapping]]] = ..., task: _Optional[_Union[TaskProposal, _Mapping]] = ...) -> None: ...
 
 class BlockMention(_message.Message):
     __slots__ = ("user_id", "label")

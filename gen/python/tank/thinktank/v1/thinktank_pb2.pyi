@@ -301,7 +301,7 @@ class GetEntitlementResponse(_message.Message):
     def __init__(self, enabled: bool = ..., audio_only_free: bool = ..., included_minutes: _Optional[int] = ..., used_minutes: _Optional[int] = ...) -> None: ...
 
 class Recording(_message.Message):
-    __slots__ = ("state", "started_by", "started_at", "stopped_at", "duration_seconds", "skipped_reason", "failure_reason")
+    __slots__ = ("state", "started_by", "started_at", "stopped_at", "duration_seconds", "skipped_reason", "failure_reason", "canvas_id")
     STATE_FIELD_NUMBER: _ClassVar[int]
     STARTED_BY_FIELD_NUMBER: _ClassVar[int]
     STARTED_AT_FIELD_NUMBER: _ClassVar[int]
@@ -309,6 +309,7 @@ class Recording(_message.Message):
     DURATION_SECONDS_FIELD_NUMBER: _ClassVar[int]
     SKIPPED_REASON_FIELD_NUMBER: _ClassVar[int]
     FAILURE_REASON_FIELD_NUMBER: _ClassVar[int]
+    CANVAS_ID_FIELD_NUMBER: _ClassVar[int]
     state: RecordingState
     started_by: str
     started_at: _timestamp_pb2.Timestamp
@@ -316,7 +317,8 @@ class Recording(_message.Message):
     duration_seconds: int
     skipped_reason: str
     failure_reason: str
-    def __init__(self, state: _Optional[_Union[RecordingState, str]] = ..., started_by: _Optional[str] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., stopped_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., duration_seconds: _Optional[int] = ..., skipped_reason: _Optional[str] = ..., failure_reason: _Optional[str] = ...) -> None: ...
+    canvas_id: str
+    def __init__(self, state: _Optional[_Union[RecordingState, str]] = ..., started_by: _Optional[str] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., stopped_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., duration_seconds: _Optional[int] = ..., skipped_reason: _Optional[str] = ..., failure_reason: _Optional[str] = ..., canvas_id: _Optional[str] = ...) -> None: ...
 
 class TranscriptSegment(_message.Message):
     __slots__ = ("id", "speaker_user_id", "speaker_name", "start_ms", "end_ms", "text")
@@ -551,6 +553,24 @@ class SendCaptionRequest(_message.Message):
 class SendCaptionResponse(_message.Message):
     __slots__ = ()
     def __init__(self) -> None: ...
+
+class SendLiveAudioRequest(_message.Message):
+    __slots__ = ("think_tank_id", "audio", "mime_type", "started_at")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    AUDIO_FIELD_NUMBER: _ClassVar[int]
+    MIME_TYPE_FIELD_NUMBER: _ClassVar[int]
+    STARTED_AT_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    audio: bytes
+    mime_type: str
+    started_at: _timestamp_pb2.Timestamp
+    def __init__(self, think_tank_id: _Optional[str] = ..., audio: _Optional[bytes] = ..., mime_type: _Optional[str] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class SendLiveAudioResponse(_message.Message):
+    __slots__ = ("segment",)
+    SEGMENT_FIELD_NUMBER: _ClassVar[int]
+    segment: TranscriptSegment
+    def __init__(self, segment: _Optional[_Union[TranscriptSegment, _Mapping]] = ...) -> None: ...
 
 class PollOption(_message.Message):
     __slots__ = ("id", "text", "votes")

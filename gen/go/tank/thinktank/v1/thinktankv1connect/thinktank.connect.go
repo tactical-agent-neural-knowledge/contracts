@@ -108,6 +108,9 @@ const (
 	// ThinkTankServiceSendCaptionProcedure is the fully-qualified name of the ThinkTankService's
 	// SendCaption RPC.
 	ThinkTankServiceSendCaptionProcedure = "/tank.thinktank.v1.ThinkTankService/SendCaption"
+	// ThinkTankServiceSendLiveAudioProcedure is the fully-qualified name of the ThinkTankService's
+	// SendLiveAudio RPC.
+	ThinkTankServiceSendLiveAudioProcedure = "/tank.thinktank.v1.ThinkTankService/SendLiveAudio"
 	// ThinkTankServiceCreatePollProcedure is the fully-qualified name of the ThinkTankService's
 	// CreatePoll RPC.
 	ThinkTankServiceCreatePollProcedure = "/tank.thinktank.v1.ThinkTankService/CreatePoll"
@@ -185,6 +188,7 @@ type ThinkTankServiceClient interface {
 	CancelScheduledThinkTank(context.Context, *connect.Request[v1.CancelScheduledThinkTankRequest]) (*connect.Response[v1.CancelScheduledThinkTankResponse], error)
 	SendReaction(context.Context, *connect.Request[v1.SendReactionRequest]) (*connect.Response[v1.SendReactionResponse], error)
 	SendCaption(context.Context, *connect.Request[v1.SendCaptionRequest]) (*connect.Response[v1.SendCaptionResponse], error)
+	SendLiveAudio(context.Context, *connect.Request[v1.SendLiveAudioRequest]) (*connect.Response[v1.SendLiveAudioResponse], error)
 	CreatePoll(context.Context, *connect.Request[v1.CreatePollRequest]) (*connect.Response[v1.CreatePollResponse], error)
 	VotePoll(context.Context, *connect.Request[v1.VotePollRequest]) (*connect.Response[v1.VotePollResponse], error)
 	ClosePoll(context.Context, *connect.Request[v1.ClosePollRequest]) (*connect.Response[v1.ClosePollResponse], error)
@@ -364,6 +368,12 @@ func NewThinkTankServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			connect.WithSchema(thinkTankServiceMethods.ByName("SendCaption")),
 			connect.WithClientOptions(opts...),
 		),
+		sendLiveAudio: connect.NewClient[v1.SendLiveAudioRequest, v1.SendLiveAudioResponse](
+			httpClient,
+			baseURL+ThinkTankServiceSendLiveAudioProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("SendLiveAudio")),
+			connect.WithClientOptions(opts...),
+		),
 		createPoll: connect.NewClient[v1.CreatePollRequest, v1.CreatePollResponse](
 			httpClient,
 			baseURL+ThinkTankServiceCreatePollProcedure,
@@ -490,6 +500,7 @@ type thinkTankServiceClient struct {
 	cancelScheduledThinkTank *connect.Client[v1.CancelScheduledThinkTankRequest, v1.CancelScheduledThinkTankResponse]
 	sendReaction             *connect.Client[v1.SendReactionRequest, v1.SendReactionResponse]
 	sendCaption              *connect.Client[v1.SendCaptionRequest, v1.SendCaptionResponse]
+	sendLiveAudio            *connect.Client[v1.SendLiveAudioRequest, v1.SendLiveAudioResponse]
 	createPoll               *connect.Client[v1.CreatePollRequest, v1.CreatePollResponse]
 	votePoll                 *connect.Client[v1.VotePollRequest, v1.VotePollResponse]
 	closePoll                *connect.Client[v1.ClosePollRequest, v1.ClosePollResponse]
@@ -633,6 +644,11 @@ func (c *thinkTankServiceClient) SendCaption(ctx context.Context, req *connect.R
 	return c.sendCaption.CallUnary(ctx, req)
 }
 
+// SendLiveAudio calls tank.thinktank.v1.ThinkTankService.SendLiveAudio.
+func (c *thinkTankServiceClient) SendLiveAudio(ctx context.Context, req *connect.Request[v1.SendLiveAudioRequest]) (*connect.Response[v1.SendLiveAudioResponse], error) {
+	return c.sendLiveAudio.CallUnary(ctx, req)
+}
+
 // CreatePoll calls tank.thinktank.v1.ThinkTankService.CreatePoll.
 func (c *thinkTankServiceClient) CreatePoll(ctx context.Context, req *connect.Request[v1.CreatePollRequest]) (*connect.Response[v1.CreatePollResponse], error) {
 	return c.createPoll.CallUnary(ctx, req)
@@ -740,6 +756,7 @@ type ThinkTankServiceHandler interface {
 	CancelScheduledThinkTank(context.Context, *connect.Request[v1.CancelScheduledThinkTankRequest]) (*connect.Response[v1.CancelScheduledThinkTankResponse], error)
 	SendReaction(context.Context, *connect.Request[v1.SendReactionRequest]) (*connect.Response[v1.SendReactionResponse], error)
 	SendCaption(context.Context, *connect.Request[v1.SendCaptionRequest]) (*connect.Response[v1.SendCaptionResponse], error)
+	SendLiveAudio(context.Context, *connect.Request[v1.SendLiveAudioRequest]) (*connect.Response[v1.SendLiveAudioResponse], error)
 	CreatePoll(context.Context, *connect.Request[v1.CreatePollRequest]) (*connect.Response[v1.CreatePollResponse], error)
 	VotePoll(context.Context, *connect.Request[v1.VotePollRequest]) (*connect.Response[v1.VotePollResponse], error)
 	ClosePoll(context.Context, *connect.Request[v1.ClosePollRequest]) (*connect.Response[v1.ClosePollResponse], error)
@@ -915,6 +932,12 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 		connect.WithSchema(thinkTankServiceMethods.ByName("SendCaption")),
 		connect.WithHandlerOptions(opts...),
 	)
+	thinkTankServiceSendLiveAudioHandler := connect.NewUnaryHandler(
+		ThinkTankServiceSendLiveAudioProcedure,
+		svc.SendLiveAudio,
+		connect.WithSchema(thinkTankServiceMethods.ByName("SendLiveAudio")),
+		connect.WithHandlerOptions(opts...),
+	)
 	thinkTankServiceCreatePollHandler := connect.NewUnaryHandler(
 		ThinkTankServiceCreatePollProcedure,
 		svc.CreatePoll,
@@ -1063,6 +1086,8 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 			thinkTankServiceSendReactionHandler.ServeHTTP(w, r)
 		case ThinkTankServiceSendCaptionProcedure:
 			thinkTankServiceSendCaptionHandler.ServeHTTP(w, r)
+		case ThinkTankServiceSendLiveAudioProcedure:
+			thinkTankServiceSendLiveAudioHandler.ServeHTTP(w, r)
 		case ThinkTankServiceCreatePollProcedure:
 			thinkTankServiceCreatePollHandler.ServeHTTP(w, r)
 		case ThinkTankServiceVotePollProcedure:
@@ -1202,6 +1227,10 @@ func (UnimplementedThinkTankServiceHandler) SendReaction(context.Context, *conne
 
 func (UnimplementedThinkTankServiceHandler) SendCaption(context.Context, *connect.Request[v1.SendCaptionRequest]) (*connect.Response[v1.SendCaptionResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.SendCaption is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) SendLiveAudio(context.Context, *connect.Request[v1.SendLiveAudioRequest]) (*connect.Response[v1.SendLiveAudioResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.SendLiveAudio is not implemented"))
 }
 
 func (UnimplementedThinkTankServiceHandler) CreatePoll(context.Context, *connect.Request[v1.CreatePollRequest]) (*connect.Response[v1.CreatePollResponse], error) {

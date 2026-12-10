@@ -131,6 +131,9 @@ message Recording {
   // task proposal or the transcript summary. Empty otherwise.
   string skipped_reason = 6;
   string failure_reason = 7;                  // set when state is FAILED
+  // The Atlas page the meeting's notes were written to once the recording was processed:
+  // in the think tank's channel, or the participants' conversation when it has none.
+  string canvas_id = 8;
 }
 
 message TranscriptSegment {
@@ -184,7 +187,7 @@ message StopRecordingResponse { Recording recording = 1; }
 message GetRecordingRequest { string think_tank_id = 1; }
 message GetRecordingResponse { Recording recording = 1; }
 
-// Attendees of the meeting only; empty until the transcript is READY.
+// Attendees of the meeting only. While recording it holds the live lines so far.
 message ListTranscriptRequest { string think_tank_id = 1; }
 message ListTranscriptResponse { repeated TranscriptSegment segments = 1; }
 
@@ -240,6 +243,19 @@ message Caption {
 }
 message SendCaptionRequest { string think_tank_id = 1; string text = 2; bool final = 3; string caption_id = 4; }
 message SendCaptionResponse {}
+
+// Live transcription, only while the meeting is being recorded. Each caller sends a few
+// seconds of their own microphone at a time; the server transcribes it, stores the line
+// under that caller and fans it out as think_tank.transcript.appended. New lines feed the
+// task proposal as the meeting goes, so attendees can approve or decline during the call.
+message SendLiveAudioRequest {
+  string think_tank_id = 1;
+  bytes audio = 2;                      // at most 1 MiB, about 30 seconds
+  string mime_type = 3;                 // audio/webm, audio/ogg, audio/mp4, audio/wav
+  google.protobuf.Timestamp started_at = 4; // when the chunk began, on the caller's clock
+}
+// segment is empty when the chunk held no speech.
+message SendLiveAudioResponse { TranscriptSegment segment = 1; }
 
 // Polls and Q&A. A poll is created by the host; Q&A is open to every attendee.
 message PollOption { string id = 1; string text = 2; int64 votes = 3; }
@@ -352,6 +368,7 @@ service ThinkTankService {
   rpc CancelScheduledThinkTank(CancelScheduledThinkTankRequest) returns (CancelScheduledThinkTankResponse);
   rpc SendReaction(SendReactionRequest) returns (SendReactionResponse);
   rpc SendCaption(SendCaptionRequest) returns (SendCaptionResponse);
+  rpc SendLiveAudio(SendLiveAudioRequest) returns (SendLiveAudioResponse);
   rpc CreatePoll(CreatePollRequest) returns (CreatePollResponse);
   rpc VotePoll(VotePollRequest) returns (VotePollResponse);
   rpc ClosePoll(ClosePollRequest) returns (ClosePollResponse);
