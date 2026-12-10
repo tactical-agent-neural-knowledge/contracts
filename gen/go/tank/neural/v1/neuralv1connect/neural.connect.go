@@ -52,6 +52,10 @@ const (
 	NeuralKeyServiceRevealApiKeyProcedure = "/tank.neural.v1.NeuralKeyService/RevealApiKey"
 	// NeuralServiceChatProcedure is the fully-qualified name of the NeuralService's Chat RPC.
 	NeuralServiceChatProcedure = "/tank.neural.v1.NeuralService/Chat"
+	// NeuralServiceStartCallProcedure is the fully-qualified name of the NeuralService's StartCall RPC.
+	NeuralServiceStartCallProcedure = "/tank.neural.v1.NeuralService/StartCall"
+	// NeuralServiceGetCallProcedure is the fully-qualified name of the NeuralService's GetCall RPC.
+	NeuralServiceGetCallProcedure = "/tank.neural.v1.NeuralService/GetCall"
 )
 
 // NeuralKeyServiceClient is a client for the tank.neural.v1.NeuralKeyService service.
@@ -231,6 +235,9 @@ func (UnimplementedNeuralKeyServiceHandler) RevealApiKey(context.Context, *conne
 // NeuralServiceClient is a client for the tank.neural.v1.NeuralService service.
 type NeuralServiceClient interface {
 	Chat(context.Context, *connect.Request[v1.ChatRequest]) (*connect.ServerStreamForClient[v1.ChatResponse], error)
+	// A recorded call: its transcript, a summary and todos (StartCall, then GetCall until done).
+	StartCall(context.Context, *connect.Request[v1.StartCallRequest]) (*connect.Response[v1.StartCallResponse], error)
+	GetCall(context.Context, *connect.Request[v1.GetCallRequest]) (*connect.Response[v1.GetCallResponse], error)
 }
 
 // NewNeuralServiceClient constructs a client for the tank.neural.v1.NeuralService service. By
@@ -250,12 +257,26 @@ func NewNeuralServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(neuralServiceMethods.ByName("Chat")),
 			connect.WithClientOptions(opts...),
 		),
+		startCall: connect.NewClient[v1.StartCallRequest, v1.StartCallResponse](
+			httpClient,
+			baseURL+NeuralServiceStartCallProcedure,
+			connect.WithSchema(neuralServiceMethods.ByName("StartCall")),
+			connect.WithClientOptions(opts...),
+		),
+		getCall: connect.NewClient[v1.GetCallRequest, v1.GetCallResponse](
+			httpClient,
+			baseURL+NeuralServiceGetCallProcedure,
+			connect.WithSchema(neuralServiceMethods.ByName("GetCall")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // neuralServiceClient implements NeuralServiceClient.
 type neuralServiceClient struct {
-	chat *connect.Client[v1.ChatRequest, v1.ChatResponse]
+	chat      *connect.Client[v1.ChatRequest, v1.ChatResponse]
+	startCall *connect.Client[v1.StartCallRequest, v1.StartCallResponse]
+	getCall   *connect.Client[v1.GetCallRequest, v1.GetCallResponse]
 }
 
 // Chat calls tank.neural.v1.NeuralService.Chat.
@@ -263,9 +284,22 @@ func (c *neuralServiceClient) Chat(ctx context.Context, req *connect.Request[v1.
 	return c.chat.CallServerStream(ctx, req)
 }
 
+// StartCall calls tank.neural.v1.NeuralService.StartCall.
+func (c *neuralServiceClient) StartCall(ctx context.Context, req *connect.Request[v1.StartCallRequest]) (*connect.Response[v1.StartCallResponse], error) {
+	return c.startCall.CallUnary(ctx, req)
+}
+
+// GetCall calls tank.neural.v1.NeuralService.GetCall.
+func (c *neuralServiceClient) GetCall(ctx context.Context, req *connect.Request[v1.GetCallRequest]) (*connect.Response[v1.GetCallResponse], error) {
+	return c.getCall.CallUnary(ctx, req)
+}
+
 // NeuralServiceHandler is an implementation of the tank.neural.v1.NeuralService service.
 type NeuralServiceHandler interface {
 	Chat(context.Context, *connect.Request[v1.ChatRequest], *connect.ServerStream[v1.ChatResponse]) error
+	// A recorded call: its transcript, a summary and todos (StartCall, then GetCall until done).
+	StartCall(context.Context, *connect.Request[v1.StartCallRequest]) (*connect.Response[v1.StartCallResponse], error)
+	GetCall(context.Context, *connect.Request[v1.GetCallRequest]) (*connect.Response[v1.GetCallResponse], error)
 }
 
 // NewNeuralServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -281,10 +315,26 @@ func NewNeuralServiceHandler(svc NeuralServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(neuralServiceMethods.ByName("Chat")),
 		connect.WithHandlerOptions(opts...),
 	)
+	neuralServiceStartCallHandler := connect.NewUnaryHandler(
+		NeuralServiceStartCallProcedure,
+		svc.StartCall,
+		connect.WithSchema(neuralServiceMethods.ByName("StartCall")),
+		connect.WithHandlerOptions(opts...),
+	)
+	neuralServiceGetCallHandler := connect.NewUnaryHandler(
+		NeuralServiceGetCallProcedure,
+		svc.GetCall,
+		connect.WithSchema(neuralServiceMethods.ByName("GetCall")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.neural.v1.NeuralService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case NeuralServiceChatProcedure:
 			neuralServiceChatHandler.ServeHTTP(w, r)
+		case NeuralServiceStartCallProcedure:
+			neuralServiceStartCallHandler.ServeHTTP(w, r)
+		case NeuralServiceGetCallProcedure:
+			neuralServiceGetCallHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -296,4 +346,12 @@ type UnimplementedNeuralServiceHandler struct{}
 
 func (UnimplementedNeuralServiceHandler) Chat(context.Context, *connect.Request[v1.ChatRequest], *connect.ServerStream[v1.ChatResponse]) error {
 	return connect.NewError(connect.CodeUnimplemented, errors.New("tank.neural.v1.NeuralService.Chat is not implemented"))
+}
+
+func (UnimplementedNeuralServiceHandler) StartCall(context.Context, *connect.Request[v1.StartCallRequest]) (*connect.Response[v1.StartCallResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.neural.v1.NeuralService.StartCall is not implemented"))
+}
+
+func (UnimplementedNeuralServiceHandler) GetCall(context.Context, *connect.Request[v1.GetCallRequest]) (*connect.Response[v1.GetCallResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.neural.v1.NeuralService.GetCall is not implemented"))
 }
