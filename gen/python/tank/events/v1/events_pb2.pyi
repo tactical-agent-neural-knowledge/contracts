@@ -411,6 +411,22 @@ class ThinkTankRecordingChanged(_message.Message):
     recording: _thinktank_pb2.Recording
     def __init__(self, think_tank: _Optional[_Union[_thinktank_pb2.ThinkTank, _Mapping]] = ..., recording: _Optional[_Union[_thinktank_pb2.Recording, _Mapping]] = ...) -> None: ...
 
+class ThinkTankTranscriptAppended(_message.Message):
+    __slots__ = ("think_tank_id", "segment")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    SEGMENT_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    segment: _thinktank_pb2.TranscriptSegment
+    def __init__(self, think_tank_id: _Optional[str] = ..., segment: _Optional[_Union[_thinktank_pb2.TranscriptSegment, _Mapping]] = ...) -> None: ...
+
+class ThinkTankCandidatesChanged(_message.Message):
+    __slots__ = ("think_tank_id", "candidates")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    CANDIDATES_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    candidates: _containers.RepeatedCompositeFieldContainer[_thinktank_pb2.TaskCandidate]
+    def __init__(self, think_tank_id: _Optional[str] = ..., candidates: _Optional[_Iterable[_Union[_thinktank_pb2.TaskCandidate, _Mapping]]] = ...) -> None: ...
+
 class MemberRoleChanged(_message.Message):
     __slots__ = ("member", "previous_role", "actor_id")
     MEMBER_FIELD_NUMBER: _ClassVar[int]

@@ -33,6 +33,31 @@ enum BlockKind {
   BLOCK_KIND_IMAGE = 12;
   // Rows and columns, for the things a page is otherwise bad at holding.
   BLOCK_KIND_TABLE = 13;
+  // A proposed task the people it concerns approve or deny from the page.
+  BLOCK_KIND_TASK = 14;
+}
+
+enum TaskProposalStatus {
+  TASK_PROPOSAL_STATUS_UNSPECIFIED = 0;
+  TASK_PROPOSAL_STATUS_PROPOSED = 1;  // waiting for everyone who must approve
+  TASK_PROPOSAL_STATUS_APPROVED = 2;  // everyone approved; the task is being created
+  TASK_PROPOSAL_STATUS_DECLINED = 3;  // someone denied it; nothing is created
+  TASK_PROPOSAL_STATUS_CREATED = 4;   // a real task exists; task_id is set
+}
+
+// A task block. Today it is backed by a think tank's task candidate: approve or deny it
+// with ThinkTankService.DecideTaskCandidate and candidate_id. Everything but candidate_id
+// is filled in by the server when the page is read, so the page never shows a stale vote.
+message TaskProposal {
+  string candidate_id = 1;
+  string title = 2;
+  string detail = 3;
+  string source_quote = 4;
+  TaskProposalStatus status = 5;
+  repeated string decider_user_ids = 6;  // who must approve
+  repeated string approved_by = 7;
+  repeated string declined_by = 8;
+  string task_id = 9;                    // set once CREATED
 }
 
 message TableRow { repeated string cells = 1; }
@@ -88,6 +113,7 @@ message Block {
   // as a link to that person; the server tells a person when they are newly mentioned
   // on a page they can read (notification kind "mention", item_kind "canvas").
   repeated BlockMention mentions = 14;
+  TaskProposal task = 15;       // task
 }
 
 message BlockMention {

@@ -280,6 +280,18 @@ message ThinkTankRecordingChanged {
   tank.thinktank.v1.ThinkTank think_tank = 1;
   tank.thinktank.v1.Recording recording = 2;
 }
+// think_tank.transcript.appended on the same subjects as think_tank.started: a live
+// line, transcribed from one caller's microphone while the meeting is recorded.
+message ThinkTankTranscriptAppended {
+  string think_tank_id = 1;
+  tank.thinktank.v1.TranscriptSegment segment = 2;
+}
+// think_tank.candidates.changed on the same subjects: Neural proposed tasks during or
+// after the meeting, or an attendee approved or declined one. candidates is every one.
+message ThinkTankCandidatesChanged {
+  string think_tank_id = 1;
+  repeated tank.thinktank.v1.TaskCandidate candidates = 2;
+}
 // member.role_changed on evt.{ws}.ws and on the member's user subject.
 message MemberRoleChanged {
   tank.workspace.v1.Member member = 1;
