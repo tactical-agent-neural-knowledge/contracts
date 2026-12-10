@@ -53,6 +53,7 @@ enum Frequency {
   FREQUENCY_WEEKLY = 2;
   FREQUENCY_MONTHLY = 3;
   FREQUENCY_YEARLY = 4;
+  FREQUENCY_WEEKDAYS = 5;   // every Monday to Friday; interval is always 1
 }
 
 message Recurrence {

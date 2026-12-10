@@ -161,6 +161,18 @@ message Recording {
   // meeting with guests has neither: its page belongs to its calendar event, shared with its
   // workspace attendees only.
   string canvas_id = 8;
+  // Neural's summary of the meeting, a few short lines, once the transcript is processed.
+  repeated string summary = 9;
+  // The follow-ups the people in the meeting took on themselves, once the transcript is
+  // processed. Unlike task candidates, these are not work for an agent and need no approval.
+  repeated MeetingTodo todos = 10;
+}
+
+// MeetingTodo is one thing a person in the meeting said they would do.
+message MeetingTodo {
+  string text = 1;
+  string owner_user_id = 2; // empty when the owner could not be matched to a participant
+  string owner_name = 3;    // as the transcript names them; empty when nobody was named
 }
 
 message TranscriptSegment {

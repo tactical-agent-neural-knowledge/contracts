@@ -180,7 +180,84 @@ message ChatResult {
   ChatDone done = 3;
 }
 
+// A recorded call (Robby, 2026-12-10): a voice or video call a developer's own project already
+// records, uploaded with the same key (FilesService CreateUpload / CompleteUpload) and named by
+// file_id. TANK's own hearing model writes it out, and Neural writes a summary and the todos the
+// people in it agreed to. Hearing up to three hours takes minutes, so StartCall answers at once
+// and GetCall is asked until the call is "done" or "failed". Every stage is charged to the
+// workspace at the Neural API's rate: the transcript as input tokens, and the summary and todos
+// by their tokens, each recorded under the key and the application.
+message StartCallRequest {
+  // An uploaded audio or video file: mp3, m4a, wav, ogg, webm or mp4, up to 150 MB and 3 hours.
+  string file_id = 1;
+  // A hint for the hearing model ("en", "es"); empty = it works it out.
+  string language = 2;
+  // As on ChatRequest: Spend shows what each application cost. At most 64 characters.
+  string application = 3;
+  // What the call was about, the names of the people in it: read with the transcript. Optional.
+  string instructions = 4;
+  // Only the transcript: no summary and no todos are written (and none are charged).
+  bool transcript_only = 5;
+}
+
+message StartCallResponse {
+  Call call = 1;
+}
+
+message GetCallRequest {
+  string call_id = 1;
+}
+
+message GetCallResponse {
+  Call call = 1;
+}
+
+// One stretch of the call and what was said in it.
+message CallSegment {
+  double start_seconds = 1;
+  double end_seconds = 2;
+  string text = 3;
+}
+
+// One thing somebody in the call agreed to do.
+message CallTodo {
+  string text = 1;
+  // Who agreed to it, as the call names them; empty when it does not say.
+  string owner = 2;
+  // When it is due, as the call says it ("Friday", "by the 12th"); empty when it does not say.
+  string due = 3;
+  // Copied word for word from the transcript: a todo without one is dropped.
+  string quote = 4;
+}
+
+message Call {
+  string id = 1;
+  // "hearing", "summarizing", "done" or "failed".
+  string status = 2;
+  // Why it failed, in a sentence for the developer; set only when status is "failed".
+  string error = 3;
+  string file_id = 4;
+  string application = 5;
+  double duration_seconds = 6;
+  // The whole transcript, then the same words in timed pieces.
+  string transcript = 7;
+  repeated CallSegment segments = 8;
+  // A few lines on what was discussed and agreed.
+  string summary = 9;
+  repeated CallTodo todos = 10;
+  // What the call has cost so far, every stage together.
+  int32 input_tokens = 11;
+  int32 output_tokens = 12;
+  double charge_usd = 13;
+  google.protobuf.Timestamp created_at = 14;
+  // Unset until the call is done or failed.
+  google.protobuf.Timestamp finished_at = 15;
+}
+
 // Called with an API key: "Authorization: Bearer <key>".
 service NeuralService {
   rpc Chat(ChatRequest) returns (stream ChatResponse);
+  // A recorded call: its transcript, a summary and todos (StartCall, then GetCall until done).
+  rpc StartCall(StartCallRequest) returns (StartCallResponse);
+  rpc GetCall(GetCallRequest) returns (GetCallResponse);
 }

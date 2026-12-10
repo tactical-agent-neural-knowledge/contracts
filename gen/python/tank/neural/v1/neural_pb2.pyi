@@ -220,3 +220,91 @@ class ChatResult(_message.Message):
     tool_calls: _containers.RepeatedCompositeFieldContainer[ToolCall]
     done: ChatDone
     def __init__(self, text: _Optional[str] = ..., tool_calls: _Optional[_Iterable[_Union[ToolCall, _Mapping]]] = ..., done: _Optional[_Union[ChatDone, _Mapping]] = ...) -> None: ...
+
+class StartCallRequest(_message.Message):
+    __slots__ = ("file_id", "language", "application", "instructions", "transcript_only")
+    FILE_ID_FIELD_NUMBER: _ClassVar[int]
+    LANGUAGE_FIELD_NUMBER: _ClassVar[int]
+    APPLICATION_FIELD_NUMBER: _ClassVar[int]
+    INSTRUCTIONS_FIELD_NUMBER: _ClassVar[int]
+    TRANSCRIPT_ONLY_FIELD_NUMBER: _ClassVar[int]
+    file_id: str
+    language: str
+    application: str
+    instructions: str
+    transcript_only: bool
+    def __init__(self, file_id: _Optional[str] = ..., language: _Optional[str] = ..., application: _Optional[str] = ..., instructions: _Optional[str] = ..., transcript_only: bool = ...) -> None: ...
+
+class StartCallResponse(_message.Message):
+    __slots__ = ("call",)
+    CALL_FIELD_NUMBER: _ClassVar[int]
+    call: Call
+    def __init__(self, call: _Optional[_Union[Call, _Mapping]] = ...) -> None: ...
+
+class GetCallRequest(_message.Message):
+    __slots__ = ("call_id",)
+    CALL_ID_FIELD_NUMBER: _ClassVar[int]
+    call_id: str
+    def __init__(self, call_id: _Optional[str] = ...) -> None: ...
+
+class GetCallResponse(_message.Message):
+    __slots__ = ("call",)
+    CALL_FIELD_NUMBER: _ClassVar[int]
+    call: Call
+    def __init__(self, call: _Optional[_Union[Call, _Mapping]] = ...) -> None: ...
+
+class CallSegment(_message.Message):
+    __slots__ = ("start_seconds", "end_seconds", "text")
+    START_SECONDS_FIELD_NUMBER: _ClassVar[int]
+    END_SECONDS_FIELD_NUMBER: _ClassVar[int]
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    start_seconds: float
+    end_seconds: float
+    text: str
+    def __init__(self, start_seconds: _Optional[float] = ..., end_seconds: _Optional[float] = ..., text: _Optional[str] = ...) -> None: ...
+
+class CallTodo(_message.Message):
+    __slots__ = ("text", "owner", "due", "quote")
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    OWNER_FIELD_NUMBER: _ClassVar[int]
+    DUE_FIELD_NUMBER: _ClassVar[int]
+    QUOTE_FIELD_NUMBER: _ClassVar[int]
+    text: str
+    owner: str
+    due: str
+    quote: str
+    def __init__(self, text: _Optional[str] = ..., owner: _Optional[str] = ..., due: _Optional[str] = ..., quote: _Optional[str] = ...) -> None: ...
+
+class Call(_message.Message):
+    __slots__ = ("id", "status", "error", "file_id", "application", "duration_seconds", "transcript", "segments", "summary", "todos", "input_tokens", "output_tokens", "charge_usd", "created_at", "finished_at")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    FILE_ID_FIELD_NUMBER: _ClassVar[int]
+    APPLICATION_FIELD_NUMBER: _ClassVar[int]
+    DURATION_SECONDS_FIELD_NUMBER: _ClassVar[int]
+    TRANSCRIPT_FIELD_NUMBER: _ClassVar[int]
+    SEGMENTS_FIELD_NUMBER: _ClassVar[int]
+    SUMMARY_FIELD_NUMBER: _ClassVar[int]
+    TODOS_FIELD_NUMBER: _ClassVar[int]
+    INPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    OUTPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    CHARGE_USD_FIELD_NUMBER: _ClassVar[int]
+    CREATED_AT_FIELD_NUMBER: _ClassVar[int]
+    FINISHED_AT_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    status: str
+    error: str
+    file_id: str
+    application: str
+    duration_seconds: float
+    transcript: str
+    segments: _containers.RepeatedCompositeFieldContainer[CallSegment]
+    summary: str
+    todos: _containers.RepeatedCompositeFieldContainer[CallTodo]
+    input_tokens: int
+    output_tokens: int
+    charge_usd: float
+    created_at: _timestamp_pb2.Timestamp
+    finished_at: _timestamp_pb2.Timestamp
+    def __init__(self, id: _Optional[str] = ..., status: _Optional[str] = ..., error: _Optional[str] = ..., file_id: _Optional[str] = ..., application: _Optional[str] = ..., duration_seconds: _Optional[float] = ..., transcript: _Optional[str] = ..., segments: _Optional[_Iterable[_Union[CallSegment, _Mapping]]] = ..., summary: _Optional[str] = ..., todos: _Optional[_Iterable[_Union[CallTodo, _Mapping]]] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., charge_usd: _Optional[float] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., finished_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
