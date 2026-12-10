@@ -591,6 +591,42 @@ class SetSidebarLayoutResponse(_message.Message):
     preferences: Preferences
     def __init__(self, preferences: _Optional[_Union[Preferences, _Mapping]] = ...) -> None: ...
 
+class WorkspaceChannelGroups(_message.Message):
+    __slots__ = ("groups", "updated_by", "updated_at")
+    GROUPS_FIELD_NUMBER: _ClassVar[int]
+    UPDATED_BY_FIELD_NUMBER: _ClassVar[int]
+    UPDATED_AT_FIELD_NUMBER: _ClassVar[int]
+    groups: _containers.RepeatedCompositeFieldContainer[ChannelGroup]
+    updated_by: str
+    updated_at: _timestamp_pb2.Timestamp
+    def __init__(self, groups: _Optional[_Iterable[_Union[ChannelGroup, _Mapping]]] = ..., updated_by: _Optional[str] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class GetWorkspaceChannelGroupsRequest(_message.Message):
+    __slots__ = ("workspace_id",)
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    def __init__(self, workspace_id: _Optional[str] = ...) -> None: ...
+
+class GetWorkspaceChannelGroupsResponse(_message.Message):
+    __slots__ = ("groups",)
+    GROUPS_FIELD_NUMBER: _ClassVar[int]
+    groups: WorkspaceChannelGroups
+    def __init__(self, groups: _Optional[_Union[WorkspaceChannelGroups, _Mapping]] = ...) -> None: ...
+
+class SetWorkspaceChannelGroupsRequest(_message.Message):
+    __slots__ = ("workspace_id", "groups")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    GROUPS_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    groups: _containers.RepeatedCompositeFieldContainer[ChannelGroup]
+    def __init__(self, workspace_id: _Optional[str] = ..., groups: _Optional[_Iterable[_Union[ChannelGroup, _Mapping]]] = ...) -> None: ...
+
+class SetWorkspaceChannelGroupsResponse(_message.Message):
+    __slots__ = ("groups",)
+    GROUPS_FIELD_NUMBER: _ClassVar[int]
+    groups: WorkspaceChannelGroups
+    def __init__(self, groups: _Optional[_Union[WorkspaceChannelGroups, _Mapping]] = ...) -> None: ...
+
 class CustomEmoji(_message.Message):
     __slots__ = ("id", "workspace_id", "name", "file_id", "created_by", "created_at")
     ID_FIELD_NUMBER: _ClassVar[int]

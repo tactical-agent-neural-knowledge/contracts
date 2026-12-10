@@ -443,6 +443,29 @@ message SetSidebarLayoutResponse {
   Preferences preferences = 1;
 }
 
+// The workspace's own channel groups: set by an owner or admin, shown to every member above
+// their personal groups (Preferences.sidebar). A member sees only the channels they can see;
+// a group left with none of them is not returned to them.
+message WorkspaceChannelGroups {
+  repeated ChannelGroup groups = 1; // in display order; a channel is in at most one group
+  string updated_by = 2;            // user id of the admin who last changed them; empty if never set
+  google.protobuf.Timestamp updated_at = 3;
+}
+message GetWorkspaceChannelGroupsRequest {
+  string workspace_id = 1;
+}
+message GetWorkspaceChannelGroupsResponse {
+  WorkspaceChannelGroups groups = 1;
+}
+// Owners and admins only (PERMISSION_DENIED otherwise).
+message SetWorkspaceChannelGroupsRequest {
+  string workspace_id = 1;
+  repeated ChannelGroup groups = 2; // replaces the stored groups
+}
+message SetWorkspaceChannelGroupsResponse {
+  WorkspaceChannelGroups groups = 1;
+}
+
 // ---- Custom emoji ----------------------------------------------------------
 
 // The image is a normal uploaded file readable by every workspace member.
@@ -802,6 +825,8 @@ service WorkspaceService {
   rpc GetPreferences(GetPreferencesRequest) returns (GetPreferencesResponse);
   rpc UpdatePreferences(UpdatePreferencesRequest) returns (UpdatePreferencesResponse);
   rpc SetSidebarLayout(SetSidebarLayoutRequest) returns (SetSidebarLayoutResponse);
+  rpc GetWorkspaceChannelGroups(GetWorkspaceChannelGroupsRequest) returns (GetWorkspaceChannelGroupsResponse);
+  rpc SetWorkspaceChannelGroups(SetWorkspaceChannelGroupsRequest) returns (SetWorkspaceChannelGroupsResponse);
   // Deprecated: the workspace-wide switch, ignored for fan-out. Use SetThreadLiveStream.
   rpc SetLiveAgentStream(SetLiveAgentStreamRequest) returns (SetLiveAgentStreamResponse) {
     option deprecated = true;

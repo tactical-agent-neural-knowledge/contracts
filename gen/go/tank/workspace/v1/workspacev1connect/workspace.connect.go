@@ -90,6 +90,12 @@ const (
 	// WorkspaceServiceSetSidebarLayoutProcedure is the fully-qualified name of the WorkspaceService's
 	// SetSidebarLayout RPC.
 	WorkspaceServiceSetSidebarLayoutProcedure = "/tank.workspace.v1.WorkspaceService/SetSidebarLayout"
+	// WorkspaceServiceGetWorkspaceChannelGroupsProcedure is the fully-qualified name of the
+	// WorkspaceService's GetWorkspaceChannelGroups RPC.
+	WorkspaceServiceGetWorkspaceChannelGroupsProcedure = "/tank.workspace.v1.WorkspaceService/GetWorkspaceChannelGroups"
+	// WorkspaceServiceSetWorkspaceChannelGroupsProcedure is the fully-qualified name of the
+	// WorkspaceService's SetWorkspaceChannelGroups RPC.
+	WorkspaceServiceSetWorkspaceChannelGroupsProcedure = "/tank.workspace.v1.WorkspaceService/SetWorkspaceChannelGroups"
 	// WorkspaceServiceSetLiveAgentStreamProcedure is the fully-qualified name of the WorkspaceService's
 	// SetLiveAgentStream RPC.
 	WorkspaceServiceSetLiveAgentStreamProcedure = "/tank.workspace.v1.WorkspaceService/SetLiveAgentStream"
@@ -214,6 +220,8 @@ type WorkspaceServiceClient interface {
 	GetPreferences(context.Context, *connect.Request[v1.GetPreferencesRequest]) (*connect.Response[v1.GetPreferencesResponse], error)
 	UpdatePreferences(context.Context, *connect.Request[v1.UpdatePreferencesRequest]) (*connect.Response[v1.UpdatePreferencesResponse], error)
 	SetSidebarLayout(context.Context, *connect.Request[v1.SetSidebarLayoutRequest]) (*connect.Response[v1.SetSidebarLayoutResponse], error)
+	GetWorkspaceChannelGroups(context.Context, *connect.Request[v1.GetWorkspaceChannelGroupsRequest]) (*connect.Response[v1.GetWorkspaceChannelGroupsResponse], error)
+	SetWorkspaceChannelGroups(context.Context, *connect.Request[v1.SetWorkspaceChannelGroupsRequest]) (*connect.Response[v1.SetWorkspaceChannelGroupsResponse], error)
 	// Deprecated: the workspace-wide switch, ignored for fan-out. Use SetThreadLiveStream.
 	//
 	// Deprecated: do not use.
@@ -388,6 +396,18 @@ func NewWorkspaceServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			httpClient,
 			baseURL+WorkspaceServiceSetSidebarLayoutProcedure,
 			connect.WithSchema(workspaceServiceMethods.ByName("SetSidebarLayout")),
+			connect.WithClientOptions(opts...),
+		),
+		getWorkspaceChannelGroups: connect.NewClient[v1.GetWorkspaceChannelGroupsRequest, v1.GetWorkspaceChannelGroupsResponse](
+			httpClient,
+			baseURL+WorkspaceServiceGetWorkspaceChannelGroupsProcedure,
+			connect.WithSchema(workspaceServiceMethods.ByName("GetWorkspaceChannelGroups")),
+			connect.WithClientOptions(opts...),
+		),
+		setWorkspaceChannelGroups: connect.NewClient[v1.SetWorkspaceChannelGroupsRequest, v1.SetWorkspaceChannelGroupsResponse](
+			httpClient,
+			baseURL+WorkspaceServiceSetWorkspaceChannelGroupsProcedure,
+			connect.WithSchema(workspaceServiceMethods.ByName("SetWorkspaceChannelGroups")),
 			connect.WithClientOptions(opts...),
 		),
 		setLiveAgentStream: connect.NewClient[v1.SetLiveAgentStreamRequest, v1.SetLiveAgentStreamResponse](
@@ -593,58 +613,60 @@ func NewWorkspaceServiceClient(httpClient connect.HTTPClient, baseURL string, op
 
 // workspaceServiceClient implements WorkspaceServiceClient.
 type workspaceServiceClient struct {
-	createWorkspace        *connect.Client[v1.CreateWorkspaceRequest, v1.CreateWorkspaceResponse]
-	listWorkspaces         *connect.Client[v1.ListWorkspacesRequest, v1.ListWorkspacesResponse]
-	listWorkspaceUnreads   *connect.Client[v1.ListWorkspaceUnreadsRequest, v1.ListWorkspaceUnreadsResponse]
-	listAgentures          *connect.Client[v1.ListAgenturesRequest, v1.ListAgenturesResponse]
-	agentActivity          *connect.Client[v1.AgentActivityRequest, v1.AgentActivityResponse]
-	getAgenture            *connect.Client[v1.GetAgentureRequest, v1.GetAgentureResponse]
-	claimAgenture          *connect.Client[v1.ClaimAgentureRequest, v1.ClaimAgentureResponse]
-	getBootstrap           *connect.Client[v1.GetBootstrapRequest, v1.GetBootstrapResponse]
-	listMembers            *connect.Client[v1.ListMembersRequest, v1.ListMembersResponse]
-	inviteMember           *connect.Client[v1.InviteMemberRequest, v1.InviteMemberResponse]
-	joinWorkspace          *connect.Client[v1.JoinWorkspaceRequest, v1.JoinWorkspaceResponse]
-	listInvites            *connect.Client[v1.ListInvitesRequest, v1.ListInvitesResponse]
-	listMyInvites          *connect.Client[v1.ListMyInvitesRequest, v1.ListMyInvitesResponse]
-	acceptInvite           *connect.Client[v1.AcceptInviteRequest, v1.AcceptInviteResponse]
-	revokeInvite           *connect.Client[v1.RevokeInviteRequest, v1.RevokeInviteResponse]
-	updateProfile          *connect.Client[v1.UpdateProfileRequest, v1.UpdateProfileResponse]
-	getPreferences         *connect.Client[v1.GetPreferencesRequest, v1.GetPreferencesResponse]
-	updatePreferences      *connect.Client[v1.UpdatePreferencesRequest, v1.UpdatePreferencesResponse]
-	setSidebarLayout       *connect.Client[v1.SetSidebarLayoutRequest, v1.SetSidebarLayoutResponse]
-	setLiveAgentStream     *connect.Client[v1.SetLiveAgentStreamRequest, v1.SetLiveAgentStreamResponse]
-	setThreadLiveStream    *connect.Client[v1.SetThreadLiveStreamRequest, v1.SetThreadLiveStreamResponse]
-	getThreadLiveStream    *connect.Client[v1.GetThreadLiveStreamRequest, v1.GetThreadLiveStreamResponse]
-	getModelNotice         *connect.Client[v1.GetModelNoticeRequest, v1.GetModelNoticeResponse]
-	dismissModelNotice     *connect.Client[v1.DismissModelNoticeRequest, v1.DismissModelNoticeResponse]
-	setTrainingConsent     *connect.Client[v1.SetTrainingConsentRequest, v1.SetTrainingConsentResponse]
-	generateTheme          *connect.Client[v1.GenerateThemeRequest, v1.GenerateThemeResponse]
-	setWorkspaceTheme      *connect.Client[v1.SetWorkspaceThemeRequest, v1.SetWorkspaceThemeResponse]
-	setNeuralInvolvement   *connect.Client[v1.SetNeuralInvolvementRequest, v1.SetNeuralInvolvementResponse]
-	generateArt            *connect.Client[v1.GenerateArtRequest, v1.GenerateArtResponse]
-	generateImage          *connect.Client[v1.GenerateImageRequest, v1.GenerateImageResponse]
-	setWorkspaceIcon       *connect.Client[v1.SetWorkspaceIconRequest, v1.SetWorkspaceIconResponse]
-	describeHomeLayout     *connect.Client[v1.DescribeHomeLayoutRequest, v1.DescribeHomeLayoutResponse]
-	rewriteText            *connect.Client[v1.RewriteTextRequest, v1.RewriteTextResponse]
-	describeSoundPack      *connect.Client[v1.DescribeSoundPackRequest, v1.DescribeSoundPackResponse]
-	listSoundPacks         *connect.Client[v1.ListSoundPacksRequest, v1.ListSoundPacksResponse]
-	listEmoji              *connect.Client[v1.ListEmojiRequest, v1.ListEmojiResponse]
-	createEmoji            *connect.Client[v1.CreateEmojiRequest, v1.CreateEmojiResponse]
-	deleteEmoji            *connect.Client[v1.DeleteEmojiRequest, v1.DeleteEmojiResponse]
-	listUserGroups         *connect.Client[v1.ListUserGroupsRequest, v1.ListUserGroupsResponse]
-	createUserGroup        *connect.Client[v1.CreateUserGroupRequest, v1.CreateUserGroupResponse]
-	updateUserGroupMembers *connect.Client[v1.UpdateUserGroupMembersRequest, v1.UpdateUserGroupMembersResponse]
-	deleteUserGroup        *connect.Client[v1.DeleteUserGroupRequest, v1.DeleteUserGroupResponse]
-	listBookmarks          *connect.Client[v1.ListBookmarksRequest, v1.ListBookmarksResponse]
-	addBookmark            *connect.Client[v1.AddBookmarkRequest, v1.AddBookmarkResponse]
-	removeBookmark         *connect.Client[v1.RemoveBookmarkRequest, v1.RemoveBookmarkResponse]
-	getDraft               *connect.Client[v1.GetDraftRequest, v1.GetDraftResponse]
-	putDraft               *connect.Client[v1.PutDraftRequest, v1.PutDraftResponse]
-	deleteDraft            *connect.Client[v1.DeleteDraftRequest, v1.DeleteDraftResponse]
-	listDrafts             *connect.Client[v1.ListDraftsRequest, v1.ListDraftsResponse]
-	scheduleMessage        *connect.Client[v1.ScheduleMessageRequest, v1.ScheduleMessageResponse]
-	listScheduled          *connect.Client[v1.ListScheduledRequest, v1.ListScheduledResponse]
-	cancelScheduled        *connect.Client[v1.CancelScheduledRequest, v1.CancelScheduledResponse]
+	createWorkspace           *connect.Client[v1.CreateWorkspaceRequest, v1.CreateWorkspaceResponse]
+	listWorkspaces            *connect.Client[v1.ListWorkspacesRequest, v1.ListWorkspacesResponse]
+	listWorkspaceUnreads      *connect.Client[v1.ListWorkspaceUnreadsRequest, v1.ListWorkspaceUnreadsResponse]
+	listAgentures             *connect.Client[v1.ListAgenturesRequest, v1.ListAgenturesResponse]
+	agentActivity             *connect.Client[v1.AgentActivityRequest, v1.AgentActivityResponse]
+	getAgenture               *connect.Client[v1.GetAgentureRequest, v1.GetAgentureResponse]
+	claimAgenture             *connect.Client[v1.ClaimAgentureRequest, v1.ClaimAgentureResponse]
+	getBootstrap              *connect.Client[v1.GetBootstrapRequest, v1.GetBootstrapResponse]
+	listMembers               *connect.Client[v1.ListMembersRequest, v1.ListMembersResponse]
+	inviteMember              *connect.Client[v1.InviteMemberRequest, v1.InviteMemberResponse]
+	joinWorkspace             *connect.Client[v1.JoinWorkspaceRequest, v1.JoinWorkspaceResponse]
+	listInvites               *connect.Client[v1.ListInvitesRequest, v1.ListInvitesResponse]
+	listMyInvites             *connect.Client[v1.ListMyInvitesRequest, v1.ListMyInvitesResponse]
+	acceptInvite              *connect.Client[v1.AcceptInviteRequest, v1.AcceptInviteResponse]
+	revokeInvite              *connect.Client[v1.RevokeInviteRequest, v1.RevokeInviteResponse]
+	updateProfile             *connect.Client[v1.UpdateProfileRequest, v1.UpdateProfileResponse]
+	getPreferences            *connect.Client[v1.GetPreferencesRequest, v1.GetPreferencesResponse]
+	updatePreferences         *connect.Client[v1.UpdatePreferencesRequest, v1.UpdatePreferencesResponse]
+	setSidebarLayout          *connect.Client[v1.SetSidebarLayoutRequest, v1.SetSidebarLayoutResponse]
+	getWorkspaceChannelGroups *connect.Client[v1.GetWorkspaceChannelGroupsRequest, v1.GetWorkspaceChannelGroupsResponse]
+	setWorkspaceChannelGroups *connect.Client[v1.SetWorkspaceChannelGroupsRequest, v1.SetWorkspaceChannelGroupsResponse]
+	setLiveAgentStream        *connect.Client[v1.SetLiveAgentStreamRequest, v1.SetLiveAgentStreamResponse]
+	setThreadLiveStream       *connect.Client[v1.SetThreadLiveStreamRequest, v1.SetThreadLiveStreamResponse]
+	getThreadLiveStream       *connect.Client[v1.GetThreadLiveStreamRequest, v1.GetThreadLiveStreamResponse]
+	getModelNotice            *connect.Client[v1.GetModelNoticeRequest, v1.GetModelNoticeResponse]
+	dismissModelNotice        *connect.Client[v1.DismissModelNoticeRequest, v1.DismissModelNoticeResponse]
+	setTrainingConsent        *connect.Client[v1.SetTrainingConsentRequest, v1.SetTrainingConsentResponse]
+	generateTheme             *connect.Client[v1.GenerateThemeRequest, v1.GenerateThemeResponse]
+	setWorkspaceTheme         *connect.Client[v1.SetWorkspaceThemeRequest, v1.SetWorkspaceThemeResponse]
+	setNeuralInvolvement      *connect.Client[v1.SetNeuralInvolvementRequest, v1.SetNeuralInvolvementResponse]
+	generateArt               *connect.Client[v1.GenerateArtRequest, v1.GenerateArtResponse]
+	generateImage             *connect.Client[v1.GenerateImageRequest, v1.GenerateImageResponse]
+	setWorkspaceIcon          *connect.Client[v1.SetWorkspaceIconRequest, v1.SetWorkspaceIconResponse]
+	describeHomeLayout        *connect.Client[v1.DescribeHomeLayoutRequest, v1.DescribeHomeLayoutResponse]
+	rewriteText               *connect.Client[v1.RewriteTextRequest, v1.RewriteTextResponse]
+	describeSoundPack         *connect.Client[v1.DescribeSoundPackRequest, v1.DescribeSoundPackResponse]
+	listSoundPacks            *connect.Client[v1.ListSoundPacksRequest, v1.ListSoundPacksResponse]
+	listEmoji                 *connect.Client[v1.ListEmojiRequest, v1.ListEmojiResponse]
+	createEmoji               *connect.Client[v1.CreateEmojiRequest, v1.CreateEmojiResponse]
+	deleteEmoji               *connect.Client[v1.DeleteEmojiRequest, v1.DeleteEmojiResponse]
+	listUserGroups            *connect.Client[v1.ListUserGroupsRequest, v1.ListUserGroupsResponse]
+	createUserGroup           *connect.Client[v1.CreateUserGroupRequest, v1.CreateUserGroupResponse]
+	updateUserGroupMembers    *connect.Client[v1.UpdateUserGroupMembersRequest, v1.UpdateUserGroupMembersResponse]
+	deleteUserGroup           *connect.Client[v1.DeleteUserGroupRequest, v1.DeleteUserGroupResponse]
+	listBookmarks             *connect.Client[v1.ListBookmarksRequest, v1.ListBookmarksResponse]
+	addBookmark               *connect.Client[v1.AddBookmarkRequest, v1.AddBookmarkResponse]
+	removeBookmark            *connect.Client[v1.RemoveBookmarkRequest, v1.RemoveBookmarkResponse]
+	getDraft                  *connect.Client[v1.GetDraftRequest, v1.GetDraftResponse]
+	putDraft                  *connect.Client[v1.PutDraftRequest, v1.PutDraftResponse]
+	deleteDraft               *connect.Client[v1.DeleteDraftRequest, v1.DeleteDraftResponse]
+	listDrafts                *connect.Client[v1.ListDraftsRequest, v1.ListDraftsResponse]
+	scheduleMessage           *connect.Client[v1.ScheduleMessageRequest, v1.ScheduleMessageResponse]
+	listScheduled             *connect.Client[v1.ListScheduledRequest, v1.ListScheduledResponse]
+	cancelScheduled           *connect.Client[v1.CancelScheduledRequest, v1.CancelScheduledResponse]
 }
 
 // CreateWorkspace calls tank.workspace.v1.WorkspaceService.CreateWorkspace.
@@ -740,6 +762,16 @@ func (c *workspaceServiceClient) UpdatePreferences(ctx context.Context, req *con
 // SetSidebarLayout calls tank.workspace.v1.WorkspaceService.SetSidebarLayout.
 func (c *workspaceServiceClient) SetSidebarLayout(ctx context.Context, req *connect.Request[v1.SetSidebarLayoutRequest]) (*connect.Response[v1.SetSidebarLayoutResponse], error) {
 	return c.setSidebarLayout.CallUnary(ctx, req)
+}
+
+// GetWorkspaceChannelGroups calls tank.workspace.v1.WorkspaceService.GetWorkspaceChannelGroups.
+func (c *workspaceServiceClient) GetWorkspaceChannelGroups(ctx context.Context, req *connect.Request[v1.GetWorkspaceChannelGroupsRequest]) (*connect.Response[v1.GetWorkspaceChannelGroupsResponse], error) {
+	return c.getWorkspaceChannelGroups.CallUnary(ctx, req)
+}
+
+// SetWorkspaceChannelGroups calls tank.workspace.v1.WorkspaceService.SetWorkspaceChannelGroups.
+func (c *workspaceServiceClient) SetWorkspaceChannelGroups(ctx context.Context, req *connect.Request[v1.SetWorkspaceChannelGroupsRequest]) (*connect.Response[v1.SetWorkspaceChannelGroupsResponse], error) {
+	return c.setWorkspaceChannelGroups.CallUnary(ctx, req)
 }
 
 // SetLiveAgentStream calls tank.workspace.v1.WorkspaceService.SetLiveAgentStream.
@@ -932,6 +964,8 @@ type WorkspaceServiceHandler interface {
 	GetPreferences(context.Context, *connect.Request[v1.GetPreferencesRequest]) (*connect.Response[v1.GetPreferencesResponse], error)
 	UpdatePreferences(context.Context, *connect.Request[v1.UpdatePreferencesRequest]) (*connect.Response[v1.UpdatePreferencesResponse], error)
 	SetSidebarLayout(context.Context, *connect.Request[v1.SetSidebarLayoutRequest]) (*connect.Response[v1.SetSidebarLayoutResponse], error)
+	GetWorkspaceChannelGroups(context.Context, *connect.Request[v1.GetWorkspaceChannelGroupsRequest]) (*connect.Response[v1.GetWorkspaceChannelGroupsResponse], error)
+	SetWorkspaceChannelGroups(context.Context, *connect.Request[v1.SetWorkspaceChannelGroupsRequest]) (*connect.Response[v1.SetWorkspaceChannelGroupsResponse], error)
 	// Deprecated: the workspace-wide switch, ignored for fan-out. Use SetThreadLiveStream.
 	//
 	// Deprecated: do not use.
@@ -1102,6 +1136,18 @@ func NewWorkspaceServiceHandler(svc WorkspaceServiceHandler, opts ...connect.Han
 		WorkspaceServiceSetSidebarLayoutProcedure,
 		svc.SetSidebarLayout,
 		connect.WithSchema(workspaceServiceMethods.ByName("SetSidebarLayout")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workspaceServiceGetWorkspaceChannelGroupsHandler := connect.NewUnaryHandler(
+		WorkspaceServiceGetWorkspaceChannelGroupsProcedure,
+		svc.GetWorkspaceChannelGroups,
+		connect.WithSchema(workspaceServiceMethods.ByName("GetWorkspaceChannelGroups")),
+		connect.WithHandlerOptions(opts...),
+	)
+	workspaceServiceSetWorkspaceChannelGroupsHandler := connect.NewUnaryHandler(
+		WorkspaceServiceSetWorkspaceChannelGroupsProcedure,
+		svc.SetWorkspaceChannelGroups,
+		connect.WithSchema(workspaceServiceMethods.ByName("SetWorkspaceChannelGroups")),
 		connect.WithHandlerOptions(opts...),
 	)
 	workspaceServiceSetLiveAgentStreamHandler := connect.NewUnaryHandler(
@@ -1342,6 +1388,10 @@ func NewWorkspaceServiceHandler(svc WorkspaceServiceHandler, opts ...connect.Han
 			workspaceServiceUpdatePreferencesHandler.ServeHTTP(w, r)
 		case WorkspaceServiceSetSidebarLayoutProcedure:
 			workspaceServiceSetSidebarLayoutHandler.ServeHTTP(w, r)
+		case WorkspaceServiceGetWorkspaceChannelGroupsProcedure:
+			workspaceServiceGetWorkspaceChannelGroupsHandler.ServeHTTP(w, r)
+		case WorkspaceServiceSetWorkspaceChannelGroupsProcedure:
+			workspaceServiceSetWorkspaceChannelGroupsHandler.ServeHTTP(w, r)
 		case WorkspaceServiceSetLiveAgentStreamProcedure:
 			workspaceServiceSetLiveAgentStreamHandler.ServeHTTP(w, r)
 		case WorkspaceServiceSetThreadLiveStreamProcedure:
@@ -1491,6 +1541,14 @@ func (UnimplementedWorkspaceServiceHandler) UpdatePreferences(context.Context, *
 
 func (UnimplementedWorkspaceServiceHandler) SetSidebarLayout(context.Context, *connect.Request[v1.SetSidebarLayoutRequest]) (*connect.Response[v1.SetSidebarLayoutResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.workspace.v1.WorkspaceService.SetSidebarLayout is not implemented"))
+}
+
+func (UnimplementedWorkspaceServiceHandler) GetWorkspaceChannelGroups(context.Context, *connect.Request[v1.GetWorkspaceChannelGroupsRequest]) (*connect.Response[v1.GetWorkspaceChannelGroupsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.workspace.v1.WorkspaceService.GetWorkspaceChannelGroups is not implemented"))
+}
+
+func (UnimplementedWorkspaceServiceHandler) SetWorkspaceChannelGroups(context.Context, *connect.Request[v1.SetWorkspaceChannelGroupsRequest]) (*connect.Response[v1.SetWorkspaceChannelGroupsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.workspace.v1.WorkspaceService.SetWorkspaceChannelGroups is not implemented"))
 }
 
 func (UnimplementedWorkspaceServiceHandler) SetLiveAgentStream(context.Context, *connect.Request[v1.SetLiveAgentStreamRequest]) (*connect.Response[v1.SetLiveAgentStreamResponse], error) {
