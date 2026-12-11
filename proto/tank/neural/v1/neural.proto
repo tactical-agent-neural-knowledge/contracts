@@ -198,39 +198,41 @@ message StartCallRequest {
   string instructions = 4;
   // Only the transcript: no summary and no todos are written (and none are charged).
   bool transcript_only = 5;
-  // The moments to pull out of the recording, as the developer names them (Robby, 2026-12-11):
-  // a goal or a foul in a game's commentary, a claim or a sponsor read in a podcast, a headline
-  // in a newscast. Each comes back in Call.events at the second it was said, quoted from the
-  // transcript. At most 20 kinds; empty = none.
-  repeated CallEventKind events = 6;
+  // Moments (Robby, 2026-12-11): what to pull out of the recording, as the developer names it.
+  // A goal or a foul in a game's commentary, a claim or a sponsor read in a podcast, a headline
+  // in a newscast, a decision in a meeting, an identity check or a refund offered in a support
+  // call. Each comes back in Call.moments at the second it was said, quoted from the transcript;
+  // a kind with none (a support call where nobody checked identity) is simply not there. At most
+  // 20 kinds; empty = none.
+  repeated CallMomentKind moments = 6;
   // No todos are written (and none are charged): for a recording nobody agrees anything in.
   bool skip_todos = 7;
 }
 
 // One kind of moment to pull out of a recording.
-message CallEventKind {
-  // How each event of this kind is named in Call.events: lower case letters, digits and "_",
+message CallMomentKind {
+  // How each moment of this kind is named in Call.moments: lower case letters, digits and "_",
   // at most 40 ("goal", "guest_claim", "headline").
   string name = 1;
   // What counts as one, in a sentence for the model ("a goal scored by either team, including
   // own goals"). At most 300 characters.
   string description = 2;
-  // What to fill in for each event, named as name is ("team", "player", "score", "minute"). At
-  // most 12. A field the recording does not say is left out of CallEvent.fields.
+  // What to fill in for each moment, named as name is ("team", "player", "score", "minute"). At
+  // most 12. A field the recording does not say is left out of CallMoment.fields.
   repeated string fields = 3;
 }
 
 // One moment pulled out of a recording.
-message CallEvent {
-  // The CallEventKind's name.
+message CallMoment {
+  // The CallMomentKind's name.
   string kind = 1;
-  // The event in a few words ("Saka scores, Arsenal lead 2-1").
+  // The moment in a few words ("Saka scores, Arsenal lead 2-1").
   string text = 2;
   // The second of the recording the quote begins in.
   double at_seconds = 3;
   // The kind's fields the recording says, by name.
   map<string, string> fields = 4;
-  // Copied word for word from the transcript: an event without one is dropped.
+  // Copied word for word from the transcript: a moment without one is dropped.
   string quote = 5;
   // Said as a guess, a rumour or a maybe ("that looks like it might be offside") rather than as
   // what happened.
@@ -289,8 +291,8 @@ message Call {
   google.protobuf.Timestamp created_at = 14;
   // Unset until the call is done or failed.
   google.protobuf.Timestamp finished_at = 15;
-  // The moments StartCallRequest.events asked for, in the order they were said.
-  repeated CallEvent events = 16;
+  // The moments StartCallRequest.moments asked for, in the order they were said.
+  repeated CallMoment moments = 16;
 }
 
 // Called with an API key: "Authorization: Bearer <key>".
