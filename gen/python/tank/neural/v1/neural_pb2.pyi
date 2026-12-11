@@ -222,18 +222,55 @@ class ChatResult(_message.Message):
     def __init__(self, text: _Optional[str] = ..., tool_calls: _Optional[_Iterable[_Union[ToolCall, _Mapping]]] = ..., done: _Optional[_Union[ChatDone, _Mapping]] = ...) -> None: ...
 
 class StartCallRequest(_message.Message):
-    __slots__ = ("file_id", "language", "application", "instructions", "transcript_only")
+    __slots__ = ("file_id", "language", "application", "instructions", "transcript_only", "moments", "skip_todos")
     FILE_ID_FIELD_NUMBER: _ClassVar[int]
     LANGUAGE_FIELD_NUMBER: _ClassVar[int]
     APPLICATION_FIELD_NUMBER: _ClassVar[int]
     INSTRUCTIONS_FIELD_NUMBER: _ClassVar[int]
     TRANSCRIPT_ONLY_FIELD_NUMBER: _ClassVar[int]
+    MOMENTS_FIELD_NUMBER: _ClassVar[int]
+    SKIP_TODOS_FIELD_NUMBER: _ClassVar[int]
     file_id: str
     language: str
     application: str
     instructions: str
     transcript_only: bool
-    def __init__(self, file_id: _Optional[str] = ..., language: _Optional[str] = ..., application: _Optional[str] = ..., instructions: _Optional[str] = ..., transcript_only: bool = ...) -> None: ...
+    moments: _containers.RepeatedCompositeFieldContainer[CallMomentKind]
+    skip_todos: bool
+    def __init__(self, file_id: _Optional[str] = ..., language: _Optional[str] = ..., application: _Optional[str] = ..., instructions: _Optional[str] = ..., transcript_only: bool = ..., moments: _Optional[_Iterable[_Union[CallMomentKind, _Mapping]]] = ..., skip_todos: bool = ...) -> None: ...
+
+class CallMomentKind(_message.Message):
+    __slots__ = ("name", "description", "fields")
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
+    FIELDS_FIELD_NUMBER: _ClassVar[int]
+    name: str
+    description: str
+    fields: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, name: _Optional[str] = ..., description: _Optional[str] = ..., fields: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class CallMoment(_message.Message):
+    __slots__ = ("kind", "text", "at_seconds", "fields", "quote", "hedged")
+    class FieldsEntry(_message.Message):
+        __slots__ = ("key", "value")
+        KEY_FIELD_NUMBER: _ClassVar[int]
+        VALUE_FIELD_NUMBER: _ClassVar[int]
+        key: str
+        value: str
+        def __init__(self, key: _Optional[str] = ..., value: _Optional[str] = ...) -> None: ...
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    AT_SECONDS_FIELD_NUMBER: _ClassVar[int]
+    FIELDS_FIELD_NUMBER: _ClassVar[int]
+    QUOTE_FIELD_NUMBER: _ClassVar[int]
+    HEDGED_FIELD_NUMBER: _ClassVar[int]
+    kind: str
+    text: str
+    at_seconds: float
+    fields: _containers.ScalarMap[str, str]
+    quote: str
+    hedged: bool
+    def __init__(self, kind: _Optional[str] = ..., text: _Optional[str] = ..., at_seconds: _Optional[float] = ..., fields: _Optional[_Mapping[str, str]] = ..., quote: _Optional[str] = ..., hedged: bool = ...) -> None: ...
 
 class StartCallResponse(_message.Message):
     __slots__ = ("call",)
@@ -276,7 +313,7 @@ class CallTodo(_message.Message):
     def __init__(self, text: _Optional[str] = ..., owner: _Optional[str] = ..., due: _Optional[str] = ..., quote: _Optional[str] = ...) -> None: ...
 
 class Call(_message.Message):
-    __slots__ = ("id", "status", "error", "file_id", "application", "duration_seconds", "transcript", "segments", "summary", "todos", "input_tokens", "output_tokens", "charge_usd", "created_at", "finished_at")
+    __slots__ = ("id", "status", "error", "file_id", "application", "duration_seconds", "transcript", "segments", "summary", "todos", "input_tokens", "output_tokens", "charge_usd", "created_at", "finished_at", "moments")
     ID_FIELD_NUMBER: _ClassVar[int]
     STATUS_FIELD_NUMBER: _ClassVar[int]
     ERROR_FIELD_NUMBER: _ClassVar[int]
@@ -292,6 +329,7 @@ class Call(_message.Message):
     CHARGE_USD_FIELD_NUMBER: _ClassVar[int]
     CREATED_AT_FIELD_NUMBER: _ClassVar[int]
     FINISHED_AT_FIELD_NUMBER: _ClassVar[int]
+    MOMENTS_FIELD_NUMBER: _ClassVar[int]
     id: str
     status: str
     error: str
@@ -307,4 +345,5 @@ class Call(_message.Message):
     charge_usd: float
     created_at: _timestamp_pb2.Timestamp
     finished_at: _timestamp_pb2.Timestamp
-    def __init__(self, id: _Optional[str] = ..., status: _Optional[str] = ..., error: _Optional[str] = ..., file_id: _Optional[str] = ..., application: _Optional[str] = ..., duration_seconds: _Optional[float] = ..., transcript: _Optional[str] = ..., segments: _Optional[_Iterable[_Union[CallSegment, _Mapping]]] = ..., summary: _Optional[str] = ..., todos: _Optional[_Iterable[_Union[CallTodo, _Mapping]]] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., charge_usd: _Optional[float] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., finished_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    moments: _containers.RepeatedCompositeFieldContainer[CallMoment]
+    def __init__(self, id: _Optional[str] = ..., status: _Optional[str] = ..., error: _Optional[str] = ..., file_id: _Optional[str] = ..., application: _Optional[str] = ..., duration_seconds: _Optional[float] = ..., transcript: _Optional[str] = ..., segments: _Optional[_Iterable[_Union[CallSegment, _Mapping]]] = ..., summary: _Optional[str] = ..., todos: _Optional[_Iterable[_Union[CallTodo, _Mapping]]] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., charge_usd: _Optional[float] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., finished_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., moments: _Optional[_Iterable[_Union[CallMoment, _Mapping]]] = ...) -> None: ...
