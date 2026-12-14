@@ -593,7 +593,10 @@ message SpendByDay {
 }
 // Who ran it: the Tread's own agents, Crew members, or an Ops team.
 message SpendByKind {
-  string kind = 1;  // tread | crew | ops | neural | neural_api | standing | warm | predicted | overdrive_fee
+  // tread | crew | ops | neural | neural_api | standing | warm | predicted | overdrive_fee | delivery
+  // delivery: TANK checks, builds and deploys of the workspace's repositories:
+  // agent.delivery_usage at the metered price. Counted in the totals like the agent lines.
+  string kind = 1;
   int32 runs_month = 2;
   double spend_month_usd = 3;
   int32 runs_today = 4;
@@ -602,6 +605,11 @@ message SpendByKind {
   // warm for the next ask, where runs_month counts the sandboxes) it is what keeping them
   // warm may cost the workspace a month, the cap agent-control enforced.
   double cap_month_usd = 6;
+  // The line's name and one sentence about it, written by the server (for kind "delivery":
+  // "Checks, builds and deploys" and how many jobs and machine hours). Empty for kinds the
+  // clients still name themselves.
+  string label = 7;
+  string detail = 8;
 }
 // Spend: the whole picture of the workspace's agent money. Dollars are at the Tread rate,
 // the number Books books. A member sees the Treads they belong to and the public ones; a
