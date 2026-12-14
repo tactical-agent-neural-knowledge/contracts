@@ -88,18 +88,20 @@ class Workspace(_message.Message):
     def __init__(self, id: _Optional[str] = ..., slug: _Optional[str] = ..., name: _Optional[str] = ..., icon_url: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., theme: _Optional[_Union[Theme, _Mapping]] = ..., icon_file_id: _Optional[str] = ..., neural_involvement: _Optional[int] = ..., onboarding: bool = ...) -> None: ...
 
 class WorkspaceTool(_message.Message):
-    __slots__ = ("name", "category", "status", "source", "added_at")
+    __slots__ = ("name", "category", "status", "source", "added_at", "offer")
     NAME_FIELD_NUMBER: _ClassVar[int]
     CATEGORY_FIELD_NUMBER: _ClassVar[int]
     STATUS_FIELD_NUMBER: _ClassVar[int]
     SOURCE_FIELD_NUMBER: _ClassVar[int]
     ADDED_AT_FIELD_NUMBER: _ClassVar[int]
+    OFFER_FIELD_NUMBER: _ClassVar[int]
     name: str
     category: str
     status: str
     source: str
     added_at: _timestamp_pb2.Timestamp
-    def __init__(self, name: _Optional[str] = ..., category: _Optional[str] = ..., status: _Optional[str] = ..., source: _Optional[str] = ..., added_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    offer: str
+    def __init__(self, name: _Optional[str] = ..., category: _Optional[str] = ..., status: _Optional[str] = ..., source: _Optional[str] = ..., added_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., offer: _Optional[str] = ...) -> None: ...
 
 class Theme(_message.Message):
     __slots__ = ("description", "name", "scheme", "primary", "secondary", "background", "surface", "on_surface", "accent")
