@@ -66,7 +66,7 @@ IMAGE_TASK_FILL: ImageTask
 IMAGE_TASK_EXPAND: ImageTask
 
 class Workspace(_message.Message):
-    __slots__ = ("id", "slug", "name", "icon_url", "created_at", "theme", "icon_file_id", "neural_involvement")
+    __slots__ = ("id", "slug", "name", "icon_url", "created_at", "theme", "icon_file_id", "neural_involvement", "onboarding")
     ID_FIELD_NUMBER: _ClassVar[int]
     SLUG_FIELD_NUMBER: _ClassVar[int]
     NAME_FIELD_NUMBER: _ClassVar[int]
@@ -75,6 +75,7 @@ class Workspace(_message.Message):
     THEME_FIELD_NUMBER: _ClassVar[int]
     ICON_FILE_ID_FIELD_NUMBER: _ClassVar[int]
     NEURAL_INVOLVEMENT_FIELD_NUMBER: _ClassVar[int]
+    ONBOARDING_FIELD_NUMBER: _ClassVar[int]
     id: str
     slug: str
     name: str
@@ -83,7 +84,22 @@ class Workspace(_message.Message):
     theme: Theme
     icon_file_id: str
     neural_involvement: int
-    def __init__(self, id: _Optional[str] = ..., slug: _Optional[str] = ..., name: _Optional[str] = ..., icon_url: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., theme: _Optional[_Union[Theme, _Mapping]] = ..., icon_file_id: _Optional[str] = ..., neural_involvement: _Optional[int] = ...) -> None: ...
+    onboarding: bool
+    def __init__(self, id: _Optional[str] = ..., slug: _Optional[str] = ..., name: _Optional[str] = ..., icon_url: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., theme: _Optional[_Union[Theme, _Mapping]] = ..., icon_file_id: _Optional[str] = ..., neural_involvement: _Optional[int] = ..., onboarding: bool = ...) -> None: ...
+
+class WorkspaceTool(_message.Message):
+    __slots__ = ("name", "category", "status", "source", "added_at")
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    CATEGORY_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    SOURCE_FIELD_NUMBER: _ClassVar[int]
+    ADDED_AT_FIELD_NUMBER: _ClassVar[int]
+    name: str
+    category: str
+    status: str
+    source: str
+    added_at: _timestamp_pb2.Timestamp
+    def __init__(self, name: _Optional[str] = ..., category: _Optional[str] = ..., status: _Optional[str] = ..., source: _Optional[str] = ..., added_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class Theme(_message.Message):
     __slots__ = ("description", "name", "scheme", "primary", "secondary", "background", "surface", "on_surface", "accent")
@@ -174,7 +190,7 @@ class GetBootstrapRequest(_message.Message):
     def __init__(self, workspace_id: _Optional[str] = ...) -> None: ...
 
 class GetBootstrapResponse(_message.Message):
-    __slots__ = ("workspace", "me", "channels", "read_states", "members", "custom_emoji_hash", "unread_notification_count", "preferences", "user_groups", "entitlements", "thread_read_states", "thread_live_streams", "thread_live_stream_default")
+    __slots__ = ("workspace", "me", "channels", "read_states", "members", "custom_emoji_hash", "unread_notification_count", "preferences", "user_groups", "entitlements", "thread_read_states", "thread_live_streams", "thread_live_stream_default", "tools")
     WORKSPACE_FIELD_NUMBER: _ClassVar[int]
     ME_FIELD_NUMBER: _ClassVar[int]
     CHANNELS_FIELD_NUMBER: _ClassVar[int]
@@ -188,6 +204,7 @@ class GetBootstrapResponse(_message.Message):
     THREAD_READ_STATES_FIELD_NUMBER: _ClassVar[int]
     THREAD_LIVE_STREAMS_FIELD_NUMBER: _ClassVar[int]
     THREAD_LIVE_STREAM_DEFAULT_FIELD_NUMBER: _ClassVar[int]
+    TOOLS_FIELD_NUMBER: _ClassVar[int]
     workspace: Workspace
     me: Member
     channels: _containers.RepeatedCompositeFieldContainer[_channel_pb2.Channel]
@@ -201,7 +218,8 @@ class GetBootstrapResponse(_message.Message):
     thread_read_states: _containers.RepeatedCompositeFieldContainer[_channel_pb2.ThreadReadState]
     thread_live_streams: _containers.RepeatedCompositeFieldContainer[ThreadLiveStream]
     thread_live_stream_default: bool
-    def __init__(self, workspace: _Optional[_Union[Workspace, _Mapping]] = ..., me: _Optional[_Union[Member, _Mapping]] = ..., channels: _Optional[_Iterable[_Union[_channel_pb2.Channel, _Mapping]]] = ..., read_states: _Optional[_Iterable[_Union[_channel_pb2.ChannelReadState, _Mapping]]] = ..., members: _Optional[_Iterable[_Union[Member, _Mapping]]] = ..., custom_emoji_hash: _Optional[str] = ..., unread_notification_count: _Optional[int] = ..., preferences: _Optional[_Union[Preferences, _Mapping]] = ..., user_groups: _Optional[_Iterable[_Union[UserGroup, _Mapping]]] = ..., entitlements: _Optional[_Union[Entitlements, _Mapping]] = ..., thread_read_states: _Optional[_Iterable[_Union[_channel_pb2.ThreadReadState, _Mapping]]] = ..., thread_live_streams: _Optional[_Iterable[_Union[ThreadLiveStream, _Mapping]]] = ..., thread_live_stream_default: bool = ...) -> None: ...
+    tools: _containers.RepeatedCompositeFieldContainer[WorkspaceTool]
+    def __init__(self, workspace: _Optional[_Union[Workspace, _Mapping]] = ..., me: _Optional[_Union[Member, _Mapping]] = ..., channels: _Optional[_Iterable[_Union[_channel_pb2.Channel, _Mapping]]] = ..., read_states: _Optional[_Iterable[_Union[_channel_pb2.ChannelReadState, _Mapping]]] = ..., members: _Optional[_Iterable[_Union[Member, _Mapping]]] = ..., custom_emoji_hash: _Optional[str] = ..., unread_notification_count: _Optional[int] = ..., preferences: _Optional[_Union[Preferences, _Mapping]] = ..., user_groups: _Optional[_Iterable[_Union[UserGroup, _Mapping]]] = ..., entitlements: _Optional[_Union[Entitlements, _Mapping]] = ..., thread_read_states: _Optional[_Iterable[_Union[_channel_pb2.ThreadReadState, _Mapping]]] = ..., thread_live_streams: _Optional[_Iterable[_Union[ThreadLiveStream, _Mapping]]] = ..., thread_live_stream_default: bool = ..., tools: _Optional[_Iterable[_Union[WorkspaceTool, _Mapping]]] = ...) -> None: ...
 
 class Entitlements(_message.Message):
     __slots__ = ("plan", "agent_runs", "neural_vault", "agent_runs_used", "agent_runs_limit", "vault_queries_used", "vault_queries_limit", "contact_email", "conditional_sends", "addons", "agent_usage_cents", "agent_cap_cents", "payment_state", "agent_time_state", "agent_time_available_cents", "agent_time_low_cents", "agent_time_auto_refill", "neural_agent")
