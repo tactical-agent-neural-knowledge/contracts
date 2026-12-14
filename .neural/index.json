@@ -1,15 +1,15 @@
 {
   "generated_by": "TANK Neural Knowledge",
-  "commit": "54f5f6a4765777a35e597f8e15fc58b597458a3a",
-  "refreshed_at": "2026-12-14T00:38:29.893Z",
+  "commit": "1d7062f86db4891e8f77b2c6e6ce84a3364e30b7",
+  "refreshed_at": "2026-12-14T00:40:21.315Z",
   "areas": {
     ".": {
       "neurons": ".neural/neurons/root.md",
       "hot": [
         "AGENTS.md",
-        "README.md",
         "CLAUDE.md",
         "Makefile",
+        "README.md",
         "buf.gen.yaml",
         "buf.yaml"
       ],
@@ -28,11 +28,11 @@
       "neurons": ".neural/neurons/proto.md",
       "hot": [
         "proto/tank/agentctl/v1/agentctl.proto",
+        "proto/tank/platform/v1/platform.proto",
+        "proto/tank/thinktank/v1/thinktank.proto",
         "proto/tank/agent/v1/agent.proto",
-        "proto/tank/ai/v1/ai.proto",
-        "proto/tank/workspace/v1/workspace.proto",
-        "proto/tank/board/v1/board.proto",
-        "proto/tank/platform/v1/platform.proto"
+        "proto/tank/calendar/v1/calendar.proto",
+        "proto/tank/events/v1/events.proto"
       ],
       "files": [
         "proto/tank/access/v1/access.proto",
