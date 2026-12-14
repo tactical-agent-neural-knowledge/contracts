@@ -1,7 +1,7 @@
 {
   "generated_by": "TANK Neural Knowledge",
-  "commit": "fb0e6d6d2d8a2e9b72acc23f2ddd81ba2f22ada8",
-  "refreshed_at": "2026-12-07T00:07:17.266Z",
+  "commit": "54f5f6a4765777a35e597f8e15fc58b597458a3a",
+  "refreshed_at": "2026-12-14T00:38:29.893Z",
   "areas": {
     ".": {
       "neurons": ".neural/neurons/root.md",
@@ -30,8 +30,8 @@
         "proto/tank/agentctl/v1/agentctl.proto",
         "proto/tank/agent/v1/agent.proto",
         "proto/tank/ai/v1/ai.proto",
-        "proto/tank/board/v1/board.proto",
         "proto/tank/workspace/v1/workspace.proto",
+        "proto/tank/board/v1/board.proto",
         "proto/tank/platform/v1/platform.proto"
       ],
       "files": [
@@ -59,6 +59,7 @@
         "proto/tank/envvars/v1/envvars.proto",
         "proto/tank/events/v1/events.proto",
         "proto/tank/files/v1/files.proto",
+        "proto/tank/gallery/v1/gallery.proto",
         "proto/tank/guardrails/v1/guardrails.proto",
         "proto/tank/guide/v1/guide.proto",
         "proto/tank/hosting/v1/hosting.proto",
@@ -87,11 +88,15 @@
       "neurons": ".neural/neurons/wire.md",
       "hot": [
         "wire/sidebar_test.go",
-        "wire/theme_test.go"
+        "wire/taskstage_test.go",
+        "wire/theme_test.go",
+        "wire/thinktank_live_test.go"
       ],
       "files": [
         "wire/sidebar_test.go",
-        "wire/theme_test.go"
+        "wire/taskstage_test.go",
+        "wire/theme_test.go",
+        "wire/thinktank_live_test.go"
       ]
     }
   }

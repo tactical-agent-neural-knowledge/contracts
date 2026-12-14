@@ -1,4 +1,4 @@
-# Neural Knowledge by TANK · refreshed 2026-12-07 · fb0e6d6d2d8a
+# Neural Knowledge by TANK · refreshed 2026-12-14 · 54f5f6a47657
 
 This repository is the single source of truth for every wire contract between TANK's services. Hand-written Protocol Buffer definitions live under `proto/tank/<domain>/v1/`; generated Go, TypeScript and Python bindings are committed under `gen/` so consumers never fetch at build time. A change to a `.proto` file lands in the same PR as the regenerated output for all three languages, and TANK's checks reject a PR whose `gen/` is stale.
 
@@ -18,7 +18,7 @@ go test ./wire/                                                  # round-trip te
 ## Areas
 
 - `.` — repo root: Makefile, buf.yaml, buf.gen.yaml, go.mod, CLAUDE.md; read `.neural/neurons/root.md`
-- `proto` — 46 `.proto` files, one package per domain under `proto/tank/<domain>/v1/`; read `.neural/neurons/proto.md`
+- `proto` — 47 `.proto` files, one package per domain under `proto/tank/<domain>/v1/`; read `.neural/neurons/proto.md`
 - `wire` — Go round-trip tests over the generated bindings in `gen/go`; read `.neural/neurons/wire.md`
 
 ## Rules
