@@ -41,3 +41,23 @@ func TestTranscriptsCarryWordsAndFixes(t *testing.T) {
 		}
 	}
 }
+
+// The person sharing their screen sends a still now and then, read for the words the call will
+// hear (transcription, second list 3).
+func TestAShareSendsItsScreenToBeRead(t *testing.T) {
+	d, err := protoregistry.GlobalFiles.FindDescriptorByName("tank.thinktank.v1.ThinkTankService")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if d.(protoreflect.ServiceDescriptor).Methods().ByName("SendScreenFrame") == nil {
+		t.Fatal("no ThinkTankService.SendScreenFrame")
+	}
+	for _, f := range []protoreflect.Name{"think_tank_id", "image", "mime_type"} {
+		if message(t, "tank.thinktank.v1.SendScreenFrameRequest").Fields().ByName(f) == nil {
+			t.Errorf("SendScreenFrameRequest has no %s", f)
+		}
+	}
+	if message(t, "tank.thinktank.v1.SendScreenFrameResponse").Fields().ByName("read") == nil {
+		t.Error("SendScreenFrameResponse has no read")
+	}
+}

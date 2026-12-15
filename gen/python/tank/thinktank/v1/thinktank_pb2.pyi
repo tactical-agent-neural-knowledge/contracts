@@ -1486,6 +1486,22 @@ class SendWhiteboardSnapshotResponse(_message.Message):
     text: str
     def __init__(self, text: _Optional[str] = ...) -> None: ...
 
+class SendScreenFrameRequest(_message.Message):
+    __slots__ = ("think_tank_id", "image", "mime_type")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    IMAGE_FIELD_NUMBER: _ClassVar[int]
+    MIME_TYPE_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    image: bytes
+    mime_type: str
+    def __init__(self, think_tank_id: _Optional[str] = ..., image: _Optional[bytes] = ..., mime_type: _Optional[str] = ...) -> None: ...
+
+class SendScreenFrameResponse(_message.Message):
+    __slots__ = ("read",)
+    READ_FIELD_NUMBER: _ClassVar[int]
+    read: bool
+    def __init__(self, read: bool = ...) -> None: ...
+
 class ShareBoardRequest(_message.Message):
     __slots__ = ("think_tank_id", "board_id", "frame_id")
     THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]

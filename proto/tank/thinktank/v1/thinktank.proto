@@ -664,6 +664,18 @@ message TranslatedLine {
 message SendWhiteboardSnapshotRequest { string think_tank_id = 1; bytes image = 2; string mime_type = 3; }
 message SendWhiteboardSnapshotResponse { string text = 1; } // what Neural read off it
 
+// A still of the screen the caller is sharing, sent about every ten seconds while they share.
+// TANK's own vision model reads the words on it so the call is heard spelling them the way the
+// screen does. The picture is never stored; only the person sharing may send one.
+message SendScreenFrameRequest {
+  string think_tank_id = 1;
+  bytes image = 2;      // JPEG, PNG or WebP, at most 2 MB
+  string mime_type = 3;
+}
+message SendScreenFrameResponse {
+  bool read = 1; // false when a frame was read moments ago or the vision model is away
+}
+
 // Open a Blueprint board on the stage, replacing any board already there. Ends nobody's screen share.
 message ShareBoardRequest { string think_tank_id = 1; string board_id = 2; string frame_id = 3; }
 message ShareBoardResponse { ThinkTank think_tank = 1; }
@@ -707,6 +719,7 @@ service ThinkTankService {
   rpc GetRecording(GetRecordingRequest) returns (GetRecordingResponse);
   rpc ListTranscript(ListTranscriptRequest) returns (ListTranscriptResponse);
   rpc FixTranscript(FixTranscriptRequest) returns (FixTranscriptResponse);
+  rpc SendScreenFrame(SendScreenFrameRequest) returns (SendScreenFrameResponse);
   rpc ListTaskCandidates(ListTaskCandidatesRequest) returns (ListTaskCandidatesResponse);
   rpc DecideTaskCandidate(DecideTaskCandidateRequest) returns (DecideTaskCandidateResponse);
   rpc SetNeural(SetNeuralRequest) returns (SetNeuralResponse);

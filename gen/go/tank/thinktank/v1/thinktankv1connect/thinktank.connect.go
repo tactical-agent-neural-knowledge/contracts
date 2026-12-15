@@ -92,6 +92,9 @@ const (
 	// ThinkTankServiceFixTranscriptProcedure is the fully-qualified name of the ThinkTankService's
 	// FixTranscript RPC.
 	ThinkTankServiceFixTranscriptProcedure = "/tank.thinktank.v1.ThinkTankService/FixTranscript"
+	// ThinkTankServiceSendScreenFrameProcedure is the fully-qualified name of the ThinkTankService's
+	// SendScreenFrame RPC.
+	ThinkTankServiceSendScreenFrameProcedure = "/tank.thinktank.v1.ThinkTankService/SendScreenFrame"
 	// ThinkTankServiceListTaskCandidatesProcedure is the fully-qualified name of the ThinkTankService's
 	// ListTaskCandidates RPC.
 	ThinkTankServiceListTaskCandidatesProcedure = "/tank.thinktank.v1.ThinkTankService/ListTaskCandidates"
@@ -243,6 +246,7 @@ type ThinkTankServiceClient interface {
 	GetRecording(context.Context, *connect.Request[v1.GetRecordingRequest]) (*connect.Response[v1.GetRecordingResponse], error)
 	ListTranscript(context.Context, *connect.Request[v1.ListTranscriptRequest]) (*connect.Response[v1.ListTranscriptResponse], error)
 	FixTranscript(context.Context, *connect.Request[v1.FixTranscriptRequest]) (*connect.Response[v1.FixTranscriptResponse], error)
+	SendScreenFrame(context.Context, *connect.Request[v1.SendScreenFrameRequest]) (*connect.Response[v1.SendScreenFrameResponse], error)
 	ListTaskCandidates(context.Context, *connect.Request[v1.ListTaskCandidatesRequest]) (*connect.Response[v1.ListTaskCandidatesResponse], error)
 	DecideTaskCandidate(context.Context, *connect.Request[v1.DecideTaskCandidateRequest]) (*connect.Response[v1.DecideTaskCandidateResponse], error)
 	SetNeural(context.Context, *connect.Request[v1.SetNeuralRequest]) (*connect.Response[v1.SetNeuralResponse], error)
@@ -406,6 +410,12 @@ func NewThinkTankServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			httpClient,
 			baseURL+ThinkTankServiceFixTranscriptProcedure,
 			connect.WithSchema(thinkTankServiceMethods.ByName("FixTranscript")),
+			connect.WithClientOptions(opts...),
+		),
+		sendScreenFrame: connect.NewClient[v1.SendScreenFrameRequest, v1.SendScreenFrameResponse](
+			httpClient,
+			baseURL+ThinkTankServiceSendScreenFrameProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("SendScreenFrame")),
 			connect.WithClientOptions(opts...),
 		),
 		listTaskCandidates: connect.NewClient[v1.ListTaskCandidatesRequest, v1.ListTaskCandidatesResponse](
@@ -660,6 +670,7 @@ type thinkTankServiceClient struct {
 	getRecording             *connect.Client[v1.GetRecordingRequest, v1.GetRecordingResponse]
 	listTranscript           *connect.Client[v1.ListTranscriptRequest, v1.ListTranscriptResponse]
 	fixTranscript            *connect.Client[v1.FixTranscriptRequest, v1.FixTranscriptResponse]
+	sendScreenFrame          *connect.Client[v1.SendScreenFrameRequest, v1.SendScreenFrameResponse]
 	listTaskCandidates       *connect.Client[v1.ListTaskCandidatesRequest, v1.ListTaskCandidatesResponse]
 	decideTaskCandidate      *connect.Client[v1.DecideTaskCandidateRequest, v1.DecideTaskCandidateResponse]
 	setNeural                *connect.Client[v1.SetNeuralRequest, v1.SetNeuralResponse]
@@ -793,6 +804,11 @@ func (c *thinkTankServiceClient) ListTranscript(ctx context.Context, req *connec
 // FixTranscript calls tank.thinktank.v1.ThinkTankService.FixTranscript.
 func (c *thinkTankServiceClient) FixTranscript(ctx context.Context, req *connect.Request[v1.FixTranscriptRequest]) (*connect.Response[v1.FixTranscriptResponse], error) {
 	return c.fixTranscript.CallUnary(ctx, req)
+}
+
+// SendScreenFrame calls tank.thinktank.v1.ThinkTankService.SendScreenFrame.
+func (c *thinkTankServiceClient) SendScreenFrame(ctx context.Context, req *connect.Request[v1.SendScreenFrameRequest]) (*connect.Response[v1.SendScreenFrameResponse], error) {
+	return c.sendScreenFrame.CallUnary(ctx, req)
 }
 
 // ListTaskCandidates calls tank.thinktank.v1.ThinkTankService.ListTaskCandidates.
@@ -1006,6 +1022,7 @@ type ThinkTankServiceHandler interface {
 	GetRecording(context.Context, *connect.Request[v1.GetRecordingRequest]) (*connect.Response[v1.GetRecordingResponse], error)
 	ListTranscript(context.Context, *connect.Request[v1.ListTranscriptRequest]) (*connect.Response[v1.ListTranscriptResponse], error)
 	FixTranscript(context.Context, *connect.Request[v1.FixTranscriptRequest]) (*connect.Response[v1.FixTranscriptResponse], error)
+	SendScreenFrame(context.Context, *connect.Request[v1.SendScreenFrameRequest]) (*connect.Response[v1.SendScreenFrameResponse], error)
 	ListTaskCandidates(context.Context, *connect.Request[v1.ListTaskCandidatesRequest]) (*connect.Response[v1.ListTaskCandidatesResponse], error)
 	DecideTaskCandidate(context.Context, *connect.Request[v1.DecideTaskCandidateRequest]) (*connect.Response[v1.DecideTaskCandidateResponse], error)
 	SetNeural(context.Context, *connect.Request[v1.SetNeuralRequest]) (*connect.Response[v1.SetNeuralResponse], error)
@@ -1165,6 +1182,12 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 		ThinkTankServiceFixTranscriptProcedure,
 		svc.FixTranscript,
 		connect.WithSchema(thinkTankServiceMethods.ByName("FixTranscript")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceSendScreenFrameHandler := connect.NewUnaryHandler(
+		ThinkTankServiceSendScreenFrameProcedure,
+		svc.SendScreenFrame,
+		connect.WithSchema(thinkTankServiceMethods.ByName("SendScreenFrame")),
 		connect.WithHandlerOptions(opts...),
 	)
 	thinkTankServiceListTaskCandidatesHandler := connect.NewUnaryHandler(
@@ -1435,6 +1458,8 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 			thinkTankServiceListTranscriptHandler.ServeHTTP(w, r)
 		case ThinkTankServiceFixTranscriptProcedure:
 			thinkTankServiceFixTranscriptHandler.ServeHTTP(w, r)
+		case ThinkTankServiceSendScreenFrameProcedure:
+			thinkTankServiceSendScreenFrameHandler.ServeHTTP(w, r)
 		case ThinkTankServiceListTaskCandidatesProcedure:
 			thinkTankServiceListTaskCandidatesHandler.ServeHTTP(w, r)
 		case ThinkTankServiceDecideTaskCandidateProcedure:
@@ -1594,6 +1619,10 @@ func (UnimplementedThinkTankServiceHandler) ListTranscript(context.Context, *con
 
 func (UnimplementedThinkTankServiceHandler) FixTranscript(context.Context, *connect.Request[v1.FixTranscriptRequest]) (*connect.Response[v1.FixTranscriptResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.FixTranscript is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) SendScreenFrame(context.Context, *connect.Request[v1.SendScreenFrameRequest]) (*connect.Response[v1.SendScreenFrameResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.SendScreenFrame is not implemented"))
 }
 
 func (UnimplementedThinkTankServiceHandler) ListTaskCandidates(context.Context, *connect.Request[v1.ListTaskCandidatesRequest]) (*connect.Response[v1.ListTaskCandidatesResponse], error) {
