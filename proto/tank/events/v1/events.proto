@@ -298,6 +298,23 @@ message ThinkTankCandidatesChanged {
   string think_tank_id = 1;
   repeated tank.thinktank.v1.TaskCandidate candidates = 2;
 }
+// think_tank.layers.changed on the same subjects: Neural heard something new (a speaker's
+// point, the agenda moving on, the room's mood, a task to ribbon). Context cards are not in
+// it: each goes only to the people who may open it, as think_tank.context on their subject.
+message ThinkTankLayersChanged {
+  tank.thinktank.v1.LiveLayers layers = 1;
+}
+// think_tank.context on evt.{ws}.user.{uid} for each person who may open what was pulled up.
+message ThinkTankContext {
+  string think_tank_id = 1;
+  tank.thinktank.v1.ContextCard card = 2;
+}
+// think_tank.translated on evt.{ws}.user.{uid}: a live line in the subtitles language that
+// person chose.
+message ThinkTankTranslated {
+  string think_tank_id = 1;
+  tank.thinktank.v1.TranslatedLine line = 2;
+}
 // member.role_changed on evt.{ws}.ws and on the member's user subject.
 message MemberRoleChanged {
   tank.workspace.v1.Member member = 1;

@@ -107,7 +107,7 @@ class GuestInvite(_message.Message):
     def __init__(self, email: _Optional[str] = ..., name: _Optional[str] = ...) -> None: ...
 
 class CalendarEvent(_message.Message):
-    __slots__ = ("id", "workspace_id", "organizer_id", "kind", "title", "description", "location", "starts_at", "ends_at", "all_day", "availability", "audience", "channel_id", "attendees", "think_tank", "scheduled_id", "think_tank_id", "neural_enabled", "recurrence", "my_response", "occurrence_start", "time_zone", "cancelled", "reminder_minutes", "guests", "notes_canvas_id")
+    __slots__ = ("id", "workspace_id", "organizer_id", "kind", "title", "description", "location", "starts_at", "ends_at", "all_day", "availability", "audience", "channel_id", "attendees", "think_tank", "scheduled_id", "think_tank_id", "neural_enabled", "recurrence", "my_response", "occurrence_start", "time_zone", "cancelled", "reminder_minutes", "guests", "notes_canvas_id", "agenda")
     ID_FIELD_NUMBER: _ClassVar[int]
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     ORGANIZER_ID_FIELD_NUMBER: _ClassVar[int]
@@ -134,6 +134,7 @@ class CalendarEvent(_message.Message):
     REMINDER_MINUTES_FIELD_NUMBER: _ClassVar[int]
     GUESTS_FIELD_NUMBER: _ClassVar[int]
     NOTES_CANVAS_ID_FIELD_NUMBER: _ClassVar[int]
+    AGENDA_FIELD_NUMBER: _ClassVar[int]
     id: str
     workspace_id: str
     organizer_id: str
@@ -160,10 +161,19 @@ class CalendarEvent(_message.Message):
     reminder_minutes: _containers.RepeatedScalarFieldContainer[int]
     guests: _containers.RepeatedCompositeFieldContainer[Guest]
     notes_canvas_id: str
-    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., organizer_id: _Optional[str] = ..., kind: _Optional[_Union[EventKind, str]] = ..., title: _Optional[str] = ..., description: _Optional[str] = ..., location: _Optional[str] = ..., starts_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ends_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., all_day: bool = ..., availability: _Optional[_Union[Availability, str]] = ..., audience: _Optional[_Union[Audience, str]] = ..., channel_id: _Optional[str] = ..., attendees: _Optional[_Iterable[_Union[Attendee, _Mapping]]] = ..., think_tank: bool = ..., scheduled_id: _Optional[str] = ..., think_tank_id: _Optional[str] = ..., neural_enabled: bool = ..., recurrence: _Optional[_Union[Recurrence, _Mapping]] = ..., my_response: _Optional[_Union[Response, str]] = ..., occurrence_start: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., time_zone: _Optional[str] = ..., cancelled: bool = ..., reminder_minutes: _Optional[_Iterable[int]] = ..., guests: _Optional[_Iterable[_Union[Guest, _Mapping]]] = ..., notes_canvas_id: _Optional[str] = ...) -> None: ...
+    agenda: _containers.RepeatedCompositeFieldContainer[AgendaEntry]
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., organizer_id: _Optional[str] = ..., kind: _Optional[_Union[EventKind, str]] = ..., title: _Optional[str] = ..., description: _Optional[str] = ..., location: _Optional[str] = ..., starts_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ends_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., all_day: bool = ..., availability: _Optional[_Union[Availability, str]] = ..., audience: _Optional[_Union[Audience, str]] = ..., channel_id: _Optional[str] = ..., attendees: _Optional[_Iterable[_Union[Attendee, _Mapping]]] = ..., think_tank: bool = ..., scheduled_id: _Optional[str] = ..., think_tank_id: _Optional[str] = ..., neural_enabled: bool = ..., recurrence: _Optional[_Union[Recurrence, _Mapping]] = ..., my_response: _Optional[_Union[Response, str]] = ..., occurrence_start: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., time_zone: _Optional[str] = ..., cancelled: bool = ..., reminder_minutes: _Optional[_Iterable[int]] = ..., guests: _Optional[_Iterable[_Union[Guest, _Mapping]]] = ..., notes_canvas_id: _Optional[str] = ..., agenda: _Optional[_Iterable[_Union[AgendaEntry, _Mapping]]] = ...) -> None: ...
+
+class AgendaEntry(_message.Message):
+    __slots__ = ("title", "minutes")
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    MINUTES_FIELD_NUMBER: _ClassVar[int]
+    title: str
+    minutes: int
+    def __init__(self, title: _Optional[str] = ..., minutes: _Optional[int] = ...) -> None: ...
 
 class CreateEventRequest(_message.Message):
-    __slots__ = ("workspace_id", "kind", "title", "description", "location", "starts_at", "ends_at", "all_day", "availability", "audience", "channel_id", "attendee_ids", "think_tank", "neural_enabled", "recurrence", "time_zone", "reminder_minutes", "guests")
+    __slots__ = ("workspace_id", "kind", "title", "description", "location", "starts_at", "ends_at", "all_day", "availability", "audience", "channel_id", "attendee_ids", "think_tank", "neural_enabled", "recurrence", "time_zone", "reminder_minutes", "guests", "agenda")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     KIND_FIELD_NUMBER: _ClassVar[int]
     TITLE_FIELD_NUMBER: _ClassVar[int]
@@ -182,6 +192,7 @@ class CreateEventRequest(_message.Message):
     TIME_ZONE_FIELD_NUMBER: _ClassVar[int]
     REMINDER_MINUTES_FIELD_NUMBER: _ClassVar[int]
     GUESTS_FIELD_NUMBER: _ClassVar[int]
+    AGENDA_FIELD_NUMBER: _ClassVar[int]
     workspace_id: str
     kind: EventKind
     title: str
@@ -200,7 +211,8 @@ class CreateEventRequest(_message.Message):
     time_zone: str
     reminder_minutes: _containers.RepeatedScalarFieldContainer[int]
     guests: _containers.RepeatedCompositeFieldContainer[GuestInvite]
-    def __init__(self, workspace_id: _Optional[str] = ..., kind: _Optional[_Union[EventKind, str]] = ..., title: _Optional[str] = ..., description: _Optional[str] = ..., location: _Optional[str] = ..., starts_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ends_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., all_day: bool = ..., availability: _Optional[_Union[Availability, str]] = ..., audience: _Optional[_Union[Audience, str]] = ..., channel_id: _Optional[str] = ..., attendee_ids: _Optional[_Iterable[str]] = ..., think_tank: bool = ..., neural_enabled: bool = ..., recurrence: _Optional[_Union[Recurrence, _Mapping]] = ..., time_zone: _Optional[str] = ..., reminder_minutes: _Optional[_Iterable[int]] = ..., guests: _Optional[_Iterable[_Union[GuestInvite, _Mapping]]] = ...) -> None: ...
+    agenda: _containers.RepeatedCompositeFieldContainer[AgendaEntry]
+    def __init__(self, workspace_id: _Optional[str] = ..., kind: _Optional[_Union[EventKind, str]] = ..., title: _Optional[str] = ..., description: _Optional[str] = ..., location: _Optional[str] = ..., starts_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ends_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., all_day: bool = ..., availability: _Optional[_Union[Availability, str]] = ..., audience: _Optional[_Union[Audience, str]] = ..., channel_id: _Optional[str] = ..., attendee_ids: _Optional[_Iterable[str]] = ..., think_tank: bool = ..., neural_enabled: bool = ..., recurrence: _Optional[_Union[Recurrence, _Mapping]] = ..., time_zone: _Optional[str] = ..., reminder_minutes: _Optional[_Iterable[int]] = ..., guests: _Optional[_Iterable[_Union[GuestInvite, _Mapping]]] = ..., agenda: _Optional[_Iterable[_Union[AgendaEntry, _Mapping]]] = ...) -> None: ...
 
 class CreateEventResponse(_message.Message):
     __slots__ = ("event",)
@@ -209,7 +221,7 @@ class CreateEventResponse(_message.Message):
     def __init__(self, event: _Optional[_Union[CalendarEvent, _Mapping]] = ...) -> None: ...
 
 class UpdateEventRequest(_message.Message):
-    __slots__ = ("event_id", "kind", "title", "description", "location", "starts_at", "ends_at", "all_day", "availability", "audience", "channel_id", "attendee_ids", "think_tank", "neural_enabled", "recurrence", "time_zone", "reminder_minutes", "guests")
+    __slots__ = ("event_id", "kind", "title", "description", "location", "starts_at", "ends_at", "all_day", "availability", "audience", "channel_id", "attendee_ids", "think_tank", "neural_enabled", "recurrence", "time_zone", "reminder_minutes", "guests", "agenda")
     EVENT_ID_FIELD_NUMBER: _ClassVar[int]
     KIND_FIELD_NUMBER: _ClassVar[int]
     TITLE_FIELD_NUMBER: _ClassVar[int]
@@ -228,6 +240,7 @@ class UpdateEventRequest(_message.Message):
     TIME_ZONE_FIELD_NUMBER: _ClassVar[int]
     REMINDER_MINUTES_FIELD_NUMBER: _ClassVar[int]
     GUESTS_FIELD_NUMBER: _ClassVar[int]
+    AGENDA_FIELD_NUMBER: _ClassVar[int]
     event_id: str
     kind: EventKind
     title: str
@@ -246,7 +259,8 @@ class UpdateEventRequest(_message.Message):
     time_zone: str
     reminder_minutes: _containers.RepeatedScalarFieldContainer[int]
     guests: _containers.RepeatedCompositeFieldContainer[GuestInvite]
-    def __init__(self, event_id: _Optional[str] = ..., kind: _Optional[_Union[EventKind, str]] = ..., title: _Optional[str] = ..., description: _Optional[str] = ..., location: _Optional[str] = ..., starts_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ends_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., all_day: bool = ..., availability: _Optional[_Union[Availability, str]] = ..., audience: _Optional[_Union[Audience, str]] = ..., channel_id: _Optional[str] = ..., attendee_ids: _Optional[_Iterable[str]] = ..., think_tank: bool = ..., neural_enabled: bool = ..., recurrence: _Optional[_Union[Recurrence, _Mapping]] = ..., time_zone: _Optional[str] = ..., reminder_minutes: _Optional[_Iterable[int]] = ..., guests: _Optional[_Iterable[_Union[GuestInvite, _Mapping]]] = ...) -> None: ...
+    agenda: _containers.RepeatedCompositeFieldContainer[AgendaEntry]
+    def __init__(self, event_id: _Optional[str] = ..., kind: _Optional[_Union[EventKind, str]] = ..., title: _Optional[str] = ..., description: _Optional[str] = ..., location: _Optional[str] = ..., starts_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ends_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., all_day: bool = ..., availability: _Optional[_Union[Availability, str]] = ..., audience: _Optional[_Union[Audience, str]] = ..., channel_id: _Optional[str] = ..., attendee_ids: _Optional[_Iterable[str]] = ..., think_tank: bool = ..., neural_enabled: bool = ..., recurrence: _Optional[_Union[Recurrence, _Mapping]] = ..., time_zone: _Optional[str] = ..., reminder_minutes: _Optional[_Iterable[int]] = ..., guests: _Optional[_Iterable[_Union[GuestInvite, _Mapping]]] = ..., agenda: _Optional[_Iterable[_Union[AgendaEntry, _Mapping]]] = ...) -> None: ...
 
 class UpdateEventResponse(_message.Message):
     __slots__ = ("event",)

@@ -164,6 +164,45 @@ const (
 	// ThinkTankServiceDisconnectCalendarProcedure is the fully-qualified name of the ThinkTankService's
 	// DisconnectCalendar RPC.
 	ThinkTankServiceDisconnectCalendarProcedure = "/tank.thinktank.v1.ThinkTankService/DisconnectCalendar"
+	// ThinkTankServiceGetBackgroundSettingsProcedure is the fully-qualified name of the
+	// ThinkTankService's GetBackgroundSettings RPC.
+	ThinkTankServiceGetBackgroundSettingsProcedure = "/tank.thinktank.v1.ThinkTankService/GetBackgroundSettings"
+	// ThinkTankServiceSetBackgroundSettingsProcedure is the fully-qualified name of the
+	// ThinkTankService's SetBackgroundSettings RPC.
+	ThinkTankServiceSetBackgroundSettingsProcedure = "/tank.thinktank.v1.ThinkTankService/SetBackgroundSettings"
+	// ThinkTankServiceListBackgroundsProcedure is the fully-qualified name of the ThinkTankService's
+	// ListBackgrounds RPC.
+	ThinkTankServiceListBackgroundsProcedure = "/tank.thinktank.v1.ThinkTankService/ListBackgrounds"
+	// ThinkTankServiceUploadBackgroundProcedure is the fully-qualified name of the ThinkTankService's
+	// UploadBackground RPC.
+	ThinkTankServiceUploadBackgroundProcedure = "/tank.thinktank.v1.ThinkTankService/UploadBackground"
+	// ThinkTankServiceDeleteBackgroundProcedure is the fully-qualified name of the ThinkTankService's
+	// DeleteBackground RPC.
+	ThinkTankServiceDeleteBackgroundProcedure = "/tank.thinktank.v1.ThinkTankService/DeleteBackground"
+	// ThinkTankServiceGenerateBackgroundProcedure is the fully-qualified name of the ThinkTankService's
+	// GenerateBackground RPC.
+	ThinkTankServiceGenerateBackgroundProcedure = "/tank.thinktank.v1.ThinkTankService/GenerateBackground"
+	// ThinkTankServiceGetLiveLayersProcedure is the fully-qualified name of the ThinkTankService's
+	// GetLiveLayers RPC.
+	ThinkTankServiceGetLiveLayersProcedure = "/tank.thinktank.v1.ThinkTankService/GetLiveLayers"
+	// ThinkTankServiceSetAgendaProcedure is the fully-qualified name of the ThinkTankService's
+	// SetAgenda RPC.
+	ThinkTankServiceSetAgendaProcedure = "/tank.thinktank.v1.ThinkTankService/SetAgenda"
+	// ThinkTankServiceSetSubtitlesLanguageProcedure is the fully-qualified name of the
+	// ThinkTankService's SetSubtitlesLanguage RPC.
+	ThinkTankServiceSetSubtitlesLanguageProcedure = "/tank.thinktank.v1.ThinkTankService/SetSubtitlesLanguage"
+	// ThinkTankServiceSendWhiteboardSnapshotProcedure is the fully-qualified name of the
+	// ThinkTankService's SendWhiteboardSnapshot RPC.
+	ThinkTankServiceSendWhiteboardSnapshotProcedure = "/tank.thinktank.v1.ThinkTankService/SendWhiteboardSnapshot"
+	// ThinkTankServiceShareBoardProcedure is the fully-qualified name of the ThinkTankService's
+	// ShareBoard RPC.
+	ThinkTankServiceShareBoardProcedure = "/tank.thinktank.v1.ThinkTankService/ShareBoard"
+	// ThinkTankServiceStopSharingBoardProcedure is the fully-qualified name of the ThinkTankService's
+	// StopSharingBoard RPC.
+	ThinkTankServiceStopSharingBoardProcedure = "/tank.thinktank.v1.ThinkTankService/StopSharingBoard"
+	// ThinkTankServiceGetRecapProcedure is the fully-qualified name of the ThinkTankService's GetRecap
+	// RPC.
+	ThinkTankServiceGetRecapProcedure = "/tank.thinktank.v1.ThinkTankService/GetRecap"
 	// GuestServiceGetGuestInviteProcedure is the fully-qualified name of the GuestService's
 	// GetGuestInvite RPC.
 	GuestServiceGetGuestInviteProcedure = "/tank.thinktank.v1.GuestService/GetGuestInvite"
@@ -175,6 +214,9 @@ const (
 	// GuestServiceSendGuestLiveAudioProcedure is the fully-qualified name of the GuestService's
 	// SendGuestLiveAudio RPC.
 	GuestServiceSendGuestLiveAudioProcedure = "/tank.thinktank.v1.GuestService/SendGuestLiveAudio"
+	// GuestServiceGetGuestSharedBoardProcedure is the fully-qualified name of the GuestService's
+	// GetGuestSharedBoard RPC.
+	GuestServiceGetGuestSharedBoardProcedure = "/tank.thinktank.v1.GuestService/GetGuestSharedBoard"
 )
 
 // ThinkTankServiceClient is a client for the tank.thinktank.v1.ThinkTankService service.
@@ -222,6 +264,19 @@ type ThinkTankServiceClient interface {
 	StartCalendarConnect(context.Context, *connect.Request[v1.StartCalendarConnectRequest]) (*connect.Response[v1.StartCalendarConnectResponse], error)
 	ListCalendarConnections(context.Context, *connect.Request[v1.ListCalendarConnectionsRequest]) (*connect.Response[v1.ListCalendarConnectionsResponse], error)
 	DisconnectCalendar(context.Context, *connect.Request[v1.DisconnectCalendarRequest]) (*connect.Response[v1.DisconnectCalendarResponse], error)
+	GetBackgroundSettings(context.Context, *connect.Request[v1.GetBackgroundSettingsRequest]) (*connect.Response[v1.GetBackgroundSettingsResponse], error)
+	SetBackgroundSettings(context.Context, *connect.Request[v1.SetBackgroundSettingsRequest]) (*connect.Response[v1.SetBackgroundSettingsResponse], error)
+	ListBackgrounds(context.Context, *connect.Request[v1.ListBackgroundsRequest]) (*connect.Response[v1.ListBackgroundsResponse], error)
+	UploadBackground(context.Context, *connect.Request[v1.UploadBackgroundRequest]) (*connect.Response[v1.UploadBackgroundResponse], error)
+	DeleteBackground(context.Context, *connect.Request[v1.DeleteBackgroundRequest]) (*connect.Response[v1.DeleteBackgroundResponse], error)
+	GenerateBackground(context.Context, *connect.Request[v1.GenerateBackgroundRequest]) (*connect.Response[v1.GenerateBackgroundResponse], error)
+	GetLiveLayers(context.Context, *connect.Request[v1.GetLiveLayersRequest]) (*connect.Response[v1.GetLiveLayersResponse], error)
+	SetAgenda(context.Context, *connect.Request[v1.SetAgendaRequest]) (*connect.Response[v1.SetAgendaResponse], error)
+	SetSubtitlesLanguage(context.Context, *connect.Request[v1.SetSubtitlesLanguageRequest]) (*connect.Response[v1.SetSubtitlesLanguageResponse], error)
+	SendWhiteboardSnapshot(context.Context, *connect.Request[v1.SendWhiteboardSnapshotRequest]) (*connect.Response[v1.SendWhiteboardSnapshotResponse], error)
+	ShareBoard(context.Context, *connect.Request[v1.ShareBoardRequest]) (*connect.Response[v1.ShareBoardResponse], error)
+	StopSharingBoard(context.Context, *connect.Request[v1.StopSharingBoardRequest]) (*connect.Response[v1.StopSharingBoardResponse], error)
+	GetRecap(context.Context, *connect.Request[v1.GetRecapRequest]) (*connect.Response[v1.GetRecapResponse], error)
 }
 
 // NewThinkTankServiceClient constructs a client for the tank.thinktank.v1.ThinkTankService service.
@@ -493,6 +548,84 @@ func NewThinkTankServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			connect.WithSchema(thinkTankServiceMethods.ByName("DisconnectCalendar")),
 			connect.WithClientOptions(opts...),
 		),
+		getBackgroundSettings: connect.NewClient[v1.GetBackgroundSettingsRequest, v1.GetBackgroundSettingsResponse](
+			httpClient,
+			baseURL+ThinkTankServiceGetBackgroundSettingsProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("GetBackgroundSettings")),
+			connect.WithClientOptions(opts...),
+		),
+		setBackgroundSettings: connect.NewClient[v1.SetBackgroundSettingsRequest, v1.SetBackgroundSettingsResponse](
+			httpClient,
+			baseURL+ThinkTankServiceSetBackgroundSettingsProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("SetBackgroundSettings")),
+			connect.WithClientOptions(opts...),
+		),
+		listBackgrounds: connect.NewClient[v1.ListBackgroundsRequest, v1.ListBackgroundsResponse](
+			httpClient,
+			baseURL+ThinkTankServiceListBackgroundsProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("ListBackgrounds")),
+			connect.WithClientOptions(opts...),
+		),
+		uploadBackground: connect.NewClient[v1.UploadBackgroundRequest, v1.UploadBackgroundResponse](
+			httpClient,
+			baseURL+ThinkTankServiceUploadBackgroundProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("UploadBackground")),
+			connect.WithClientOptions(opts...),
+		),
+		deleteBackground: connect.NewClient[v1.DeleteBackgroundRequest, v1.DeleteBackgroundResponse](
+			httpClient,
+			baseURL+ThinkTankServiceDeleteBackgroundProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("DeleteBackground")),
+			connect.WithClientOptions(opts...),
+		),
+		generateBackground: connect.NewClient[v1.GenerateBackgroundRequest, v1.GenerateBackgroundResponse](
+			httpClient,
+			baseURL+ThinkTankServiceGenerateBackgroundProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("GenerateBackground")),
+			connect.WithClientOptions(opts...),
+		),
+		getLiveLayers: connect.NewClient[v1.GetLiveLayersRequest, v1.GetLiveLayersResponse](
+			httpClient,
+			baseURL+ThinkTankServiceGetLiveLayersProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("GetLiveLayers")),
+			connect.WithClientOptions(opts...),
+		),
+		setAgenda: connect.NewClient[v1.SetAgendaRequest, v1.SetAgendaResponse](
+			httpClient,
+			baseURL+ThinkTankServiceSetAgendaProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("SetAgenda")),
+			connect.WithClientOptions(opts...),
+		),
+		setSubtitlesLanguage: connect.NewClient[v1.SetSubtitlesLanguageRequest, v1.SetSubtitlesLanguageResponse](
+			httpClient,
+			baseURL+ThinkTankServiceSetSubtitlesLanguageProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("SetSubtitlesLanguage")),
+			connect.WithClientOptions(opts...),
+		),
+		sendWhiteboardSnapshot: connect.NewClient[v1.SendWhiteboardSnapshotRequest, v1.SendWhiteboardSnapshotResponse](
+			httpClient,
+			baseURL+ThinkTankServiceSendWhiteboardSnapshotProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("SendWhiteboardSnapshot")),
+			connect.WithClientOptions(opts...),
+		),
+		shareBoard: connect.NewClient[v1.ShareBoardRequest, v1.ShareBoardResponse](
+			httpClient,
+			baseURL+ThinkTankServiceShareBoardProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("ShareBoard")),
+			connect.WithClientOptions(opts...),
+		),
+		stopSharingBoard: connect.NewClient[v1.StopSharingBoardRequest, v1.StopSharingBoardResponse](
+			httpClient,
+			baseURL+ThinkTankServiceStopSharingBoardProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("StopSharingBoard")),
+			connect.WithClientOptions(opts...),
+		),
+		getRecap: connect.NewClient[v1.GetRecapRequest, v1.GetRecapResponse](
+			httpClient,
+			baseURL+ThinkTankServiceGetRecapProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("GetRecap")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -541,6 +674,19 @@ type thinkTankServiceClient struct {
 	startCalendarConnect     *connect.Client[v1.StartCalendarConnectRequest, v1.StartCalendarConnectResponse]
 	listCalendarConnections  *connect.Client[v1.ListCalendarConnectionsRequest, v1.ListCalendarConnectionsResponse]
 	disconnectCalendar       *connect.Client[v1.DisconnectCalendarRequest, v1.DisconnectCalendarResponse]
+	getBackgroundSettings    *connect.Client[v1.GetBackgroundSettingsRequest, v1.GetBackgroundSettingsResponse]
+	setBackgroundSettings    *connect.Client[v1.SetBackgroundSettingsRequest, v1.SetBackgroundSettingsResponse]
+	listBackgrounds          *connect.Client[v1.ListBackgroundsRequest, v1.ListBackgroundsResponse]
+	uploadBackground         *connect.Client[v1.UploadBackgroundRequest, v1.UploadBackgroundResponse]
+	deleteBackground         *connect.Client[v1.DeleteBackgroundRequest, v1.DeleteBackgroundResponse]
+	generateBackground       *connect.Client[v1.GenerateBackgroundRequest, v1.GenerateBackgroundResponse]
+	getLiveLayers            *connect.Client[v1.GetLiveLayersRequest, v1.GetLiveLayersResponse]
+	setAgenda                *connect.Client[v1.SetAgendaRequest, v1.SetAgendaResponse]
+	setSubtitlesLanguage     *connect.Client[v1.SetSubtitlesLanguageRequest, v1.SetSubtitlesLanguageResponse]
+	sendWhiteboardSnapshot   *connect.Client[v1.SendWhiteboardSnapshotRequest, v1.SendWhiteboardSnapshotResponse]
+	shareBoard               *connect.Client[v1.ShareBoardRequest, v1.ShareBoardResponse]
+	stopSharingBoard         *connect.Client[v1.StopSharingBoardRequest, v1.StopSharingBoardResponse]
+	getRecap                 *connect.Client[v1.GetRecapRequest, v1.GetRecapResponse]
 }
 
 // StartThinkTank calls tank.thinktank.v1.ThinkTankService.StartThinkTank.
@@ -758,6 +904,71 @@ func (c *thinkTankServiceClient) DisconnectCalendar(ctx context.Context, req *co
 	return c.disconnectCalendar.CallUnary(ctx, req)
 }
 
+// GetBackgroundSettings calls tank.thinktank.v1.ThinkTankService.GetBackgroundSettings.
+func (c *thinkTankServiceClient) GetBackgroundSettings(ctx context.Context, req *connect.Request[v1.GetBackgroundSettingsRequest]) (*connect.Response[v1.GetBackgroundSettingsResponse], error) {
+	return c.getBackgroundSettings.CallUnary(ctx, req)
+}
+
+// SetBackgroundSettings calls tank.thinktank.v1.ThinkTankService.SetBackgroundSettings.
+func (c *thinkTankServiceClient) SetBackgroundSettings(ctx context.Context, req *connect.Request[v1.SetBackgroundSettingsRequest]) (*connect.Response[v1.SetBackgroundSettingsResponse], error) {
+	return c.setBackgroundSettings.CallUnary(ctx, req)
+}
+
+// ListBackgrounds calls tank.thinktank.v1.ThinkTankService.ListBackgrounds.
+func (c *thinkTankServiceClient) ListBackgrounds(ctx context.Context, req *connect.Request[v1.ListBackgroundsRequest]) (*connect.Response[v1.ListBackgroundsResponse], error) {
+	return c.listBackgrounds.CallUnary(ctx, req)
+}
+
+// UploadBackground calls tank.thinktank.v1.ThinkTankService.UploadBackground.
+func (c *thinkTankServiceClient) UploadBackground(ctx context.Context, req *connect.Request[v1.UploadBackgroundRequest]) (*connect.Response[v1.UploadBackgroundResponse], error) {
+	return c.uploadBackground.CallUnary(ctx, req)
+}
+
+// DeleteBackground calls tank.thinktank.v1.ThinkTankService.DeleteBackground.
+func (c *thinkTankServiceClient) DeleteBackground(ctx context.Context, req *connect.Request[v1.DeleteBackgroundRequest]) (*connect.Response[v1.DeleteBackgroundResponse], error) {
+	return c.deleteBackground.CallUnary(ctx, req)
+}
+
+// GenerateBackground calls tank.thinktank.v1.ThinkTankService.GenerateBackground.
+func (c *thinkTankServiceClient) GenerateBackground(ctx context.Context, req *connect.Request[v1.GenerateBackgroundRequest]) (*connect.Response[v1.GenerateBackgroundResponse], error) {
+	return c.generateBackground.CallUnary(ctx, req)
+}
+
+// GetLiveLayers calls tank.thinktank.v1.ThinkTankService.GetLiveLayers.
+func (c *thinkTankServiceClient) GetLiveLayers(ctx context.Context, req *connect.Request[v1.GetLiveLayersRequest]) (*connect.Response[v1.GetLiveLayersResponse], error) {
+	return c.getLiveLayers.CallUnary(ctx, req)
+}
+
+// SetAgenda calls tank.thinktank.v1.ThinkTankService.SetAgenda.
+func (c *thinkTankServiceClient) SetAgenda(ctx context.Context, req *connect.Request[v1.SetAgendaRequest]) (*connect.Response[v1.SetAgendaResponse], error) {
+	return c.setAgenda.CallUnary(ctx, req)
+}
+
+// SetSubtitlesLanguage calls tank.thinktank.v1.ThinkTankService.SetSubtitlesLanguage.
+func (c *thinkTankServiceClient) SetSubtitlesLanguage(ctx context.Context, req *connect.Request[v1.SetSubtitlesLanguageRequest]) (*connect.Response[v1.SetSubtitlesLanguageResponse], error) {
+	return c.setSubtitlesLanguage.CallUnary(ctx, req)
+}
+
+// SendWhiteboardSnapshot calls tank.thinktank.v1.ThinkTankService.SendWhiteboardSnapshot.
+func (c *thinkTankServiceClient) SendWhiteboardSnapshot(ctx context.Context, req *connect.Request[v1.SendWhiteboardSnapshotRequest]) (*connect.Response[v1.SendWhiteboardSnapshotResponse], error) {
+	return c.sendWhiteboardSnapshot.CallUnary(ctx, req)
+}
+
+// ShareBoard calls tank.thinktank.v1.ThinkTankService.ShareBoard.
+func (c *thinkTankServiceClient) ShareBoard(ctx context.Context, req *connect.Request[v1.ShareBoardRequest]) (*connect.Response[v1.ShareBoardResponse], error) {
+	return c.shareBoard.CallUnary(ctx, req)
+}
+
+// StopSharingBoard calls tank.thinktank.v1.ThinkTankService.StopSharingBoard.
+func (c *thinkTankServiceClient) StopSharingBoard(ctx context.Context, req *connect.Request[v1.StopSharingBoardRequest]) (*connect.Response[v1.StopSharingBoardResponse], error) {
+	return c.stopSharingBoard.CallUnary(ctx, req)
+}
+
+// GetRecap calls tank.thinktank.v1.ThinkTankService.GetRecap.
+func (c *thinkTankServiceClient) GetRecap(ctx context.Context, req *connect.Request[v1.GetRecapRequest]) (*connect.Response[v1.GetRecapResponse], error) {
+	return c.getRecap.CallUnary(ctx, req)
+}
+
 // ThinkTankServiceHandler is an implementation of the tank.thinktank.v1.ThinkTankService service.
 type ThinkTankServiceHandler interface {
 	StartThinkTank(context.Context, *connect.Request[v1.StartThinkTankRequest]) (*connect.Response[v1.StartThinkTankResponse], error)
@@ -803,6 +1014,19 @@ type ThinkTankServiceHandler interface {
 	StartCalendarConnect(context.Context, *connect.Request[v1.StartCalendarConnectRequest]) (*connect.Response[v1.StartCalendarConnectResponse], error)
 	ListCalendarConnections(context.Context, *connect.Request[v1.ListCalendarConnectionsRequest]) (*connect.Response[v1.ListCalendarConnectionsResponse], error)
 	DisconnectCalendar(context.Context, *connect.Request[v1.DisconnectCalendarRequest]) (*connect.Response[v1.DisconnectCalendarResponse], error)
+	GetBackgroundSettings(context.Context, *connect.Request[v1.GetBackgroundSettingsRequest]) (*connect.Response[v1.GetBackgroundSettingsResponse], error)
+	SetBackgroundSettings(context.Context, *connect.Request[v1.SetBackgroundSettingsRequest]) (*connect.Response[v1.SetBackgroundSettingsResponse], error)
+	ListBackgrounds(context.Context, *connect.Request[v1.ListBackgroundsRequest]) (*connect.Response[v1.ListBackgroundsResponse], error)
+	UploadBackground(context.Context, *connect.Request[v1.UploadBackgroundRequest]) (*connect.Response[v1.UploadBackgroundResponse], error)
+	DeleteBackground(context.Context, *connect.Request[v1.DeleteBackgroundRequest]) (*connect.Response[v1.DeleteBackgroundResponse], error)
+	GenerateBackground(context.Context, *connect.Request[v1.GenerateBackgroundRequest]) (*connect.Response[v1.GenerateBackgroundResponse], error)
+	GetLiveLayers(context.Context, *connect.Request[v1.GetLiveLayersRequest]) (*connect.Response[v1.GetLiveLayersResponse], error)
+	SetAgenda(context.Context, *connect.Request[v1.SetAgendaRequest]) (*connect.Response[v1.SetAgendaResponse], error)
+	SetSubtitlesLanguage(context.Context, *connect.Request[v1.SetSubtitlesLanguageRequest]) (*connect.Response[v1.SetSubtitlesLanguageResponse], error)
+	SendWhiteboardSnapshot(context.Context, *connect.Request[v1.SendWhiteboardSnapshotRequest]) (*connect.Response[v1.SendWhiteboardSnapshotResponse], error)
+	ShareBoard(context.Context, *connect.Request[v1.ShareBoardRequest]) (*connect.Response[v1.ShareBoardResponse], error)
+	StopSharingBoard(context.Context, *connect.Request[v1.StopSharingBoardRequest]) (*connect.Response[v1.StopSharingBoardResponse], error)
+	GetRecap(context.Context, *connect.Request[v1.GetRecapRequest]) (*connect.Response[v1.GetRecapResponse], error)
 }
 
 // NewThinkTankServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -1070,6 +1294,84 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 		connect.WithSchema(thinkTankServiceMethods.ByName("DisconnectCalendar")),
 		connect.WithHandlerOptions(opts...),
 	)
+	thinkTankServiceGetBackgroundSettingsHandler := connect.NewUnaryHandler(
+		ThinkTankServiceGetBackgroundSettingsProcedure,
+		svc.GetBackgroundSettings,
+		connect.WithSchema(thinkTankServiceMethods.ByName("GetBackgroundSettings")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceSetBackgroundSettingsHandler := connect.NewUnaryHandler(
+		ThinkTankServiceSetBackgroundSettingsProcedure,
+		svc.SetBackgroundSettings,
+		connect.WithSchema(thinkTankServiceMethods.ByName("SetBackgroundSettings")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceListBackgroundsHandler := connect.NewUnaryHandler(
+		ThinkTankServiceListBackgroundsProcedure,
+		svc.ListBackgrounds,
+		connect.WithSchema(thinkTankServiceMethods.ByName("ListBackgrounds")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceUploadBackgroundHandler := connect.NewUnaryHandler(
+		ThinkTankServiceUploadBackgroundProcedure,
+		svc.UploadBackground,
+		connect.WithSchema(thinkTankServiceMethods.ByName("UploadBackground")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceDeleteBackgroundHandler := connect.NewUnaryHandler(
+		ThinkTankServiceDeleteBackgroundProcedure,
+		svc.DeleteBackground,
+		connect.WithSchema(thinkTankServiceMethods.ByName("DeleteBackground")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceGenerateBackgroundHandler := connect.NewUnaryHandler(
+		ThinkTankServiceGenerateBackgroundProcedure,
+		svc.GenerateBackground,
+		connect.WithSchema(thinkTankServiceMethods.ByName("GenerateBackground")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceGetLiveLayersHandler := connect.NewUnaryHandler(
+		ThinkTankServiceGetLiveLayersProcedure,
+		svc.GetLiveLayers,
+		connect.WithSchema(thinkTankServiceMethods.ByName("GetLiveLayers")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceSetAgendaHandler := connect.NewUnaryHandler(
+		ThinkTankServiceSetAgendaProcedure,
+		svc.SetAgenda,
+		connect.WithSchema(thinkTankServiceMethods.ByName("SetAgenda")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceSetSubtitlesLanguageHandler := connect.NewUnaryHandler(
+		ThinkTankServiceSetSubtitlesLanguageProcedure,
+		svc.SetSubtitlesLanguage,
+		connect.WithSchema(thinkTankServiceMethods.ByName("SetSubtitlesLanguage")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceSendWhiteboardSnapshotHandler := connect.NewUnaryHandler(
+		ThinkTankServiceSendWhiteboardSnapshotProcedure,
+		svc.SendWhiteboardSnapshot,
+		connect.WithSchema(thinkTankServiceMethods.ByName("SendWhiteboardSnapshot")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceShareBoardHandler := connect.NewUnaryHandler(
+		ThinkTankServiceShareBoardProcedure,
+		svc.ShareBoard,
+		connect.WithSchema(thinkTankServiceMethods.ByName("ShareBoard")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceStopSharingBoardHandler := connect.NewUnaryHandler(
+		ThinkTankServiceStopSharingBoardProcedure,
+		svc.StopSharingBoard,
+		connect.WithSchema(thinkTankServiceMethods.ByName("StopSharingBoard")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceGetRecapHandler := connect.NewUnaryHandler(
+		ThinkTankServiceGetRecapProcedure,
+		svc.GetRecap,
+		connect.WithSchema(thinkTankServiceMethods.ByName("GetRecap")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.thinktank.v1.ThinkTankService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case ThinkTankServiceStartThinkTankProcedure:
@@ -1158,6 +1460,32 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 			thinkTankServiceListCalendarConnectionsHandler.ServeHTTP(w, r)
 		case ThinkTankServiceDisconnectCalendarProcedure:
 			thinkTankServiceDisconnectCalendarHandler.ServeHTTP(w, r)
+		case ThinkTankServiceGetBackgroundSettingsProcedure:
+			thinkTankServiceGetBackgroundSettingsHandler.ServeHTTP(w, r)
+		case ThinkTankServiceSetBackgroundSettingsProcedure:
+			thinkTankServiceSetBackgroundSettingsHandler.ServeHTTP(w, r)
+		case ThinkTankServiceListBackgroundsProcedure:
+			thinkTankServiceListBackgroundsHandler.ServeHTTP(w, r)
+		case ThinkTankServiceUploadBackgroundProcedure:
+			thinkTankServiceUploadBackgroundHandler.ServeHTTP(w, r)
+		case ThinkTankServiceDeleteBackgroundProcedure:
+			thinkTankServiceDeleteBackgroundHandler.ServeHTTP(w, r)
+		case ThinkTankServiceGenerateBackgroundProcedure:
+			thinkTankServiceGenerateBackgroundHandler.ServeHTTP(w, r)
+		case ThinkTankServiceGetLiveLayersProcedure:
+			thinkTankServiceGetLiveLayersHandler.ServeHTTP(w, r)
+		case ThinkTankServiceSetAgendaProcedure:
+			thinkTankServiceSetAgendaHandler.ServeHTTP(w, r)
+		case ThinkTankServiceSetSubtitlesLanguageProcedure:
+			thinkTankServiceSetSubtitlesLanguageHandler.ServeHTTP(w, r)
+		case ThinkTankServiceSendWhiteboardSnapshotProcedure:
+			thinkTankServiceSendWhiteboardSnapshotHandler.ServeHTTP(w, r)
+		case ThinkTankServiceShareBoardProcedure:
+			thinkTankServiceShareBoardHandler.ServeHTTP(w, r)
+		case ThinkTankServiceStopSharingBoardProcedure:
+			thinkTankServiceStopSharingBoardHandler.ServeHTTP(w, r)
+		case ThinkTankServiceGetRecapProcedure:
+			thinkTankServiceGetRecapHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -1339,12 +1667,65 @@ func (UnimplementedThinkTankServiceHandler) DisconnectCalendar(context.Context, 
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.DisconnectCalendar is not implemented"))
 }
 
+func (UnimplementedThinkTankServiceHandler) GetBackgroundSettings(context.Context, *connect.Request[v1.GetBackgroundSettingsRequest]) (*connect.Response[v1.GetBackgroundSettingsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.GetBackgroundSettings is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) SetBackgroundSettings(context.Context, *connect.Request[v1.SetBackgroundSettingsRequest]) (*connect.Response[v1.SetBackgroundSettingsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.SetBackgroundSettings is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) ListBackgrounds(context.Context, *connect.Request[v1.ListBackgroundsRequest]) (*connect.Response[v1.ListBackgroundsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.ListBackgrounds is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) UploadBackground(context.Context, *connect.Request[v1.UploadBackgroundRequest]) (*connect.Response[v1.UploadBackgroundResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.UploadBackground is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) DeleteBackground(context.Context, *connect.Request[v1.DeleteBackgroundRequest]) (*connect.Response[v1.DeleteBackgroundResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.DeleteBackground is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) GenerateBackground(context.Context, *connect.Request[v1.GenerateBackgroundRequest]) (*connect.Response[v1.GenerateBackgroundResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.GenerateBackground is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) GetLiveLayers(context.Context, *connect.Request[v1.GetLiveLayersRequest]) (*connect.Response[v1.GetLiveLayersResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.GetLiveLayers is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) SetAgenda(context.Context, *connect.Request[v1.SetAgendaRequest]) (*connect.Response[v1.SetAgendaResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.SetAgenda is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) SetSubtitlesLanguage(context.Context, *connect.Request[v1.SetSubtitlesLanguageRequest]) (*connect.Response[v1.SetSubtitlesLanguageResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.SetSubtitlesLanguage is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) SendWhiteboardSnapshot(context.Context, *connect.Request[v1.SendWhiteboardSnapshotRequest]) (*connect.Response[v1.SendWhiteboardSnapshotResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.SendWhiteboardSnapshot is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) ShareBoard(context.Context, *connect.Request[v1.ShareBoardRequest]) (*connect.Response[v1.ShareBoardResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.ShareBoard is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) StopSharingBoard(context.Context, *connect.Request[v1.StopSharingBoardRequest]) (*connect.Response[v1.StopSharingBoardResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.StopSharingBoard is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) GetRecap(context.Context, *connect.Request[v1.GetRecapRequest]) (*connect.Response[v1.GetRecapResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.GetRecap is not implemented"))
+}
+
 // GuestServiceClient is a client for the tank.thinktank.v1.GuestService service.
 type GuestServiceClient interface {
 	GetGuestInvite(context.Context, *connect.Request[v1.GetGuestInviteRequest]) (*connect.Response[v1.GetGuestInviteResponse], error)
 	AskToJoin(context.Context, *connect.Request[v1.AskToJoinRequest]) (*connect.Response[v1.AskToJoinResponse], error)
 	GetAdmission(context.Context, *connect.Request[v1.GetAdmissionRequest]) (*connect.Response[v1.GetAdmissionResponse], error)
 	SendGuestLiveAudio(context.Context, *connect.Request[v1.SendGuestLiveAudioRequest]) (*connect.Response[v1.SendGuestLiveAudioResponse], error)
+	GetGuestSharedBoard(context.Context, *connect.Request[v1.GetGuestSharedBoardRequest]) (*connect.Response[v1.GetGuestSharedBoardResponse], error)
 }
 
 // NewGuestServiceClient constructs a client for the tank.thinktank.v1.GuestService service. By
@@ -1382,15 +1763,22 @@ func NewGuestServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			connect.WithSchema(guestServiceMethods.ByName("SendGuestLiveAudio")),
 			connect.WithClientOptions(opts...),
 		),
+		getGuestSharedBoard: connect.NewClient[v1.GetGuestSharedBoardRequest, v1.GetGuestSharedBoardResponse](
+			httpClient,
+			baseURL+GuestServiceGetGuestSharedBoardProcedure,
+			connect.WithSchema(guestServiceMethods.ByName("GetGuestSharedBoard")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // guestServiceClient implements GuestServiceClient.
 type guestServiceClient struct {
-	getGuestInvite     *connect.Client[v1.GetGuestInviteRequest, v1.GetGuestInviteResponse]
-	askToJoin          *connect.Client[v1.AskToJoinRequest, v1.AskToJoinResponse]
-	getAdmission       *connect.Client[v1.GetAdmissionRequest, v1.GetAdmissionResponse]
-	sendGuestLiveAudio *connect.Client[v1.SendGuestLiveAudioRequest, v1.SendGuestLiveAudioResponse]
+	getGuestInvite      *connect.Client[v1.GetGuestInviteRequest, v1.GetGuestInviteResponse]
+	askToJoin           *connect.Client[v1.AskToJoinRequest, v1.AskToJoinResponse]
+	getAdmission        *connect.Client[v1.GetAdmissionRequest, v1.GetAdmissionResponse]
+	sendGuestLiveAudio  *connect.Client[v1.SendGuestLiveAudioRequest, v1.SendGuestLiveAudioResponse]
+	getGuestSharedBoard *connect.Client[v1.GetGuestSharedBoardRequest, v1.GetGuestSharedBoardResponse]
 }
 
 // GetGuestInvite calls tank.thinktank.v1.GuestService.GetGuestInvite.
@@ -1413,12 +1801,18 @@ func (c *guestServiceClient) SendGuestLiveAudio(ctx context.Context, req *connec
 	return c.sendGuestLiveAudio.CallUnary(ctx, req)
 }
 
+// GetGuestSharedBoard calls tank.thinktank.v1.GuestService.GetGuestSharedBoard.
+func (c *guestServiceClient) GetGuestSharedBoard(ctx context.Context, req *connect.Request[v1.GetGuestSharedBoardRequest]) (*connect.Response[v1.GetGuestSharedBoardResponse], error) {
+	return c.getGuestSharedBoard.CallUnary(ctx, req)
+}
+
 // GuestServiceHandler is an implementation of the tank.thinktank.v1.GuestService service.
 type GuestServiceHandler interface {
 	GetGuestInvite(context.Context, *connect.Request[v1.GetGuestInviteRequest]) (*connect.Response[v1.GetGuestInviteResponse], error)
 	AskToJoin(context.Context, *connect.Request[v1.AskToJoinRequest]) (*connect.Response[v1.AskToJoinResponse], error)
 	GetAdmission(context.Context, *connect.Request[v1.GetAdmissionRequest]) (*connect.Response[v1.GetAdmissionResponse], error)
 	SendGuestLiveAudio(context.Context, *connect.Request[v1.SendGuestLiveAudioRequest]) (*connect.Response[v1.SendGuestLiveAudioResponse], error)
+	GetGuestSharedBoard(context.Context, *connect.Request[v1.GetGuestSharedBoardRequest]) (*connect.Response[v1.GetGuestSharedBoardResponse], error)
 }
 
 // NewGuestServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -1452,6 +1846,12 @@ func NewGuestServiceHandler(svc GuestServiceHandler, opts ...connect.HandlerOpti
 		connect.WithSchema(guestServiceMethods.ByName("SendGuestLiveAudio")),
 		connect.WithHandlerOptions(opts...),
 	)
+	guestServiceGetGuestSharedBoardHandler := connect.NewUnaryHandler(
+		GuestServiceGetGuestSharedBoardProcedure,
+		svc.GetGuestSharedBoard,
+		connect.WithSchema(guestServiceMethods.ByName("GetGuestSharedBoard")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.thinktank.v1.GuestService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case GuestServiceGetGuestInviteProcedure:
@@ -1462,6 +1862,8 @@ func NewGuestServiceHandler(svc GuestServiceHandler, opts ...connect.HandlerOpti
 			guestServiceGetAdmissionHandler.ServeHTTP(w, r)
 		case GuestServiceSendGuestLiveAudioProcedure:
 			guestServiceSendGuestLiveAudioHandler.ServeHTTP(w, r)
+		case GuestServiceGetGuestSharedBoardProcedure:
+			guestServiceGetGuestSharedBoardHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -1485,4 +1887,8 @@ func (UnimplementedGuestServiceHandler) GetAdmission(context.Context, *connect.R
 
 func (UnimplementedGuestServiceHandler) SendGuestLiveAudio(context.Context, *connect.Request[v1.SendGuestLiveAudioRequest]) (*connect.Response[v1.SendGuestLiveAudioResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.GuestService.SendGuestLiveAudio is not implemented"))
+}
+
+func (UnimplementedGuestServiceHandler) GetGuestSharedBoard(context.Context, *connect.Request[v1.GetGuestSharedBoardRequest]) (*connect.Response[v1.GetGuestSharedBoardResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.GuestService.GetGuestSharedBoard is not implemented"))
 }
