@@ -89,6 +89,9 @@ const (
 	// ThinkTankServiceListTranscriptProcedure is the fully-qualified name of the ThinkTankService's
 	// ListTranscript RPC.
 	ThinkTankServiceListTranscriptProcedure = "/tank.thinktank.v1.ThinkTankService/ListTranscript"
+	// ThinkTankServiceFixTranscriptProcedure is the fully-qualified name of the ThinkTankService's
+	// FixTranscript RPC.
+	ThinkTankServiceFixTranscriptProcedure = "/tank.thinktank.v1.ThinkTankService/FixTranscript"
 	// ThinkTankServiceListTaskCandidatesProcedure is the fully-qualified name of the ThinkTankService's
 	// ListTaskCandidates RPC.
 	ThinkTankServiceListTaskCandidatesProcedure = "/tank.thinktank.v1.ThinkTankService/ListTaskCandidates"
@@ -239,6 +242,7 @@ type ThinkTankServiceClient interface {
 	StopRecording(context.Context, *connect.Request[v1.StopRecordingRequest]) (*connect.Response[v1.StopRecordingResponse], error)
 	GetRecording(context.Context, *connect.Request[v1.GetRecordingRequest]) (*connect.Response[v1.GetRecordingResponse], error)
 	ListTranscript(context.Context, *connect.Request[v1.ListTranscriptRequest]) (*connect.Response[v1.ListTranscriptResponse], error)
+	FixTranscript(context.Context, *connect.Request[v1.FixTranscriptRequest]) (*connect.Response[v1.FixTranscriptResponse], error)
 	ListTaskCandidates(context.Context, *connect.Request[v1.ListTaskCandidatesRequest]) (*connect.Response[v1.ListTaskCandidatesResponse], error)
 	DecideTaskCandidate(context.Context, *connect.Request[v1.DecideTaskCandidateRequest]) (*connect.Response[v1.DecideTaskCandidateResponse], error)
 	SetNeural(context.Context, *connect.Request[v1.SetNeuralRequest]) (*connect.Response[v1.SetNeuralResponse], error)
@@ -396,6 +400,12 @@ func NewThinkTankServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			httpClient,
 			baseURL+ThinkTankServiceListTranscriptProcedure,
 			connect.WithSchema(thinkTankServiceMethods.ByName("ListTranscript")),
+			connect.WithClientOptions(opts...),
+		),
+		fixTranscript: connect.NewClient[v1.FixTranscriptRequest, v1.FixTranscriptResponse](
+			httpClient,
+			baseURL+ThinkTankServiceFixTranscriptProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("FixTranscript")),
 			connect.WithClientOptions(opts...),
 		),
 		listTaskCandidates: connect.NewClient[v1.ListTaskCandidatesRequest, v1.ListTaskCandidatesResponse](
@@ -649,6 +659,7 @@ type thinkTankServiceClient struct {
 	stopRecording            *connect.Client[v1.StopRecordingRequest, v1.StopRecordingResponse]
 	getRecording             *connect.Client[v1.GetRecordingRequest, v1.GetRecordingResponse]
 	listTranscript           *connect.Client[v1.ListTranscriptRequest, v1.ListTranscriptResponse]
+	fixTranscript            *connect.Client[v1.FixTranscriptRequest, v1.FixTranscriptResponse]
 	listTaskCandidates       *connect.Client[v1.ListTaskCandidatesRequest, v1.ListTaskCandidatesResponse]
 	decideTaskCandidate      *connect.Client[v1.DecideTaskCandidateRequest, v1.DecideTaskCandidateResponse]
 	setNeural                *connect.Client[v1.SetNeuralRequest, v1.SetNeuralResponse]
@@ -777,6 +788,11 @@ func (c *thinkTankServiceClient) GetRecording(ctx context.Context, req *connect.
 // ListTranscript calls tank.thinktank.v1.ThinkTankService.ListTranscript.
 func (c *thinkTankServiceClient) ListTranscript(ctx context.Context, req *connect.Request[v1.ListTranscriptRequest]) (*connect.Response[v1.ListTranscriptResponse], error) {
 	return c.listTranscript.CallUnary(ctx, req)
+}
+
+// FixTranscript calls tank.thinktank.v1.ThinkTankService.FixTranscript.
+func (c *thinkTankServiceClient) FixTranscript(ctx context.Context, req *connect.Request[v1.FixTranscriptRequest]) (*connect.Response[v1.FixTranscriptResponse], error) {
+	return c.fixTranscript.CallUnary(ctx, req)
 }
 
 // ListTaskCandidates calls tank.thinktank.v1.ThinkTankService.ListTaskCandidates.
@@ -989,6 +1005,7 @@ type ThinkTankServiceHandler interface {
 	StopRecording(context.Context, *connect.Request[v1.StopRecordingRequest]) (*connect.Response[v1.StopRecordingResponse], error)
 	GetRecording(context.Context, *connect.Request[v1.GetRecordingRequest]) (*connect.Response[v1.GetRecordingResponse], error)
 	ListTranscript(context.Context, *connect.Request[v1.ListTranscriptRequest]) (*connect.Response[v1.ListTranscriptResponse], error)
+	FixTranscript(context.Context, *connect.Request[v1.FixTranscriptRequest]) (*connect.Response[v1.FixTranscriptResponse], error)
 	ListTaskCandidates(context.Context, *connect.Request[v1.ListTaskCandidatesRequest]) (*connect.Response[v1.ListTaskCandidatesResponse], error)
 	DecideTaskCandidate(context.Context, *connect.Request[v1.DecideTaskCandidateRequest]) (*connect.Response[v1.DecideTaskCandidateResponse], error)
 	SetNeural(context.Context, *connect.Request[v1.SetNeuralRequest]) (*connect.Response[v1.SetNeuralResponse], error)
@@ -1142,6 +1159,12 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 		ThinkTankServiceListTranscriptProcedure,
 		svc.ListTranscript,
 		connect.WithSchema(thinkTankServiceMethods.ByName("ListTranscript")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceFixTranscriptHandler := connect.NewUnaryHandler(
+		ThinkTankServiceFixTranscriptProcedure,
+		svc.FixTranscript,
+		connect.WithSchema(thinkTankServiceMethods.ByName("FixTranscript")),
 		connect.WithHandlerOptions(opts...),
 	)
 	thinkTankServiceListTaskCandidatesHandler := connect.NewUnaryHandler(
@@ -1410,6 +1433,8 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 			thinkTankServiceGetRecordingHandler.ServeHTTP(w, r)
 		case ThinkTankServiceListTranscriptProcedure:
 			thinkTankServiceListTranscriptHandler.ServeHTTP(w, r)
+		case ThinkTankServiceFixTranscriptProcedure:
+			thinkTankServiceFixTranscriptHandler.ServeHTTP(w, r)
 		case ThinkTankServiceListTaskCandidatesProcedure:
 			thinkTankServiceListTaskCandidatesHandler.ServeHTTP(w, r)
 		case ThinkTankServiceDecideTaskCandidateProcedure:
@@ -1565,6 +1590,10 @@ func (UnimplementedThinkTankServiceHandler) GetRecording(context.Context, *conne
 
 func (UnimplementedThinkTankServiceHandler) ListTranscript(context.Context, *connect.Request[v1.ListTranscriptRequest]) (*connect.Response[v1.ListTranscriptResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.ListTranscript is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) FixTranscript(context.Context, *connect.Request[v1.FixTranscriptRequest]) (*connect.Response[v1.FixTranscriptResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.FixTranscript is not implemented"))
 }
 
 func (UnimplementedThinkTankServiceHandler) ListTaskCandidates(context.Context, *connect.Request[v1.ListTaskCandidatesRequest]) (*connect.Response[v1.ListTaskCandidatesResponse], error) {

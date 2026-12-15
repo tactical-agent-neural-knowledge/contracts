@@ -612,6 +612,9 @@ service AiService {
   // own hearing model (never another company's, never the device's dictation). The words go
   // back into the composer for the person to edit and send; nothing is sent or kept.
   rpc Transcribe(TranscribeRequest) returns (TranscribeResponse);
+  // The person changed what Transcribe gave them before sending it: the words as heard and as
+  // sent are kept (never the message itself), to measure and improve TANK's hearing.
+  rpc RecordTranscriptFix(RecordTranscriptFixRequest) returns (RecordTranscriptFixResponse);
   // Emoji reactions on any message in a conversation the caller is in. A reaction is quiet: it
   // never asks Neural for a reply and never sends a notification. Everyone watching gets
   // WatchResponse.reactions. Adding one already there, or removing one that is not, is no error.
@@ -803,7 +806,23 @@ message TranscribeResponse {
   string text = 1;
   // How long the recording was, in milliseconds, as the server measured it.
   int32 duration_ms = 2;
+  // Each word of text with how sure the hearing model was; clients underline the unsure ones.
+  repeated TranscribedWord words = 3;
+  // Names this recording for RecordTranscriptFix; empty when it cannot be fixed.
+  string transcript_id = 4;
 }
+
+message TranscribedWord {
+  string text = 1;
+  float confidence = 2; // 0 to 1
+  bool unsure = 3;
+}
+
+message RecordTranscriptFixRequest {
+  string transcript_id = 1; // from TranscribeResponse
+  string fixed = 2;         // the words as the person changed them
+}
+message RecordTranscriptFixResponse {}
 
 message ListAppsRequest {
   string query = 1;

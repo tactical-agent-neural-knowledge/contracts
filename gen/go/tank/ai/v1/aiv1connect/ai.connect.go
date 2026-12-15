@@ -106,6 +106,9 @@ const (
 	AiServiceSetMutedProcedure = "/tank.ai.v1.AiService/SetMuted"
 	// AiServiceTranscribeProcedure is the fully-qualified name of the AiService's Transcribe RPC.
 	AiServiceTranscribeProcedure = "/tank.ai.v1.AiService/Transcribe"
+	// AiServiceRecordTranscriptFixProcedure is the fully-qualified name of the AiService's
+	// RecordTranscriptFix RPC.
+	AiServiceRecordTranscriptFixProcedure = "/tank.ai.v1.AiService/RecordTranscriptFix"
 	// AiServiceAddReactionProcedure is the fully-qualified name of the AiService's AddReaction RPC.
 	AiServiceAddReactionProcedure = "/tank.ai.v1.AiService/AddReaction"
 	// AiServiceRemoveReactionProcedure is the fully-qualified name of the AiService's RemoveReaction
@@ -189,6 +192,9 @@ type AiServiceClient interface {
 	// own hearing model (never another company's, never the device's dictation). The words go
 	// back into the composer for the person to edit and send; nothing is sent or kept.
 	Transcribe(context.Context, *connect.Request[v1.TranscribeRequest]) (*connect.Response[v1.TranscribeResponse], error)
+	// The person changed what Transcribe gave them before sending it: the words as heard and as
+	// sent are kept (never the message itself), to measure and improve TANK's hearing.
+	RecordTranscriptFix(context.Context, *connect.Request[v1.RecordTranscriptFixRequest]) (*connect.Response[v1.RecordTranscriptFixResponse], error)
 	// Emoji reactions on any message in a conversation the caller is in. A reaction is quiet: it
 	// never asks Neural for a reply and never sends a notification. Everyone watching gets
 	// WatchResponse.reactions. Adding one already there, or removing one that is not, is no error.
@@ -435,6 +441,12 @@ func NewAiServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...c
 			connect.WithSchema(aiServiceMethods.ByName("Transcribe")),
 			connect.WithClientOptions(opts...),
 		),
+		recordTranscriptFix: connect.NewClient[v1.RecordTranscriptFixRequest, v1.RecordTranscriptFixResponse](
+			httpClient,
+			baseURL+AiServiceRecordTranscriptFixProcedure,
+			connect.WithSchema(aiServiceMethods.ByName("RecordTranscriptFix")),
+			connect.WithClientOptions(opts...),
+		),
 		addReaction: connect.NewClient[v1.AddReactionRequest, v1.AddReactionResponse](
 			httpClient,
 			baseURL+AiServiceAddReactionProcedure,
@@ -518,50 +530,51 @@ func NewAiServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...c
 
 // aiServiceClient implements AiServiceClient.
 type aiServiceClient struct {
-	listConversations  *connect.Client[v1.ListConversationsRequest, v1.ListConversationsResponse]
-	getConversation    *connect.Client[v1.GetConversationRequest, v1.GetConversationResponse]
-	createConversation *connect.Client[v1.CreateConversationRequest, v1.CreateConversationResponse]
-	updateConversation *connect.Client[v1.UpdateConversationRequest, v1.UpdateConversationResponse]
-	deleteConversation *connect.Client[v1.DeleteConversationRequest, v1.DeleteConversationResponse]
-	sendMessage        *connect.Client[v1.SendMessageRequest, v1.SendMessageResponse]
-	rateMessage        *connect.Client[v1.RateMessageRequest, v1.RateMessageResponse]
-	stopReply          *connect.Client[v1.StopReplyRequest, v1.StopReplyResponse]
-	getSettings        *connect.Client[v1.GetSettingsRequest, v1.GetSettingsResponse]
-	updateSettings     *connect.Client[v1.UpdateSettingsRequest, v1.UpdateSettingsResponse]
-	getUsage           *connect.Client[v1.GetUsageRequest, v1.GetUsageResponse]
-	addToAtlas         *connect.Client[v1.AddToAtlasRequest, v1.AddToAtlasResponse]
-	listApps           *connect.Client[v1.ListAppsRequest, v1.ListAppsResponse]
-	connectApp         *connect.Client[v1.ConnectAppRequest, v1.ConnectAppResponse]
-	disconnectApp      *connect.Client[v1.DisconnectAppRequest, v1.DisconnectAppResponse]
-	callAppPartTool    *connect.Client[v1.CallAppPartToolRequest, v1.CallAppPartToolResponse]
-	startAppLogin      *connect.Client[v1.StartAppLoginRequest, v1.StartAppLoginResponse]
-	listAppAccounts    *connect.Client[v1.ListAppAccountsRequest, v1.ListAppAccountsResponse]
-	signOutOfApp       *connect.Client[v1.SignOutOfAppRequest, v1.SignOutOfAppResponse]
-	clearOverlay       *connect.Client[v1.ClearOverlayRequest, v1.ClearOverlayResponse]
-	refreshOverlays    *connect.Client[v1.RefreshOverlaysRequest, v1.RefreshOverlaysResponse]
-	createInvite       *connect.Client[v1.CreateInviteRequest, v1.CreateInviteResponse]
-	previewInvite      *connect.Client[v1.PreviewInviteRequest, v1.PreviewInviteResponse]
-	joinConversation   *connect.Client[v1.JoinConversationRequest, v1.JoinConversationResponse]
-	leaveConversation  *connect.Client[v1.LeaveConversationRequest, v1.LeaveConversationResponse]
-	removeMember       *connect.Client[v1.RemoveMemberRequest, v1.RemoveMemberResponse]
-	watch              *connect.Client[v1.WatchRequest, v1.WatchResponse]
-	setTyping          *connect.Client[v1.SetTypingRequest, v1.SetTypingResponse]
-	markRead           *connect.Client[v1.MarkReadRequest, v1.MarkReadResponse]
-	setMuted           *connect.Client[v1.SetMutedRequest, v1.SetMutedResponse]
-	transcribe         *connect.Client[v1.TranscribeRequest, v1.TranscribeResponse]
-	addReaction        *connect.Client[v1.AddReactionRequest, v1.AddReactionResponse]
-	removeReaction     *connect.Client[v1.RemoveReactionRequest, v1.RemoveReactionResponse]
-	setReadReceipts    *connect.Client[v1.SetReadReceiptsRequest, v1.SetReadReceiptsResponse]
-	markDelivered      *connect.Client[v1.MarkDeliveredRequest, v1.MarkDeliveredResponse]
-	listMessages       *connect.Client[v1.ListMessagesRequest, v1.ListMessagesResponse]
-	getAttachment      *connect.Client[v1.GetAttachmentRequest, v1.GetAttachmentResponse]
-	recordAnswerSignal *connect.Client[v1.RecordAnswerSignalRequest, v1.RecordAnswerSignalResponse]
-	prepare            *connect.Client[v1.PrepareRequest, v1.PrepareResponse]
-	startCall          *connect.Client[v1.StartCallRequest, v1.StartCallResponse]
-	joinCall           *connect.Client[v1.JoinCallRequest, v1.JoinCallResponse]
-	leaveCall          *connect.Client[v1.LeaveCallRequest, v1.LeaveCallResponse]
-	endCall            *connect.Client[v1.EndCallRequest, v1.EndCallResponse]
-	listCalls          *connect.Client[v1.ListCallsRequest, v1.ListCallsResponse]
+	listConversations   *connect.Client[v1.ListConversationsRequest, v1.ListConversationsResponse]
+	getConversation     *connect.Client[v1.GetConversationRequest, v1.GetConversationResponse]
+	createConversation  *connect.Client[v1.CreateConversationRequest, v1.CreateConversationResponse]
+	updateConversation  *connect.Client[v1.UpdateConversationRequest, v1.UpdateConversationResponse]
+	deleteConversation  *connect.Client[v1.DeleteConversationRequest, v1.DeleteConversationResponse]
+	sendMessage         *connect.Client[v1.SendMessageRequest, v1.SendMessageResponse]
+	rateMessage         *connect.Client[v1.RateMessageRequest, v1.RateMessageResponse]
+	stopReply           *connect.Client[v1.StopReplyRequest, v1.StopReplyResponse]
+	getSettings         *connect.Client[v1.GetSettingsRequest, v1.GetSettingsResponse]
+	updateSettings      *connect.Client[v1.UpdateSettingsRequest, v1.UpdateSettingsResponse]
+	getUsage            *connect.Client[v1.GetUsageRequest, v1.GetUsageResponse]
+	addToAtlas          *connect.Client[v1.AddToAtlasRequest, v1.AddToAtlasResponse]
+	listApps            *connect.Client[v1.ListAppsRequest, v1.ListAppsResponse]
+	connectApp          *connect.Client[v1.ConnectAppRequest, v1.ConnectAppResponse]
+	disconnectApp       *connect.Client[v1.DisconnectAppRequest, v1.DisconnectAppResponse]
+	callAppPartTool     *connect.Client[v1.CallAppPartToolRequest, v1.CallAppPartToolResponse]
+	startAppLogin       *connect.Client[v1.StartAppLoginRequest, v1.StartAppLoginResponse]
+	listAppAccounts     *connect.Client[v1.ListAppAccountsRequest, v1.ListAppAccountsResponse]
+	signOutOfApp        *connect.Client[v1.SignOutOfAppRequest, v1.SignOutOfAppResponse]
+	clearOverlay        *connect.Client[v1.ClearOverlayRequest, v1.ClearOverlayResponse]
+	refreshOverlays     *connect.Client[v1.RefreshOverlaysRequest, v1.RefreshOverlaysResponse]
+	createInvite        *connect.Client[v1.CreateInviteRequest, v1.CreateInviteResponse]
+	previewInvite       *connect.Client[v1.PreviewInviteRequest, v1.PreviewInviteResponse]
+	joinConversation    *connect.Client[v1.JoinConversationRequest, v1.JoinConversationResponse]
+	leaveConversation   *connect.Client[v1.LeaveConversationRequest, v1.LeaveConversationResponse]
+	removeMember        *connect.Client[v1.RemoveMemberRequest, v1.RemoveMemberResponse]
+	watch               *connect.Client[v1.WatchRequest, v1.WatchResponse]
+	setTyping           *connect.Client[v1.SetTypingRequest, v1.SetTypingResponse]
+	markRead            *connect.Client[v1.MarkReadRequest, v1.MarkReadResponse]
+	setMuted            *connect.Client[v1.SetMutedRequest, v1.SetMutedResponse]
+	transcribe          *connect.Client[v1.TranscribeRequest, v1.TranscribeResponse]
+	recordTranscriptFix *connect.Client[v1.RecordTranscriptFixRequest, v1.RecordTranscriptFixResponse]
+	addReaction         *connect.Client[v1.AddReactionRequest, v1.AddReactionResponse]
+	removeReaction      *connect.Client[v1.RemoveReactionRequest, v1.RemoveReactionResponse]
+	setReadReceipts     *connect.Client[v1.SetReadReceiptsRequest, v1.SetReadReceiptsResponse]
+	markDelivered       *connect.Client[v1.MarkDeliveredRequest, v1.MarkDeliveredResponse]
+	listMessages        *connect.Client[v1.ListMessagesRequest, v1.ListMessagesResponse]
+	getAttachment       *connect.Client[v1.GetAttachmentRequest, v1.GetAttachmentResponse]
+	recordAnswerSignal  *connect.Client[v1.RecordAnswerSignalRequest, v1.RecordAnswerSignalResponse]
+	prepare             *connect.Client[v1.PrepareRequest, v1.PrepareResponse]
+	startCall           *connect.Client[v1.StartCallRequest, v1.StartCallResponse]
+	joinCall            *connect.Client[v1.JoinCallRequest, v1.JoinCallResponse]
+	leaveCall           *connect.Client[v1.LeaveCallRequest, v1.LeaveCallResponse]
+	endCall             *connect.Client[v1.EndCallRequest, v1.EndCallResponse]
+	listCalls           *connect.Client[v1.ListCallsRequest, v1.ListCallsResponse]
 }
 
 // ListConversations calls tank.ai.v1.AiService.ListConversations.
@@ -719,6 +732,11 @@ func (c *aiServiceClient) Transcribe(ctx context.Context, req *connect.Request[v
 	return c.transcribe.CallUnary(ctx, req)
 }
 
+// RecordTranscriptFix calls tank.ai.v1.AiService.RecordTranscriptFix.
+func (c *aiServiceClient) RecordTranscriptFix(ctx context.Context, req *connect.Request[v1.RecordTranscriptFixRequest]) (*connect.Response[v1.RecordTranscriptFixResponse], error) {
+	return c.recordTranscriptFix.CallUnary(ctx, req)
+}
+
 // AddReaction calls tank.ai.v1.AiService.AddReaction.
 func (c *aiServiceClient) AddReaction(ctx context.Context, req *connect.Request[v1.AddReactionRequest]) (*connect.Response[v1.AddReactionResponse], error) {
 	return c.addReaction.CallUnary(ctx, req)
@@ -836,6 +854,9 @@ type AiServiceHandler interface {
 	// own hearing model (never another company's, never the device's dictation). The words go
 	// back into the composer for the person to edit and send; nothing is sent or kept.
 	Transcribe(context.Context, *connect.Request[v1.TranscribeRequest]) (*connect.Response[v1.TranscribeResponse], error)
+	// The person changed what Transcribe gave them before sending it: the words as heard and as
+	// sent are kept (never the message itself), to measure and improve TANK's hearing.
+	RecordTranscriptFix(context.Context, *connect.Request[v1.RecordTranscriptFixRequest]) (*connect.Response[v1.RecordTranscriptFixResponse], error)
 	// Emoji reactions on any message in a conversation the caller is in. A reaction is quiet: it
 	// never asks Neural for a reply and never sends a notification. Everyone watching gets
 	// WatchResponse.reactions. Adding one already there, or removing one that is not, is no error.
@@ -1078,6 +1099,12 @@ func NewAiServiceHandler(svc AiServiceHandler, opts ...connect.HandlerOption) (s
 		connect.WithSchema(aiServiceMethods.ByName("Transcribe")),
 		connect.WithHandlerOptions(opts...),
 	)
+	aiServiceRecordTranscriptFixHandler := connect.NewUnaryHandler(
+		AiServiceRecordTranscriptFixProcedure,
+		svc.RecordTranscriptFix,
+		connect.WithSchema(aiServiceMethods.ByName("RecordTranscriptFix")),
+		connect.WithHandlerOptions(opts...),
+	)
 	aiServiceAddReactionHandler := connect.NewUnaryHandler(
 		AiServiceAddReactionProcedure,
 		svc.AddReaction,
@@ -1220,6 +1247,8 @@ func NewAiServiceHandler(svc AiServiceHandler, opts ...connect.HandlerOption) (s
 			aiServiceSetMutedHandler.ServeHTTP(w, r)
 		case AiServiceTranscribeProcedure:
 			aiServiceTranscribeHandler.ServeHTTP(w, r)
+		case AiServiceRecordTranscriptFixProcedure:
+			aiServiceRecordTranscriptFixHandler.ServeHTTP(w, r)
 		case AiServiceAddReactionProcedure:
 			aiServiceAddReactionHandler.ServeHTTP(w, r)
 		case AiServiceRemoveReactionProcedure:
@@ -1377,6 +1406,10 @@ func (UnimplementedAiServiceHandler) SetMuted(context.Context, *connect.Request[
 
 func (UnimplementedAiServiceHandler) Transcribe(context.Context, *connect.Request[v1.TranscribeRequest]) (*connect.Response[v1.TranscribeResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.ai.v1.AiService.Transcribe is not implemented"))
+}
+
+func (UnimplementedAiServiceHandler) RecordTranscriptFix(context.Context, *connect.Request[v1.RecordTranscriptFixRequest]) (*connect.Response[v1.RecordTranscriptFixResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.ai.v1.AiService.RecordTranscriptFix is not implemented"))
 }
 
 func (UnimplementedAiServiceHandler) AddReaction(context.Context, *connect.Request[v1.AddReactionRequest]) (*connect.Response[v1.AddReactionResponse], error) {
