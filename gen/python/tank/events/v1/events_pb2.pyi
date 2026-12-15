@@ -433,6 +433,28 @@ class ThinkTankCandidatesChanged(_message.Message):
     candidates: _containers.RepeatedCompositeFieldContainer[_thinktank_pb2.TaskCandidate]
     def __init__(self, think_tank_id: _Optional[str] = ..., candidates: _Optional[_Iterable[_Union[_thinktank_pb2.TaskCandidate, _Mapping]]] = ...) -> None: ...
 
+class ThinkTankLayersChanged(_message.Message):
+    __slots__ = ("layers",)
+    LAYERS_FIELD_NUMBER: _ClassVar[int]
+    layers: _thinktank_pb2.LiveLayers
+    def __init__(self, layers: _Optional[_Union[_thinktank_pb2.LiveLayers, _Mapping]] = ...) -> None: ...
+
+class ThinkTankContext(_message.Message):
+    __slots__ = ("think_tank_id", "card")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    CARD_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    card: _thinktank_pb2.ContextCard
+    def __init__(self, think_tank_id: _Optional[str] = ..., card: _Optional[_Union[_thinktank_pb2.ContextCard, _Mapping]] = ...) -> None: ...
+
+class ThinkTankTranslated(_message.Message):
+    __slots__ = ("think_tank_id", "line")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    LINE_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    line: _thinktank_pb2.TranslatedLine
+    def __init__(self, think_tank_id: _Optional[str] = ..., line: _Optional[_Union[_thinktank_pb2.TranslatedLine, _Mapping]] = ...) -> None: ...
+
 class MemberRoleChanged(_message.Message):
     __slots__ = ("member", "previous_role", "actor_id")
     MEMBER_FIELD_NUMBER: _ClassVar[int]

@@ -1,4 +1,5 @@
 from google.protobuf import timestamp_pb2 as _timestamp_pb2
+from tank.board.v1 import board_pb2 as _board_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
@@ -12,6 +13,13 @@ class ThinkTankState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     THINK_TANK_STATE_UNSPECIFIED: _ClassVar[ThinkTankState]
     THINK_TANK_STATE_LIVE: _ClassVar[ThinkTankState]
     THINK_TANK_STATE_ENDED: _ClassVar[ThinkTankState]
+
+class AgendaItemState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    AGENDA_ITEM_STATE_UNSPECIFIED: _ClassVar[AgendaItemState]
+    AGENDA_ITEM_STATE_PENDING: _ClassVar[AgendaItemState]
+    AGENDA_ITEM_STATE_CURRENT: _ClassVar[AgendaItemState]
+    AGENDA_ITEM_STATE_DONE: _ClassVar[AgendaItemState]
 
 class GuestState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -29,6 +37,21 @@ class RecordingState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     RECORDING_STATE_PROCESSING: _ClassVar[RecordingState]
     RECORDING_STATE_READY: _ClassVar[RecordingState]
     RECORDING_STATE_FAILED: _ClassVar[RecordingState]
+
+class HighlightReelState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    HIGHLIGHT_REEL_STATE_UNSPECIFIED: _ClassVar[HighlightReelState]
+    HIGHLIGHT_REEL_STATE_PROCESSING: _ClassVar[HighlightReelState]
+    HIGHLIGHT_REEL_STATE_READY: _ClassVar[HighlightReelState]
+    HIGHLIGHT_REEL_STATE_FAILED: _ClassVar[HighlightReelState]
+    HIGHLIGHT_REEL_STATE_NONE: _ClassVar[HighlightReelState]
+
+class HighlightKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    HIGHLIGHT_KIND_UNSPECIFIED: _ClassVar[HighlightKind]
+    HIGHLIGHT_KIND_DECISION: _ClassVar[HighlightKind]
+    HIGHLIGHT_KIND_TASK: _ClassVar[HighlightKind]
+    HIGHLIGHT_KIND_TODO: _ClassVar[HighlightKind]
 
 class TaskCandidateStatus(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -49,9 +72,36 @@ class CalendarProvider(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     CALENDAR_PROVIDER_UNSPECIFIED: _ClassVar[CalendarProvider]
     CALENDAR_PROVIDER_GOOGLE: _ClassVar[CalendarProvider]
     CALENDAR_PROVIDER_OUTLOOK: _ClassVar[CalendarProvider]
+
+class BackgroundMode(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    BACKGROUND_MODE_UNSPECIFIED: _ClassVar[BackgroundMode]
+    BACKGROUND_MODE_NONE: _ClassVar[BackgroundMode]
+    BACKGROUND_MODE_BLUR: _ClassVar[BackgroundMode]
+    BACKGROUND_MODE_IMAGE: _ClassVar[BackgroundMode]
+    BACKGROUND_MODE_VIDEO: _ClassVar[BackgroundMode]
+    BACKGROUND_MODE_CONTEXT: _ClassVar[BackgroundMode]
+
+class BackgroundKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    BACKGROUND_KIND_UNSPECIFIED: _ClassVar[BackgroundKind]
+    BACKGROUND_KIND_IMAGE: _ClassVar[BackgroundKind]
+    BACKGROUND_KIND_VIDEO: _ClassVar[BackgroundKind]
+
+class ContextKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    CONTEXT_KIND_UNSPECIFIED: _ClassVar[ContextKind]
+    CONTEXT_KIND_PAGE: _ClassVar[ContextKind]
+    CONTEXT_KIND_TASK: _ClassVar[ContextKind]
+    CONTEXT_KIND_CHART: _ClassVar[ContextKind]
+    CONTEXT_KIND_BOARD: _ClassVar[ContextKind]
 THINK_TANK_STATE_UNSPECIFIED: ThinkTankState
 THINK_TANK_STATE_LIVE: ThinkTankState
 THINK_TANK_STATE_ENDED: ThinkTankState
+AGENDA_ITEM_STATE_UNSPECIFIED: AgendaItemState
+AGENDA_ITEM_STATE_PENDING: AgendaItemState
+AGENDA_ITEM_STATE_CURRENT: AgendaItemState
+AGENDA_ITEM_STATE_DONE: AgendaItemState
 GUEST_STATE_UNSPECIFIED: GuestState
 GUEST_STATE_INVITED: GuestState
 GUEST_STATE_WAITING: GuestState
@@ -63,6 +113,15 @@ RECORDING_STATE_RECORDING: RecordingState
 RECORDING_STATE_PROCESSING: RecordingState
 RECORDING_STATE_READY: RecordingState
 RECORDING_STATE_FAILED: RecordingState
+HIGHLIGHT_REEL_STATE_UNSPECIFIED: HighlightReelState
+HIGHLIGHT_REEL_STATE_PROCESSING: HighlightReelState
+HIGHLIGHT_REEL_STATE_READY: HighlightReelState
+HIGHLIGHT_REEL_STATE_FAILED: HighlightReelState
+HIGHLIGHT_REEL_STATE_NONE: HighlightReelState
+HIGHLIGHT_KIND_UNSPECIFIED: HighlightKind
+HIGHLIGHT_KIND_DECISION: HighlightKind
+HIGHLIGHT_KIND_TASK: HighlightKind
+HIGHLIGHT_KIND_TODO: HighlightKind
 TASK_CANDIDATE_STATUS_UNSPECIFIED: TaskCandidateStatus
 TASK_CANDIDATE_STATUS_PROPOSED: TaskCandidateStatus
 TASK_CANDIDATE_STATUS_APPROVED: TaskCandidateStatus
@@ -74,6 +133,20 @@ TASK_CANDIDATE_DECISION_DECLINE: TaskCandidateDecision
 CALENDAR_PROVIDER_UNSPECIFIED: CalendarProvider
 CALENDAR_PROVIDER_GOOGLE: CalendarProvider
 CALENDAR_PROVIDER_OUTLOOK: CalendarProvider
+BACKGROUND_MODE_UNSPECIFIED: BackgroundMode
+BACKGROUND_MODE_NONE: BackgroundMode
+BACKGROUND_MODE_BLUR: BackgroundMode
+BACKGROUND_MODE_IMAGE: BackgroundMode
+BACKGROUND_MODE_VIDEO: BackgroundMode
+BACKGROUND_MODE_CONTEXT: BackgroundMode
+BACKGROUND_KIND_UNSPECIFIED: BackgroundKind
+BACKGROUND_KIND_IMAGE: BackgroundKind
+BACKGROUND_KIND_VIDEO: BackgroundKind
+CONTEXT_KIND_UNSPECIFIED: ContextKind
+CONTEXT_KIND_PAGE: ContextKind
+CONTEXT_KIND_TASK: ContextKind
+CONTEXT_KIND_CHART: ContextKind
+CONTEXT_KIND_BOARD: ContextKind
 
 class ThinkTankParticipant(_message.Message):
     __slots__ = ("user_id", "joined_at", "muted", "video_on", "sharing", "hand_raised", "is_host", "guest_id", "name")
@@ -98,7 +171,7 @@ class ThinkTankParticipant(_message.Message):
     def __init__(self, user_id: _Optional[str] = ..., joined_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., muted: bool = ..., video_on: bool = ..., sharing: bool = ..., hand_raised: bool = ..., is_host: bool = ..., guest_id: _Optional[str] = ..., name: _Optional[str] = ...) -> None: ...
 
 class ThinkTank(_message.Message):
-    __slots__ = ("id", "workspace_id", "channel_id", "title", "room_name", "started_by", "state", "started_at", "ended_at", "participants", "locked", "recording", "neural_enabled", "scheduled_id", "calendar_event_id", "lobby")
+    __slots__ = ("id", "workspace_id", "channel_id", "title", "room_name", "started_by", "state", "started_at", "ended_at", "participants", "locked", "recording", "neural_enabled", "scheduled_id", "calendar_event_id", "lobby", "neural_listening", "shared_board", "agenda", "client_safe")
     ID_FIELD_NUMBER: _ClassVar[int]
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
@@ -115,6 +188,10 @@ class ThinkTank(_message.Message):
     SCHEDULED_ID_FIELD_NUMBER: _ClassVar[int]
     CALENDAR_EVENT_ID_FIELD_NUMBER: _ClassVar[int]
     LOBBY_FIELD_NUMBER: _ClassVar[int]
+    NEURAL_LISTENING_FIELD_NUMBER: _ClassVar[int]
+    SHARED_BOARD_FIELD_NUMBER: _ClassVar[int]
+    AGENDA_FIELD_NUMBER: _ClassVar[int]
+    CLIENT_SAFE_FIELD_NUMBER: _ClassVar[int]
     id: str
     workspace_id: str
     channel_id: str
@@ -131,7 +208,41 @@ class ThinkTank(_message.Message):
     scheduled_id: str
     calendar_event_id: str
     lobby: _containers.RepeatedCompositeFieldContainer[LobbyGuest]
-    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., title: _Optional[str] = ..., room_name: _Optional[str] = ..., started_by: _Optional[str] = ..., state: _Optional[_Union[ThinkTankState, str]] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ended_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., participants: _Optional[_Iterable[_Union[ThinkTankParticipant, _Mapping]]] = ..., locked: bool = ..., recording: _Optional[_Union[Recording, _Mapping]] = ..., neural_enabled: bool = ..., scheduled_id: _Optional[str] = ..., calendar_event_id: _Optional[str] = ..., lobby: _Optional[_Iterable[_Union[LobbyGuest, _Mapping]]] = ...) -> None: ...
+    neural_listening: bool
+    shared_board: SharedBoard
+    agenda: _containers.RepeatedCompositeFieldContainer[AgendaItem]
+    client_safe: bool
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., title: _Optional[str] = ..., room_name: _Optional[str] = ..., started_by: _Optional[str] = ..., state: _Optional[_Union[ThinkTankState, str]] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ended_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., participants: _Optional[_Iterable[_Union[ThinkTankParticipant, _Mapping]]] = ..., locked: bool = ..., recording: _Optional[_Union[Recording, _Mapping]] = ..., neural_enabled: bool = ..., scheduled_id: _Optional[str] = ..., calendar_event_id: _Optional[str] = ..., lobby: _Optional[_Iterable[_Union[LobbyGuest, _Mapping]]] = ..., neural_listening: bool = ..., shared_board: _Optional[_Union[SharedBoard, _Mapping]] = ..., agenda: _Optional[_Iterable[_Union[AgendaItem, _Mapping]]] = ..., client_safe: bool = ...) -> None: ...
+
+class SharedBoard(_message.Message):
+    __slots__ = ("board_id", "frame_id", "shared_by", "shared_at", "title")
+    BOARD_ID_FIELD_NUMBER: _ClassVar[int]
+    FRAME_ID_FIELD_NUMBER: _ClassVar[int]
+    SHARED_BY_FIELD_NUMBER: _ClassVar[int]
+    SHARED_AT_FIELD_NUMBER: _ClassVar[int]
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    board_id: str
+    frame_id: str
+    shared_by: str
+    shared_at: _timestamp_pb2.Timestamp
+    title: str
+    def __init__(self, board_id: _Optional[str] = ..., frame_id: _Optional[str] = ..., shared_by: _Optional[str] = ..., shared_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., title: _Optional[str] = ...) -> None: ...
+
+class AgendaItem(_message.Message):
+    __slots__ = ("id", "title", "minutes", "state", "started_at", "done_at")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    MINUTES_FIELD_NUMBER: _ClassVar[int]
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    STARTED_AT_FIELD_NUMBER: _ClassVar[int]
+    DONE_AT_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    title: str
+    minutes: int
+    state: AgendaItemState
+    started_at: _timestamp_pb2.Timestamp
+    done_at: _timestamp_pb2.Timestamp
+    def __init__(self, id: _Optional[str] = ..., title: _Optional[str] = ..., minutes: _Optional[int] = ..., state: _Optional[_Union[AgendaItemState, str]] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., done_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class LobbyGuest(_message.Message):
     __slots__ = ("guest_id", "name", "email", "state", "asked_at")
@@ -352,7 +463,7 @@ class GetEntitlementResponse(_message.Message):
     def __init__(self, enabled: bool = ..., audio_only_free: bool = ..., included_minutes: _Optional[int] = ..., used_minutes: _Optional[int] = ...) -> None: ...
 
 class Recording(_message.Message):
-    __slots__ = ("state", "started_by", "started_at", "stopped_at", "duration_seconds", "skipped_reason", "failure_reason", "canvas_id", "summary", "todos")
+    __slots__ = ("state", "started_by", "started_at", "stopped_at", "duration_seconds", "skipped_reason", "failure_reason", "canvas_id", "summary", "todos", "highlights")
     STATE_FIELD_NUMBER: _ClassVar[int]
     STARTED_BY_FIELD_NUMBER: _ClassVar[int]
     STARTED_AT_FIELD_NUMBER: _ClassVar[int]
@@ -363,6 +474,7 @@ class Recording(_message.Message):
     CANVAS_ID_FIELD_NUMBER: _ClassVar[int]
     SUMMARY_FIELD_NUMBER: _ClassVar[int]
     TODOS_FIELD_NUMBER: _ClassVar[int]
+    HIGHLIGHTS_FIELD_NUMBER: _ClassVar[int]
     state: RecordingState
     started_by: str
     started_at: _timestamp_pb2.Timestamp
@@ -373,7 +485,42 @@ class Recording(_message.Message):
     canvas_id: str
     summary: _containers.RepeatedScalarFieldContainer[str]
     todos: _containers.RepeatedCompositeFieldContainer[MeetingTodo]
-    def __init__(self, state: _Optional[_Union[RecordingState, str]] = ..., started_by: _Optional[str] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., stopped_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., duration_seconds: _Optional[int] = ..., skipped_reason: _Optional[str] = ..., failure_reason: _Optional[str] = ..., canvas_id: _Optional[str] = ..., summary: _Optional[_Iterable[str]] = ..., todos: _Optional[_Iterable[_Union[MeetingTodo, _Mapping]]] = ...) -> None: ...
+    highlights: HighlightReel
+    def __init__(self, state: _Optional[_Union[RecordingState, str]] = ..., started_by: _Optional[str] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., stopped_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., duration_seconds: _Optional[int] = ..., skipped_reason: _Optional[str] = ..., failure_reason: _Optional[str] = ..., canvas_id: _Optional[str] = ..., summary: _Optional[_Iterable[str]] = ..., todos: _Optional[_Iterable[_Union[MeetingTodo, _Mapping]]] = ..., highlights: _Optional[_Union[HighlightReel, _Mapping]] = ...) -> None: ...
+
+class HighlightClip(_message.Message):
+    __slots__ = ("id", "kind", "start_ms", "end_ms", "quote", "speaker_user_id", "speaker_guest_id", "speaker_name")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    START_MS_FIELD_NUMBER: _ClassVar[int]
+    END_MS_FIELD_NUMBER: _ClassVar[int]
+    QUOTE_FIELD_NUMBER: _ClassVar[int]
+    SPEAKER_USER_ID_FIELD_NUMBER: _ClassVar[int]
+    SPEAKER_GUEST_ID_FIELD_NUMBER: _ClassVar[int]
+    SPEAKER_NAME_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    kind: HighlightKind
+    start_ms: int
+    end_ms: int
+    quote: str
+    speaker_user_id: str
+    speaker_guest_id: str
+    speaker_name: str
+    def __init__(self, id: _Optional[str] = ..., kind: _Optional[_Union[HighlightKind, str]] = ..., start_ms: _Optional[int] = ..., end_ms: _Optional[int] = ..., quote: _Optional[str] = ..., speaker_user_id: _Optional[str] = ..., speaker_guest_id: _Optional[str] = ..., speaker_name: _Optional[str] = ...) -> None: ...
+
+class HighlightReel(_message.Message):
+    __slots__ = ("state", "url", "duration_ms", "clips", "failure_reason")
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    URL_FIELD_NUMBER: _ClassVar[int]
+    DURATION_MS_FIELD_NUMBER: _ClassVar[int]
+    CLIPS_FIELD_NUMBER: _ClassVar[int]
+    FAILURE_REASON_FIELD_NUMBER: _ClassVar[int]
+    state: HighlightReelState
+    url: str
+    duration_ms: int
+    clips: _containers.RepeatedCompositeFieldContainer[HighlightClip]
+    failure_reason: str
+    def __init__(self, state: _Optional[_Union[HighlightReelState, str]] = ..., url: _Optional[str] = ..., duration_ms: _Optional[int] = ..., clips: _Optional[_Iterable[_Union[HighlightClip, _Mapping]]] = ..., failure_reason: _Optional[str] = ...) -> None: ...
 
 class MeetingTodo(_message.Message):
     __slots__ = ("text", "owner_user_id", "owner_name")
@@ -992,6 +1139,374 @@ class SendGuestLiveAudioResponse(_message.Message):
     SEGMENT_FIELD_NUMBER: _ClassVar[int]
     segment: TranscriptSegment
     def __init__(self, segment: _Optional[_Union[TranscriptSegment, _Mapping]] = ...) -> None: ...
+
+class GetGuestSharedBoardRequest(_message.Message):
+    __slots__ = ("token", "since_version")
+    TOKEN_FIELD_NUMBER: _ClassVar[int]
+    SINCE_VERSION_FIELD_NUMBER: _ClassVar[int]
+    token: str
+    since_version: int
+    def __init__(self, token: _Optional[str] = ..., since_version: _Optional[int] = ...) -> None: ...
+
+class GetGuestSharedBoardResponse(_message.Message):
+    __slots__ = ("shared_board", "version", "changed", "objects", "pointers")
+    SHARED_BOARD_FIELD_NUMBER: _ClassVar[int]
+    VERSION_FIELD_NUMBER: _ClassVar[int]
+    CHANGED_FIELD_NUMBER: _ClassVar[int]
+    OBJECTS_FIELD_NUMBER: _ClassVar[int]
+    POINTERS_FIELD_NUMBER: _ClassVar[int]
+    shared_board: SharedBoard
+    version: int
+    changed: bool
+    objects: _containers.RepeatedCompositeFieldContainer[_board_pb2.BoardObject]
+    pointers: _containers.RepeatedCompositeFieldContainer[BoardPresence]
+    def __init__(self, shared_board: _Optional[_Union[SharedBoard, _Mapping]] = ..., version: _Optional[int] = ..., changed: bool = ..., objects: _Optional[_Iterable[_Union[_board_pb2.BoardObject, _Mapping]]] = ..., pointers: _Optional[_Iterable[_Union[BoardPresence, _Mapping]]] = ...) -> None: ...
+
+class BoardPresence(_message.Message):
+    __slots__ = ("user_id", "guest_id", "name", "x", "y")
+    USER_ID_FIELD_NUMBER: _ClassVar[int]
+    GUEST_ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    X_FIELD_NUMBER: _ClassVar[int]
+    Y_FIELD_NUMBER: _ClassVar[int]
+    user_id: str
+    guest_id: str
+    name: str
+    x: float
+    y: float
+    def __init__(self, user_id: _Optional[str] = ..., guest_id: _Optional[str] = ..., name: _Optional[str] = ..., x: _Optional[float] = ..., y: _Optional[float] = ...) -> None: ...
+
+class Background(_message.Message):
+    __slots__ = ("id", "workspace_id", "name", "kind", "url", "thumbnail_url", "brand", "client_safe", "created_by", "prompt", "created_at")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    URL_FIELD_NUMBER: _ClassVar[int]
+    THUMBNAIL_URL_FIELD_NUMBER: _ClassVar[int]
+    BRAND_FIELD_NUMBER: _ClassVar[int]
+    CLIENT_SAFE_FIELD_NUMBER: _ClassVar[int]
+    CREATED_BY_FIELD_NUMBER: _ClassVar[int]
+    PROMPT_FIELD_NUMBER: _ClassVar[int]
+    CREATED_AT_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    workspace_id: str
+    name: str
+    kind: BackgroundKind
+    url: str
+    thumbnail_url: str
+    brand: bool
+    client_safe: bool
+    created_by: str
+    prompt: str
+    created_at: _timestamp_pb2.Timestamp
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., name: _Optional[str] = ..., kind: _Optional[_Union[BackgroundKind, str]] = ..., url: _Optional[str] = ..., thumbnail_url: _Optional[str] = ..., brand: bool = ..., client_safe: bool = ..., created_by: _Optional[str] = ..., prompt: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class BackgroundSettings(_message.Message):
+    __slots__ = ("mode", "blur_strength", "background_id", "studio_light", "skin_smoothing", "auto_tidy", "privacy_guard", "whiteboard_keeper", "gestures", "mood_lighting")
+    MODE_FIELD_NUMBER: _ClassVar[int]
+    BLUR_STRENGTH_FIELD_NUMBER: _ClassVar[int]
+    BACKGROUND_ID_FIELD_NUMBER: _ClassVar[int]
+    STUDIO_LIGHT_FIELD_NUMBER: _ClassVar[int]
+    SKIN_SMOOTHING_FIELD_NUMBER: _ClassVar[int]
+    AUTO_TIDY_FIELD_NUMBER: _ClassVar[int]
+    PRIVACY_GUARD_FIELD_NUMBER: _ClassVar[int]
+    WHITEBOARD_KEEPER_FIELD_NUMBER: _ClassVar[int]
+    GESTURES_FIELD_NUMBER: _ClassVar[int]
+    MOOD_LIGHTING_FIELD_NUMBER: _ClassVar[int]
+    mode: BackgroundMode
+    blur_strength: int
+    background_id: str
+    studio_light: int
+    skin_smoothing: int
+    auto_tidy: bool
+    privacy_guard: bool
+    whiteboard_keeper: bool
+    gestures: bool
+    mood_lighting: bool
+    def __init__(self, mode: _Optional[_Union[BackgroundMode, str]] = ..., blur_strength: _Optional[int] = ..., background_id: _Optional[str] = ..., studio_light: _Optional[int] = ..., skin_smoothing: _Optional[int] = ..., auto_tidy: bool = ..., privacy_guard: bool = ..., whiteboard_keeper: bool = ..., gestures: bool = ..., mood_lighting: bool = ...) -> None: ...
+
+class GetBackgroundSettingsRequest(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class GetBackgroundSettingsResponse(_message.Message):
+    __slots__ = ("settings",)
+    SETTINGS_FIELD_NUMBER: _ClassVar[int]
+    settings: BackgroundSettings
+    def __init__(self, settings: _Optional[_Union[BackgroundSettings, _Mapping]] = ...) -> None: ...
+
+class SetBackgroundSettingsRequest(_message.Message):
+    __slots__ = ("settings",)
+    SETTINGS_FIELD_NUMBER: _ClassVar[int]
+    settings: BackgroundSettings
+    def __init__(self, settings: _Optional[_Union[BackgroundSettings, _Mapping]] = ...) -> None: ...
+
+class SetBackgroundSettingsResponse(_message.Message):
+    __slots__ = ("settings",)
+    SETTINGS_FIELD_NUMBER: _ClassVar[int]
+    settings: BackgroundSettings
+    def __init__(self, settings: _Optional[_Union[BackgroundSettings, _Mapping]] = ...) -> None: ...
+
+class ListBackgroundsRequest(_message.Message):
+    __slots__ = ("workspace_id", "client_safe_only")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    CLIENT_SAFE_ONLY_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    client_safe_only: bool
+    def __init__(self, workspace_id: _Optional[str] = ..., client_safe_only: bool = ...) -> None: ...
+
+class ListBackgroundsResponse(_message.Message):
+    __slots__ = ("backgrounds",)
+    BACKGROUNDS_FIELD_NUMBER: _ClassVar[int]
+    backgrounds: _containers.RepeatedCompositeFieldContainer[Background]
+    def __init__(self, backgrounds: _Optional[_Iterable[_Union[Background, _Mapping]]] = ...) -> None: ...
+
+class UploadBackgroundRequest(_message.Message):
+    __slots__ = ("workspace_id", "name", "data", "mime_type", "brand", "client_safe")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    DATA_FIELD_NUMBER: _ClassVar[int]
+    MIME_TYPE_FIELD_NUMBER: _ClassVar[int]
+    BRAND_FIELD_NUMBER: _ClassVar[int]
+    CLIENT_SAFE_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    name: str
+    data: bytes
+    mime_type: str
+    brand: bool
+    client_safe: bool
+    def __init__(self, workspace_id: _Optional[str] = ..., name: _Optional[str] = ..., data: _Optional[bytes] = ..., mime_type: _Optional[str] = ..., brand: bool = ..., client_safe: bool = ...) -> None: ...
+
+class UploadBackgroundResponse(_message.Message):
+    __slots__ = ("background",)
+    BACKGROUND_FIELD_NUMBER: _ClassVar[int]
+    background: Background
+    def __init__(self, background: _Optional[_Union[Background, _Mapping]] = ...) -> None: ...
+
+class DeleteBackgroundRequest(_message.Message):
+    __slots__ = ("background_id",)
+    BACKGROUND_ID_FIELD_NUMBER: _ClassVar[int]
+    background_id: str
+    def __init__(self, background_id: _Optional[str] = ...) -> None: ...
+
+class DeleteBackgroundResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class GenerateBackgroundRequest(_message.Message):
+    __slots__ = ("workspace_id", "prompt", "brand")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    PROMPT_FIELD_NUMBER: _ClassVar[int]
+    BRAND_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    prompt: str
+    brand: bool
+    def __init__(self, workspace_id: _Optional[str] = ..., prompt: _Optional[str] = ..., brand: bool = ...) -> None: ...
+
+class GenerateBackgroundResponse(_message.Message):
+    __slots__ = ("background",)
+    BACKGROUND_FIELD_NUMBER: _ClassVar[int]
+    background: Background
+    def __init__(self, background: _Optional[_Union[Background, _Mapping]] = ...) -> None: ...
+
+class SpeakerPoint(_message.Message):
+    __slots__ = ("user_id", "guest_id", "name", "role", "point", "at")
+    USER_ID_FIELD_NUMBER: _ClassVar[int]
+    GUEST_ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    ROLE_FIELD_NUMBER: _ClassVar[int]
+    POINT_FIELD_NUMBER: _ClassVar[int]
+    AT_FIELD_NUMBER: _ClassVar[int]
+    user_id: str
+    guest_id: str
+    name: str
+    role: str
+    point: str
+    at: _timestamp_pb2.Timestamp
+    def __init__(self, user_id: _Optional[str] = ..., guest_id: _Optional[str] = ..., name: _Optional[str] = ..., role: _Optional[str] = ..., point: _Optional[str] = ..., at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class ContextCard(_message.Message):
+    __slots__ = ("id", "kind", "ref_id", "title", "excerpt", "image_url", "speaker_user_id", "speaker_guest_id", "phrase", "at", "visible_to")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    REF_ID_FIELD_NUMBER: _ClassVar[int]
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    EXCERPT_FIELD_NUMBER: _ClassVar[int]
+    IMAGE_URL_FIELD_NUMBER: _ClassVar[int]
+    SPEAKER_USER_ID_FIELD_NUMBER: _ClassVar[int]
+    SPEAKER_GUEST_ID_FIELD_NUMBER: _ClassVar[int]
+    PHRASE_FIELD_NUMBER: _ClassVar[int]
+    AT_FIELD_NUMBER: _ClassVar[int]
+    VISIBLE_TO_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    kind: ContextKind
+    ref_id: str
+    title: str
+    excerpt: str
+    image_url: str
+    speaker_user_id: str
+    speaker_guest_id: str
+    phrase: str
+    at: _timestamp_pb2.Timestamp
+    visible_to: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, id: _Optional[str] = ..., kind: _Optional[_Union[ContextKind, str]] = ..., ref_id: _Optional[str] = ..., title: _Optional[str] = ..., excerpt: _Optional[str] = ..., image_url: _Optional[str] = ..., speaker_user_id: _Optional[str] = ..., speaker_guest_id: _Optional[str] = ..., phrase: _Optional[str] = ..., at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., visible_to: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class Mood(_message.Message):
+    __slots__ = ("energy", "tone", "quiet_seconds", "nudge", "warmth")
+    ENERGY_FIELD_NUMBER: _ClassVar[int]
+    TONE_FIELD_NUMBER: _ClassVar[int]
+    QUIET_SECONDS_FIELD_NUMBER: _ClassVar[int]
+    NUDGE_FIELD_NUMBER: _ClassVar[int]
+    WARMTH_FIELD_NUMBER: _ClassVar[int]
+    energy: int
+    tone: str
+    quiet_seconds: int
+    nudge: str
+    warmth: int
+    def __init__(self, energy: _Optional[int] = ..., tone: _Optional[str] = ..., quiet_seconds: _Optional[int] = ..., nudge: _Optional[str] = ..., warmth: _Optional[int] = ...) -> None: ...
+
+class LiveLayers(_message.Message):
+    __slots__ = ("think_tank_id", "speakers", "context", "agenda", "mood", "ribbon")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    SPEAKERS_FIELD_NUMBER: _ClassVar[int]
+    CONTEXT_FIELD_NUMBER: _ClassVar[int]
+    AGENDA_FIELD_NUMBER: _ClassVar[int]
+    MOOD_FIELD_NUMBER: _ClassVar[int]
+    RIBBON_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    speakers: _containers.RepeatedCompositeFieldContainer[SpeakerPoint]
+    context: _containers.RepeatedCompositeFieldContainer[ContextCard]
+    agenda: _containers.RepeatedCompositeFieldContainer[AgendaItem]
+    mood: Mood
+    ribbon: _containers.RepeatedCompositeFieldContainer[TaskCandidate]
+    def __init__(self, think_tank_id: _Optional[str] = ..., speakers: _Optional[_Iterable[_Union[SpeakerPoint, _Mapping]]] = ..., context: _Optional[_Iterable[_Union[ContextCard, _Mapping]]] = ..., agenda: _Optional[_Iterable[_Union[AgendaItem, _Mapping]]] = ..., mood: _Optional[_Union[Mood, _Mapping]] = ..., ribbon: _Optional[_Iterable[_Union[TaskCandidate, _Mapping]]] = ...) -> None: ...
+
+class GetLiveLayersRequest(_message.Message):
+    __slots__ = ("think_tank_id",)
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    def __init__(self, think_tank_id: _Optional[str] = ...) -> None: ...
+
+class GetLiveLayersResponse(_message.Message):
+    __slots__ = ("layers",)
+    LAYERS_FIELD_NUMBER: _ClassVar[int]
+    layers: LiveLayers
+    def __init__(self, layers: _Optional[_Union[LiveLayers, _Mapping]] = ...) -> None: ...
+
+class SetAgendaRequest(_message.Message):
+    __slots__ = ("think_tank_id", "items")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    ITEMS_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    items: _containers.RepeatedCompositeFieldContainer[AgendaItem]
+    def __init__(self, think_tank_id: _Optional[str] = ..., items: _Optional[_Iterable[_Union[AgendaItem, _Mapping]]] = ...) -> None: ...
+
+class SetAgendaResponse(_message.Message):
+    __slots__ = ("think_tank",)
+    THINK_TANK_FIELD_NUMBER: _ClassVar[int]
+    think_tank: ThinkTank
+    def __init__(self, think_tank: _Optional[_Union[ThinkTank, _Mapping]] = ...) -> None: ...
+
+class SetSubtitlesLanguageRequest(_message.Message):
+    __slots__ = ("think_tank_id", "language")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    LANGUAGE_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    language: str
+    def __init__(self, think_tank_id: _Optional[str] = ..., language: _Optional[str] = ...) -> None: ...
+
+class SetSubtitlesLanguageResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class TranslatedLine(_message.Message):
+    __slots__ = ("segment_id", "speaker_user_id", "speaker_guest_id", "speaker_name", "language", "text")
+    SEGMENT_ID_FIELD_NUMBER: _ClassVar[int]
+    SPEAKER_USER_ID_FIELD_NUMBER: _ClassVar[int]
+    SPEAKER_GUEST_ID_FIELD_NUMBER: _ClassVar[int]
+    SPEAKER_NAME_FIELD_NUMBER: _ClassVar[int]
+    LANGUAGE_FIELD_NUMBER: _ClassVar[int]
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    segment_id: str
+    speaker_user_id: str
+    speaker_guest_id: str
+    speaker_name: str
+    language: str
+    text: str
+    def __init__(self, segment_id: _Optional[str] = ..., speaker_user_id: _Optional[str] = ..., speaker_guest_id: _Optional[str] = ..., speaker_name: _Optional[str] = ..., language: _Optional[str] = ..., text: _Optional[str] = ...) -> None: ...
+
+class SendWhiteboardSnapshotRequest(_message.Message):
+    __slots__ = ("think_tank_id", "image", "mime_type")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    IMAGE_FIELD_NUMBER: _ClassVar[int]
+    MIME_TYPE_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    image: bytes
+    mime_type: str
+    def __init__(self, think_tank_id: _Optional[str] = ..., image: _Optional[bytes] = ..., mime_type: _Optional[str] = ...) -> None: ...
+
+class SendWhiteboardSnapshotResponse(_message.Message):
+    __slots__ = ("text",)
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    text: str
+    def __init__(self, text: _Optional[str] = ...) -> None: ...
+
+class ShareBoardRequest(_message.Message):
+    __slots__ = ("think_tank_id", "board_id", "frame_id")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    BOARD_ID_FIELD_NUMBER: _ClassVar[int]
+    FRAME_ID_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    board_id: str
+    frame_id: str
+    def __init__(self, think_tank_id: _Optional[str] = ..., board_id: _Optional[str] = ..., frame_id: _Optional[str] = ...) -> None: ...
+
+class ShareBoardResponse(_message.Message):
+    __slots__ = ("think_tank",)
+    THINK_TANK_FIELD_NUMBER: _ClassVar[int]
+    think_tank: ThinkTank
+    def __init__(self, think_tank: _Optional[_Union[ThinkTank, _Mapping]] = ...) -> None: ...
+
+class StopSharingBoardRequest(_message.Message):
+    __slots__ = ("think_tank_id",)
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    def __init__(self, think_tank_id: _Optional[str] = ...) -> None: ...
+
+class StopSharingBoardResponse(_message.Message):
+    __slots__ = ("think_tank",)
+    THINK_TANK_FIELD_NUMBER: _ClassVar[int]
+    think_tank: ThinkTank
+    def __init__(self, think_tank: _Optional[_Union[ThinkTank, _Mapping]] = ...) -> None: ...
+
+class RecapCard(_message.Message):
+    __slots__ = ("user_id", "guest_id", "name", "said", "todos")
+    USER_ID_FIELD_NUMBER: _ClassVar[int]
+    GUEST_ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    SAID_FIELD_NUMBER: _ClassVar[int]
+    TODOS_FIELD_NUMBER: _ClassVar[int]
+    user_id: str
+    guest_id: str
+    name: str
+    said: _containers.RepeatedScalarFieldContainer[str]
+    todos: _containers.RepeatedCompositeFieldContainer[MeetingTodo]
+    def __init__(self, user_id: _Optional[str] = ..., guest_id: _Optional[str] = ..., name: _Optional[str] = ..., said: _Optional[_Iterable[str]] = ..., todos: _Optional[_Iterable[_Union[MeetingTodo, _Mapping]]] = ...) -> None: ...
+
+class GetRecapRequest(_message.Message):
+    __slots__ = ("think_tank_id",)
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    def __init__(self, think_tank_id: _Optional[str] = ...) -> None: ...
+
+class GetRecapResponse(_message.Message):
+    __slots__ = ("cards", "summary")
+    CARDS_FIELD_NUMBER: _ClassVar[int]
+    SUMMARY_FIELD_NUMBER: _ClassVar[int]
+    cards: _containers.RepeatedCompositeFieldContainer[RecapCard]
+    summary: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, cards: _Optional[_Iterable[_Union[RecapCard, _Mapping]]] = ..., summary: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class ListCalendarConnectionsRequest(_message.Message):
     __slots__ = ()

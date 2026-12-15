@@ -108,6 +108,13 @@ message CalendarEvent {
   repeated int32 reminder_minutes = 24;
   repeated Guest guests = 25;               // guests outside the workspace; the event then has no channel
   string notes_canvas_id = 26;              // a guest meeting's Atlas notes page, once written
+  repeated AgendaEntry agenda = 27;         // meetings with a think tank: what it will cover, in order
+}
+
+// One line of a meeting's agenda; the think tank starts with it and Neural ticks it off.
+message AgendaEntry {
+  string title = 1;
+  int32 minutes = 2;                        // 0 when no time is set aside
 }
 
 message CreateEventRequest {
@@ -131,6 +138,7 @@ message CreateEventRequest {
   // Meetings only, with a think tank, at most 20. Any guest makes the audience AUDIENCE_PEOPLE
   // with no channel: channel_id must be empty.
   repeated GuestInvite guests = 18;
+  repeated AgendaEntry agenda = 19;          // at most 30, titles at most 200 characters
 }
 message CreateEventResponse { CalendarEvent event = 1; }
 
@@ -155,6 +163,7 @@ message UpdateEventRequest {
   string time_zone = 16;
   repeated int32 reminder_minutes = 17;      // replaces the whole list
   repeated GuestInvite guests = 18;          // replaces the whole list; guests newly added are emailed
+  repeated AgendaEntry agenda = 19;          // replaces the whole list
 }
 message UpdateEventResponse { CalendarEvent event = 1; }
 
