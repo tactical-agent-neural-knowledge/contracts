@@ -1141,6 +1141,66 @@ class EnsureAgentTreadResponse(_message.Message):
     created: bool
     def __init__(self, channel_id: _Optional[str] = ..., created: bool = ...) -> None: ...
 
+class CreateAgentWorkspaceRequest(_message.Message):
+    __slots__ = ("requested_by", "name", "slug", "source_workspace_id")
+    REQUESTED_BY_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    SLUG_FIELD_NUMBER: _ClassVar[int]
+    SOURCE_WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    requested_by: str
+    name: str
+    slug: str
+    source_workspace_id: str
+    def __init__(self, requested_by: _Optional[str] = ..., name: _Optional[str] = ..., slug: _Optional[str] = ..., source_workspace_id: _Optional[str] = ...) -> None: ...
+
+class CreateAgentWorkspaceResponse(_message.Message):
+    __slots__ = ("workspace_id", "slug", "general_channel_id", "created")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    SLUG_FIELD_NUMBER: _ClassVar[int]
+    GENERAL_CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    CREATED_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    slug: str
+    general_channel_id: str
+    created: bool
+    def __init__(self, workspace_id: _Optional[str] = ..., slug: _Optional[str] = ..., general_channel_id: _Optional[str] = ..., created: bool = ...) -> None: ...
+
+class CreateAgentChannelRequest(_message.Message):
+    __slots__ = ("workspace_id", "requested_by", "name", "purpose")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    REQUESTED_BY_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    PURPOSE_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    requested_by: str
+    name: str
+    purpose: str
+    def __init__(self, workspace_id: _Optional[str] = ..., requested_by: _Optional[str] = ..., name: _Optional[str] = ..., purpose: _Optional[str] = ...) -> None: ...
+
+class CreateAgentChannelResponse(_message.Message):
+    __slots__ = ("channel_id", "created")
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    CREATED_FIELD_NUMBER: _ClassVar[int]
+    channel_id: str
+    created: bool
+    def __init__(self, channel_id: _Optional[str] = ..., created: bool = ...) -> None: ...
+
+class MintAgentWorkspaceTokenRequest(_message.Message):
+    __slots__ = ("workspace_id", "requested_by")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    REQUESTED_BY_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    requested_by: str
+    def __init__(self, workspace_id: _Optional[str] = ..., requested_by: _Optional[str] = ...) -> None: ...
+
+class MintAgentWorkspaceTokenResponse(_message.Message):
+    __slots__ = ("token", "expires_at")
+    TOKEN_FIELD_NUMBER: _ClassVar[int]
+    EXPIRES_AT_FIELD_NUMBER: _ClassVar[int]
+    token: str
+    expires_at: _timestamp_pb2.Timestamp
+    def __init__(self, token: _Optional[str] = ..., expires_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
 class RepoDelivery(_message.Message):
     __slots__ = ("repo", "mode", "switch_pull_request_url", "switch_status", "reason", "has_report_token", "report_url", "live_check_url", "tank_runners_available", "tank_runners_reason", "updated_at", "updated_by", "follows_default", "checks_mode", "checks_follows_default", "checks_report", "release_state", "release_pull_request_url")
     REPO_FIELD_NUMBER: _ClassVar[int]
