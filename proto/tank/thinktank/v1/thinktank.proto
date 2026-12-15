@@ -468,7 +468,8 @@ message CalendarConnection {
   google.protobuf.Timestamp connected_at = 4;
   google.protobuf.Timestamp last_synced_at = 5;
 }
-message StartCalendarConnectRequest { CalendarProvider provider = 1; string return_to = 2; }
+// workspace_id is the TANK calendar the provider's busy times come into.
+message StartCalendarConnectRequest { CalendarProvider provider = 1; string return_to = 2; string workspace_id = 3; }
 message StartCalendarConnectResponse { string url = 1; } // the provider's consent page
 // What a guest's link opens, with no sign-in: the token in the link is the only credential,
 // good for one meeting until a day after it ends.
@@ -694,7 +695,7 @@ message RecapCard {
 message GetRecapRequest { string think_tank_id = 1; }
 message GetRecapResponse { repeated RecapCard cards = 1; repeated string summary = 2; }
 
-message ListCalendarConnectionsRequest {}
+message ListCalendarConnectionsRequest { string workspace_id = 1; }
 message ListCalendarConnectionsResponse { repeated CalendarConnection connections = 1; }
 message DisconnectCalendarRequest { string connection_id = 1; }
 message DisconnectCalendarResponse {}
