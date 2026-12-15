@@ -5420,7 +5420,11 @@ type TranscribeResponse struct {
 	// What was said; empty when nothing could be heard.
 	Text string `protobuf:"bytes,1,opt,name=text,proto3" json:"text,omitempty"`
 	// How long the recording was, in milliseconds, as the server measured it.
-	DurationMs    int32 `protobuf:"varint,2,opt,name=duration_ms,json=durationMs,proto3" json:"duration_ms,omitempty"`
+	DurationMs int32 `protobuf:"varint,2,opt,name=duration_ms,json=durationMs,proto3" json:"duration_ms,omitempty"`
+	// Each word of text with how sure the hearing model was; clients underline the unsure ones.
+	Words []*TranscribedWord `protobuf:"bytes,3,rep,name=words,proto3" json:"words,omitempty"`
+	// Names this recording for RecordTranscriptFix; empty when it cannot be fixed.
+	TranscriptId  string `protobuf:"bytes,4,opt,name=transcript_id,json=transcriptId,proto3" json:"transcript_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5469,6 +5473,168 @@ func (x *TranscribeResponse) GetDurationMs() int32 {
 	return 0
 }
 
+func (x *TranscribeResponse) GetWords() []*TranscribedWord {
+	if x != nil {
+		return x.Words
+	}
+	return nil
+}
+
+func (x *TranscribeResponse) GetTranscriptId() string {
+	if x != nil {
+		return x.TranscriptId
+	}
+	return ""
+}
+
+type TranscribedWord struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Text          string                 `protobuf:"bytes,1,opt,name=text,proto3" json:"text,omitempty"`
+	Confidence    float32                `protobuf:"fixed32,2,opt,name=confidence,proto3" json:"confidence,omitempty"` // 0 to 1
+	Unsure        bool                   `protobuf:"varint,3,opt,name=unsure,proto3" json:"unsure,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TranscribedWord) Reset() {
+	*x = TranscribedWord{}
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[81]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TranscribedWord) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TranscribedWord) ProtoMessage() {}
+
+func (x *TranscribedWord) ProtoReflect() protoreflect.Message {
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[81]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TranscribedWord.ProtoReflect.Descriptor instead.
+func (*TranscribedWord) Descriptor() ([]byte, []int) {
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{81}
+}
+
+func (x *TranscribedWord) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+func (x *TranscribedWord) GetConfidence() float32 {
+	if x != nil {
+		return x.Confidence
+	}
+	return 0
+}
+
+func (x *TranscribedWord) GetUnsure() bool {
+	if x != nil {
+		return x.Unsure
+	}
+	return false
+}
+
+type RecordTranscriptFixRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TranscriptId  string                 `protobuf:"bytes,1,opt,name=transcript_id,json=transcriptId,proto3" json:"transcript_id,omitempty"` // from TranscribeResponse
+	Fixed         string                 `protobuf:"bytes,2,opt,name=fixed,proto3" json:"fixed,omitempty"`                                   // the words as the person changed them
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordTranscriptFixRequest) Reset() {
+	*x = RecordTranscriptFixRequest{}
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[82]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordTranscriptFixRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordTranscriptFixRequest) ProtoMessage() {}
+
+func (x *RecordTranscriptFixRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[82]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordTranscriptFixRequest.ProtoReflect.Descriptor instead.
+func (*RecordTranscriptFixRequest) Descriptor() ([]byte, []int) {
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{82}
+}
+
+func (x *RecordTranscriptFixRequest) GetTranscriptId() string {
+	if x != nil {
+		return x.TranscriptId
+	}
+	return ""
+}
+
+func (x *RecordTranscriptFixRequest) GetFixed() string {
+	if x != nil {
+		return x.Fixed
+	}
+	return ""
+}
+
+type RecordTranscriptFixResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordTranscriptFixResponse) Reset() {
+	*x = RecordTranscriptFixResponse{}
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[83]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordTranscriptFixResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordTranscriptFixResponse) ProtoMessage() {}
+
+func (x *RecordTranscriptFixResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[83]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordTranscriptFixResponse.ProtoReflect.Descriptor instead.
+func (*RecordTranscriptFixResponse) Descriptor() ([]byte, []int) {
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{83}
+}
+
 type ListAppsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Query         string                 `protobuf:"bytes,1,opt,name=query,proto3" json:"query,omitempty"`
@@ -5478,7 +5644,7 @@ type ListAppsRequest struct {
 
 func (x *ListAppsRequest) Reset() {
 	*x = ListAppsRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[81]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5490,7 +5656,7 @@ func (x *ListAppsRequest) String() string {
 func (*ListAppsRequest) ProtoMessage() {}
 
 func (x *ListAppsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[81]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5503,7 +5669,7 @@ func (x *ListAppsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAppsRequest.ProtoReflect.Descriptor instead.
 func (*ListAppsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{81}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *ListAppsRequest) GetQuery() string {
@@ -5522,7 +5688,7 @@ type ListAppsResponse struct {
 
 func (x *ListAppsResponse) Reset() {
 	*x = ListAppsResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[82]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5534,7 +5700,7 @@ func (x *ListAppsResponse) String() string {
 func (*ListAppsResponse) ProtoMessage() {}
 
 func (x *ListAppsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[82]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5547,7 +5713,7 @@ func (x *ListAppsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAppsResponse.ProtoReflect.Descriptor instead.
 func (*ListAppsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{82}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *ListAppsResponse) GetApps() []*v1.App {
@@ -5570,7 +5736,7 @@ type ConnectAppRequest struct {
 
 func (x *ConnectAppRequest) Reset() {
 	*x = ConnectAppRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[83]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5582,7 +5748,7 @@ func (x *ConnectAppRequest) String() string {
 func (*ConnectAppRequest) ProtoMessage() {}
 
 func (x *ConnectAppRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[83]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5595,7 +5761,7 @@ func (x *ConnectAppRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConnectAppRequest.ProtoReflect.Descriptor instead.
 func (*ConnectAppRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{83}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *ConnectAppRequest) GetConversationId() string {
@@ -5633,7 +5799,7 @@ type CallAppPartToolRequest struct {
 
 func (x *CallAppPartToolRequest) Reset() {
 	*x = CallAppPartToolRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[84]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5645,7 +5811,7 @@ func (x *CallAppPartToolRequest) String() string {
 func (*CallAppPartToolRequest) ProtoMessage() {}
 
 func (x *CallAppPartToolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[84]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5658,7 +5824,7 @@ func (x *CallAppPartToolRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallAppPartToolRequest.ProtoReflect.Descriptor instead.
 func (*CallAppPartToolRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{84}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *CallAppPartToolRequest) GetConversationId() string {
@@ -5708,7 +5874,7 @@ type CallAppPartToolResponse struct {
 
 func (x *CallAppPartToolResponse) Reset() {
 	*x = CallAppPartToolResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[85]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5720,7 +5886,7 @@ func (x *CallAppPartToolResponse) String() string {
 func (*CallAppPartToolResponse) ProtoMessage() {}
 
 func (x *CallAppPartToolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[85]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5733,7 +5899,7 @@ func (x *CallAppPartToolResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallAppPartToolResponse.ProtoReflect.Descriptor instead.
 func (*CallAppPartToolResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{85}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *CallAppPartToolResponse) GetText() string {
@@ -5766,7 +5932,7 @@ type ConnectAppResponse struct {
 
 func (x *ConnectAppResponse) Reset() {
 	*x = ConnectAppResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[86]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5778,7 +5944,7 @@ func (x *ConnectAppResponse) String() string {
 func (*ConnectAppResponse) ProtoMessage() {}
 
 func (x *ConnectAppResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[86]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5791,7 +5957,7 @@ func (x *ConnectAppResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConnectAppResponse.ProtoReflect.Descriptor instead.
 func (*ConnectAppResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{86}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ConnectAppResponse) GetConversation() *Conversation {
@@ -5811,7 +5977,7 @@ type DisconnectAppRequest struct {
 
 func (x *DisconnectAppRequest) Reset() {
 	*x = DisconnectAppRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[87]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5823,7 +5989,7 @@ func (x *DisconnectAppRequest) String() string {
 func (*DisconnectAppRequest) ProtoMessage() {}
 
 func (x *DisconnectAppRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[87]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5836,7 +6002,7 @@ func (x *DisconnectAppRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisconnectAppRequest.ProtoReflect.Descriptor instead.
 func (*DisconnectAppRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{87}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *DisconnectAppRequest) GetConversationId() string {
@@ -5862,7 +6028,7 @@ type DisconnectAppResponse struct {
 
 func (x *DisconnectAppResponse) Reset() {
 	*x = DisconnectAppResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[88]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5874,7 +6040,7 @@ func (x *DisconnectAppResponse) String() string {
 func (*DisconnectAppResponse) ProtoMessage() {}
 
 func (x *DisconnectAppResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[88]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5887,7 +6053,7 @@ func (x *DisconnectAppResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisconnectAppResponse.ProtoReflect.Descriptor instead.
 func (*DisconnectAppResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{88}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *DisconnectAppResponse) GetConversation() *Conversation {
@@ -5907,7 +6073,7 @@ type ClearOverlayRequest struct {
 
 func (x *ClearOverlayRequest) Reset() {
 	*x = ClearOverlayRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[89]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5919,7 +6085,7 @@ func (x *ClearOverlayRequest) String() string {
 func (*ClearOverlayRequest) ProtoMessage() {}
 
 func (x *ClearOverlayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[89]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5932,7 +6098,7 @@ func (x *ClearOverlayRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClearOverlayRequest.ProtoReflect.Descriptor instead.
 func (*ClearOverlayRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{89}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *ClearOverlayRequest) GetConversationId() string {
@@ -5958,7 +6124,7 @@ type ClearOverlayResponse struct {
 
 func (x *ClearOverlayResponse) Reset() {
 	*x = ClearOverlayResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[90]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5970,7 +6136,7 @@ func (x *ClearOverlayResponse) String() string {
 func (*ClearOverlayResponse) ProtoMessage() {}
 
 func (x *ClearOverlayResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[90]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5983,7 +6149,7 @@ func (x *ClearOverlayResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClearOverlayResponse.ProtoReflect.Descriptor instead.
 func (*ClearOverlayResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{90}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *ClearOverlayResponse) GetConversation() *Conversation {
@@ -6002,7 +6168,7 @@ type RefreshOverlaysRequest struct {
 
 func (x *RefreshOverlaysRequest) Reset() {
 	*x = RefreshOverlaysRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[91]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6014,7 +6180,7 @@ func (x *RefreshOverlaysRequest) String() string {
 func (*RefreshOverlaysRequest) ProtoMessage() {}
 
 func (x *RefreshOverlaysRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[91]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6027,7 +6193,7 @@ func (x *RefreshOverlaysRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefreshOverlaysRequest.ProtoReflect.Descriptor instead.
 func (*RefreshOverlaysRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{91}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *RefreshOverlaysRequest) GetConversationId() string {
@@ -6046,7 +6212,7 @@ type RefreshOverlaysResponse struct {
 
 func (x *RefreshOverlaysResponse) Reset() {
 	*x = RefreshOverlaysResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[92]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6058,7 +6224,7 @@ func (x *RefreshOverlaysResponse) String() string {
 func (*RefreshOverlaysResponse) ProtoMessage() {}
 
 func (x *RefreshOverlaysResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[92]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6071,7 +6237,7 @@ func (x *RefreshOverlaysResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefreshOverlaysResponse.ProtoReflect.Descriptor instead.
 func (*RefreshOverlaysResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{92}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *RefreshOverlaysResponse) GetOverlays() []*Overlay {
@@ -6090,7 +6256,7 @@ type CreateInviteRequest struct {
 
 func (x *CreateInviteRequest) Reset() {
 	*x = CreateInviteRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[93]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6102,7 +6268,7 @@ func (x *CreateInviteRequest) String() string {
 func (*CreateInviteRequest) ProtoMessage() {}
 
 func (x *CreateInviteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[93]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6115,7 +6281,7 @@ func (x *CreateInviteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInviteRequest.ProtoReflect.Descriptor instead.
 func (*CreateInviteRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{93}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *CreateInviteRequest) GetConversationId() string {
@@ -6136,7 +6302,7 @@ type CreateInviteResponse struct {
 
 func (x *CreateInviteResponse) Reset() {
 	*x = CreateInviteResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[94]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6148,7 +6314,7 @@ func (x *CreateInviteResponse) String() string {
 func (*CreateInviteResponse) ProtoMessage() {}
 
 func (x *CreateInviteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[94]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6161,7 +6327,7 @@ func (x *CreateInviteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateInviteResponse.ProtoReflect.Descriptor instead.
 func (*CreateInviteResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{94}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *CreateInviteResponse) GetUrl() string {
@@ -6188,7 +6354,7 @@ type PreviewInviteRequest struct {
 
 func (x *PreviewInviteRequest) Reset() {
 	*x = PreviewInviteRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[95]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6200,7 +6366,7 @@ func (x *PreviewInviteRequest) String() string {
 func (*PreviewInviteRequest) ProtoMessage() {}
 
 func (x *PreviewInviteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[95]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6213,7 +6379,7 @@ func (x *PreviewInviteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewInviteRequest.ProtoReflect.Descriptor instead.
 func (*PreviewInviteRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{95}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *PreviewInviteRequest) GetToken() string {
@@ -6236,7 +6402,7 @@ type PreviewInviteResponse struct {
 
 func (x *PreviewInviteResponse) Reset() {
 	*x = PreviewInviteResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[96]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6248,7 +6414,7 @@ func (x *PreviewInviteResponse) String() string {
 func (*PreviewInviteResponse) ProtoMessage() {}
 
 func (x *PreviewInviteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[96]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6261,7 +6427,7 @@ func (x *PreviewInviteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewInviteResponse.ProtoReflect.Descriptor instead.
 func (*PreviewInviteResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{96}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *PreviewInviteResponse) GetConversationTitle() string {
@@ -6301,7 +6467,7 @@ type JoinConversationRequest struct {
 
 func (x *JoinConversationRequest) Reset() {
 	*x = JoinConversationRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[97]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6313,7 +6479,7 @@ func (x *JoinConversationRequest) String() string {
 func (*JoinConversationRequest) ProtoMessage() {}
 
 func (x *JoinConversationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[97]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6326,7 +6492,7 @@ func (x *JoinConversationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JoinConversationRequest.ProtoReflect.Descriptor instead.
 func (*JoinConversationRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{97}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *JoinConversationRequest) GetToken() string {
@@ -6345,7 +6511,7 @@ type JoinConversationResponse struct {
 
 func (x *JoinConversationResponse) Reset() {
 	*x = JoinConversationResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[98]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6357,7 +6523,7 @@ func (x *JoinConversationResponse) String() string {
 func (*JoinConversationResponse) ProtoMessage() {}
 
 func (x *JoinConversationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[98]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6370,7 +6536,7 @@ func (x *JoinConversationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JoinConversationResponse.ProtoReflect.Descriptor instead.
 func (*JoinConversationResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{98}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *JoinConversationResponse) GetConversation() *Conversation {
@@ -6389,7 +6555,7 @@ type LeaveConversationRequest struct {
 
 func (x *LeaveConversationRequest) Reset() {
 	*x = LeaveConversationRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[99]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6401,7 +6567,7 @@ func (x *LeaveConversationRequest) String() string {
 func (*LeaveConversationRequest) ProtoMessage() {}
 
 func (x *LeaveConversationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[99]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6414,7 +6580,7 @@ func (x *LeaveConversationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeaveConversationRequest.ProtoReflect.Descriptor instead.
 func (*LeaveConversationRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{99}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *LeaveConversationRequest) GetConversationId() string {
@@ -6432,7 +6598,7 @@ type LeaveConversationResponse struct {
 
 func (x *LeaveConversationResponse) Reset() {
 	*x = LeaveConversationResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[100]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6444,7 +6610,7 @@ func (x *LeaveConversationResponse) String() string {
 func (*LeaveConversationResponse) ProtoMessage() {}
 
 func (x *LeaveConversationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[100]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6457,7 +6623,7 @@ func (x *LeaveConversationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeaveConversationResponse.ProtoReflect.Descriptor instead.
 func (*LeaveConversationResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{100}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{103}
 }
 
 type RemoveMemberRequest struct {
@@ -6470,7 +6636,7 @@ type RemoveMemberRequest struct {
 
 func (x *RemoveMemberRequest) Reset() {
 	*x = RemoveMemberRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[101]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6482,7 +6648,7 @@ func (x *RemoveMemberRequest) String() string {
 func (*RemoveMemberRequest) ProtoMessage() {}
 
 func (x *RemoveMemberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[101]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6495,7 +6661,7 @@ func (x *RemoveMemberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveMemberRequest.ProtoReflect.Descriptor instead.
 func (*RemoveMemberRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{101}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *RemoveMemberRequest) GetConversationId() string {
@@ -6521,7 +6687,7 @@ type RemoveMemberResponse struct {
 
 func (x *RemoveMemberResponse) Reset() {
 	*x = RemoveMemberResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[102]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6533,7 +6699,7 @@ func (x *RemoveMemberResponse) String() string {
 func (*RemoveMemberResponse) ProtoMessage() {}
 
 func (x *RemoveMemberResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[102]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6546,7 +6712,7 @@ func (x *RemoveMemberResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveMemberResponse.ProtoReflect.Descriptor instead.
 func (*RemoveMemberResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{102}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *RemoveMemberResponse) GetConversation() *Conversation {
@@ -6567,7 +6733,7 @@ type WatchRequest struct {
 
 func (x *WatchRequest) Reset() {
 	*x = WatchRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[103]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6579,7 +6745,7 @@ func (x *WatchRequest) String() string {
 func (*WatchRequest) ProtoMessage() {}
 
 func (x *WatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[103]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6592,7 +6758,7 @@ func (x *WatchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchRequest.ProtoReflect.Descriptor instead.
 func (*WatchRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{103}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *WatchRequest) GetConversationId() string {
@@ -6632,7 +6798,7 @@ type WatchResponse struct {
 
 func (x *WatchResponse) Reset() {
 	*x = WatchResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[104]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6644,7 +6810,7 @@ func (x *WatchResponse) String() string {
 func (*WatchResponse) ProtoMessage() {}
 
 func (x *WatchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[104]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6657,7 +6823,7 @@ func (x *WatchResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WatchResponse.ProtoReflect.Descriptor instead.
 func (*WatchResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{104}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *WatchResponse) GetEvent() isWatchResponse_Event {
@@ -6878,7 +7044,7 @@ type ReplyStarted struct {
 
 func (x *ReplyStarted) Reset() {
 	*x = ReplyStarted{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[105]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6890,7 +7056,7 @@ func (x *ReplyStarted) String() string {
 func (*ReplyStarted) ProtoMessage() {}
 
 func (x *ReplyStarted) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[105]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6903,7 +7069,7 @@ func (x *ReplyStarted) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplyStarted.ProtoReflect.Descriptor instead.
 func (*ReplyStarted) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{105}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *ReplyStarted) GetMessageId() string {
@@ -6930,7 +7096,7 @@ type ReplyDelta struct {
 
 func (x *ReplyDelta) Reset() {
 	*x = ReplyDelta{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[106]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6942,7 +7108,7 @@ func (x *ReplyDelta) String() string {
 func (*ReplyDelta) ProtoMessage() {}
 
 func (x *ReplyDelta) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[106]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6955,7 +7121,7 @@ func (x *ReplyDelta) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplyDelta.ProtoReflect.Descriptor instead.
 func (*ReplyDelta) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{106}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *ReplyDelta) GetMessageId() string {
@@ -6982,7 +7148,7 @@ type Typing struct {
 
 func (x *Typing) Reset() {
 	*x = Typing{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[107]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6994,7 +7160,7 @@ func (x *Typing) String() string {
 func (*Typing) ProtoMessage() {}
 
 func (x *Typing) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[107]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7007,7 +7173,7 @@ func (x *Typing) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Typing.ProtoReflect.Descriptor instead.
 func (*Typing) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{107}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *Typing) GetUserId() string {
@@ -7033,7 +7199,7 @@ type SetTypingRequest struct {
 
 func (x *SetTypingRequest) Reset() {
 	*x = SetTypingRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[108]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7045,7 +7211,7 @@ func (x *SetTypingRequest) String() string {
 func (*SetTypingRequest) ProtoMessage() {}
 
 func (x *SetTypingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[108]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7058,7 +7224,7 @@ func (x *SetTypingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTypingRequest.ProtoReflect.Descriptor instead.
 func (*SetTypingRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{108}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *SetTypingRequest) GetConversationId() string {
@@ -7076,7 +7242,7 @@ type SetTypingResponse struct {
 
 func (x *SetTypingResponse) Reset() {
 	*x = SetTypingResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[109]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7088,7 +7254,7 @@ func (x *SetTypingResponse) String() string {
 func (*SetTypingResponse) ProtoMessage() {}
 
 func (x *SetTypingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[109]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7101,7 +7267,7 @@ func (x *SetTypingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTypingResponse.ProtoReflect.Descriptor instead.
 func (*SetTypingResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{109}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{112}
 }
 
 type MarkReadRequest struct {
@@ -7113,7 +7279,7 @@ type MarkReadRequest struct {
 
 func (x *MarkReadRequest) Reset() {
 	*x = MarkReadRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[110]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7125,7 +7291,7 @@ func (x *MarkReadRequest) String() string {
 func (*MarkReadRequest) ProtoMessage() {}
 
 func (x *MarkReadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[110]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7138,7 +7304,7 @@ func (x *MarkReadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkReadRequest.ProtoReflect.Descriptor instead.
 func (*MarkReadRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{110}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *MarkReadRequest) GetConversationId() string {
@@ -7156,7 +7322,7 @@ type MarkReadResponse struct {
 
 func (x *MarkReadResponse) Reset() {
 	*x = MarkReadResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[111]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7168,7 +7334,7 @@ func (x *MarkReadResponse) String() string {
 func (*MarkReadResponse) ProtoMessage() {}
 
 func (x *MarkReadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[111]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7181,7 +7347,7 @@ func (x *MarkReadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarkReadResponse.ProtoReflect.Descriptor instead.
 func (*MarkReadResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{111}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{114}
 }
 
 type SetMutedRequest struct {
@@ -7194,7 +7360,7 @@ type SetMutedRequest struct {
 
 func (x *SetMutedRequest) Reset() {
 	*x = SetMutedRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[112]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7206,7 +7372,7 @@ func (x *SetMutedRequest) String() string {
 func (*SetMutedRequest) ProtoMessage() {}
 
 func (x *SetMutedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[112]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7219,7 +7385,7 @@ func (x *SetMutedRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetMutedRequest.ProtoReflect.Descriptor instead.
 func (*SetMutedRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{112}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *SetMutedRequest) GetConversationId() string {
@@ -7245,7 +7411,7 @@ type SetMutedResponse struct {
 
 func (x *SetMutedResponse) Reset() {
 	*x = SetMutedResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[113]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7257,7 +7423,7 @@ func (x *SetMutedResponse) String() string {
 func (*SetMutedResponse) ProtoMessage() {}
 
 func (x *SetMutedResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[113]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7270,7 +7436,7 @@ func (x *SetMutedResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetMutedResponse.ProtoReflect.Descriptor instead.
 func (*SetMutedResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{113}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *SetMutedResponse) GetConversation() *Conversation {
@@ -7291,7 +7457,7 @@ type StartAppLoginRequest struct {
 
 func (x *StartAppLoginRequest) Reset() {
 	*x = StartAppLoginRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[114]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7303,7 +7469,7 @@ func (x *StartAppLoginRequest) String() string {
 func (*StartAppLoginRequest) ProtoMessage() {}
 
 func (x *StartAppLoginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[114]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7316,7 +7482,7 @@ func (x *StartAppLoginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartAppLoginRequest.ProtoReflect.Descriptor instead.
 func (*StartAppLoginRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{114}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *StartAppLoginRequest) GetAppId() string {
@@ -7342,7 +7508,7 @@ type StartAppLoginResponse struct {
 
 func (x *StartAppLoginResponse) Reset() {
 	*x = StartAppLoginResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[115]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7354,7 +7520,7 @@ func (x *StartAppLoginResponse) String() string {
 func (*StartAppLoginResponse) ProtoMessage() {}
 
 func (x *StartAppLoginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[115]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7367,7 +7533,7 @@ func (x *StartAppLoginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartAppLoginResponse.ProtoReflect.Descriptor instead.
 func (*StartAppLoginResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{115}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *StartAppLoginResponse) GetUrl() string {
@@ -7385,7 +7551,7 @@ type ListAppAccountsRequest struct {
 
 func (x *ListAppAccountsRequest) Reset() {
 	*x = ListAppAccountsRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[116]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7397,7 +7563,7 @@ func (x *ListAppAccountsRequest) String() string {
 func (*ListAppAccountsRequest) ProtoMessage() {}
 
 func (x *ListAppAccountsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[116]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7410,7 +7576,7 @@ func (x *ListAppAccountsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAppAccountsRequest.ProtoReflect.Descriptor instead.
 func (*ListAppAccountsRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{116}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{119}
 }
 
 type ListAppAccountsResponse struct {
@@ -7422,7 +7588,7 @@ type ListAppAccountsResponse struct {
 
 func (x *ListAppAccountsResponse) Reset() {
 	*x = ListAppAccountsResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[117]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7434,7 +7600,7 @@ func (x *ListAppAccountsResponse) String() string {
 func (*ListAppAccountsResponse) ProtoMessage() {}
 
 func (x *ListAppAccountsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[117]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7447,7 +7613,7 @@ func (x *ListAppAccountsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAppAccountsResponse.ProtoReflect.Descriptor instead.
 func (*ListAppAccountsResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{117}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *ListAppAccountsResponse) GetAccounts() []*v1.AppAccount {
@@ -7466,7 +7632,7 @@ type SignOutOfAppRequest struct {
 
 func (x *SignOutOfAppRequest) Reset() {
 	*x = SignOutOfAppRequest{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[118]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7478,7 +7644,7 @@ func (x *SignOutOfAppRequest) String() string {
 func (*SignOutOfAppRequest) ProtoMessage() {}
 
 func (x *SignOutOfAppRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[118]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7491,7 +7657,7 @@ func (x *SignOutOfAppRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignOutOfAppRequest.ProtoReflect.Descriptor instead.
 func (*SignOutOfAppRequest) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{118}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *SignOutOfAppRequest) GetAppId() string {
@@ -7509,7 +7675,7 @@ type SignOutOfAppResponse struct {
 
 func (x *SignOutOfAppResponse) Reset() {
 	*x = SignOutOfAppResponse{}
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[119]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7521,7 +7687,7 @@ func (x *SignOutOfAppResponse) String() string {
 func (*SignOutOfAppResponse) ProtoMessage() {}
 
 func (x *SignOutOfAppResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_tank_ai_v1_ai_proto_msgTypes[119]
+	mi := &file_tank_ai_v1_ai_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7534,7 +7700,7 @@ func (x *SignOutOfAppResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignOutOfAppResponse.ProtoReflect.Descriptor instead.
 func (*SignOutOfAppResponse) Descriptor() ([]byte, []int) {
-	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{119}
+	return file_tank_ai_v1_ai_proto_rawDescGZIP(), []int{122}
 }
 
 var File_tank_ai_v1_ai_proto protoreflect.FileDescriptor
@@ -8240,11 +8406,30 @@ var file_tank_ai_v1_ai_proto_rawDesc = string([]byte{
 	0x74, 0x79, 0x70, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x08, 0x6d, 0x69, 0x6d, 0x65,
 	0x54, 0x79, 0x70, 0x65, 0x12, 0x1a, 0x0a, 0x08, 0x6c, 0x61, 0x6e, 0x67, 0x75, 0x61, 0x67, 0x65,
 	0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x08, 0x6c, 0x61, 0x6e, 0x67, 0x75, 0x61, 0x67, 0x65,
-	0x22, 0x49, 0x0a, 0x12, 0x54, 0x72, 0x61, 0x6e, 0x73, 0x63, 0x72, 0x69, 0x62, 0x65, 0x52, 0x65,
-	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x12, 0x0a, 0x04, 0x74, 0x65, 0x78, 0x74, 0x18, 0x01,
-	0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x74, 0x65, 0x78, 0x74, 0x12, 0x1f, 0x0a, 0x0b, 0x64, 0x75,
-	0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x5f, 0x6d, 0x73, 0x18, 0x02, 0x20, 0x01, 0x28, 0x05, 0x52,
-	0x0a, 0x64, 0x75, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x4d, 0x73, 0x22, 0x27, 0x0a, 0x0f, 0x4c,
+	0x22, 0xa1, 0x01, 0x0a, 0x12, 0x54, 0x72, 0x61, 0x6e, 0x73, 0x63, 0x72, 0x69, 0x62, 0x65, 0x52,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x12, 0x0a, 0x04, 0x74, 0x65, 0x78, 0x74, 0x18,
+	0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x74, 0x65, 0x78, 0x74, 0x12, 0x1f, 0x0a, 0x0b, 0x64,
+	0x75, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x5f, 0x6d, 0x73, 0x18, 0x02, 0x20, 0x01, 0x28, 0x05,
+	0x52, 0x0a, 0x64, 0x75, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x4d, 0x73, 0x12, 0x31, 0x0a, 0x05,
+	0x77, 0x6f, 0x72, 0x64, 0x73, 0x18, 0x03, 0x20, 0x03, 0x28, 0x0b, 0x32, 0x1b, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x54, 0x72, 0x61, 0x6e, 0x73, 0x63, 0x72,
+	0x69, 0x62, 0x65, 0x64, 0x57, 0x6f, 0x72, 0x64, 0x52, 0x05, 0x77, 0x6f, 0x72, 0x64, 0x73, 0x12,
+	0x23, 0x0a, 0x0d, 0x74, 0x72, 0x61, 0x6e, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x5f, 0x69, 0x64,
+	0x18, 0x04, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0c, 0x74, 0x72, 0x61, 0x6e, 0x73, 0x63, 0x72, 0x69,
+	0x70, 0x74, 0x49, 0x64, 0x22, 0x5d, 0x0a, 0x0f, 0x54, 0x72, 0x61, 0x6e, 0x73, 0x63, 0x72, 0x69,
+	0x62, 0x65, 0x64, 0x57, 0x6f, 0x72, 0x64, 0x12, 0x12, 0x0a, 0x04, 0x74, 0x65, 0x78, 0x74, 0x18,
+	0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x74, 0x65, 0x78, 0x74, 0x12, 0x1e, 0x0a, 0x0a, 0x63,
+	0x6f, 0x6e, 0x66, 0x69, 0x64, 0x65, 0x6e, 0x63, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x02, 0x52,
+	0x0a, 0x63, 0x6f, 0x6e, 0x66, 0x69, 0x64, 0x65, 0x6e, 0x63, 0x65, 0x12, 0x16, 0x0a, 0x06, 0x75,
+	0x6e, 0x73, 0x75, 0x72, 0x65, 0x18, 0x03, 0x20, 0x01, 0x28, 0x08, 0x52, 0x06, 0x75, 0x6e, 0x73,
+	0x75, 0x72, 0x65, 0x22, 0x57, 0x0a, 0x1a, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x54, 0x72, 0x61,
+	0x6e, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x46, 0x69, 0x78, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x74, 0x12, 0x23, 0x0a, 0x0d, 0x74, 0x72, 0x61, 0x6e, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x5f,
+	0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0c, 0x74, 0x72, 0x61, 0x6e, 0x73, 0x63,
+	0x72, 0x69, 0x70, 0x74, 0x49, 0x64, 0x12, 0x14, 0x0a, 0x05, 0x66, 0x69, 0x78, 0x65, 0x64, 0x18,
+	0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x05, 0x66, 0x69, 0x78, 0x65, 0x64, 0x22, 0x1d, 0x0a, 0x1b,
+	0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x54, 0x72, 0x61, 0x6e, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74,
+	0x46, 0x69, 0x78, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x22, 0x27, 0x0a, 0x0f, 0x4c,
 	0x69, 0x73, 0x74, 0x41, 0x70, 0x70, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x14,
 	0x0a, 0x05, 0x71, 0x75, 0x65, 0x72, 0x79, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x05, 0x71,
 	0x75, 0x65, 0x72, 0x79, 0x22, 0x39, 0x0a, 0x10, 0x4c, 0x69, 0x73, 0x74, 0x41, 0x70, 0x70, 0x73,
@@ -8465,7 +8650,7 @@ var file_tank_ai_v1_ai_proto_rawDesc = string([]byte{
 	0x45, 0x5f, 0x55, 0x4e, 0x53, 0x50, 0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12,
 	0x0d, 0x0a, 0x09, 0x52, 0x4f, 0x4c, 0x45, 0x5f, 0x55, 0x53, 0x45, 0x52, 0x10, 0x01, 0x12, 0x12,
 	0x0a, 0x0e, 0x52, 0x4f, 0x4c, 0x45, 0x5f, 0x41, 0x53, 0x53, 0x49, 0x53, 0x54, 0x41, 0x4e, 0x54,
-	0x10, 0x02, 0x32, 0xd3, 0x1c, 0x0a, 0x09, 0x41, 0x69, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65,
+	0x10, 0x02, 0x32, 0xbb, 0x1d, 0x0a, 0x09, 0x41, 0x69, 0x53, 0x65, 0x72, 0x76, 0x69, 0x63, 0x65,
 	0x12, 0x60, 0x0a, 0x11, 0x4c, 0x69, 0x73, 0x74, 0x43, 0x6f, 0x6e, 0x76, 0x65, 0x72, 0x73, 0x61,
 	0x74, 0x69, 0x6f, 0x6e, 0x73, 0x12, 0x24, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e,
 	0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x43, 0x6f, 0x6e, 0x76, 0x65, 0x72, 0x73, 0x61, 0x74,
@@ -8629,84 +8814,90 @@ var file_tank_ai_v1_ai_proto_rawDesc = string([]byte{
 	0x2e, 0x54, 0x72, 0x61, 0x6e, 0x73, 0x63, 0x72, 0x69, 0x62, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65,
 	0x73, 0x74, 0x1a, 0x1e, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e,
 	0x54, 0x72, 0x61, 0x6e, 0x73, 0x63, 0x72, 0x69, 0x62, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
-	0x73, 0x65, 0x12, 0x4e, 0x0a, 0x0b, 0x41, 0x64, 0x64, 0x52, 0x65, 0x61, 0x63, 0x74, 0x69, 0x6f,
-	0x6e, 0x12, 0x1e, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x41,
-	0x64, 0x64, 0x52, 0x65, 0x61, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x1a, 0x1f, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x41,
-	0x64, 0x64, 0x52, 0x65, 0x61, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
-	0x73, 0x65, 0x12, 0x57, 0x0a, 0x0e, 0x52, 0x65, 0x6d, 0x6f, 0x76, 0x65, 0x52, 0x65, 0x61, 0x63,
-	0x74, 0x69, 0x6f, 0x6e, 0x12, 0x21, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76,
-	0x31, 0x2e, 0x52, 0x65, 0x6d, 0x6f, 0x76, 0x65, 0x52, 0x65, 0x61, 0x63, 0x74, 0x69, 0x6f, 0x6e,
-	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61,
-	0x69, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x6d, 0x6f, 0x76, 0x65, 0x52, 0x65, 0x61, 0x63, 0x74,
-	0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x5a, 0x0a, 0x0f, 0x53,
-	0x65, 0x74, 0x52, 0x65, 0x61, 0x64, 0x52, 0x65, 0x63, 0x65, 0x69, 0x70, 0x74, 0x73, 0x12, 0x22,
-	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x52,
-	0x65, 0x61, 0x64, 0x52, 0x65, 0x63, 0x65, 0x69, 0x70, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65,
-	0x73, 0x74, 0x1a, 0x23, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e,
-	0x53, 0x65, 0x74, 0x52, 0x65, 0x61, 0x64, 0x52, 0x65, 0x63, 0x65, 0x69, 0x70, 0x74, 0x73, 0x52,
-	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x54, 0x0a, 0x0d, 0x4d, 0x61, 0x72, 0x6b, 0x44,
-	0x65, 0x6c, 0x69, 0x76, 0x65, 0x72, 0x65, 0x64, 0x12, 0x20, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e,
-	0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x4d, 0x61, 0x72, 0x6b, 0x44, 0x65, 0x6c, 0x69, 0x76, 0x65,
-	0x72, 0x65, 0x64, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x21, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x4d, 0x61, 0x72, 0x6b, 0x44, 0x65, 0x6c, 0x69,
-	0x76, 0x65, 0x72, 0x65, 0x64, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x51, 0x0a,
-	0x0c, 0x4c, 0x69, 0x73, 0x74, 0x4d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x73, 0x12, 0x1f, 0x2e,
-	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x4d,
-	0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x20,
-	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74,
-	0x4d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
-	0x12, 0x54, 0x0a, 0x0d, 0x47, 0x65, 0x74, 0x41, 0x74, 0x74, 0x61, 0x63, 0x68, 0x6d, 0x65, 0x6e,
-	0x74, 0x12, 0x20, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x47,
-	0x65, 0x74, 0x41, 0x74, 0x74, 0x61, 0x63, 0x68, 0x6d, 0x65, 0x6e, 0x74, 0x52, 0x65, 0x71, 0x75,
-	0x65, 0x73, 0x74, 0x1a, 0x21, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31,
-	0x2e, 0x47, 0x65, 0x74, 0x41, 0x74, 0x74, 0x61, 0x63, 0x68, 0x6d, 0x65, 0x6e, 0x74, 0x52, 0x65,
-	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x63, 0x0a, 0x12, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64,
-	0x41, 0x6e, 0x73, 0x77, 0x65, 0x72, 0x53, 0x69, 0x67, 0x6e, 0x61, 0x6c, 0x12, 0x25, 0x2e, 0x74,
-	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64,
-	0x41, 0x6e, 0x73, 0x77, 0x65, 0x72, 0x53, 0x69, 0x67, 0x6e, 0x61, 0x6c, 0x52, 0x65, 0x71, 0x75,
-	0x65, 0x73, 0x74, 0x1a, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31,
-	0x2e, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x41, 0x6e, 0x73, 0x77, 0x65, 0x72, 0x53, 0x69, 0x67,
-	0x6e, 0x61, 0x6c, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x42, 0x0a, 0x07, 0x50,
-	0x72, 0x65, 0x70, 0x61, 0x72, 0x65, 0x12, 0x1a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69,
-	0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x65, 0x70, 0x61, 0x72, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65,
-	0x73, 0x74, 0x1a, 0x1b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e,
-	0x50, 0x72, 0x65, 0x70, 0x61, 0x72, 0x65, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
-	0x48, 0x0a, 0x09, 0x53, 0x74, 0x61, 0x72, 0x74, 0x43, 0x61, 0x6c, 0x6c, 0x12, 0x1c, 0x2e, 0x74,
-	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x61, 0x72, 0x74, 0x43,
-	0x61, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1d, 0x2e, 0x74, 0x61, 0x6e,
-	0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x74, 0x61, 0x72, 0x74, 0x43, 0x61, 0x6c,
-	0x6c, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x45, 0x0a, 0x08, 0x4a, 0x6f, 0x69,
-	0x6e, 0x43, 0x61, 0x6c, 0x6c, 0x12, 0x1b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e,
-	0x76, 0x31, 0x2e, 0x4a, 0x6f, 0x69, 0x6e, 0x43, 0x61, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65,
-	0x73, 0x74, 0x1a, 0x1c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e,
-	0x4a, 0x6f, 0x69, 0x6e, 0x43, 0x61, 0x6c, 0x6c, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
-	0x12, 0x48, 0x0a, 0x09, 0x4c, 0x65, 0x61, 0x76, 0x65, 0x43, 0x61, 0x6c, 0x6c, 0x12, 0x1c, 0x2e,
-	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x65, 0x61, 0x76, 0x65,
-	0x43, 0x61, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1d, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x65, 0x61, 0x76, 0x65, 0x43, 0x61,
-	0x6c, 0x6c, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x42, 0x0a, 0x07, 0x45, 0x6e,
-	0x64, 0x43, 0x61, 0x6c, 0x6c, 0x12, 0x1a, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e,
-	0x76, 0x31, 0x2e, 0x45, 0x6e, 0x64, 0x43, 0x61, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x1a, 0x1b, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x45,
-	0x6e, 0x64, 0x43, 0x61, 0x6c, 0x6c, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x48,
-	0x0a, 0x09, 0x4c, 0x69, 0x73, 0x74, 0x43, 0x61, 0x6c, 0x6c, 0x73, 0x12, 0x1c, 0x2e, 0x74, 0x61,
-	0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x43, 0x61, 0x6c,
-	0x6c, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1d, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
-	0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x43, 0x61, 0x6c, 0x6c, 0x73,
-	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x42, 0xb0, 0x01, 0x0a, 0x0e, 0x63, 0x6f, 0x6d,
-	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x42, 0x07, 0x41, 0x69, 0x50,
-	0x72, 0x6f, 0x74, 0x6f, 0x50, 0x01, 0x5a, 0x4b, 0x67, 0x69, 0x74, 0x68, 0x75, 0x62, 0x2e, 0x63,
-	0x6f, 0x6d, 0x2f, 0x74, 0x61, 0x63, 0x74, 0x69, 0x63, 0x61, 0x6c, 0x2d, 0x61, 0x67, 0x65, 0x6e,
-	0x74, 0x2d, 0x6e, 0x65, 0x75, 0x72, 0x61, 0x6c, 0x2d, 0x6b, 0x6e, 0x6f, 0x77, 0x6c, 0x65, 0x64,
-	0x67, 0x65, 0x2f, 0x63, 0x6f, 0x6e, 0x74, 0x72, 0x61, 0x63, 0x74, 0x73, 0x2f, 0x67, 0x65, 0x6e,
-	0x2f, 0x67, 0x6f, 0x2f, 0x74, 0x61, 0x6e, 0x6b, 0x2f, 0x61, 0x69, 0x2f, 0x76, 0x31, 0x3b, 0x61,
-	0x69, 0x76, 0x31, 0xa2, 0x02, 0x03, 0x54, 0x41, 0x58, 0xaa, 0x02, 0x0a, 0x54, 0x61, 0x6e, 0x6b,
-	0x2e, 0x41, 0x69, 0x2e, 0x56, 0x31, 0xca, 0x02, 0x0a, 0x54, 0x61, 0x6e, 0x6b, 0x5c, 0x41, 0x69,
-	0x5c, 0x56, 0x31, 0xe2, 0x02, 0x16, 0x54, 0x61, 0x6e, 0x6b, 0x5c, 0x41, 0x69, 0x5c, 0x56, 0x31,
-	0x5c, 0x47, 0x50, 0x42, 0x4d, 0x65, 0x74, 0x61, 0x64, 0x61, 0x74, 0x61, 0xea, 0x02, 0x0c, 0x54,
-	0x61, 0x6e, 0x6b, 0x3a, 0x3a, 0x41, 0x69, 0x3a, 0x3a, 0x56, 0x31, 0x62, 0x06, 0x70, 0x72, 0x6f,
-	0x74, 0x6f, 0x33,
+	0x73, 0x65, 0x12, 0x66, 0x0a, 0x13, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x54, 0x72, 0x61, 0x6e,
+	0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x46, 0x69, 0x78, 0x12, 0x26, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x54, 0x72, 0x61,
+	0x6e, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x46, 0x69, 0x78, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x74, 0x1a, 0x27, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x52,
+	0x65, 0x63, 0x6f, 0x72, 0x64, 0x54, 0x72, 0x61, 0x6e, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x46,
+	0x69, 0x78, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x4e, 0x0a, 0x0b, 0x41, 0x64,
+	0x64, 0x52, 0x65, 0x61, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x1e, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x64, 0x64, 0x52, 0x65, 0x61, 0x63, 0x74, 0x69,
+	0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1f, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x64, 0x64, 0x52, 0x65, 0x61, 0x63, 0x74, 0x69,
+	0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x57, 0x0a, 0x0e, 0x52, 0x65,
+	0x6d, 0x6f, 0x76, 0x65, 0x52, 0x65, 0x61, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x21, 0x2e, 0x74,
+	0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x6d, 0x6f, 0x76, 0x65,
+	0x52, 0x65, 0x61, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
+	0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x6d,
+	0x6f, 0x76, 0x65, 0x52, 0x65, 0x61, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x73, 0x70, 0x6f,
+	0x6e, 0x73, 0x65, 0x12, 0x5a, 0x0a, 0x0f, 0x53, 0x65, 0x74, 0x52, 0x65, 0x61, 0x64, 0x52, 0x65,
+	0x63, 0x65, 0x69, 0x70, 0x74, 0x73, 0x12, 0x22, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69,
+	0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x52, 0x65, 0x61, 0x64, 0x52, 0x65, 0x63, 0x65, 0x69,
+	0x70, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x23, 0x2e, 0x74, 0x61, 0x6e,
+	0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x53, 0x65, 0x74, 0x52, 0x65, 0x61, 0x64, 0x52,
+	0x65, 0x63, 0x65, 0x69, 0x70, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
+	0x54, 0x0a, 0x0d, 0x4d, 0x61, 0x72, 0x6b, 0x44, 0x65, 0x6c, 0x69, 0x76, 0x65, 0x72, 0x65, 0x64,
+	0x12, 0x20, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x4d, 0x61,
+	0x72, 0x6b, 0x44, 0x65, 0x6c, 0x69, 0x76, 0x65, 0x72, 0x65, 0x64, 0x52, 0x65, 0x71, 0x75, 0x65,
+	0x73, 0x74, 0x1a, 0x21, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e,
+	0x4d, 0x61, 0x72, 0x6b, 0x44, 0x65, 0x6c, 0x69, 0x76, 0x65, 0x72, 0x65, 0x64, 0x52, 0x65, 0x73,
+	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x51, 0x0a, 0x0c, 0x4c, 0x69, 0x73, 0x74, 0x4d, 0x65, 0x73,
+	0x73, 0x61, 0x67, 0x65, 0x73, 0x12, 0x1f, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e,
+	0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x4d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x73, 0x52,
+	0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x20, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69,
+	0x2e, 0x76, 0x31, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x4d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x73,
+	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x54, 0x0a, 0x0d, 0x47, 0x65, 0x74, 0x41,
+	0x74, 0x74, 0x61, 0x63, 0x68, 0x6d, 0x65, 0x6e, 0x74, 0x12, 0x20, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x41, 0x74, 0x74, 0x61, 0x63, 0x68,
+	0x6d, 0x65, 0x6e, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x21, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x65, 0x74, 0x41, 0x74, 0x74, 0x61,
+	0x63, 0x68, 0x6d, 0x65, 0x6e, 0x74, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x63,
+	0x0a, 0x12, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x41, 0x6e, 0x73, 0x77, 0x65, 0x72, 0x53, 0x69,
+	0x67, 0x6e, 0x61, 0x6c, 0x12, 0x25, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76,
+	0x31, 0x2e, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x41, 0x6e, 0x73, 0x77, 0x65, 0x72, 0x53, 0x69,
+	0x67, 0x6e, 0x61, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x26, 0x2e, 0x74, 0x61,
+	0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x52, 0x65, 0x63, 0x6f, 0x72, 0x64, 0x41,
+	0x6e, 0x73, 0x77, 0x65, 0x72, 0x53, 0x69, 0x67, 0x6e, 0x61, 0x6c, 0x52, 0x65, 0x73, 0x70, 0x6f,
+	0x6e, 0x73, 0x65, 0x12, 0x42, 0x0a, 0x07, 0x50, 0x72, 0x65, 0x70, 0x61, 0x72, 0x65, 0x12, 0x1a,
+	0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x65, 0x70,
+	0x61, 0x72, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1b, 0x2e, 0x74, 0x61, 0x6e,
+	0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x50, 0x72, 0x65, 0x70, 0x61, 0x72, 0x65, 0x52,
+	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x48, 0x0a, 0x09, 0x53, 0x74, 0x61, 0x72, 0x74,
+	0x43, 0x61, 0x6c, 0x6c, 0x12, 0x1c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76,
+	0x31, 0x2e, 0x53, 0x74, 0x61, 0x72, 0x74, 0x43, 0x61, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65,
+	0x73, 0x74, 0x1a, 0x1d, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e,
+	0x53, 0x74, 0x61, 0x72, 0x74, 0x43, 0x61, 0x6c, 0x6c, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
+	0x65, 0x12, 0x45, 0x0a, 0x08, 0x4a, 0x6f, 0x69, 0x6e, 0x43, 0x61, 0x6c, 0x6c, 0x12, 0x1b, 0x2e,
+	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x4a, 0x6f, 0x69, 0x6e, 0x43,
+	0x61, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1c, 0x2e, 0x74, 0x61, 0x6e,
+	0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x4a, 0x6f, 0x69, 0x6e, 0x43, 0x61, 0x6c, 0x6c,
+	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x48, 0x0a, 0x09, 0x4c, 0x65, 0x61, 0x76,
+	0x65, 0x43, 0x61, 0x6c, 0x6c, 0x12, 0x1c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e,
+	0x76, 0x31, 0x2e, 0x4c, 0x65, 0x61, 0x76, 0x65, 0x43, 0x61, 0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75,
+	0x65, 0x73, 0x74, 0x1a, 0x1d, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31,
+	0x2e, 0x4c, 0x65, 0x61, 0x76, 0x65, 0x43, 0x61, 0x6c, 0x6c, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
+	0x73, 0x65, 0x12, 0x42, 0x0a, 0x07, 0x45, 0x6e, 0x64, 0x43, 0x61, 0x6c, 0x6c, 0x12, 0x1a, 0x2e,
+	0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x45, 0x6e, 0x64, 0x43, 0x61,
+	0x6c, 0x6c, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1b, 0x2e, 0x74, 0x61, 0x6e, 0x6b,
+	0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x45, 0x6e, 0x64, 0x43, 0x61, 0x6c, 0x6c, 0x52, 0x65,
+	0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x48, 0x0a, 0x09, 0x4c, 0x69, 0x73, 0x74, 0x43, 0x61,
+	0x6c, 0x6c, 0x73, 0x12, 0x1c, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31,
+	0x2e, 0x4c, 0x69, 0x73, 0x74, 0x43, 0x61, 0x6c, 0x6c, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x74, 0x1a, 0x1d, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69, 0x2e, 0x76, 0x31, 0x2e, 0x4c,
+	0x69, 0x73, 0x74, 0x43, 0x61, 0x6c, 0x6c, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65,
+	0x42, 0xb0, 0x01, 0x0a, 0x0e, 0x63, 0x6f, 0x6d, 0x2e, 0x74, 0x61, 0x6e, 0x6b, 0x2e, 0x61, 0x69,
+	0x2e, 0x76, 0x31, 0x42, 0x07, 0x41, 0x69, 0x50, 0x72, 0x6f, 0x74, 0x6f, 0x50, 0x01, 0x5a, 0x4b,
+	0x67, 0x69, 0x74, 0x68, 0x75, 0x62, 0x2e, 0x63, 0x6f, 0x6d, 0x2f, 0x74, 0x61, 0x63, 0x74, 0x69,
+	0x63, 0x61, 0x6c, 0x2d, 0x61, 0x67, 0x65, 0x6e, 0x74, 0x2d, 0x6e, 0x65, 0x75, 0x72, 0x61, 0x6c,
+	0x2d, 0x6b, 0x6e, 0x6f, 0x77, 0x6c, 0x65, 0x64, 0x67, 0x65, 0x2f, 0x63, 0x6f, 0x6e, 0x74, 0x72,
+	0x61, 0x63, 0x74, 0x73, 0x2f, 0x67, 0x65, 0x6e, 0x2f, 0x67, 0x6f, 0x2f, 0x74, 0x61, 0x6e, 0x6b,
+	0x2f, 0x61, 0x69, 0x2f, 0x76, 0x31, 0x3b, 0x61, 0x69, 0x76, 0x31, 0xa2, 0x02, 0x03, 0x54, 0x41,
+	0x58, 0xaa, 0x02, 0x0a, 0x54, 0x61, 0x6e, 0x6b, 0x2e, 0x41, 0x69, 0x2e, 0x56, 0x31, 0xca, 0x02,
+	0x0a, 0x54, 0x61, 0x6e, 0x6b, 0x5c, 0x41, 0x69, 0x5c, 0x56, 0x31, 0xe2, 0x02, 0x16, 0x54, 0x61,
+	0x6e, 0x6b, 0x5c, 0x41, 0x69, 0x5c, 0x56, 0x31, 0x5c, 0x47, 0x50, 0x42, 0x4d, 0x65, 0x74, 0x61,
+	0x64, 0x61, 0x74, 0x61, 0xea, 0x02, 0x0c, 0x54, 0x61, 0x6e, 0x6b, 0x3a, 0x3a, 0x41, 0x69, 0x3a,
+	0x3a, 0x56, 0x31, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 })
 
 var (
@@ -8722,161 +8913,164 @@ func file_tank_ai_v1_ai_proto_rawDescGZIP() []byte {
 }
 
 var file_tank_ai_v1_ai_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_tank_ai_v1_ai_proto_msgTypes = make([]protoimpl.MessageInfo, 120)
+var file_tank_ai_v1_ai_proto_msgTypes = make([]protoimpl.MessageInfo, 123)
 var file_tank_ai_v1_ai_proto_goTypes = []any{
-	(Role)(0),                          // 0: tank.ai.v1.Role
-	(*Conversation)(nil),               // 1: tank.ai.v1.Conversation
-	(*AppConnection)(nil),              // 2: tank.ai.v1.AppConnection
-	(*ConnectedDevice)(nil),            // 3: tank.ai.v1.ConnectedDevice
-	(*ConnectedPage)(nil),              // 4: tank.ai.v1.ConnectedPage
-	(*Member)(nil),                     // 5: tank.ai.v1.Member
-	(*Overlay)(nil),                    // 6: tank.ai.v1.Overlay
-	(*Offer)(nil),                      // 7: tank.ai.v1.Offer
-	(*Attachment)(nil),                 // 8: tank.ai.v1.Attachment
-	(*Message)(nil),                    // 9: tank.ai.v1.Message
-	(*MessagePart)(nil),                // 10: tank.ai.v1.MessagePart
-	(*Receipts)(nil),                   // 11: tank.ai.v1.Receipts
-	(*MemberReceipt)(nil),              // 12: tank.ai.v1.MemberReceipt
-	(*MessageReceipts)(nil),            // 13: tank.ai.v1.MessageReceipts
-	(*ReceiptsChanged)(nil),            // 14: tank.ai.v1.ReceiptsChanged
-	(*Reaction)(nil),                   // 15: tank.ai.v1.Reaction
-	(*MessageReactions)(nil),           // 16: tank.ai.v1.MessageReactions
-	(*ListConversationsRequest)(nil),   // 17: tank.ai.v1.ListConversationsRequest
-	(*ListConversationsResponse)(nil),  // 18: tank.ai.v1.ListConversationsResponse
-	(*GetConversationRequest)(nil),     // 19: tank.ai.v1.GetConversationRequest
-	(*GetConversationResponse)(nil),    // 20: tank.ai.v1.GetConversationResponse
-	(*ListMessagesRequest)(nil),        // 21: tank.ai.v1.ListMessagesRequest
-	(*GetAttachmentRequest)(nil),       // 22: tank.ai.v1.GetAttachmentRequest
-	(*GetAttachmentResponse)(nil),      // 23: tank.ai.v1.GetAttachmentResponse
-	(*ListMessagesResponse)(nil),       // 24: tank.ai.v1.ListMessagesResponse
-	(*AtlasPage)(nil),                  // 25: tank.ai.v1.AtlasPage
-	(*AddToAtlasRequest)(nil),          // 26: tank.ai.v1.AddToAtlasRequest
-	(*AddToAtlasResponse)(nil),         // 27: tank.ai.v1.AddToAtlasResponse
-	(*CreateConversationRequest)(nil),  // 28: tank.ai.v1.CreateConversationRequest
-	(*CreateConversationResponse)(nil), // 29: tank.ai.v1.CreateConversationResponse
-	(*UpdateConversationRequest)(nil),  // 30: tank.ai.v1.UpdateConversationRequest
-	(*UpdateConversationResponse)(nil), // 31: tank.ai.v1.UpdateConversationResponse
-	(*DeleteConversationRequest)(nil),  // 32: tank.ai.v1.DeleteConversationRequest
-	(*DeleteConversationResponse)(nil), // 33: tank.ai.v1.DeleteConversationResponse
-	(*SendMessageRequest)(nil),         // 34: tank.ai.v1.SendMessageRequest
-	(*SendMessageResponse)(nil),        // 35: tank.ai.v1.SendMessageResponse
-	(*Suggestions)(nil),                // 36: tank.ai.v1.Suggestions
-	(*Stage)(nil),                      // 37: tank.ai.v1.Stage
-	(*StageSource)(nil),                // 38: tank.ai.v1.StageSource
-	(*Started)(nil),                    // 39: tank.ai.v1.Started
-	(*RateMessageRequest)(nil),         // 40: tank.ai.v1.RateMessageRequest
-	(*RateMessageResponse)(nil),        // 41: tank.ai.v1.RateMessageResponse
-	(*StopReplyRequest)(nil),           // 42: tank.ai.v1.StopReplyRequest
-	(*StopReplyResponse)(nil),          // 43: tank.ai.v1.StopReplyResponse
-	(*GetSettingsRequest)(nil),         // 44: tank.ai.v1.GetSettingsRequest
-	(*GetSettingsResponse)(nil),        // 45: tank.ai.v1.GetSettingsResponse
-	(*Settings)(nil),                   // 46: tank.ai.v1.Settings
-	(*Defaults)(nil),                   // 47: tank.ai.v1.Defaults
-	(*DefaultDevice)(nil),              // 48: tank.ai.v1.DefaultDevice
-	(*UpdateSettingsRequest)(nil),      // 49: tank.ai.v1.UpdateSettingsRequest
-	(*UpdateSettingsResponse)(nil),     // 50: tank.ai.v1.UpdateSettingsResponse
-	(*GetUsageRequest)(nil),            // 51: tank.ai.v1.GetUsageRequest
-	(*UsageDay)(nil),                   // 52: tank.ai.v1.UsageDay
-	(*ConversationUsage)(nil),          // 53: tank.ai.v1.ConversationUsage
-	(*GetUsageResponse)(nil),           // 54: tank.ai.v1.GetUsageResponse
-	(*Call)(nil),                       // 55: tank.ai.v1.Call
-	(*CallParticipant)(nil),            // 56: tank.ai.v1.CallParticipant
-	(*StartCallRequest)(nil),           // 57: tank.ai.v1.StartCallRequest
-	(*StartCallResponse)(nil),          // 58: tank.ai.v1.StartCallResponse
-	(*JoinCallRequest)(nil),            // 59: tank.ai.v1.JoinCallRequest
-	(*JoinCallResponse)(nil),           // 60: tank.ai.v1.JoinCallResponse
-	(*LeaveCallRequest)(nil),           // 61: tank.ai.v1.LeaveCallRequest
-	(*LeaveCallResponse)(nil),          // 62: tank.ai.v1.LeaveCallResponse
-	(*EndCallRequest)(nil),             // 63: tank.ai.v1.EndCallRequest
-	(*EndCallResponse)(nil),            // 64: tank.ai.v1.EndCallResponse
-	(*ListCallsRequest)(nil),           // 65: tank.ai.v1.ListCallsRequest
-	(*ListCallsResponse)(nil),          // 66: tank.ai.v1.ListCallsResponse
-	(*PrepareRequest)(nil),             // 67: tank.ai.v1.PrepareRequest
-	(*PrepareResponse)(nil),            // 68: tank.ai.v1.PrepareResponse
-	(*RecordAnswerSignalRequest)(nil),  // 69: tank.ai.v1.RecordAnswerSignalRequest
-	(*RecordAnswerSignalResponse)(nil), // 70: tank.ai.v1.RecordAnswerSignalResponse
-	(*SetReadReceiptsRequest)(nil),     // 71: tank.ai.v1.SetReadReceiptsRequest
-	(*SetReadReceiptsResponse)(nil),    // 72: tank.ai.v1.SetReadReceiptsResponse
-	(*MarkDeliveredRequest)(nil),       // 73: tank.ai.v1.MarkDeliveredRequest
-	(*Delivered)(nil),                  // 74: tank.ai.v1.Delivered
-	(*MarkDeliveredResponse)(nil),      // 75: tank.ai.v1.MarkDeliveredResponse
-	(*AddReactionRequest)(nil),         // 76: tank.ai.v1.AddReactionRequest
-	(*AddReactionResponse)(nil),        // 77: tank.ai.v1.AddReactionResponse
-	(*RemoveReactionRequest)(nil),      // 78: tank.ai.v1.RemoveReactionRequest
-	(*RemoveReactionResponse)(nil),     // 79: tank.ai.v1.RemoveReactionResponse
-	(*TranscribeRequest)(nil),          // 80: tank.ai.v1.TranscribeRequest
-	(*TranscribeResponse)(nil),         // 81: tank.ai.v1.TranscribeResponse
-	(*ListAppsRequest)(nil),            // 82: tank.ai.v1.ListAppsRequest
-	(*ListAppsResponse)(nil),           // 83: tank.ai.v1.ListAppsResponse
-	(*ConnectAppRequest)(nil),          // 84: tank.ai.v1.ConnectAppRequest
-	(*CallAppPartToolRequest)(nil),     // 85: tank.ai.v1.CallAppPartToolRequest
-	(*CallAppPartToolResponse)(nil),    // 86: tank.ai.v1.CallAppPartToolResponse
-	(*ConnectAppResponse)(nil),         // 87: tank.ai.v1.ConnectAppResponse
-	(*DisconnectAppRequest)(nil),       // 88: tank.ai.v1.DisconnectAppRequest
-	(*DisconnectAppResponse)(nil),      // 89: tank.ai.v1.DisconnectAppResponse
-	(*ClearOverlayRequest)(nil),        // 90: tank.ai.v1.ClearOverlayRequest
-	(*ClearOverlayResponse)(nil),       // 91: tank.ai.v1.ClearOverlayResponse
-	(*RefreshOverlaysRequest)(nil),     // 92: tank.ai.v1.RefreshOverlaysRequest
-	(*RefreshOverlaysResponse)(nil),    // 93: tank.ai.v1.RefreshOverlaysResponse
-	(*CreateInviteRequest)(nil),        // 94: tank.ai.v1.CreateInviteRequest
-	(*CreateInviteResponse)(nil),       // 95: tank.ai.v1.CreateInviteResponse
-	(*PreviewInviteRequest)(nil),       // 96: tank.ai.v1.PreviewInviteRequest
-	(*PreviewInviteResponse)(nil),      // 97: tank.ai.v1.PreviewInviteResponse
-	(*JoinConversationRequest)(nil),    // 98: tank.ai.v1.JoinConversationRequest
-	(*JoinConversationResponse)(nil),   // 99: tank.ai.v1.JoinConversationResponse
-	(*LeaveConversationRequest)(nil),   // 100: tank.ai.v1.LeaveConversationRequest
-	(*LeaveConversationResponse)(nil),  // 101: tank.ai.v1.LeaveConversationResponse
-	(*RemoveMemberRequest)(nil),        // 102: tank.ai.v1.RemoveMemberRequest
-	(*RemoveMemberResponse)(nil),       // 103: tank.ai.v1.RemoveMemberResponse
-	(*WatchRequest)(nil),               // 104: tank.ai.v1.WatchRequest
-	(*WatchResponse)(nil),              // 105: tank.ai.v1.WatchResponse
-	(*ReplyStarted)(nil),               // 106: tank.ai.v1.ReplyStarted
-	(*ReplyDelta)(nil),                 // 107: tank.ai.v1.ReplyDelta
-	(*Typing)(nil),                     // 108: tank.ai.v1.Typing
-	(*SetTypingRequest)(nil),           // 109: tank.ai.v1.SetTypingRequest
-	(*SetTypingResponse)(nil),          // 110: tank.ai.v1.SetTypingResponse
-	(*MarkReadRequest)(nil),            // 111: tank.ai.v1.MarkReadRequest
-	(*MarkReadResponse)(nil),           // 112: tank.ai.v1.MarkReadResponse
-	(*SetMutedRequest)(nil),            // 113: tank.ai.v1.SetMutedRequest
-	(*SetMutedResponse)(nil),           // 114: tank.ai.v1.SetMutedResponse
-	(*StartAppLoginRequest)(nil),       // 115: tank.ai.v1.StartAppLoginRequest
-	(*StartAppLoginResponse)(nil),      // 116: tank.ai.v1.StartAppLoginResponse
-	(*ListAppAccountsRequest)(nil),     // 117: tank.ai.v1.ListAppAccountsRequest
-	(*ListAppAccountsResponse)(nil),    // 118: tank.ai.v1.ListAppAccountsResponse
-	(*SignOutOfAppRequest)(nil),        // 119: tank.ai.v1.SignOutOfAppRequest
-	(*SignOutOfAppResponse)(nil),       // 120: tank.ai.v1.SignOutOfAppResponse
-	(*timestamppb.Timestamp)(nil),      // 121: google.protobuf.Timestamp
-	(*v1.App)(nil),                     // 122: tank.apps.v1.App
-	(*v1.Mark)(nil),                    // 123: tank.apps.v1.Mark
-	(*v1.Part)(nil),                    // 124: tank.apps.v1.Part
-	(*v1.AppAccount)(nil),              // 125: tank.apps.v1.AppAccount
+	(Role)(0),                           // 0: tank.ai.v1.Role
+	(*Conversation)(nil),                // 1: tank.ai.v1.Conversation
+	(*AppConnection)(nil),               // 2: tank.ai.v1.AppConnection
+	(*ConnectedDevice)(nil),             // 3: tank.ai.v1.ConnectedDevice
+	(*ConnectedPage)(nil),               // 4: tank.ai.v1.ConnectedPage
+	(*Member)(nil),                      // 5: tank.ai.v1.Member
+	(*Overlay)(nil),                     // 6: tank.ai.v1.Overlay
+	(*Offer)(nil),                       // 7: tank.ai.v1.Offer
+	(*Attachment)(nil),                  // 8: tank.ai.v1.Attachment
+	(*Message)(nil),                     // 9: tank.ai.v1.Message
+	(*MessagePart)(nil),                 // 10: tank.ai.v1.MessagePart
+	(*Receipts)(nil),                    // 11: tank.ai.v1.Receipts
+	(*MemberReceipt)(nil),               // 12: tank.ai.v1.MemberReceipt
+	(*MessageReceipts)(nil),             // 13: tank.ai.v1.MessageReceipts
+	(*ReceiptsChanged)(nil),             // 14: tank.ai.v1.ReceiptsChanged
+	(*Reaction)(nil),                    // 15: tank.ai.v1.Reaction
+	(*MessageReactions)(nil),            // 16: tank.ai.v1.MessageReactions
+	(*ListConversationsRequest)(nil),    // 17: tank.ai.v1.ListConversationsRequest
+	(*ListConversationsResponse)(nil),   // 18: tank.ai.v1.ListConversationsResponse
+	(*GetConversationRequest)(nil),      // 19: tank.ai.v1.GetConversationRequest
+	(*GetConversationResponse)(nil),     // 20: tank.ai.v1.GetConversationResponse
+	(*ListMessagesRequest)(nil),         // 21: tank.ai.v1.ListMessagesRequest
+	(*GetAttachmentRequest)(nil),        // 22: tank.ai.v1.GetAttachmentRequest
+	(*GetAttachmentResponse)(nil),       // 23: tank.ai.v1.GetAttachmentResponse
+	(*ListMessagesResponse)(nil),        // 24: tank.ai.v1.ListMessagesResponse
+	(*AtlasPage)(nil),                   // 25: tank.ai.v1.AtlasPage
+	(*AddToAtlasRequest)(nil),           // 26: tank.ai.v1.AddToAtlasRequest
+	(*AddToAtlasResponse)(nil),          // 27: tank.ai.v1.AddToAtlasResponse
+	(*CreateConversationRequest)(nil),   // 28: tank.ai.v1.CreateConversationRequest
+	(*CreateConversationResponse)(nil),  // 29: tank.ai.v1.CreateConversationResponse
+	(*UpdateConversationRequest)(nil),   // 30: tank.ai.v1.UpdateConversationRequest
+	(*UpdateConversationResponse)(nil),  // 31: tank.ai.v1.UpdateConversationResponse
+	(*DeleteConversationRequest)(nil),   // 32: tank.ai.v1.DeleteConversationRequest
+	(*DeleteConversationResponse)(nil),  // 33: tank.ai.v1.DeleteConversationResponse
+	(*SendMessageRequest)(nil),          // 34: tank.ai.v1.SendMessageRequest
+	(*SendMessageResponse)(nil),         // 35: tank.ai.v1.SendMessageResponse
+	(*Suggestions)(nil),                 // 36: tank.ai.v1.Suggestions
+	(*Stage)(nil),                       // 37: tank.ai.v1.Stage
+	(*StageSource)(nil),                 // 38: tank.ai.v1.StageSource
+	(*Started)(nil),                     // 39: tank.ai.v1.Started
+	(*RateMessageRequest)(nil),          // 40: tank.ai.v1.RateMessageRequest
+	(*RateMessageResponse)(nil),         // 41: tank.ai.v1.RateMessageResponse
+	(*StopReplyRequest)(nil),            // 42: tank.ai.v1.StopReplyRequest
+	(*StopReplyResponse)(nil),           // 43: tank.ai.v1.StopReplyResponse
+	(*GetSettingsRequest)(nil),          // 44: tank.ai.v1.GetSettingsRequest
+	(*GetSettingsResponse)(nil),         // 45: tank.ai.v1.GetSettingsResponse
+	(*Settings)(nil),                    // 46: tank.ai.v1.Settings
+	(*Defaults)(nil),                    // 47: tank.ai.v1.Defaults
+	(*DefaultDevice)(nil),               // 48: tank.ai.v1.DefaultDevice
+	(*UpdateSettingsRequest)(nil),       // 49: tank.ai.v1.UpdateSettingsRequest
+	(*UpdateSettingsResponse)(nil),      // 50: tank.ai.v1.UpdateSettingsResponse
+	(*GetUsageRequest)(nil),             // 51: tank.ai.v1.GetUsageRequest
+	(*UsageDay)(nil),                    // 52: tank.ai.v1.UsageDay
+	(*ConversationUsage)(nil),           // 53: tank.ai.v1.ConversationUsage
+	(*GetUsageResponse)(nil),            // 54: tank.ai.v1.GetUsageResponse
+	(*Call)(nil),                        // 55: tank.ai.v1.Call
+	(*CallParticipant)(nil),             // 56: tank.ai.v1.CallParticipant
+	(*StartCallRequest)(nil),            // 57: tank.ai.v1.StartCallRequest
+	(*StartCallResponse)(nil),           // 58: tank.ai.v1.StartCallResponse
+	(*JoinCallRequest)(nil),             // 59: tank.ai.v1.JoinCallRequest
+	(*JoinCallResponse)(nil),            // 60: tank.ai.v1.JoinCallResponse
+	(*LeaveCallRequest)(nil),            // 61: tank.ai.v1.LeaveCallRequest
+	(*LeaveCallResponse)(nil),           // 62: tank.ai.v1.LeaveCallResponse
+	(*EndCallRequest)(nil),              // 63: tank.ai.v1.EndCallRequest
+	(*EndCallResponse)(nil),             // 64: tank.ai.v1.EndCallResponse
+	(*ListCallsRequest)(nil),            // 65: tank.ai.v1.ListCallsRequest
+	(*ListCallsResponse)(nil),           // 66: tank.ai.v1.ListCallsResponse
+	(*PrepareRequest)(nil),              // 67: tank.ai.v1.PrepareRequest
+	(*PrepareResponse)(nil),             // 68: tank.ai.v1.PrepareResponse
+	(*RecordAnswerSignalRequest)(nil),   // 69: tank.ai.v1.RecordAnswerSignalRequest
+	(*RecordAnswerSignalResponse)(nil),  // 70: tank.ai.v1.RecordAnswerSignalResponse
+	(*SetReadReceiptsRequest)(nil),      // 71: tank.ai.v1.SetReadReceiptsRequest
+	(*SetReadReceiptsResponse)(nil),     // 72: tank.ai.v1.SetReadReceiptsResponse
+	(*MarkDeliveredRequest)(nil),        // 73: tank.ai.v1.MarkDeliveredRequest
+	(*Delivered)(nil),                   // 74: tank.ai.v1.Delivered
+	(*MarkDeliveredResponse)(nil),       // 75: tank.ai.v1.MarkDeliveredResponse
+	(*AddReactionRequest)(nil),          // 76: tank.ai.v1.AddReactionRequest
+	(*AddReactionResponse)(nil),         // 77: tank.ai.v1.AddReactionResponse
+	(*RemoveReactionRequest)(nil),       // 78: tank.ai.v1.RemoveReactionRequest
+	(*RemoveReactionResponse)(nil),      // 79: tank.ai.v1.RemoveReactionResponse
+	(*TranscribeRequest)(nil),           // 80: tank.ai.v1.TranscribeRequest
+	(*TranscribeResponse)(nil),          // 81: tank.ai.v1.TranscribeResponse
+	(*TranscribedWord)(nil),             // 82: tank.ai.v1.TranscribedWord
+	(*RecordTranscriptFixRequest)(nil),  // 83: tank.ai.v1.RecordTranscriptFixRequest
+	(*RecordTranscriptFixResponse)(nil), // 84: tank.ai.v1.RecordTranscriptFixResponse
+	(*ListAppsRequest)(nil),             // 85: tank.ai.v1.ListAppsRequest
+	(*ListAppsResponse)(nil),            // 86: tank.ai.v1.ListAppsResponse
+	(*ConnectAppRequest)(nil),           // 87: tank.ai.v1.ConnectAppRequest
+	(*CallAppPartToolRequest)(nil),      // 88: tank.ai.v1.CallAppPartToolRequest
+	(*CallAppPartToolResponse)(nil),     // 89: tank.ai.v1.CallAppPartToolResponse
+	(*ConnectAppResponse)(nil),          // 90: tank.ai.v1.ConnectAppResponse
+	(*DisconnectAppRequest)(nil),        // 91: tank.ai.v1.DisconnectAppRequest
+	(*DisconnectAppResponse)(nil),       // 92: tank.ai.v1.DisconnectAppResponse
+	(*ClearOverlayRequest)(nil),         // 93: tank.ai.v1.ClearOverlayRequest
+	(*ClearOverlayResponse)(nil),        // 94: tank.ai.v1.ClearOverlayResponse
+	(*RefreshOverlaysRequest)(nil),      // 95: tank.ai.v1.RefreshOverlaysRequest
+	(*RefreshOverlaysResponse)(nil),     // 96: tank.ai.v1.RefreshOverlaysResponse
+	(*CreateInviteRequest)(nil),         // 97: tank.ai.v1.CreateInviteRequest
+	(*CreateInviteResponse)(nil),        // 98: tank.ai.v1.CreateInviteResponse
+	(*PreviewInviteRequest)(nil),        // 99: tank.ai.v1.PreviewInviteRequest
+	(*PreviewInviteResponse)(nil),       // 100: tank.ai.v1.PreviewInviteResponse
+	(*JoinConversationRequest)(nil),     // 101: tank.ai.v1.JoinConversationRequest
+	(*JoinConversationResponse)(nil),    // 102: tank.ai.v1.JoinConversationResponse
+	(*LeaveConversationRequest)(nil),    // 103: tank.ai.v1.LeaveConversationRequest
+	(*LeaveConversationResponse)(nil),   // 104: tank.ai.v1.LeaveConversationResponse
+	(*RemoveMemberRequest)(nil),         // 105: tank.ai.v1.RemoveMemberRequest
+	(*RemoveMemberResponse)(nil),        // 106: tank.ai.v1.RemoveMemberResponse
+	(*WatchRequest)(nil),                // 107: tank.ai.v1.WatchRequest
+	(*WatchResponse)(nil),               // 108: tank.ai.v1.WatchResponse
+	(*ReplyStarted)(nil),                // 109: tank.ai.v1.ReplyStarted
+	(*ReplyDelta)(nil),                  // 110: tank.ai.v1.ReplyDelta
+	(*Typing)(nil),                      // 111: tank.ai.v1.Typing
+	(*SetTypingRequest)(nil),            // 112: tank.ai.v1.SetTypingRequest
+	(*SetTypingResponse)(nil),           // 113: tank.ai.v1.SetTypingResponse
+	(*MarkReadRequest)(nil),             // 114: tank.ai.v1.MarkReadRequest
+	(*MarkReadResponse)(nil),            // 115: tank.ai.v1.MarkReadResponse
+	(*SetMutedRequest)(nil),             // 116: tank.ai.v1.SetMutedRequest
+	(*SetMutedResponse)(nil),            // 117: tank.ai.v1.SetMutedResponse
+	(*StartAppLoginRequest)(nil),        // 118: tank.ai.v1.StartAppLoginRequest
+	(*StartAppLoginResponse)(nil),       // 119: tank.ai.v1.StartAppLoginResponse
+	(*ListAppAccountsRequest)(nil),      // 120: tank.ai.v1.ListAppAccountsRequest
+	(*ListAppAccountsResponse)(nil),     // 121: tank.ai.v1.ListAppAccountsResponse
+	(*SignOutOfAppRequest)(nil),         // 122: tank.ai.v1.SignOutOfAppRequest
+	(*SignOutOfAppResponse)(nil),        // 123: tank.ai.v1.SignOutOfAppResponse
+	(*timestamppb.Timestamp)(nil),       // 124: google.protobuf.Timestamp
+	(*v1.App)(nil),                      // 125: tank.apps.v1.App
+	(*v1.Mark)(nil),                     // 126: tank.apps.v1.Mark
+	(*v1.Part)(nil),                     // 127: tank.apps.v1.Part
+	(*v1.AppAccount)(nil),               // 128: tank.apps.v1.AppAccount
 }
 var file_tank_ai_v1_ai_proto_depIdxs = []int32{
-	121, // 0: tank.ai.v1.Conversation.created_at:type_name -> google.protobuf.Timestamp
-	121, // 1: tank.ai.v1.Conversation.updated_at:type_name -> google.protobuf.Timestamp
-	122, // 2: tank.ai.v1.Conversation.apps:type_name -> tank.apps.v1.App
+	124, // 0: tank.ai.v1.Conversation.created_at:type_name -> google.protobuf.Timestamp
+	124, // 1: tank.ai.v1.Conversation.updated_at:type_name -> google.protobuf.Timestamp
+	125, // 2: tank.ai.v1.Conversation.apps:type_name -> tank.apps.v1.App
 	6,   // 3: tank.ai.v1.Conversation.overlays:type_name -> tank.ai.v1.Overlay
 	5,   // 4: tank.ai.v1.Conversation.members:type_name -> tank.ai.v1.Member
 	4,   // 5: tank.ai.v1.Conversation.pages:type_name -> tank.ai.v1.ConnectedPage
-	121, // 6: tank.ai.v1.Conversation.last_at:type_name -> google.protobuf.Timestamp
+	124, // 6: tank.ai.v1.Conversation.last_at:type_name -> google.protobuf.Timestamp
 	3,   // 7: tank.ai.v1.Conversation.devices:type_name -> tank.ai.v1.ConnectedDevice
 	2,   // 8: tank.ai.v1.Conversation.app_connections:type_name -> tank.ai.v1.AppConnection
 	55,  // 9: tank.ai.v1.Conversation.active_call:type_name -> tank.ai.v1.Call
-	121, // 10: tank.ai.v1.Member.joined_at:type_name -> google.protobuf.Timestamp
-	121, // 11: tank.ai.v1.Member.read_at:type_name -> google.protobuf.Timestamp
-	123, // 12: tank.ai.v1.Overlay.marks:type_name -> tank.apps.v1.Mark
-	121, // 13: tank.ai.v1.Overlay.as_of:type_name -> google.protobuf.Timestamp
+	124, // 10: tank.ai.v1.Member.joined_at:type_name -> google.protobuf.Timestamp
+	124, // 11: tank.ai.v1.Member.read_at:type_name -> google.protobuf.Timestamp
+	126, // 12: tank.ai.v1.Overlay.marks:type_name -> tank.apps.v1.Mark
+	124, // 13: tank.ai.v1.Overlay.as_of:type_name -> google.protobuf.Timestamp
 	0,   // 14: tank.ai.v1.Message.role:type_name -> tank.ai.v1.Role
 	8,   // 15: tank.ai.v1.Message.attachments:type_name -> tank.ai.v1.Attachment
-	121, // 16: tank.ai.v1.Message.created_at:type_name -> google.protobuf.Timestamp
+	124, // 16: tank.ai.v1.Message.created_at:type_name -> google.protobuf.Timestamp
 	7,   // 17: tank.ai.v1.Message.offers:type_name -> tank.ai.v1.Offer
 	15,  // 18: tank.ai.v1.Message.reactions:type_name -> tank.ai.v1.Reaction
 	11,  // 19: tank.ai.v1.Message.receipts:type_name -> tank.ai.v1.Receipts
 	10,  // 20: tank.ai.v1.Message.parts:type_name -> tank.ai.v1.MessagePart
-	124, // 21: tank.ai.v1.MessagePart.part:type_name -> tank.apps.v1.Part
+	127, // 21: tank.ai.v1.MessagePart.part:type_name -> tank.apps.v1.Part
 	12,  // 22: tank.ai.v1.Receipts.members:type_name -> tank.ai.v1.MemberReceipt
-	121, // 23: tank.ai.v1.MemberReceipt.delivered_at:type_name -> google.protobuf.Timestamp
-	121, // 24: tank.ai.v1.MemberReceipt.read_at:type_name -> google.protobuf.Timestamp
+	124, // 23: tank.ai.v1.MemberReceipt.delivered_at:type_name -> google.protobuf.Timestamp
+	124, // 24: tank.ai.v1.MemberReceipt.read_at:type_name -> google.protobuf.Timestamp
 	11,  // 25: tank.ai.v1.MessageReceipts.receipts:type_name -> tank.ai.v1.Receipts
 	13,  // 26: tank.ai.v1.ReceiptsChanged.messages:type_name -> tank.ai.v1.MessageReceipts
 	15,  // 27: tank.ai.v1.MessageReactions.reactions:type_name -> tank.ai.v1.Reaction
@@ -8886,7 +9080,7 @@ var file_tank_ai_v1_ai_proto_depIdxs = []int32{
 	25,  // 31: tank.ai.v1.GetConversationResponse.atlas_pages:type_name -> tank.ai.v1.AtlasPage
 	8,   // 32: tank.ai.v1.GetAttachmentResponse.attachment:type_name -> tank.ai.v1.Attachment
 	9,   // 33: tank.ai.v1.ListMessagesResponse.messages:type_name -> tank.ai.v1.Message
-	121, // 34: tank.ai.v1.AtlasPage.added_at:type_name -> google.protobuf.Timestamp
+	124, // 34: tank.ai.v1.AtlasPage.added_at:type_name -> google.protobuf.Timestamp
 	25,  // 35: tank.ai.v1.AddToAtlasResponse.page:type_name -> tank.ai.v1.AtlasPage
 	1,   // 36: tank.ai.v1.CreateConversationResponse.conversation:type_name -> tank.ai.v1.Conversation
 	1,   // 37: tank.ai.v1.UpdateConversationResponse.conversation:type_name -> tank.ai.v1.Conversation
@@ -8902,140 +9096,143 @@ var file_tank_ai_v1_ai_proto_depIdxs = []int32{
 	1,   // 47: tank.ai.v1.Started.conversation:type_name -> tank.ai.v1.Conversation
 	9,   // 48: tank.ai.v1.Started.user_message:type_name -> tank.ai.v1.Message
 	46,  // 49: tank.ai.v1.GetSettingsResponse.settings:type_name -> tank.ai.v1.Settings
-	121, // 50: tank.ai.v1.Settings.launch_at:type_name -> google.protobuf.Timestamp
+	124, // 50: tank.ai.v1.Settings.launch_at:type_name -> google.protobuf.Timestamp
 	47,  // 51: tank.ai.v1.Settings.defaults:type_name -> tank.ai.v1.Defaults
 	48,  // 52: tank.ai.v1.Defaults.devices:type_name -> tank.ai.v1.DefaultDevice
 	47,  // 53: tank.ai.v1.UpdateSettingsRequest.defaults:type_name -> tank.ai.v1.Defaults
 	46,  // 54: tank.ai.v1.UpdateSettingsResponse.settings:type_name -> tank.ai.v1.Settings
 	52,  // 55: tank.ai.v1.GetUsageResponse.days:type_name -> tank.ai.v1.UsageDay
 	53,  // 56: tank.ai.v1.GetUsageResponse.conversations:type_name -> tank.ai.v1.ConversationUsage
-	121, // 57: tank.ai.v1.Call.started_at:type_name -> google.protobuf.Timestamp
-	121, // 58: tank.ai.v1.Call.ended_at:type_name -> google.protobuf.Timestamp
+	124, // 57: tank.ai.v1.Call.started_at:type_name -> google.protobuf.Timestamp
+	124, // 58: tank.ai.v1.Call.ended_at:type_name -> google.protobuf.Timestamp
 	56,  // 59: tank.ai.v1.Call.participants:type_name -> tank.ai.v1.CallParticipant
-	121, // 60: tank.ai.v1.CallParticipant.joined_at:type_name -> google.protobuf.Timestamp
+	124, // 60: tank.ai.v1.CallParticipant.joined_at:type_name -> google.protobuf.Timestamp
 	55,  // 61: tank.ai.v1.StartCallResponse.call:type_name -> tank.ai.v1.Call
-	121, // 62: tank.ai.v1.StartCallResponse.expires_at:type_name -> google.protobuf.Timestamp
+	124, // 62: tank.ai.v1.StartCallResponse.expires_at:type_name -> google.protobuf.Timestamp
 	55,  // 63: tank.ai.v1.JoinCallResponse.call:type_name -> tank.ai.v1.Call
-	121, // 64: tank.ai.v1.JoinCallResponse.expires_at:type_name -> google.protobuf.Timestamp
+	124, // 64: tank.ai.v1.JoinCallResponse.expires_at:type_name -> google.protobuf.Timestamp
 	55,  // 65: tank.ai.v1.EndCallResponse.call:type_name -> tank.ai.v1.Call
 	55,  // 66: tank.ai.v1.ListCallsResponse.calls:type_name -> tank.ai.v1.Call
 	1,   // 67: tank.ai.v1.SetReadReceiptsResponse.conversation:type_name -> tank.ai.v1.Conversation
 	74,  // 68: tank.ai.v1.MarkDeliveredRequest.delivered:type_name -> tank.ai.v1.Delivered
 	15,  // 69: tank.ai.v1.AddReactionResponse.reactions:type_name -> tank.ai.v1.Reaction
 	15,  // 70: tank.ai.v1.RemoveReactionResponse.reactions:type_name -> tank.ai.v1.Reaction
-	122, // 71: tank.ai.v1.ListAppsResponse.apps:type_name -> tank.apps.v1.App
-	124, // 72: tank.ai.v1.CallAppPartToolResponse.parts:type_name -> tank.apps.v1.Part
-	1,   // 73: tank.ai.v1.ConnectAppResponse.conversation:type_name -> tank.ai.v1.Conversation
-	1,   // 74: tank.ai.v1.DisconnectAppResponse.conversation:type_name -> tank.ai.v1.Conversation
-	1,   // 75: tank.ai.v1.ClearOverlayResponse.conversation:type_name -> tank.ai.v1.Conversation
-	6,   // 76: tank.ai.v1.RefreshOverlaysResponse.overlays:type_name -> tank.ai.v1.Overlay
-	121, // 77: tank.ai.v1.CreateInviteResponse.expires_at:type_name -> google.protobuf.Timestamp
-	1,   // 78: tank.ai.v1.JoinConversationResponse.conversation:type_name -> tank.ai.v1.Conversation
-	1,   // 79: tank.ai.v1.RemoveMemberResponse.conversation:type_name -> tank.ai.v1.Conversation
-	9,   // 80: tank.ai.v1.WatchResponse.message:type_name -> tank.ai.v1.Message
-	106, // 81: tank.ai.v1.WatchResponse.reply_started:type_name -> tank.ai.v1.ReplyStarted
-	107, // 82: tank.ai.v1.WatchResponse.reply_delta:type_name -> tank.ai.v1.ReplyDelta
-	1,   // 83: tank.ai.v1.WatchResponse.conversation:type_name -> tank.ai.v1.Conversation
-	108, // 84: tank.ai.v1.WatchResponse.typing:type_name -> tank.ai.v1.Typing
-	36,  // 85: tank.ai.v1.WatchResponse.suggestions:type_name -> tank.ai.v1.Suggestions
-	16,  // 86: tank.ai.v1.WatchResponse.reactions:type_name -> tank.ai.v1.MessageReactions
-	14,  // 87: tank.ai.v1.WatchResponse.receipts:type_name -> tank.ai.v1.ReceiptsChanged
-	55,  // 88: tank.ai.v1.WatchResponse.call:type_name -> tank.ai.v1.Call
-	1,   // 89: tank.ai.v1.SetMutedResponse.conversation:type_name -> tank.ai.v1.Conversation
-	125, // 90: tank.ai.v1.ListAppAccountsResponse.accounts:type_name -> tank.apps.v1.AppAccount
-	17,  // 91: tank.ai.v1.AiService.ListConversations:input_type -> tank.ai.v1.ListConversationsRequest
-	19,  // 92: tank.ai.v1.AiService.GetConversation:input_type -> tank.ai.v1.GetConversationRequest
-	28,  // 93: tank.ai.v1.AiService.CreateConversation:input_type -> tank.ai.v1.CreateConversationRequest
-	30,  // 94: tank.ai.v1.AiService.UpdateConversation:input_type -> tank.ai.v1.UpdateConversationRequest
-	32,  // 95: tank.ai.v1.AiService.DeleteConversation:input_type -> tank.ai.v1.DeleteConversationRequest
-	34,  // 96: tank.ai.v1.AiService.SendMessage:input_type -> tank.ai.v1.SendMessageRequest
-	40,  // 97: tank.ai.v1.AiService.RateMessage:input_type -> tank.ai.v1.RateMessageRequest
-	42,  // 98: tank.ai.v1.AiService.StopReply:input_type -> tank.ai.v1.StopReplyRequest
-	44,  // 99: tank.ai.v1.AiService.GetSettings:input_type -> tank.ai.v1.GetSettingsRequest
-	49,  // 100: tank.ai.v1.AiService.UpdateSettings:input_type -> tank.ai.v1.UpdateSettingsRequest
-	51,  // 101: tank.ai.v1.AiService.GetUsage:input_type -> tank.ai.v1.GetUsageRequest
-	26,  // 102: tank.ai.v1.AiService.AddToAtlas:input_type -> tank.ai.v1.AddToAtlasRequest
-	82,  // 103: tank.ai.v1.AiService.ListApps:input_type -> tank.ai.v1.ListAppsRequest
-	84,  // 104: tank.ai.v1.AiService.ConnectApp:input_type -> tank.ai.v1.ConnectAppRequest
-	88,  // 105: tank.ai.v1.AiService.DisconnectApp:input_type -> tank.ai.v1.DisconnectAppRequest
-	85,  // 106: tank.ai.v1.AiService.CallAppPartTool:input_type -> tank.ai.v1.CallAppPartToolRequest
-	115, // 107: tank.ai.v1.AiService.StartAppLogin:input_type -> tank.ai.v1.StartAppLoginRequest
-	117, // 108: tank.ai.v1.AiService.ListAppAccounts:input_type -> tank.ai.v1.ListAppAccountsRequest
-	119, // 109: tank.ai.v1.AiService.SignOutOfApp:input_type -> tank.ai.v1.SignOutOfAppRequest
-	90,  // 110: tank.ai.v1.AiService.ClearOverlay:input_type -> tank.ai.v1.ClearOverlayRequest
-	92,  // 111: tank.ai.v1.AiService.RefreshOverlays:input_type -> tank.ai.v1.RefreshOverlaysRequest
-	94,  // 112: tank.ai.v1.AiService.CreateInvite:input_type -> tank.ai.v1.CreateInviteRequest
-	96,  // 113: tank.ai.v1.AiService.PreviewInvite:input_type -> tank.ai.v1.PreviewInviteRequest
-	98,  // 114: tank.ai.v1.AiService.JoinConversation:input_type -> tank.ai.v1.JoinConversationRequest
-	100, // 115: tank.ai.v1.AiService.LeaveConversation:input_type -> tank.ai.v1.LeaveConversationRequest
-	102, // 116: tank.ai.v1.AiService.RemoveMember:input_type -> tank.ai.v1.RemoveMemberRequest
-	104, // 117: tank.ai.v1.AiService.Watch:input_type -> tank.ai.v1.WatchRequest
-	109, // 118: tank.ai.v1.AiService.SetTyping:input_type -> tank.ai.v1.SetTypingRequest
-	111, // 119: tank.ai.v1.AiService.MarkRead:input_type -> tank.ai.v1.MarkReadRequest
-	113, // 120: tank.ai.v1.AiService.SetMuted:input_type -> tank.ai.v1.SetMutedRequest
-	80,  // 121: tank.ai.v1.AiService.Transcribe:input_type -> tank.ai.v1.TranscribeRequest
-	76,  // 122: tank.ai.v1.AiService.AddReaction:input_type -> tank.ai.v1.AddReactionRequest
-	78,  // 123: tank.ai.v1.AiService.RemoveReaction:input_type -> tank.ai.v1.RemoveReactionRequest
-	71,  // 124: tank.ai.v1.AiService.SetReadReceipts:input_type -> tank.ai.v1.SetReadReceiptsRequest
-	73,  // 125: tank.ai.v1.AiService.MarkDelivered:input_type -> tank.ai.v1.MarkDeliveredRequest
-	21,  // 126: tank.ai.v1.AiService.ListMessages:input_type -> tank.ai.v1.ListMessagesRequest
-	22,  // 127: tank.ai.v1.AiService.GetAttachment:input_type -> tank.ai.v1.GetAttachmentRequest
-	69,  // 128: tank.ai.v1.AiService.RecordAnswerSignal:input_type -> tank.ai.v1.RecordAnswerSignalRequest
-	67,  // 129: tank.ai.v1.AiService.Prepare:input_type -> tank.ai.v1.PrepareRequest
-	57,  // 130: tank.ai.v1.AiService.StartCall:input_type -> tank.ai.v1.StartCallRequest
-	59,  // 131: tank.ai.v1.AiService.JoinCall:input_type -> tank.ai.v1.JoinCallRequest
-	61,  // 132: tank.ai.v1.AiService.LeaveCall:input_type -> tank.ai.v1.LeaveCallRequest
-	63,  // 133: tank.ai.v1.AiService.EndCall:input_type -> tank.ai.v1.EndCallRequest
-	65,  // 134: tank.ai.v1.AiService.ListCalls:input_type -> tank.ai.v1.ListCallsRequest
-	18,  // 135: tank.ai.v1.AiService.ListConversations:output_type -> tank.ai.v1.ListConversationsResponse
-	20,  // 136: tank.ai.v1.AiService.GetConversation:output_type -> tank.ai.v1.GetConversationResponse
-	29,  // 137: tank.ai.v1.AiService.CreateConversation:output_type -> tank.ai.v1.CreateConversationResponse
-	31,  // 138: tank.ai.v1.AiService.UpdateConversation:output_type -> tank.ai.v1.UpdateConversationResponse
-	33,  // 139: tank.ai.v1.AiService.DeleteConversation:output_type -> tank.ai.v1.DeleteConversationResponse
-	35,  // 140: tank.ai.v1.AiService.SendMessage:output_type -> tank.ai.v1.SendMessageResponse
-	41,  // 141: tank.ai.v1.AiService.RateMessage:output_type -> tank.ai.v1.RateMessageResponse
-	43,  // 142: tank.ai.v1.AiService.StopReply:output_type -> tank.ai.v1.StopReplyResponse
-	45,  // 143: tank.ai.v1.AiService.GetSettings:output_type -> tank.ai.v1.GetSettingsResponse
-	50,  // 144: tank.ai.v1.AiService.UpdateSettings:output_type -> tank.ai.v1.UpdateSettingsResponse
-	54,  // 145: tank.ai.v1.AiService.GetUsage:output_type -> tank.ai.v1.GetUsageResponse
-	27,  // 146: tank.ai.v1.AiService.AddToAtlas:output_type -> tank.ai.v1.AddToAtlasResponse
-	83,  // 147: tank.ai.v1.AiService.ListApps:output_type -> tank.ai.v1.ListAppsResponse
-	87,  // 148: tank.ai.v1.AiService.ConnectApp:output_type -> tank.ai.v1.ConnectAppResponse
-	89,  // 149: tank.ai.v1.AiService.DisconnectApp:output_type -> tank.ai.v1.DisconnectAppResponse
-	86,  // 150: tank.ai.v1.AiService.CallAppPartTool:output_type -> tank.ai.v1.CallAppPartToolResponse
-	116, // 151: tank.ai.v1.AiService.StartAppLogin:output_type -> tank.ai.v1.StartAppLoginResponse
-	118, // 152: tank.ai.v1.AiService.ListAppAccounts:output_type -> tank.ai.v1.ListAppAccountsResponse
-	120, // 153: tank.ai.v1.AiService.SignOutOfApp:output_type -> tank.ai.v1.SignOutOfAppResponse
-	91,  // 154: tank.ai.v1.AiService.ClearOverlay:output_type -> tank.ai.v1.ClearOverlayResponse
-	93,  // 155: tank.ai.v1.AiService.RefreshOverlays:output_type -> tank.ai.v1.RefreshOverlaysResponse
-	95,  // 156: tank.ai.v1.AiService.CreateInvite:output_type -> tank.ai.v1.CreateInviteResponse
-	97,  // 157: tank.ai.v1.AiService.PreviewInvite:output_type -> tank.ai.v1.PreviewInviteResponse
-	99,  // 158: tank.ai.v1.AiService.JoinConversation:output_type -> tank.ai.v1.JoinConversationResponse
-	101, // 159: tank.ai.v1.AiService.LeaveConversation:output_type -> tank.ai.v1.LeaveConversationResponse
-	103, // 160: tank.ai.v1.AiService.RemoveMember:output_type -> tank.ai.v1.RemoveMemberResponse
-	105, // 161: tank.ai.v1.AiService.Watch:output_type -> tank.ai.v1.WatchResponse
-	110, // 162: tank.ai.v1.AiService.SetTyping:output_type -> tank.ai.v1.SetTypingResponse
-	112, // 163: tank.ai.v1.AiService.MarkRead:output_type -> tank.ai.v1.MarkReadResponse
-	114, // 164: tank.ai.v1.AiService.SetMuted:output_type -> tank.ai.v1.SetMutedResponse
-	81,  // 165: tank.ai.v1.AiService.Transcribe:output_type -> tank.ai.v1.TranscribeResponse
-	77,  // 166: tank.ai.v1.AiService.AddReaction:output_type -> tank.ai.v1.AddReactionResponse
-	79,  // 167: tank.ai.v1.AiService.RemoveReaction:output_type -> tank.ai.v1.RemoveReactionResponse
-	72,  // 168: tank.ai.v1.AiService.SetReadReceipts:output_type -> tank.ai.v1.SetReadReceiptsResponse
-	75,  // 169: tank.ai.v1.AiService.MarkDelivered:output_type -> tank.ai.v1.MarkDeliveredResponse
-	24,  // 170: tank.ai.v1.AiService.ListMessages:output_type -> tank.ai.v1.ListMessagesResponse
-	23,  // 171: tank.ai.v1.AiService.GetAttachment:output_type -> tank.ai.v1.GetAttachmentResponse
-	70,  // 172: tank.ai.v1.AiService.RecordAnswerSignal:output_type -> tank.ai.v1.RecordAnswerSignalResponse
-	68,  // 173: tank.ai.v1.AiService.Prepare:output_type -> tank.ai.v1.PrepareResponse
-	58,  // 174: tank.ai.v1.AiService.StartCall:output_type -> tank.ai.v1.StartCallResponse
-	60,  // 175: tank.ai.v1.AiService.JoinCall:output_type -> tank.ai.v1.JoinCallResponse
-	62,  // 176: tank.ai.v1.AiService.LeaveCall:output_type -> tank.ai.v1.LeaveCallResponse
-	64,  // 177: tank.ai.v1.AiService.EndCall:output_type -> tank.ai.v1.EndCallResponse
-	66,  // 178: tank.ai.v1.AiService.ListCalls:output_type -> tank.ai.v1.ListCallsResponse
-	135, // [135:179] is the sub-list for method output_type
-	91,  // [91:135] is the sub-list for method input_type
-	91,  // [91:91] is the sub-list for extension type_name
-	91,  // [91:91] is the sub-list for extension extendee
-	0,   // [0:91] is the sub-list for field type_name
+	82,  // 71: tank.ai.v1.TranscribeResponse.words:type_name -> tank.ai.v1.TranscribedWord
+	125, // 72: tank.ai.v1.ListAppsResponse.apps:type_name -> tank.apps.v1.App
+	127, // 73: tank.ai.v1.CallAppPartToolResponse.parts:type_name -> tank.apps.v1.Part
+	1,   // 74: tank.ai.v1.ConnectAppResponse.conversation:type_name -> tank.ai.v1.Conversation
+	1,   // 75: tank.ai.v1.DisconnectAppResponse.conversation:type_name -> tank.ai.v1.Conversation
+	1,   // 76: tank.ai.v1.ClearOverlayResponse.conversation:type_name -> tank.ai.v1.Conversation
+	6,   // 77: tank.ai.v1.RefreshOverlaysResponse.overlays:type_name -> tank.ai.v1.Overlay
+	124, // 78: tank.ai.v1.CreateInviteResponse.expires_at:type_name -> google.protobuf.Timestamp
+	1,   // 79: tank.ai.v1.JoinConversationResponse.conversation:type_name -> tank.ai.v1.Conversation
+	1,   // 80: tank.ai.v1.RemoveMemberResponse.conversation:type_name -> tank.ai.v1.Conversation
+	9,   // 81: tank.ai.v1.WatchResponse.message:type_name -> tank.ai.v1.Message
+	109, // 82: tank.ai.v1.WatchResponse.reply_started:type_name -> tank.ai.v1.ReplyStarted
+	110, // 83: tank.ai.v1.WatchResponse.reply_delta:type_name -> tank.ai.v1.ReplyDelta
+	1,   // 84: tank.ai.v1.WatchResponse.conversation:type_name -> tank.ai.v1.Conversation
+	111, // 85: tank.ai.v1.WatchResponse.typing:type_name -> tank.ai.v1.Typing
+	36,  // 86: tank.ai.v1.WatchResponse.suggestions:type_name -> tank.ai.v1.Suggestions
+	16,  // 87: tank.ai.v1.WatchResponse.reactions:type_name -> tank.ai.v1.MessageReactions
+	14,  // 88: tank.ai.v1.WatchResponse.receipts:type_name -> tank.ai.v1.ReceiptsChanged
+	55,  // 89: tank.ai.v1.WatchResponse.call:type_name -> tank.ai.v1.Call
+	1,   // 90: tank.ai.v1.SetMutedResponse.conversation:type_name -> tank.ai.v1.Conversation
+	128, // 91: tank.ai.v1.ListAppAccountsResponse.accounts:type_name -> tank.apps.v1.AppAccount
+	17,  // 92: tank.ai.v1.AiService.ListConversations:input_type -> tank.ai.v1.ListConversationsRequest
+	19,  // 93: tank.ai.v1.AiService.GetConversation:input_type -> tank.ai.v1.GetConversationRequest
+	28,  // 94: tank.ai.v1.AiService.CreateConversation:input_type -> tank.ai.v1.CreateConversationRequest
+	30,  // 95: tank.ai.v1.AiService.UpdateConversation:input_type -> tank.ai.v1.UpdateConversationRequest
+	32,  // 96: tank.ai.v1.AiService.DeleteConversation:input_type -> tank.ai.v1.DeleteConversationRequest
+	34,  // 97: tank.ai.v1.AiService.SendMessage:input_type -> tank.ai.v1.SendMessageRequest
+	40,  // 98: tank.ai.v1.AiService.RateMessage:input_type -> tank.ai.v1.RateMessageRequest
+	42,  // 99: tank.ai.v1.AiService.StopReply:input_type -> tank.ai.v1.StopReplyRequest
+	44,  // 100: tank.ai.v1.AiService.GetSettings:input_type -> tank.ai.v1.GetSettingsRequest
+	49,  // 101: tank.ai.v1.AiService.UpdateSettings:input_type -> tank.ai.v1.UpdateSettingsRequest
+	51,  // 102: tank.ai.v1.AiService.GetUsage:input_type -> tank.ai.v1.GetUsageRequest
+	26,  // 103: tank.ai.v1.AiService.AddToAtlas:input_type -> tank.ai.v1.AddToAtlasRequest
+	85,  // 104: tank.ai.v1.AiService.ListApps:input_type -> tank.ai.v1.ListAppsRequest
+	87,  // 105: tank.ai.v1.AiService.ConnectApp:input_type -> tank.ai.v1.ConnectAppRequest
+	91,  // 106: tank.ai.v1.AiService.DisconnectApp:input_type -> tank.ai.v1.DisconnectAppRequest
+	88,  // 107: tank.ai.v1.AiService.CallAppPartTool:input_type -> tank.ai.v1.CallAppPartToolRequest
+	118, // 108: tank.ai.v1.AiService.StartAppLogin:input_type -> tank.ai.v1.StartAppLoginRequest
+	120, // 109: tank.ai.v1.AiService.ListAppAccounts:input_type -> tank.ai.v1.ListAppAccountsRequest
+	122, // 110: tank.ai.v1.AiService.SignOutOfApp:input_type -> tank.ai.v1.SignOutOfAppRequest
+	93,  // 111: tank.ai.v1.AiService.ClearOverlay:input_type -> tank.ai.v1.ClearOverlayRequest
+	95,  // 112: tank.ai.v1.AiService.RefreshOverlays:input_type -> tank.ai.v1.RefreshOverlaysRequest
+	97,  // 113: tank.ai.v1.AiService.CreateInvite:input_type -> tank.ai.v1.CreateInviteRequest
+	99,  // 114: tank.ai.v1.AiService.PreviewInvite:input_type -> tank.ai.v1.PreviewInviteRequest
+	101, // 115: tank.ai.v1.AiService.JoinConversation:input_type -> tank.ai.v1.JoinConversationRequest
+	103, // 116: tank.ai.v1.AiService.LeaveConversation:input_type -> tank.ai.v1.LeaveConversationRequest
+	105, // 117: tank.ai.v1.AiService.RemoveMember:input_type -> tank.ai.v1.RemoveMemberRequest
+	107, // 118: tank.ai.v1.AiService.Watch:input_type -> tank.ai.v1.WatchRequest
+	112, // 119: tank.ai.v1.AiService.SetTyping:input_type -> tank.ai.v1.SetTypingRequest
+	114, // 120: tank.ai.v1.AiService.MarkRead:input_type -> tank.ai.v1.MarkReadRequest
+	116, // 121: tank.ai.v1.AiService.SetMuted:input_type -> tank.ai.v1.SetMutedRequest
+	80,  // 122: tank.ai.v1.AiService.Transcribe:input_type -> tank.ai.v1.TranscribeRequest
+	83,  // 123: tank.ai.v1.AiService.RecordTranscriptFix:input_type -> tank.ai.v1.RecordTranscriptFixRequest
+	76,  // 124: tank.ai.v1.AiService.AddReaction:input_type -> tank.ai.v1.AddReactionRequest
+	78,  // 125: tank.ai.v1.AiService.RemoveReaction:input_type -> tank.ai.v1.RemoveReactionRequest
+	71,  // 126: tank.ai.v1.AiService.SetReadReceipts:input_type -> tank.ai.v1.SetReadReceiptsRequest
+	73,  // 127: tank.ai.v1.AiService.MarkDelivered:input_type -> tank.ai.v1.MarkDeliveredRequest
+	21,  // 128: tank.ai.v1.AiService.ListMessages:input_type -> tank.ai.v1.ListMessagesRequest
+	22,  // 129: tank.ai.v1.AiService.GetAttachment:input_type -> tank.ai.v1.GetAttachmentRequest
+	69,  // 130: tank.ai.v1.AiService.RecordAnswerSignal:input_type -> tank.ai.v1.RecordAnswerSignalRequest
+	67,  // 131: tank.ai.v1.AiService.Prepare:input_type -> tank.ai.v1.PrepareRequest
+	57,  // 132: tank.ai.v1.AiService.StartCall:input_type -> tank.ai.v1.StartCallRequest
+	59,  // 133: tank.ai.v1.AiService.JoinCall:input_type -> tank.ai.v1.JoinCallRequest
+	61,  // 134: tank.ai.v1.AiService.LeaveCall:input_type -> tank.ai.v1.LeaveCallRequest
+	63,  // 135: tank.ai.v1.AiService.EndCall:input_type -> tank.ai.v1.EndCallRequest
+	65,  // 136: tank.ai.v1.AiService.ListCalls:input_type -> tank.ai.v1.ListCallsRequest
+	18,  // 137: tank.ai.v1.AiService.ListConversations:output_type -> tank.ai.v1.ListConversationsResponse
+	20,  // 138: tank.ai.v1.AiService.GetConversation:output_type -> tank.ai.v1.GetConversationResponse
+	29,  // 139: tank.ai.v1.AiService.CreateConversation:output_type -> tank.ai.v1.CreateConversationResponse
+	31,  // 140: tank.ai.v1.AiService.UpdateConversation:output_type -> tank.ai.v1.UpdateConversationResponse
+	33,  // 141: tank.ai.v1.AiService.DeleteConversation:output_type -> tank.ai.v1.DeleteConversationResponse
+	35,  // 142: tank.ai.v1.AiService.SendMessage:output_type -> tank.ai.v1.SendMessageResponse
+	41,  // 143: tank.ai.v1.AiService.RateMessage:output_type -> tank.ai.v1.RateMessageResponse
+	43,  // 144: tank.ai.v1.AiService.StopReply:output_type -> tank.ai.v1.StopReplyResponse
+	45,  // 145: tank.ai.v1.AiService.GetSettings:output_type -> tank.ai.v1.GetSettingsResponse
+	50,  // 146: tank.ai.v1.AiService.UpdateSettings:output_type -> tank.ai.v1.UpdateSettingsResponse
+	54,  // 147: tank.ai.v1.AiService.GetUsage:output_type -> tank.ai.v1.GetUsageResponse
+	27,  // 148: tank.ai.v1.AiService.AddToAtlas:output_type -> tank.ai.v1.AddToAtlasResponse
+	86,  // 149: tank.ai.v1.AiService.ListApps:output_type -> tank.ai.v1.ListAppsResponse
+	90,  // 150: tank.ai.v1.AiService.ConnectApp:output_type -> tank.ai.v1.ConnectAppResponse
+	92,  // 151: tank.ai.v1.AiService.DisconnectApp:output_type -> tank.ai.v1.DisconnectAppResponse
+	89,  // 152: tank.ai.v1.AiService.CallAppPartTool:output_type -> tank.ai.v1.CallAppPartToolResponse
+	119, // 153: tank.ai.v1.AiService.StartAppLogin:output_type -> tank.ai.v1.StartAppLoginResponse
+	121, // 154: tank.ai.v1.AiService.ListAppAccounts:output_type -> tank.ai.v1.ListAppAccountsResponse
+	123, // 155: tank.ai.v1.AiService.SignOutOfApp:output_type -> tank.ai.v1.SignOutOfAppResponse
+	94,  // 156: tank.ai.v1.AiService.ClearOverlay:output_type -> tank.ai.v1.ClearOverlayResponse
+	96,  // 157: tank.ai.v1.AiService.RefreshOverlays:output_type -> tank.ai.v1.RefreshOverlaysResponse
+	98,  // 158: tank.ai.v1.AiService.CreateInvite:output_type -> tank.ai.v1.CreateInviteResponse
+	100, // 159: tank.ai.v1.AiService.PreviewInvite:output_type -> tank.ai.v1.PreviewInviteResponse
+	102, // 160: tank.ai.v1.AiService.JoinConversation:output_type -> tank.ai.v1.JoinConversationResponse
+	104, // 161: tank.ai.v1.AiService.LeaveConversation:output_type -> tank.ai.v1.LeaveConversationResponse
+	106, // 162: tank.ai.v1.AiService.RemoveMember:output_type -> tank.ai.v1.RemoveMemberResponse
+	108, // 163: tank.ai.v1.AiService.Watch:output_type -> tank.ai.v1.WatchResponse
+	113, // 164: tank.ai.v1.AiService.SetTyping:output_type -> tank.ai.v1.SetTypingResponse
+	115, // 165: tank.ai.v1.AiService.MarkRead:output_type -> tank.ai.v1.MarkReadResponse
+	117, // 166: tank.ai.v1.AiService.SetMuted:output_type -> tank.ai.v1.SetMutedResponse
+	81,  // 167: tank.ai.v1.AiService.Transcribe:output_type -> tank.ai.v1.TranscribeResponse
+	84,  // 168: tank.ai.v1.AiService.RecordTranscriptFix:output_type -> tank.ai.v1.RecordTranscriptFixResponse
+	77,  // 169: tank.ai.v1.AiService.AddReaction:output_type -> tank.ai.v1.AddReactionResponse
+	79,  // 170: tank.ai.v1.AiService.RemoveReaction:output_type -> tank.ai.v1.RemoveReactionResponse
+	72,  // 171: tank.ai.v1.AiService.SetReadReceipts:output_type -> tank.ai.v1.SetReadReceiptsResponse
+	75,  // 172: tank.ai.v1.AiService.MarkDelivered:output_type -> tank.ai.v1.MarkDeliveredResponse
+	24,  // 173: tank.ai.v1.AiService.ListMessages:output_type -> tank.ai.v1.ListMessagesResponse
+	23,  // 174: tank.ai.v1.AiService.GetAttachment:output_type -> tank.ai.v1.GetAttachmentResponse
+	70,  // 175: tank.ai.v1.AiService.RecordAnswerSignal:output_type -> tank.ai.v1.RecordAnswerSignalResponse
+	68,  // 176: tank.ai.v1.AiService.Prepare:output_type -> tank.ai.v1.PrepareResponse
+	58,  // 177: tank.ai.v1.AiService.StartCall:output_type -> tank.ai.v1.StartCallResponse
+	60,  // 178: tank.ai.v1.AiService.JoinCall:output_type -> tank.ai.v1.JoinCallResponse
+	62,  // 179: tank.ai.v1.AiService.LeaveCall:output_type -> tank.ai.v1.LeaveCallResponse
+	64,  // 180: tank.ai.v1.AiService.EndCall:output_type -> tank.ai.v1.EndCallResponse
+	66,  // 181: tank.ai.v1.AiService.ListCalls:output_type -> tank.ai.v1.ListCallsResponse
+	137, // [137:182] is the sub-list for method output_type
+	92,  // [92:137] is the sub-list for method input_type
+	92,  // [92:92] is the sub-list for extension type_name
+	92,  // [92:92] is the sub-list for extension extendee
+	0,   // [0:92] is the sub-list for field type_name
 }
 
 func init() { file_tank_ai_v1_ai_proto_init() }
@@ -9055,7 +9252,7 @@ func file_tank_ai_v1_ai_proto_init() {
 		(*SendMessageResponse_Conversation)(nil),
 	}
 	file_tank_ai_v1_ai_proto_msgTypes[48].OneofWrappers = []any{}
-	file_tank_ai_v1_ai_proto_msgTypes[104].OneofWrappers = []any{
+	file_tank_ai_v1_ai_proto_msgTypes[107].OneofWrappers = []any{
 		(*WatchResponse_Message)(nil),
 		(*WatchResponse_ReplyStarted)(nil),
 		(*WatchResponse_ReplyDelta)(nil),
@@ -9075,7 +9272,7 @@ func file_tank_ai_v1_ai_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tank_ai_v1_ai_proto_rawDesc), len(file_tank_ai_v1_ai_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   120,
+			NumMessages:   123,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

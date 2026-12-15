@@ -254,7 +254,29 @@ message TranscriptSegment {
   int64 end_ms = 5;
   string text = 6;
   string speaker_guest_id = 7; // the guest who spoke, for a guest from outside the workspace
+  // The words as the hearing model heard them, with their times and how sure it was; empty for a
+  // line heard before words were kept, or once somebody fixed the line.
+  repeated TranscriptWord words = 8;
+  bool fixed = 9; // somebody fixed this line by hand (FixTranscript)
 }
+
+// One word of a recorded line. Clients underline an unsure word and offer to fix it.
+message TranscriptWord {
+  string text = 1;
+  int64 start_ms = 2; // offset from the start of the recording
+  int64 end_ms = 3;
+  float confidence = 4; // 0 to 1
+  bool unsure = 5;      // the server's judgement; clients underline these
+}
+
+// A person in the meeting fixes what a line says. The line as heard and as fixed are kept, which
+// is how TANK measures and improves its hearing; the text must be a fix, not a new line.
+message FixTranscriptRequest {
+  string think_tank_id = 1;
+  string segment_id = 2;
+  string text = 3;
+}
+message FixTranscriptResponse { TranscriptSegment segment = 1; }
 
 enum TaskCandidateStatus {
   TASK_CANDIDATE_STATUS_UNSPECIFIED = 0;
@@ -642,6 +664,18 @@ message TranslatedLine {
 message SendWhiteboardSnapshotRequest { string think_tank_id = 1; bytes image = 2; string mime_type = 3; }
 message SendWhiteboardSnapshotResponse { string text = 1; } // what Neural read off it
 
+// A still of the screen the caller is sharing, sent about every ten seconds while they share.
+// TANK's own vision model reads the words on it so the call is heard spelling them the way the
+// screen does. The picture is never stored; only the person sharing may send one.
+message SendScreenFrameRequest {
+  string think_tank_id = 1;
+  bytes image = 2;      // JPEG, PNG or WebP, at most 2 MB
+  string mime_type = 3;
+}
+message SendScreenFrameResponse {
+  bool read = 1; // false when a frame was read moments ago or the vision model is away
+}
+
 // Open a Blueprint board on the stage, replacing any board already there. Ends nobody's screen share.
 message ShareBoardRequest { string think_tank_id = 1; string board_id = 2; string frame_id = 3; }
 message ShareBoardResponse { ThinkTank think_tank = 1; }
@@ -684,6 +718,8 @@ service ThinkTankService {
   rpc StopRecording(StopRecordingRequest) returns (StopRecordingResponse);
   rpc GetRecording(GetRecordingRequest) returns (GetRecordingResponse);
   rpc ListTranscript(ListTranscriptRequest) returns (ListTranscriptResponse);
+  rpc FixTranscript(FixTranscriptRequest) returns (FixTranscriptResponse);
+  rpc SendScreenFrame(SendScreenFrameRequest) returns (SendScreenFrameResponse);
   rpc ListTaskCandidates(ListTaskCandidatesRequest) returns (ListTaskCandidatesResponse);
   rpc DecideTaskCandidate(DecideTaskCandidateRequest) returns (DecideTaskCandidateResponse);
   rpc SetNeural(SetNeuralRequest) returns (SetNeuralResponse);

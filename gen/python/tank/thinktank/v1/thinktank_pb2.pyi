@@ -533,7 +533,7 @@ class MeetingTodo(_message.Message):
     def __init__(self, text: _Optional[str] = ..., owner_user_id: _Optional[str] = ..., owner_name: _Optional[str] = ...) -> None: ...
 
 class TranscriptSegment(_message.Message):
-    __slots__ = ("id", "speaker_user_id", "speaker_name", "start_ms", "end_ms", "text", "speaker_guest_id")
+    __slots__ = ("id", "speaker_user_id", "speaker_name", "start_ms", "end_ms", "text", "speaker_guest_id", "words", "fixed")
     ID_FIELD_NUMBER: _ClassVar[int]
     SPEAKER_USER_ID_FIELD_NUMBER: _ClassVar[int]
     SPEAKER_NAME_FIELD_NUMBER: _ClassVar[int]
@@ -541,6 +541,8 @@ class TranscriptSegment(_message.Message):
     END_MS_FIELD_NUMBER: _ClassVar[int]
     TEXT_FIELD_NUMBER: _ClassVar[int]
     SPEAKER_GUEST_ID_FIELD_NUMBER: _ClassVar[int]
+    WORDS_FIELD_NUMBER: _ClassVar[int]
+    FIXED_FIELD_NUMBER: _ClassVar[int]
     id: str
     speaker_user_id: str
     speaker_name: str
@@ -548,7 +550,39 @@ class TranscriptSegment(_message.Message):
     end_ms: int
     text: str
     speaker_guest_id: str
-    def __init__(self, id: _Optional[str] = ..., speaker_user_id: _Optional[str] = ..., speaker_name: _Optional[str] = ..., start_ms: _Optional[int] = ..., end_ms: _Optional[int] = ..., text: _Optional[str] = ..., speaker_guest_id: _Optional[str] = ...) -> None: ...
+    words: _containers.RepeatedCompositeFieldContainer[TranscriptWord]
+    fixed: bool
+    def __init__(self, id: _Optional[str] = ..., speaker_user_id: _Optional[str] = ..., speaker_name: _Optional[str] = ..., start_ms: _Optional[int] = ..., end_ms: _Optional[int] = ..., text: _Optional[str] = ..., speaker_guest_id: _Optional[str] = ..., words: _Optional[_Iterable[_Union[TranscriptWord, _Mapping]]] = ..., fixed: bool = ...) -> None: ...
+
+class TranscriptWord(_message.Message):
+    __slots__ = ("text", "start_ms", "end_ms", "confidence", "unsure")
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    START_MS_FIELD_NUMBER: _ClassVar[int]
+    END_MS_FIELD_NUMBER: _ClassVar[int]
+    CONFIDENCE_FIELD_NUMBER: _ClassVar[int]
+    UNSURE_FIELD_NUMBER: _ClassVar[int]
+    text: str
+    start_ms: int
+    end_ms: int
+    confidence: float
+    unsure: bool
+    def __init__(self, text: _Optional[str] = ..., start_ms: _Optional[int] = ..., end_ms: _Optional[int] = ..., confidence: _Optional[float] = ..., unsure: bool = ...) -> None: ...
+
+class FixTranscriptRequest(_message.Message):
+    __slots__ = ("think_tank_id", "segment_id", "text")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    SEGMENT_ID_FIELD_NUMBER: _ClassVar[int]
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    segment_id: str
+    text: str
+    def __init__(self, think_tank_id: _Optional[str] = ..., segment_id: _Optional[str] = ..., text: _Optional[str] = ...) -> None: ...
+
+class FixTranscriptResponse(_message.Message):
+    __slots__ = ("segment",)
+    SEGMENT_FIELD_NUMBER: _ClassVar[int]
+    segment: TranscriptSegment
+    def __init__(self, segment: _Optional[_Union[TranscriptSegment, _Mapping]] = ...) -> None: ...
 
 class TaskApproval(_message.Message):
     __slots__ = ("user_id", "decision", "decided_at")
@@ -1451,6 +1485,22 @@ class SendWhiteboardSnapshotResponse(_message.Message):
     TEXT_FIELD_NUMBER: _ClassVar[int]
     text: str
     def __init__(self, text: _Optional[str] = ...) -> None: ...
+
+class SendScreenFrameRequest(_message.Message):
+    __slots__ = ("think_tank_id", "image", "mime_type")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    IMAGE_FIELD_NUMBER: _ClassVar[int]
+    MIME_TYPE_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    image: bytes
+    mime_type: str
+    def __init__(self, think_tank_id: _Optional[str] = ..., image: _Optional[bytes] = ..., mime_type: _Optional[str] = ...) -> None: ...
+
+class SendScreenFrameResponse(_message.Message):
+    __slots__ = ("read",)
+    READ_FIELD_NUMBER: _ClassVar[int]
+    read: bool
+    def __init__(self, read: bool = ...) -> None: ...
 
 class ShareBoardRequest(_message.Message):
     __slots__ = ("think_tank_id", "board_id", "frame_id")

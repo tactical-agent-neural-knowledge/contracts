@@ -878,12 +878,38 @@ class TranscribeRequest(_message.Message):
     def __init__(self, audio: _Optional[bytes] = ..., mime_type: _Optional[str] = ..., language: _Optional[str] = ...) -> None: ...
 
 class TranscribeResponse(_message.Message):
-    __slots__ = ("text", "duration_ms")
+    __slots__ = ("text", "duration_ms", "words", "transcript_id")
     TEXT_FIELD_NUMBER: _ClassVar[int]
     DURATION_MS_FIELD_NUMBER: _ClassVar[int]
+    WORDS_FIELD_NUMBER: _ClassVar[int]
+    TRANSCRIPT_ID_FIELD_NUMBER: _ClassVar[int]
     text: str
     duration_ms: int
-    def __init__(self, text: _Optional[str] = ..., duration_ms: _Optional[int] = ...) -> None: ...
+    words: _containers.RepeatedCompositeFieldContainer[TranscribedWord]
+    transcript_id: str
+    def __init__(self, text: _Optional[str] = ..., duration_ms: _Optional[int] = ..., words: _Optional[_Iterable[_Union[TranscribedWord, _Mapping]]] = ..., transcript_id: _Optional[str] = ...) -> None: ...
+
+class TranscribedWord(_message.Message):
+    __slots__ = ("text", "confidence", "unsure")
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    CONFIDENCE_FIELD_NUMBER: _ClassVar[int]
+    UNSURE_FIELD_NUMBER: _ClassVar[int]
+    text: str
+    confidence: float
+    unsure: bool
+    def __init__(self, text: _Optional[str] = ..., confidence: _Optional[float] = ..., unsure: bool = ...) -> None: ...
+
+class RecordTranscriptFixRequest(_message.Message):
+    __slots__ = ("transcript_id", "fixed")
+    TRANSCRIPT_ID_FIELD_NUMBER: _ClassVar[int]
+    FIXED_FIELD_NUMBER: _ClassVar[int]
+    transcript_id: str
+    fixed: str
+    def __init__(self, transcript_id: _Optional[str] = ..., fixed: _Optional[str] = ...) -> None: ...
+
+class RecordTranscriptFixResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
 
 class ListAppsRequest(_message.Message):
     __slots__ = ("query",)
