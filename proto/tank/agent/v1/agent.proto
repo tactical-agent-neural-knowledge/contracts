@@ -881,6 +881,14 @@ service AgentService {
   // Knowledge refreshes live in #neural-knowledge rather than a Tread like #general
   // (Robby, 2026-11-01).
   rpc EnsureAgentTread(EnsureAgentTreadRequest) returns (EnsureAgentTreadResponse);
+  // A run makes a workspace, and Channels in it, for the person who asked (Robby,
+  // 2026-12-15: "create the workspace, then let's build some channels"). Platform token
+  // only. The person is the new workspace's owner; its @tank is the agent the run draws as.
+  rpc CreateAgentWorkspace(CreateAgentWorkspaceRequest) returns (CreateAgentWorkspaceResponse);
+  rpc CreateAgentChannel(CreateAgentChannelRequest) returns (CreateAgentChannelResponse);
+  // A short-lived token for a workspace's @tank, so a run can work on that workspace's
+  // boards. Only for a workspace the person who asked is a member of.
+  rpc MintAgentWorkspaceToken(MintAgentWorkspaceTokenRequest) returns (MintAgentWorkspaceTokenResponse);
 }
 
 message EnsureAgentTreadRequest {
@@ -891,6 +899,47 @@ message EnsureAgentTreadRequest {
 message EnsureAgentTreadResponse {
   string channel_id = 1;
   bool created = 2;
+}
+
+message CreateAgentWorkspaceRequest {
+  // The person the workspace is made for, and its owner. Must be a person, not an agent.
+  string requested_by = 1;
+  string name = 2;
+  // Lowercase letters, digits and dashes; empty is made from the name.
+  string slug = 3;
+  // The workspace the run works in: the new workspace starts with the add-ons it has on,
+  // never more.
+  string source_workspace_id = 4;
+}
+message CreateAgentWorkspaceResponse {
+  string workspace_id = 1;
+  string slug = 2;
+  string general_channel_id = 3;
+  // False when the person already owns a workspace with that slug, which is returned as it is.
+  bool created = 4;
+}
+
+message CreateAgentChannelRequest {
+  string workspace_id = 1;
+  // Must be an owner or admin of the workspace.
+  string requested_by = 2;
+  // Without '#': 1-80 of a-z 0-9 . _ -
+  string name = 3;
+  string purpose = 4;
+}
+message CreateAgentChannelResponse {
+  string channel_id = 1;
+  bool created = 2;
+}
+
+message MintAgentWorkspaceTokenRequest {
+  string workspace_id = 1;
+  // Must be a member of the workspace.
+  string requested_by = 2;
+}
+message MintAgentWorkspaceTokenResponse {
+  string token = 1;
+  google.protobuf.Timestamp expires_at = 2;
 }
 
 // ---- Overdrive: where a repository builds and deploys (Robby, 2026-11-23) ----

@@ -1422,22 +1422,26 @@ class BooksReportResponse(_message.Message):
     def __init__(self, enabled: bool = ..., report: _Optional[_Union[_books_pb2.Report, _Mapping]] = ...) -> None: ...
 
 class ListBoardsRequest(_message.Message):
-    __slots__ = ("limit",)
+    __slots__ = ("limit", "workspace_id")
     LIMIT_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     limit: int
-    def __init__(self, limit: _Optional[int] = ...) -> None: ...
+    workspace_id: str
+    def __init__(self, limit: _Optional[int] = ..., workspace_id: _Optional[str] = ...) -> None: ...
 
 class BoardListing(_message.Message):
-    __slots__ = ("board_id", "title", "objects", "app_frames")
+    __slots__ = ("board_id", "title", "objects", "app_frames", "channel_id")
     BOARD_ID_FIELD_NUMBER: _ClassVar[int]
     TITLE_FIELD_NUMBER: _ClassVar[int]
     OBJECTS_FIELD_NUMBER: _ClassVar[int]
     APP_FRAMES_FIELD_NUMBER: _ClassVar[int]
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
     board_id: str
     title: str
     objects: int
     app_frames: int
-    def __init__(self, board_id: _Optional[str] = ..., title: _Optional[str] = ..., objects: _Optional[int] = ..., app_frames: _Optional[int] = ...) -> None: ...
+    channel_id: str
+    def __init__(self, board_id: _Optional[str] = ..., title: _Optional[str] = ..., objects: _Optional[int] = ..., app_frames: _Optional[int] = ..., channel_id: _Optional[str] = ...) -> None: ...
 
 class ListBoardsResponse(_message.Message):
     __slots__ = ("boards",)
@@ -1476,12 +1480,14 @@ class DesignRulesResponse(_message.Message):
     def __init__(self, rules: _Optional[_Iterable[_Union[_gallery_pb2.Rule, _Mapping]]] = ...) -> None: ...
 
 class DesignCritiqueRequest(_message.Message):
-    __slots__ = ("board_id", "frame_id")
+    __slots__ = ("board_id", "frame_id", "workspace_id")
     BOARD_ID_FIELD_NUMBER: _ClassVar[int]
     FRAME_ID_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     board_id: str
     frame_id: str
-    def __init__(self, board_id: _Optional[str] = ..., frame_id: _Optional[str] = ...) -> None: ...
+    workspace_id: str
+    def __init__(self, board_id: _Optional[str] = ..., frame_id: _Optional[str] = ..., workspace_id: _Optional[str] = ...) -> None: ...
 
 class DesignCritiqueResponse(_message.Message):
     __slots__ = ("result",)
@@ -1490,10 +1496,12 @@ class DesignCritiqueResponse(_message.Message):
     def __init__(self, result: _Optional[_Union[_gallery_pb2.CritiqueResponse, _Mapping]] = ...) -> None: ...
 
 class ReadBoardRequest(_message.Message):
-    __slots__ = ("board_id",)
+    __slots__ = ("board_id", "workspace_id")
     BOARD_ID_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     board_id: str
-    def __init__(self, board_id: _Optional[str] = ...) -> None: ...
+    workspace_id: str
+    def __init__(self, board_id: _Optional[str] = ..., workspace_id: _Optional[str] = ...) -> None: ...
 
 class ReadBoardResponse(_message.Message):
     __slots__ = ("board",)
@@ -1738,7 +1746,7 @@ class WorkbenchShowResponse(_message.Message):
     def __init__(self, board_id: _Optional[str] = ..., object_ids: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class DrawOnBoardRequest(_message.Message):
-    __slots__ = ("board_id", "shapes", "delete_ids", "base_revs")
+    __slots__ = ("board_id", "shapes", "delete_ids", "base_revs", "workspace_id")
     class BaseRevsEntry(_message.Message):
         __slots__ = ("key", "value")
         KEY_FIELD_NUMBER: _ClassVar[int]
@@ -1750,11 +1758,13 @@ class DrawOnBoardRequest(_message.Message):
     SHAPES_FIELD_NUMBER: _ClassVar[int]
     DELETE_IDS_FIELD_NUMBER: _ClassVar[int]
     BASE_REVS_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     board_id: str
     shapes: _containers.RepeatedCompositeFieldContainer[BoardShape]
     delete_ids: _containers.RepeatedScalarFieldContainer[str]
     base_revs: _containers.ScalarMap[str, int]
-    def __init__(self, board_id: _Optional[str] = ..., shapes: _Optional[_Iterable[_Union[BoardShape, _Mapping]]] = ..., delete_ids: _Optional[_Iterable[str]] = ..., base_revs: _Optional[_Mapping[str, int]] = ...) -> None: ...
+    workspace_id: str
+    def __init__(self, board_id: _Optional[str] = ..., shapes: _Optional[_Iterable[_Union[BoardShape, _Mapping]]] = ..., delete_ids: _Optional[_Iterable[str]] = ..., base_revs: _Optional[_Mapping[str, int]] = ..., workspace_id: _Optional[str] = ...) -> None: ...
 
 class DrawOnBoardResponse(_message.Message):
     __slots__ = ("object_ids", "objects", "conflict_ids", "conflict_note")
@@ -1941,7 +1951,7 @@ class AgentUseLibraryItemResponse(_message.Message):
     def __init__(self, object_ids: _Optional[_Iterable[str]] = ..., note: _Optional[str] = ...) -> None: ...
 
 class ArrangeBoardRequest(_message.Message):
-    __slots__ = ("board_id", "object_ids", "layout", "gap", "columns", "base_revs")
+    __slots__ = ("board_id", "object_ids", "layout", "gap", "columns", "base_revs", "workspace_id")
     class BaseRevsEntry(_message.Message):
         __slots__ = ("key", "value")
         KEY_FIELD_NUMBER: _ClassVar[int]
@@ -1955,13 +1965,63 @@ class ArrangeBoardRequest(_message.Message):
     GAP_FIELD_NUMBER: _ClassVar[int]
     COLUMNS_FIELD_NUMBER: _ClassVar[int]
     BASE_REVS_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     board_id: str
     object_ids: _containers.RepeatedScalarFieldContainer[str]
     layout: str
     gap: float
     columns: int
     base_revs: _containers.ScalarMap[str, int]
-    def __init__(self, board_id: _Optional[str] = ..., object_ids: _Optional[_Iterable[str]] = ..., layout: _Optional[str] = ..., gap: _Optional[float] = ..., columns: _Optional[int] = ..., base_revs: _Optional[_Mapping[str, int]] = ...) -> None: ...
+    workspace_id: str
+    def __init__(self, board_id: _Optional[str] = ..., object_ids: _Optional[_Iterable[str]] = ..., layout: _Optional[str] = ..., gap: _Optional[float] = ..., columns: _Optional[int] = ..., base_revs: _Optional[_Mapping[str, int]] = ..., workspace_id: _Optional[str] = ...) -> None: ...
+
+class RunCreateWorkspaceRequest(_message.Message):
+    __slots__ = ("name", "slug")
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    SLUG_FIELD_NUMBER: _ClassVar[int]
+    name: str
+    slug: str
+    def __init__(self, name: _Optional[str] = ..., slug: _Optional[str] = ...) -> None: ...
+
+class RunCreateWorkspaceResponse(_message.Message):
+    __slots__ = ("workspace_id", "slug", "general_channel_id", "created", "note")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    SLUG_FIELD_NUMBER: _ClassVar[int]
+    GENERAL_CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    CREATED_FIELD_NUMBER: _ClassVar[int]
+    NOTE_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    slug: str
+    general_channel_id: str
+    created: bool
+    note: str
+    def __init__(self, workspace_id: _Optional[str] = ..., slug: _Optional[str] = ..., general_channel_id: _Optional[str] = ..., created: bool = ..., note: _Optional[str] = ...) -> None: ...
+
+class RunCreateChannelRequest(_message.Message):
+    __slots__ = ("workspace_id", "name", "purpose", "with_board", "board_title")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    PURPOSE_FIELD_NUMBER: _ClassVar[int]
+    WITH_BOARD_FIELD_NUMBER: _ClassVar[int]
+    BOARD_TITLE_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    name: str
+    purpose: str
+    with_board: bool
+    board_title: str
+    def __init__(self, workspace_id: _Optional[str] = ..., name: _Optional[str] = ..., purpose: _Optional[str] = ..., with_board: bool = ..., board_title: _Optional[str] = ...) -> None: ...
+
+class RunCreateChannelResponse(_message.Message):
+    __slots__ = ("channel_id", "created", "board_id", "note")
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    CREATED_FIELD_NUMBER: _ClassVar[int]
+    BOARD_ID_FIELD_NUMBER: _ClassVar[int]
+    NOTE_FIELD_NUMBER: _ClassVar[int]
+    channel_id: str
+    created: bool
+    board_id: str
+    note: str
+    def __init__(self, channel_id: _Optional[str] = ..., created: bool = ..., board_id: _Optional[str] = ..., note: _Optional[str] = ...) -> None: ...
 
 class ArrangeBoardResponse(_message.Message):
     __slots__ = ("moved", "note", "conflict_ids", "conflict_note")

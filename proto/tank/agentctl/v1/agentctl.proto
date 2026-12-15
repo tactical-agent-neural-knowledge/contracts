@@ -919,12 +919,15 @@ message BooksReportResponse {
 
 message ListBoardsRequest {
   int32 limit = 1;                   // 0 takes the server's default
+  // Another workspace the person who asked is a member of; empty is the run's own.
+  string workspace_id = 2;
 }
 message BoardListing {
   string board_id = 1;
   string title = 2;
   int32 objects = 3;
   int32 app_frames = 4;              // frames holding a running application
+  string channel_id = 5;
 }
 message ListBoardsResponse { repeated BoardListing boards = 1; }
 
@@ -944,10 +947,14 @@ message DesignRulesResponse { repeated tank.gallery.v1.Rule rules = 1; }
 message DesignCritiqueRequest {
   string board_id = 1;
   string frame_id = 2;
+  string workspace_id = 3;           // as ListBoardsRequest.workspace_id
 }
 message DesignCritiqueResponse { tank.gallery.v1.CritiqueResponse result = 1; }
 
-message ReadBoardRequest { string board_id = 1; }
+message ReadBoardRequest {
+  string board_id = 1;
+  string workspace_id = 2;           // as ListBoardsRequest.workspace_id
+}
 message ReadBoardResponse {
   tank.board.v1.Board board = 1;
 }
@@ -1103,6 +1110,7 @@ message DrawOnBoardRequest {
   // The revisions the agent last read, keyed by object id, so a shape a person moved
   // since is reported rather than overwritten.
   map<string, int32> base_revs = 4;
+  string workspace_id = 5;           // as ListBoardsRequest.workspace_id
 }
 message DrawOnBoardResponse {
   repeated string object_ids = 1;    // what was written, in the order asked
@@ -1221,6 +1229,33 @@ message ArrangeBoardRequest {
   double gap = 4;           // 0 takes the default
   int32 columns = 5;        // grid only; 0 picks a near-square
   map<string, int32> base_revs = 6;
+  string workspace_id = 7;  // as ListBoardsRequest.workspace_id
+}
+
+// A workspace and its Channels, made by the run for the person who asked, who owns it.
+message RunCreateWorkspaceRequest {
+  string name = 1;
+  string slug = 2;          // empty is made from the name
+}
+message RunCreateWorkspaceResponse {
+  string workspace_id = 1;
+  string slug = 2;
+  string general_channel_id = 3;
+  bool created = 4;
+  string note = 5;          // what was made, in a sentence
+}
+message RunCreateChannelRequest {
+  string workspace_id = 1;  // empty is the run's own
+  string name = 2;
+  string purpose = 3;
+  bool with_board = 4;      // also a Blueprint board in the Channel
+  string board_title = 5;   // empty is the Channel's name
+}
+message RunCreateChannelResponse {
+  string channel_id = 1;
+  bool created = 2;
+  string board_id = 3;      // set when with_board
+  string note = 4;
 }
 message ArrangeBoardResponse {
   int32 moved = 1;
@@ -1690,6 +1725,9 @@ service RunnerService {
   rpc DesignCritique(DesignCritiqueRequest) returns (DesignCritiqueResponse);
   rpc DrawOnBoard(DrawOnBoardRequest) returns (DrawOnBoardResponse);
   rpc ArrangeBoard(ArrangeBoardRequest) returns (ArrangeBoardResponse);
+  // A workspace, and Channels with a board each, made for the person who asked (2026-12-15).
+  rpc RunCreateWorkspace(RunCreateWorkspaceRequest) returns (RunCreateWorkspaceResponse);
+  rpc RunCreateChannel(RunCreateChannelRequest) returns (RunCreateChannelResponse);
   rpc PlaceMedia(PlaceMediaRequest) returns (PlaceMediaResponse);
   rpc ExportFrameWeb(ExportFrameWebRequest) returns (ExportFrameWebResponse);
   rpc SearchAssets(SearchAssetsRequest) returns (SearchAssetsResponse);

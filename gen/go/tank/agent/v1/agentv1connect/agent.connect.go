@@ -148,6 +148,15 @@ const (
 	// AgentServiceEnsureAgentTreadProcedure is the fully-qualified name of the AgentService's
 	// EnsureAgentTread RPC.
 	AgentServiceEnsureAgentTreadProcedure = "/tank.agent.v1.AgentService/EnsureAgentTread"
+	// AgentServiceCreateAgentWorkspaceProcedure is the fully-qualified name of the AgentService's
+	// CreateAgentWorkspace RPC.
+	AgentServiceCreateAgentWorkspaceProcedure = "/tank.agent.v1.AgentService/CreateAgentWorkspace"
+	// AgentServiceCreateAgentChannelProcedure is the fully-qualified name of the AgentService's
+	// CreateAgentChannel RPC.
+	AgentServiceCreateAgentChannelProcedure = "/tank.agent.v1.AgentService/CreateAgentChannel"
+	// AgentServiceMintAgentWorkspaceTokenProcedure is the fully-qualified name of the AgentService's
+	// MintAgentWorkspaceToken RPC.
+	AgentServiceMintAgentWorkspaceTokenProcedure = "/tank.agent.v1.AgentService/MintAgentWorkspaceToken"
 )
 
 // AgentServiceClient is a client for the tank.agent.v1.AgentService service.
@@ -234,6 +243,14 @@ type AgentServiceClient interface {
 	// Knowledge refreshes live in #neural-knowledge rather than a Tread like #general
 	// (Robby, 2026-11-01).
 	EnsureAgentTread(context.Context, *connect.Request[v1.EnsureAgentTreadRequest]) (*connect.Response[v1.EnsureAgentTreadResponse], error)
+	// A run makes a workspace, and Channels in it, for the person who asked (Robby,
+	// 2026-12-15: "create the workspace, then let's build some channels"). Platform token
+	// only. The person is the new workspace's owner; its @tank is the agent the run draws as.
+	CreateAgentWorkspace(context.Context, *connect.Request[v1.CreateAgentWorkspaceRequest]) (*connect.Response[v1.CreateAgentWorkspaceResponse], error)
+	CreateAgentChannel(context.Context, *connect.Request[v1.CreateAgentChannelRequest]) (*connect.Response[v1.CreateAgentChannelResponse], error)
+	// A short-lived token for a workspace's @tank, so a run can work on that workspace's
+	// boards. Only for a workspace the person who asked is a member of.
+	MintAgentWorkspaceToken(context.Context, *connect.Request[v1.MintAgentWorkspaceTokenRequest]) (*connect.Response[v1.MintAgentWorkspaceTokenResponse], error)
 }
 
 // NewAgentServiceClient constructs a client for the tank.agent.v1.AgentService service. By default,
@@ -499,6 +516,24 @@ func NewAgentServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			connect.WithSchema(agentServiceMethods.ByName("EnsureAgentTread")),
 			connect.WithClientOptions(opts...),
 		),
+		createAgentWorkspace: connect.NewClient[v1.CreateAgentWorkspaceRequest, v1.CreateAgentWorkspaceResponse](
+			httpClient,
+			baseURL+AgentServiceCreateAgentWorkspaceProcedure,
+			connect.WithSchema(agentServiceMethods.ByName("CreateAgentWorkspace")),
+			connect.WithClientOptions(opts...),
+		),
+		createAgentChannel: connect.NewClient[v1.CreateAgentChannelRequest, v1.CreateAgentChannelResponse](
+			httpClient,
+			baseURL+AgentServiceCreateAgentChannelProcedure,
+			connect.WithSchema(agentServiceMethods.ByName("CreateAgentChannel")),
+			connect.WithClientOptions(opts...),
+		),
+		mintAgentWorkspaceToken: connect.NewClient[v1.MintAgentWorkspaceTokenRequest, v1.MintAgentWorkspaceTokenResponse](
+			httpClient,
+			baseURL+AgentServiceMintAgentWorkspaceTokenProcedure,
+			connect.WithSchema(agentServiceMethods.ByName("MintAgentWorkspaceToken")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -546,6 +581,9 @@ type agentServiceClient struct {
 	listTreadSecurity         *connect.Client[v1.ListTreadSecurityRequest, v1.ListTreadSecurityResponse]
 	listWorkspaceDeployments  *connect.Client[v1.ListWorkspaceDeploymentsRequest, v1.ListWorkspaceDeploymentsResponse]
 	ensureAgentTread          *connect.Client[v1.EnsureAgentTreadRequest, v1.EnsureAgentTreadResponse]
+	createAgentWorkspace      *connect.Client[v1.CreateAgentWorkspaceRequest, v1.CreateAgentWorkspaceResponse]
+	createAgentChannel        *connect.Client[v1.CreateAgentChannelRequest, v1.CreateAgentChannelResponse]
+	mintAgentWorkspaceToken   *connect.Client[v1.MintAgentWorkspaceTokenRequest, v1.MintAgentWorkspaceTokenResponse]
 }
 
 // StartRun calls tank.agent.v1.AgentService.StartRun.
@@ -758,6 +796,21 @@ func (c *agentServiceClient) EnsureAgentTread(ctx context.Context, req *connect.
 	return c.ensureAgentTread.CallUnary(ctx, req)
 }
 
+// CreateAgentWorkspace calls tank.agent.v1.AgentService.CreateAgentWorkspace.
+func (c *agentServiceClient) CreateAgentWorkspace(ctx context.Context, req *connect.Request[v1.CreateAgentWorkspaceRequest]) (*connect.Response[v1.CreateAgentWorkspaceResponse], error) {
+	return c.createAgentWorkspace.CallUnary(ctx, req)
+}
+
+// CreateAgentChannel calls tank.agent.v1.AgentService.CreateAgentChannel.
+func (c *agentServiceClient) CreateAgentChannel(ctx context.Context, req *connect.Request[v1.CreateAgentChannelRequest]) (*connect.Response[v1.CreateAgentChannelResponse], error) {
+	return c.createAgentChannel.CallUnary(ctx, req)
+}
+
+// MintAgentWorkspaceToken calls tank.agent.v1.AgentService.MintAgentWorkspaceToken.
+func (c *agentServiceClient) MintAgentWorkspaceToken(ctx context.Context, req *connect.Request[v1.MintAgentWorkspaceTokenRequest]) (*connect.Response[v1.MintAgentWorkspaceTokenResponse], error) {
+	return c.mintAgentWorkspaceToken.CallUnary(ctx, req)
+}
+
 // AgentServiceHandler is an implementation of the tank.agent.v1.AgentService service.
 type AgentServiceHandler interface {
 	StartRun(context.Context, *connect.Request[v1.StartRunRequest]) (*connect.Response[v1.StartRunResponse], error)
@@ -842,6 +895,14 @@ type AgentServiceHandler interface {
 	// Knowledge refreshes live in #neural-knowledge rather than a Tread like #general
 	// (Robby, 2026-11-01).
 	EnsureAgentTread(context.Context, *connect.Request[v1.EnsureAgentTreadRequest]) (*connect.Response[v1.EnsureAgentTreadResponse], error)
+	// A run makes a workspace, and Channels in it, for the person who asked (Robby,
+	// 2026-12-15: "create the workspace, then let's build some channels"). Platform token
+	// only. The person is the new workspace's owner; its @tank is the agent the run draws as.
+	CreateAgentWorkspace(context.Context, *connect.Request[v1.CreateAgentWorkspaceRequest]) (*connect.Response[v1.CreateAgentWorkspaceResponse], error)
+	CreateAgentChannel(context.Context, *connect.Request[v1.CreateAgentChannelRequest]) (*connect.Response[v1.CreateAgentChannelResponse], error)
+	// A short-lived token for a workspace's @tank, so a run can work on that workspace's
+	// boards. Only for a workspace the person who asked is a member of.
+	MintAgentWorkspaceToken(context.Context, *connect.Request[v1.MintAgentWorkspaceTokenRequest]) (*connect.Response[v1.MintAgentWorkspaceTokenResponse], error)
 }
 
 // NewAgentServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -1103,6 +1164,24 @@ func NewAgentServiceHandler(svc AgentServiceHandler, opts ...connect.HandlerOpti
 		connect.WithSchema(agentServiceMethods.ByName("EnsureAgentTread")),
 		connect.WithHandlerOptions(opts...),
 	)
+	agentServiceCreateAgentWorkspaceHandler := connect.NewUnaryHandler(
+		AgentServiceCreateAgentWorkspaceProcedure,
+		svc.CreateAgentWorkspace,
+		connect.WithSchema(agentServiceMethods.ByName("CreateAgentWorkspace")),
+		connect.WithHandlerOptions(opts...),
+	)
+	agentServiceCreateAgentChannelHandler := connect.NewUnaryHandler(
+		AgentServiceCreateAgentChannelProcedure,
+		svc.CreateAgentChannel,
+		connect.WithSchema(agentServiceMethods.ByName("CreateAgentChannel")),
+		connect.WithHandlerOptions(opts...),
+	)
+	agentServiceMintAgentWorkspaceTokenHandler := connect.NewUnaryHandler(
+		AgentServiceMintAgentWorkspaceTokenProcedure,
+		svc.MintAgentWorkspaceToken,
+		connect.WithSchema(agentServiceMethods.ByName("MintAgentWorkspaceToken")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.agent.v1.AgentService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case AgentServiceStartRunProcedure:
@@ -1189,6 +1268,12 @@ func NewAgentServiceHandler(svc AgentServiceHandler, opts ...connect.HandlerOpti
 			agentServiceListWorkspaceDeploymentsHandler.ServeHTTP(w, r)
 		case AgentServiceEnsureAgentTreadProcedure:
 			agentServiceEnsureAgentTreadHandler.ServeHTTP(w, r)
+		case AgentServiceCreateAgentWorkspaceProcedure:
+			agentServiceCreateAgentWorkspaceHandler.ServeHTTP(w, r)
+		case AgentServiceCreateAgentChannelProcedure:
+			agentServiceCreateAgentChannelHandler.ServeHTTP(w, r)
+		case AgentServiceMintAgentWorkspaceTokenProcedure:
+			agentServiceMintAgentWorkspaceTokenHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -1364,4 +1449,16 @@ func (UnimplementedAgentServiceHandler) ListWorkspaceDeployments(context.Context
 
 func (UnimplementedAgentServiceHandler) EnsureAgentTread(context.Context, *connect.Request[v1.EnsureAgentTreadRequest]) (*connect.Response[v1.EnsureAgentTreadResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agent.v1.AgentService.EnsureAgentTread is not implemented"))
+}
+
+func (UnimplementedAgentServiceHandler) CreateAgentWorkspace(context.Context, *connect.Request[v1.CreateAgentWorkspaceRequest]) (*connect.Response[v1.CreateAgentWorkspaceResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agent.v1.AgentService.CreateAgentWorkspace is not implemented"))
+}
+
+func (UnimplementedAgentServiceHandler) CreateAgentChannel(context.Context, *connect.Request[v1.CreateAgentChannelRequest]) (*connect.Response[v1.CreateAgentChannelResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agent.v1.AgentService.CreateAgentChannel is not implemented"))
+}
+
+func (UnimplementedAgentServiceHandler) MintAgentWorkspaceToken(context.Context, *connect.Request[v1.MintAgentWorkspaceTokenRequest]) (*connect.Response[v1.MintAgentWorkspaceTokenResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agent.v1.AgentService.MintAgentWorkspaceToken is not implemented"))
 }

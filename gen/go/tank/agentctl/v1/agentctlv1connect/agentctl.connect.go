@@ -242,6 +242,12 @@ const (
 	// RunnerServiceArrangeBoardProcedure is the fully-qualified name of the RunnerService's
 	// ArrangeBoard RPC.
 	RunnerServiceArrangeBoardProcedure = "/tank.agentctl.v1.RunnerService/ArrangeBoard"
+	// RunnerServiceRunCreateWorkspaceProcedure is the fully-qualified name of the RunnerService's
+	// RunCreateWorkspace RPC.
+	RunnerServiceRunCreateWorkspaceProcedure = "/tank.agentctl.v1.RunnerService/RunCreateWorkspace"
+	// RunnerServiceRunCreateChannelProcedure is the fully-qualified name of the RunnerService's
+	// RunCreateChannel RPC.
+	RunnerServiceRunCreateChannelProcedure = "/tank.agentctl.v1.RunnerService/RunCreateChannel"
 	// RunnerServicePlaceMediaProcedure is the fully-qualified name of the RunnerService's PlaceMedia
 	// RPC.
 	RunnerServicePlaceMediaProcedure = "/tank.agentctl.v1.RunnerService/PlaceMedia"
@@ -675,6 +681,9 @@ type RunnerServiceClient interface {
 	DesignCritique(context.Context, *connect.Request[v1.DesignCritiqueRequest]) (*connect.Response[v1.DesignCritiqueResponse], error)
 	DrawOnBoard(context.Context, *connect.Request[v1.DrawOnBoardRequest]) (*connect.Response[v1.DrawOnBoardResponse], error)
 	ArrangeBoard(context.Context, *connect.Request[v1.ArrangeBoardRequest]) (*connect.Response[v1.ArrangeBoardResponse], error)
+	// A workspace, and Channels with a board each, made for the person who asked (2026-12-15).
+	RunCreateWorkspace(context.Context, *connect.Request[v1.RunCreateWorkspaceRequest]) (*connect.Response[v1.RunCreateWorkspaceResponse], error)
+	RunCreateChannel(context.Context, *connect.Request[v1.RunCreateChannelRequest]) (*connect.Response[v1.RunCreateChannelResponse], error)
 	PlaceMedia(context.Context, *connect.Request[v1.PlaceMediaRequest]) (*connect.Response[v1.PlaceMediaResponse], error)
 	ExportFrameWeb(context.Context, *connect.Request[v1.ExportFrameWebRequest]) (*connect.Response[v1.ExportFrameWebResponse], error)
 	SearchAssets(context.Context, *connect.Request[v1.SearchAssetsRequest]) (*connect.Response[v1.SearchAssetsResponse], error)
@@ -1163,6 +1172,18 @@ func NewRunnerServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(runnerServiceMethods.ByName("ArrangeBoard")),
 			connect.WithClientOptions(opts...),
 		),
+		runCreateWorkspace: connect.NewClient[v1.RunCreateWorkspaceRequest, v1.RunCreateWorkspaceResponse](
+			httpClient,
+			baseURL+RunnerServiceRunCreateWorkspaceProcedure,
+			connect.WithSchema(runnerServiceMethods.ByName("RunCreateWorkspace")),
+			connect.WithClientOptions(opts...),
+		),
+		runCreateChannel: connect.NewClient[v1.RunCreateChannelRequest, v1.RunCreateChannelResponse](
+			httpClient,
+			baseURL+RunnerServiceRunCreateChannelProcedure,
+			connect.WithSchema(runnerServiceMethods.ByName("RunCreateChannel")),
+			connect.WithClientOptions(opts...),
+		),
 		placeMedia: connect.NewClient[v1.PlaceMediaRequest, v1.PlaceMediaResponse](
 			httpClient,
 			baseURL+RunnerServicePlaceMediaProcedure,
@@ -1407,6 +1428,8 @@ type runnerServiceClient struct {
 	designCritique           *connect.Client[v1.DesignCritiqueRequest, v1.DesignCritiqueResponse]
 	drawOnBoard              *connect.Client[v1.DrawOnBoardRequest, v1.DrawOnBoardResponse]
 	arrangeBoard             *connect.Client[v1.ArrangeBoardRequest, v1.ArrangeBoardResponse]
+	runCreateWorkspace       *connect.Client[v1.RunCreateWorkspaceRequest, v1.RunCreateWorkspaceResponse]
+	runCreateChannel         *connect.Client[v1.RunCreateChannelRequest, v1.RunCreateChannelResponse]
 	placeMedia               *connect.Client[v1.PlaceMediaRequest, v1.PlaceMediaResponse]
 	exportFrameWeb           *connect.Client[v1.ExportFrameWebRequest, v1.ExportFrameWebResponse]
 	searchAssets             *connect.Client[v1.SearchAssetsRequest, v1.SearchAssetsResponse]
@@ -1792,6 +1815,16 @@ func (c *runnerServiceClient) ArrangeBoard(ctx context.Context, req *connect.Req
 	return c.arrangeBoard.CallUnary(ctx, req)
 }
 
+// RunCreateWorkspace calls tank.agentctl.v1.RunnerService.RunCreateWorkspace.
+func (c *runnerServiceClient) RunCreateWorkspace(ctx context.Context, req *connect.Request[v1.RunCreateWorkspaceRequest]) (*connect.Response[v1.RunCreateWorkspaceResponse], error) {
+	return c.runCreateWorkspace.CallUnary(ctx, req)
+}
+
+// RunCreateChannel calls tank.agentctl.v1.RunnerService.RunCreateChannel.
+func (c *runnerServiceClient) RunCreateChannel(ctx context.Context, req *connect.Request[v1.RunCreateChannelRequest]) (*connect.Response[v1.RunCreateChannelResponse], error) {
+	return c.runCreateChannel.CallUnary(ctx, req)
+}
+
 // PlaceMedia calls tank.agentctl.v1.RunnerService.PlaceMedia.
 func (c *runnerServiceClient) PlaceMedia(ctx context.Context, req *connect.Request[v1.PlaceMediaRequest]) (*connect.Response[v1.PlaceMediaResponse], error) {
 	return c.placeMedia.CallUnary(ctx, req)
@@ -2027,6 +2060,9 @@ type RunnerServiceHandler interface {
 	DesignCritique(context.Context, *connect.Request[v1.DesignCritiqueRequest]) (*connect.Response[v1.DesignCritiqueResponse], error)
 	DrawOnBoard(context.Context, *connect.Request[v1.DrawOnBoardRequest]) (*connect.Response[v1.DrawOnBoardResponse], error)
 	ArrangeBoard(context.Context, *connect.Request[v1.ArrangeBoardRequest]) (*connect.Response[v1.ArrangeBoardResponse], error)
+	// A workspace, and Channels with a board each, made for the person who asked (2026-12-15).
+	RunCreateWorkspace(context.Context, *connect.Request[v1.RunCreateWorkspaceRequest]) (*connect.Response[v1.RunCreateWorkspaceResponse], error)
+	RunCreateChannel(context.Context, *connect.Request[v1.RunCreateChannelRequest]) (*connect.Response[v1.RunCreateChannelResponse], error)
 	PlaceMedia(context.Context, *connect.Request[v1.PlaceMediaRequest]) (*connect.Response[v1.PlaceMediaResponse], error)
 	ExportFrameWeb(context.Context, *connect.Request[v1.ExportFrameWebRequest]) (*connect.Response[v1.ExportFrameWebResponse], error)
 	SearchAssets(context.Context, *connect.Request[v1.SearchAssetsRequest]) (*connect.Response[v1.SearchAssetsResponse], error)
@@ -2511,6 +2547,18 @@ func NewRunnerServiceHandler(svc RunnerServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(runnerServiceMethods.ByName("ArrangeBoard")),
 		connect.WithHandlerOptions(opts...),
 	)
+	runnerServiceRunCreateWorkspaceHandler := connect.NewUnaryHandler(
+		RunnerServiceRunCreateWorkspaceProcedure,
+		svc.RunCreateWorkspace,
+		connect.WithSchema(runnerServiceMethods.ByName("RunCreateWorkspace")),
+		connect.WithHandlerOptions(opts...),
+	)
+	runnerServiceRunCreateChannelHandler := connect.NewUnaryHandler(
+		RunnerServiceRunCreateChannelProcedure,
+		svc.RunCreateChannel,
+		connect.WithSchema(runnerServiceMethods.ByName("RunCreateChannel")),
+		connect.WithHandlerOptions(opts...),
+	)
 	runnerServicePlaceMediaHandler := connect.NewUnaryHandler(
 		RunnerServicePlaceMediaProcedure,
 		svc.PlaceMedia,
@@ -2823,6 +2871,10 @@ func NewRunnerServiceHandler(svc RunnerServiceHandler, opts ...connect.HandlerOp
 			runnerServiceDrawOnBoardHandler.ServeHTTP(w, r)
 		case RunnerServiceArrangeBoardProcedure:
 			runnerServiceArrangeBoardHandler.ServeHTTP(w, r)
+		case RunnerServiceRunCreateWorkspaceProcedure:
+			runnerServiceRunCreateWorkspaceHandler.ServeHTTP(w, r)
+		case RunnerServiceRunCreateChannelProcedure:
+			runnerServiceRunCreateChannelHandler.ServeHTTP(w, r)
 		case RunnerServicePlaceMediaProcedure:
 			runnerServicePlaceMediaHandler.ServeHTTP(w, r)
 		case RunnerServiceExportFrameWebProcedure:
@@ -3170,6 +3222,14 @@ func (UnimplementedRunnerServiceHandler) DrawOnBoard(context.Context, *connect.R
 
 func (UnimplementedRunnerServiceHandler) ArrangeBoard(context.Context, *connect.Request[v1.ArrangeBoardRequest]) (*connect.Response[v1.ArrangeBoardResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.ArrangeBoard is not implemented"))
+}
+
+func (UnimplementedRunnerServiceHandler) RunCreateWorkspace(context.Context, *connect.Request[v1.RunCreateWorkspaceRequest]) (*connect.Response[v1.RunCreateWorkspaceResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.RunCreateWorkspace is not implemented"))
+}
+
+func (UnimplementedRunnerServiceHandler) RunCreateChannel(context.Context, *connect.Request[v1.RunCreateChannelRequest]) (*connect.Response[v1.RunCreateChannelResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.RunCreateChannel is not implemented"))
 }
 
 func (UnimplementedRunnerServiceHandler) PlaceMedia(context.Context, *connect.Request[v1.PlaceMediaRequest]) (*connect.Response[v1.PlaceMediaResponse], error) {
