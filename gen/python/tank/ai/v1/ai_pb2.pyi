@@ -878,16 +878,26 @@ class TranscribeRequest(_message.Message):
     def __init__(self, audio: _Optional[bytes] = ..., mime_type: _Optional[str] = ..., language: _Optional[str] = ...) -> None: ...
 
 class TranscribeResponse(_message.Message):
-    __slots__ = ("text", "duration_ms", "words", "transcript_id")
+    __slots__ = ("text", "duration_ms", "words", "transcript_id", "tasks")
     TEXT_FIELD_NUMBER: _ClassVar[int]
     DURATION_MS_FIELD_NUMBER: _ClassVar[int]
     WORDS_FIELD_NUMBER: _ClassVar[int]
     TRANSCRIPT_ID_FIELD_NUMBER: _ClassVar[int]
+    TASKS_FIELD_NUMBER: _ClassVar[int]
     text: str
     duration_ms: int
     words: _containers.RepeatedCompositeFieldContainer[TranscribedWord]
     transcript_id: str
-    def __init__(self, text: _Optional[str] = ..., duration_ms: _Optional[int] = ..., words: _Optional[_Iterable[_Union[TranscribedWord, _Mapping]]] = ..., transcript_id: _Optional[str] = ...) -> None: ...
+    tasks: _containers.RepeatedCompositeFieldContainer[DictatedTask]
+    def __init__(self, text: _Optional[str] = ..., duration_ms: _Optional[int] = ..., words: _Optional[_Iterable[_Union[TranscribedWord, _Mapping]]] = ..., transcript_id: _Optional[str] = ..., tasks: _Optional[_Iterable[_Union[DictatedTask, _Mapping]]] = ...) -> None: ...
+
+class DictatedTask(_message.Message):
+    __slots__ = ("title", "assignee_name")
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    ASSIGNEE_NAME_FIELD_NUMBER: _ClassVar[int]
+    title: str
+    assignee_name: str
+    def __init__(self, title: _Optional[str] = ..., assignee_name: _Optional[str] = ...) -> None: ...
 
 class TranscribedWord(_message.Message):
     __slots__ = ("text", "confidence", "unsure")

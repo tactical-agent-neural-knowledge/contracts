@@ -810,6 +810,14 @@ message TranscribeResponse {
   repeated TranscribedWord words = 3;
   // Names this recording for RecordTranscriptFix; empty when it cannot be fixed.
   string transcript_id = 4;
+  // Tasks the person spoke ("make that a task for Mike"): the sentence before the command,
+  // and who for. The text keeps the sentence; the client offers each task, nothing is made yet.
+  repeated DictatedTask tasks = 5;
+}
+
+message DictatedTask {
+  string title = 1;
+  string assignee_name = 2; // as heard; empty when nobody was named
 }
 
 message TranscribedWord {
