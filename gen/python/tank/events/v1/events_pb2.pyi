@@ -455,6 +455,50 @@ class ThinkTankTranslated(_message.Message):
     line: _thinktank_pb2.TranslatedLine
     def __init__(self, think_tank_id: _Optional[str] = ..., line: _Optional[_Union[_thinktank_pb2.TranslatedLine, _Mapping]] = ...) -> None: ...
 
+class ThinkTankReaction(_message.Message):
+    __slots__ = ("think_tank_id", "user_id", "emoji", "at")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    USER_ID_FIELD_NUMBER: _ClassVar[int]
+    EMOJI_FIELD_NUMBER: _ClassVar[int]
+    AT_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    user_id: str
+    emoji: str
+    at: _timestamp_pb2.Timestamp
+    def __init__(self, think_tank_id: _Optional[str] = ..., user_id: _Optional[str] = ..., emoji: _Optional[str] = ..., at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class ThinkTankCaption(_message.Message):
+    __slots__ = ("think_tank_id", "caption")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    CAPTION_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    caption: _thinktank_pb2.Caption
+    def __init__(self, think_tank_id: _Optional[str] = ..., caption: _Optional[_Union[_thinktank_pb2.Caption, _Mapping]] = ...) -> None: ...
+
+class ThinkTankPollsChanged(_message.Message):
+    __slots__ = ("think_tank_id", "polls")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    POLLS_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    polls: _containers.RepeatedCompositeFieldContainer[_thinktank_pb2.Poll]
+    def __init__(self, think_tank_id: _Optional[str] = ..., polls: _Optional[_Iterable[_Union[_thinktank_pb2.Poll, _Mapping]]] = ...) -> None: ...
+
+class ThinkTankQuestionsChanged(_message.Message):
+    __slots__ = ("think_tank_id", "questions")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    QUESTIONS_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    questions: _containers.RepeatedCompositeFieldContainer[_thinktank_pb2.Question]
+    def __init__(self, think_tank_id: _Optional[str] = ..., questions: _Optional[_Iterable[_Union[_thinktank_pb2.Question, _Mapping]]] = ...) -> None: ...
+
+class ThinkTankBreakoutsChanged(_message.Message):
+    __slots__ = ("think_tank_id", "rooms")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    ROOMS_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    rooms: _containers.RepeatedCompositeFieldContainer[_thinktank_pb2.BreakoutRoom]
+    def __init__(self, think_tank_id: _Optional[str] = ..., rooms: _Optional[_Iterable[_Union[_thinktank_pb2.BreakoutRoom, _Mapping]]] = ...) -> None: ...
+
 class MemberRoleChanged(_message.Message):
     __slots__ = ("member", "previous_role", "actor_id")
     MEMBER_FIELD_NUMBER: _ClassVar[int]

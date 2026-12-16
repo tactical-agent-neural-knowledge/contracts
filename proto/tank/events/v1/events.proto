@@ -315,6 +315,37 @@ message ThinkTankTranslated {
   string think_tank_id = 1;
   tank.thinktank.v1.TranslatedLine line = 2;
 }
+// think_tank.reaction on the same subjects as think_tank.transcript.appended: someone in the
+// call sent an emoji (a guest's reactions reach the room this way too). Nothing is stored.
+message ThinkTankReaction {
+  string think_tank_id = 1;
+  string user_id = 2;
+  string emoji = 3;
+  google.protobuf.Timestamp at = 4;
+}
+// think_tank.caption on the same subjects: a live caption line, revised until final.
+message ThinkTankCaption {
+  string think_tank_id = 1;
+  tank.thinktank.v1.Caption caption = 2;
+}
+// think_tank.polls.changed on the same subjects: a poll was opened, voted on or closed.
+// polls is every poll of the meeting; my_option_ids is empty (each client keeps its own).
+message ThinkTankPollsChanged {
+  string think_tank_id = 1;
+  repeated tank.thinktank.v1.Poll polls = 2;
+}
+// think_tank.questions.changed on the same subjects: a question was asked, upvoted or
+// answered. upvoted_by_me is false; each client keeps its own.
+message ThinkTankQuestionsChanged {
+  string think_tank_id = 1;
+  repeated tank.thinktank.v1.Question questions = 2;
+}
+// think_tank.breakouts.changed on the same subjects: the host opened breakout rooms (rooms is
+// every one, with who is assigned) or closed them (rooms is empty: everyone returns).
+message ThinkTankBreakoutsChanged {
+  string think_tank_id = 1;
+  repeated tank.thinktank.v1.BreakoutRoom rooms = 2;
+}
 // member.role_changed on evt.{ws}.ws and on the member's user subject.
 message MemberRoleChanged {
   tank.workspace.v1.Member member = 1;

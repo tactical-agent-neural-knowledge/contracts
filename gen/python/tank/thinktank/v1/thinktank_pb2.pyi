@@ -1077,12 +1077,14 @@ class CalendarConnection(_message.Message):
     def __init__(self, id: _Optional[str] = ..., provider: _Optional[_Union[CalendarProvider, str]] = ..., account_email: _Optional[str] = ..., connected_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., last_synced_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class StartCalendarConnectRequest(_message.Message):
-    __slots__ = ("provider", "return_to")
+    __slots__ = ("provider", "return_to", "workspace_id")
     PROVIDER_FIELD_NUMBER: _ClassVar[int]
     RETURN_TO_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     provider: CalendarProvider
     return_to: str
-    def __init__(self, provider: _Optional[_Union[CalendarProvider, str]] = ..., return_to: _Optional[str] = ...) -> None: ...
+    workspace_id: str
+    def __init__(self, provider: _Optional[_Union[CalendarProvider, str]] = ..., return_to: _Optional[str] = ..., workspace_id: _Optional[str] = ...) -> None: ...
 
 class StartCalendarConnectResponse(_message.Message):
     __slots__ = ("url",)
@@ -1559,8 +1561,10 @@ class GetRecapResponse(_message.Message):
     def __init__(self, cards: _Optional[_Iterable[_Union[RecapCard, _Mapping]]] = ..., summary: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class ListCalendarConnectionsRequest(_message.Message):
-    __slots__ = ()
-    def __init__(self) -> None: ...
+    __slots__ = ("workspace_id",)
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    def __init__(self, workspace_id: _Optional[str] = ...) -> None: ...
 
 class ListCalendarConnectionsResponse(_message.Message):
     __slots__ = ("connections",)
