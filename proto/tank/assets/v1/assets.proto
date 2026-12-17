@@ -41,6 +41,13 @@ message Asset {
   string source_asset_id = 21;
   // The words of the transcript that matched a search, for showing why it came up.
   string match_snippet = 22;
+  // Review (tank.review.v1): none | in_progress | needs_review | changes_requested | approved.
+  string approval_status = 23;
+  int32 comment_count = 24;
+  // The version stack the asset sits in, its number there and how many the stack holds.
+  string version_stack_id = 25;
+  int32 version = 26;
+  int32 version_count = 27;
 }
 
 // A custom field the workspace defines for its assets: client, shoot date, location, rights expiry.
@@ -221,6 +228,8 @@ message RenderCutRequest {
   // The board and object the cut was made on, so the result can be placed back there.
   string board_id = 5;
   string object_id = 6;
+  // Put the render on top of this asset's version stack instead of leaving it on its own.
+  string version_of_asset_id = 7;
 }
 message RenderCutResponse {
   RenderJob job = 1;

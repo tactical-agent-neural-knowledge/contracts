@@ -15,7 +15,7 @@ class FieldValue(_message.Message):
     def __init__(self, key: _Optional[str] = ..., value: _Optional[str] = ...) -> None: ...
 
 class Asset(_message.Message):
-    __slots__ = ("id", "workspace_id", "channel_id", "file_id", "kind", "title", "tags", "fields", "collection_ids", "created_by", "created_at", "updated_at", "size", "duration_ms", "width", "height", "mime", "thumbnail_url", "proxy_state", "suggested_tags", "source_asset_id", "match_snippet")
+    __slots__ = ("id", "workspace_id", "channel_id", "file_id", "kind", "title", "tags", "fields", "collection_ids", "created_by", "created_at", "updated_at", "size", "duration_ms", "width", "height", "mime", "thumbnail_url", "proxy_state", "suggested_tags", "source_asset_id", "match_snippet", "approval_status", "comment_count", "version_stack_id", "version", "version_count")
     ID_FIELD_NUMBER: _ClassVar[int]
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
@@ -38,6 +38,11 @@ class Asset(_message.Message):
     SUGGESTED_TAGS_FIELD_NUMBER: _ClassVar[int]
     SOURCE_ASSET_ID_FIELD_NUMBER: _ClassVar[int]
     MATCH_SNIPPET_FIELD_NUMBER: _ClassVar[int]
+    APPROVAL_STATUS_FIELD_NUMBER: _ClassVar[int]
+    COMMENT_COUNT_FIELD_NUMBER: _ClassVar[int]
+    VERSION_STACK_ID_FIELD_NUMBER: _ClassVar[int]
+    VERSION_FIELD_NUMBER: _ClassVar[int]
+    VERSION_COUNT_FIELD_NUMBER: _ClassVar[int]
     id: str
     workspace_id: str
     channel_id: str
@@ -60,7 +65,12 @@ class Asset(_message.Message):
     suggested_tags: _containers.RepeatedScalarFieldContainer[str]
     source_asset_id: str
     match_snippet: str
-    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., file_id: _Optional[str] = ..., kind: _Optional[str] = ..., title: _Optional[str] = ..., tags: _Optional[_Iterable[str]] = ..., fields: _Optional[_Iterable[_Union[FieldValue, _Mapping]]] = ..., collection_ids: _Optional[_Iterable[str]] = ..., created_by: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., size: _Optional[int] = ..., duration_ms: _Optional[int] = ..., width: _Optional[int] = ..., height: _Optional[int] = ..., mime: _Optional[str] = ..., thumbnail_url: _Optional[str] = ..., proxy_state: _Optional[str] = ..., suggested_tags: _Optional[_Iterable[str]] = ..., source_asset_id: _Optional[str] = ..., match_snippet: _Optional[str] = ...) -> None: ...
+    approval_status: str
+    comment_count: int
+    version_stack_id: str
+    version: int
+    version_count: int
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., file_id: _Optional[str] = ..., kind: _Optional[str] = ..., title: _Optional[str] = ..., tags: _Optional[_Iterable[str]] = ..., fields: _Optional[_Iterable[_Union[FieldValue, _Mapping]]] = ..., collection_ids: _Optional[_Iterable[str]] = ..., created_by: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., size: _Optional[int] = ..., duration_ms: _Optional[int] = ..., width: _Optional[int] = ..., height: _Optional[int] = ..., mime: _Optional[str] = ..., thumbnail_url: _Optional[str] = ..., proxy_state: _Optional[str] = ..., suggested_tags: _Optional[_Iterable[str]] = ..., source_asset_id: _Optional[str] = ..., match_snippet: _Optional[str] = ..., approval_status: _Optional[str] = ..., comment_count: _Optional[int] = ..., version_stack_id: _Optional[str] = ..., version: _Optional[int] = ..., version_count: _Optional[int] = ...) -> None: ...
 
 class FieldDef(_message.Message):
     __slots__ = ("key", "label", "type", "choices")
@@ -362,20 +372,22 @@ class CutClip(_message.Message):
     def __init__(self, asset_id: _Optional[str] = ..., in_ms: _Optional[int] = ..., out_ms: _Optional[int] = ...) -> None: ...
 
 class RenderCutRequest(_message.Message):
-    __slots__ = ("workspace_id", "channel_id", "title", "clips", "board_id", "object_id")
+    __slots__ = ("workspace_id", "channel_id", "title", "clips", "board_id", "object_id", "version_of_asset_id")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
     TITLE_FIELD_NUMBER: _ClassVar[int]
     CLIPS_FIELD_NUMBER: _ClassVar[int]
     BOARD_ID_FIELD_NUMBER: _ClassVar[int]
     OBJECT_ID_FIELD_NUMBER: _ClassVar[int]
+    VERSION_OF_ASSET_ID_FIELD_NUMBER: _ClassVar[int]
     workspace_id: str
     channel_id: str
     title: str
     clips: _containers.RepeatedCompositeFieldContainer[CutClip]
     board_id: str
     object_id: str
-    def __init__(self, workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., title: _Optional[str] = ..., clips: _Optional[_Iterable[_Union[CutClip, _Mapping]]] = ..., board_id: _Optional[str] = ..., object_id: _Optional[str] = ...) -> None: ...
+    version_of_asset_id: str
+    def __init__(self, workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., title: _Optional[str] = ..., clips: _Optional[_Iterable[_Union[CutClip, _Mapping]]] = ..., board_id: _Optional[str] = ..., object_id: _Optional[str] = ..., version_of_asset_id: _Optional[str] = ...) -> None: ...
 
 class RenderCutResponse(_message.Message):
     __slots__ = ("job",)

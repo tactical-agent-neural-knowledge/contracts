@@ -1,0 +1,372 @@
+syntax = "proto3";
+
+package tank.review.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// Review and approval on library assets (2026-12-17), frame.io style. The library holds the
+// files; review belongs to the asset: comments pinned to a timecode with drawings on the
+// frame, approval statuses, version stacks, review links people open without an account, and
+// guests invited to one project (a collection) with a role. Blueprint is where cuts are made;
+// a render can land as the next version of an asset, and the editor reads the same comments.
+
+// One stroke drawn on the frame, in coordinates normalised to the frame (0 to 1).
+message Stroke {
+  string tool = 1; // pen | arrow | rect | ellipse
+  string color = 2; // #rrggbb
+  float width = 3; // a share of the frame's width
+  repeated float points = 4; // x0, y0, x1, y1, ...
+}
+
+message Comment {
+  string id = 1;
+  string asset_id = 2;
+  // Replies name the comment they answer; a thread is one level deep.
+  string parent_id = 3;
+  string body = 4;
+  // Where on the timeline; -1 for a comment on the whole asset.
+  int64 timecode_ms = 5;
+  // A range comment ends here; 0 when it is a single frame.
+  int64 end_ms = 6;
+  repeated Stroke strokes = 7;
+  string author_id = 8; // empty for a reviewer from a review link
+  string author_name = 9;
+  bool guest = 10;
+  bool resolved = 11;
+  google.protobuf.Timestamp created_at = 12;
+  google.protobuf.Timestamp updated_at = 13;
+  // The version number of the stack the comment was made on.
+  int32 version = 14;
+}
+
+// none | in_progress | needs_review | changes_requested | approved
+message Approval {
+  string asset_id = 1;
+  string status = 2;
+  string set_by = 3;
+  string set_by_name = 4;
+  google.protobuf.Timestamp set_at = 5;
+}
+
+message Version {
+  int32 number = 1; // 1 is the first
+  string asset_id = 2;
+  string title = 3;
+  string thumbnail_url = 4;
+  int64 duration_ms = 5;
+  int32 comment_count = 6;
+  string approval_status = 7;
+  google.protobuf.Timestamp created_at = 8;
+  string created_by = 9;
+}
+
+// A version stack: every asset uploaded or rendered as a new version of the same piece.
+message VersionStack {
+  string id = 1;
+  repeated Version versions = 2; // oldest first
+}
+
+message ShareLink {
+  string id = 1;
+  string workspace_id = 2;
+  // What the link opens: the assets named, or every asset in the collection.
+  repeated string asset_ids = 3;
+  string collection_id = 4;
+  string name = 5;
+  string url = 6; // full address to send
+  bool has_password = 7;
+  google.protobuf.Timestamp expires_at = 8; // unset when it never expires
+  bool allow_comments = 9;
+  bool allow_download = 10;
+  // Burn the reviewer's name or email and the time over playback.
+  bool watermark = 11;
+  bool show_all_versions = 12;
+  bool revoked = 13;
+  int32 view_count = 14;
+  string created_by = 15;
+  google.protobuf.Timestamp created_at = 16;
+  // A guest's personal link names them; empty for a link anyone with it may open.
+  string recipient_email = 17;
+  google.protobuf.Timestamp last_viewed_at = 18;
+}
+
+// A person from outside the workspace invited to one project (a collection) with a role.
+message Guest {
+  string id = 1;
+  string collection_id = 2;
+  string email = 3;
+  string name = 4;
+  string role = 5; // viewer | commenter | reviewer (may approve) | editor (may upload)
+  string invited_by = 6;
+  google.protobuf.Timestamp invited_at = 7;
+  google.protobuf.Timestamp last_seen_at = 8;
+  // The personal review link the invitation sent.
+  string link_url = 9;
+}
+
+message TranscriptSegment {
+  int64 start_ms = 1;
+  int64 end_ms = 2;
+  string text = 3;
+  string speaker = 4;
+}
+
+message ListCommentsRequest {
+  // Every version's comments when stack is set; otherwise only this asset's.
+  string asset_id = 1;
+  bool stack = 2;
+}
+message ListCommentsResponse {
+  repeated Comment comments = 1;
+}
+
+message AddCommentRequest {
+  string asset_id = 1;
+  string parent_id = 2;
+  string body = 3;
+  int64 timecode_ms = 4;
+  int64 end_ms = 5;
+  repeated Stroke strokes = 6;
+}
+message AddCommentResponse {
+  Comment comment = 1;
+}
+
+message UpdateCommentRequest {
+  string comment_id = 1;
+  string body = 2;
+  bool resolved = 3;
+  // Which of the fields above to apply: "body", "resolved".
+  repeated string update = 4;
+}
+message UpdateCommentResponse {
+  Comment comment = 1;
+}
+
+message DeleteCommentRequest {
+  string comment_id = 1;
+}
+message DeleteCommentResponse {}
+
+message SetApprovalRequest {
+  string asset_id = 1;
+  string status = 2;
+}
+message SetApprovalResponse {
+  Approval approval = 1;
+}
+
+message GetVersionStackRequest {
+  string asset_id = 1; // any version in the stack
+}
+message GetVersionStackResponse {
+  VersionStack stack = 1;
+}
+
+// Put an asset on top of another's stack as its newest version.
+message AddVersionRequest {
+  string asset_id = 1; // any version already in the stack
+  string new_asset_id = 2;
+}
+message AddVersionResponse {
+  VersionStack stack = 1;
+}
+
+// Take an asset out of its stack; it stays in the library on its own.
+message RemoveVersionRequest {
+  string asset_id = 1;
+}
+message RemoveVersionResponse {
+  VersionStack stack = 1;
+}
+
+message CreateShareLinkRequest {
+  string workspace_id = 1;
+  repeated string asset_ids = 2;
+  string collection_id = 3;
+  string name = 4;
+  string password = 5; // empty for none
+  google.protobuf.Timestamp expires_at = 6;
+  bool allow_comments = 7;
+  bool allow_download = 8;
+  bool watermark = 9;
+  bool show_all_versions = 10;
+}
+message CreateShareLinkResponse {
+  ShareLink link = 1;
+}
+
+message ListShareLinksRequest {
+  string workspace_id = 1;
+  string asset_id = 2; // links that open this asset; every link when empty
+}
+message ListShareLinksResponse {
+  repeated ShareLink links = 1;
+}
+
+message UpdateShareLinkRequest {
+  string link_id = 1;
+  string name = 2;
+  string password = 3; // empty with "password" in update removes it
+  google.protobuf.Timestamp expires_at = 4;
+  bool allow_comments = 5;
+  bool allow_download = 6;
+  bool watermark = 7;
+  bool revoked = 8;
+  // Which fields to apply: name, password, expires_at, allow_comments, allow_download, watermark, revoked.
+  repeated string update = 9;
+}
+message UpdateShareLinkResponse {
+  ShareLink link = 1;
+}
+
+message InviteGuestRequest {
+  string collection_id = 1;
+  string email = 2;
+  string name = 3;
+  string role = 4;
+  string message = 5;
+}
+message InviteGuestResponse {
+  Guest guest = 1;
+}
+
+message ListGuestsRequest {
+  string collection_id = 1;
+}
+message ListGuestsResponse {
+  repeated Guest guests = 1;
+}
+
+message UpdateGuestRequest {
+  string guest_id = 1;
+  string role = 2;
+}
+message UpdateGuestResponse {
+  Guest guest = 1;
+}
+
+message RemoveGuestRequest {
+  string guest_id = 1;
+}
+message RemoveGuestResponse {}
+
+message GetTranscriptRequest {
+  string asset_id = 1;
+}
+message GetTranscriptResponse {
+  repeated TranscriptSegment segments = 1;
+  string language = 2;
+  // "none", "pending", "ready" or "failed".
+  string state = 3;
+}
+
+// For people in the workspace (and channels connected into it).
+service ReviewService {
+  rpc ListComments(ListCommentsRequest) returns (ListCommentsResponse);
+  rpc AddComment(AddCommentRequest) returns (AddCommentResponse);
+  rpc UpdateComment(UpdateCommentRequest) returns (UpdateCommentResponse);
+  rpc DeleteComment(DeleteCommentRequest) returns (DeleteCommentResponse);
+  rpc SetApproval(SetApprovalRequest) returns (SetApprovalResponse);
+  rpc GetVersionStack(GetVersionStackRequest) returns (GetVersionStackResponse);
+  rpc AddVersion(AddVersionRequest) returns (AddVersionResponse);
+  rpc RemoveVersion(RemoveVersionRequest) returns (RemoveVersionResponse);
+  rpc CreateShareLink(CreateShareLinkRequest) returns (CreateShareLinkResponse);
+  rpc ListShareLinks(ListShareLinksRequest) returns (ListShareLinksResponse);
+  rpc UpdateShareLink(UpdateShareLinkRequest) returns (UpdateShareLinkResponse);
+  rpc InviteGuest(InviteGuestRequest) returns (InviteGuestResponse);
+  rpc ListGuests(ListGuestsRequest) returns (ListGuestsResponse);
+  rpc UpdateGuest(UpdateGuestRequest) returns (UpdateGuestResponse);
+  rpc RemoveGuest(RemoveGuestRequest) returns (RemoveGuestResponse);
+  rpc GetTranscript(GetTranscriptRequest) returns (GetTranscriptResponse);
+}
+
+// What a reviewer sees on a review link: no account, the link's token is the credential.
+
+message ReviewAsset {
+  string id = 1;
+  string title = 2;
+  string kind = 3;
+  int64 duration_ms = 4;
+  int32 width = 5;
+  int32 height = 6;
+  string thumbnail_url = 7;
+  string playback_url = 8; // signed HLS, short-lived
+  string download_url = 9; // only when the link allows it
+  string approval_status = 10;
+  repeated Version versions = 11; // when the link shows all versions
+  int32 version = 12;
+}
+
+message OpenReviewRequest {
+  string token = 1;
+  string password = 2;
+  // Who is reviewing; asked once and used for comments and the watermark.
+  string name = 3;
+  string email = 4;
+}
+message OpenReviewResponse {
+  // Set when the link needs a password that was not given or was wrong.
+  bool needs_password = 1;
+  // Set when the link needs the reviewer's name first.
+  bool needs_name = 2;
+  // Sent back on every later call in place of the token and password.
+  string session = 3;
+  string name = 4; // the link's name
+  string workspace_name = 5;
+  repeated ReviewAsset assets = 6;
+  bool allow_comments = 7;
+  bool allow_download = 8;
+  // The text to burn over playback, when the link watermarks.
+  string watermark = 9;
+  // reviewer and editor guests may set approval; anyone else on a link may not.
+  bool can_approve = 10;
+  google.protobuf.Timestamp expires_at = 11;
+}
+
+message ListReviewCommentsRequest {
+  string session = 1;
+  string asset_id = 2;
+}
+message ListReviewCommentsResponse {
+  repeated Comment comments = 1;
+}
+
+message AddReviewCommentRequest {
+  string session = 1;
+  string asset_id = 2;
+  string parent_id = 3;
+  string body = 4;
+  int64 timecode_ms = 5;
+  int64 end_ms = 6;
+  repeated Stroke strokes = 7;
+}
+message AddReviewCommentResponse {
+  Comment comment = 1;
+}
+
+message SetReviewApprovalRequest {
+  string session = 1;
+  string asset_id = 2;
+  string status = 3;
+}
+message SetReviewApprovalResponse {
+  Approval approval = 1;
+}
+
+message GetReviewTranscriptRequest {
+  string session = 1;
+  string asset_id = 2;
+}
+message GetReviewTranscriptResponse {
+  repeated TranscriptSegment segments = 1;
+}
+
+// Served without sign-in.
+service PublicReviewService {
+  rpc OpenReview(OpenReviewRequest) returns (OpenReviewResponse);
+  rpc ListReviewComments(ListReviewCommentsRequest) returns (ListReviewCommentsResponse);
+  rpc AddReviewComment(AddReviewCommentRequest) returns (AddReviewCommentResponse);
+  rpc SetReviewApproval(SetReviewApprovalRequest) returns (SetReviewApprovalResponse);
+  rpc GetReviewTranscript(GetReviewTranscriptRequest) returns (GetReviewTranscriptResponse);
+}
