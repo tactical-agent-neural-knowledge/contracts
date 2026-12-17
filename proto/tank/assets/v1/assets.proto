@@ -1,0 +1,263 @@
+syntax = "proto3";
+
+package tank.assets.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// The content library (2026-12-17): every file worth finding again (video masters above all)
+// as an asset with tags, custom fields, collections and saved views. An asset belongs to a
+// channel, so people connected into that channel see exactly its assets and nothing else of
+// the workspace's. The bytes stay in files; an asset is the catalogue entry for one file.
+
+message FieldValue {
+  string key = 1;
+  string value = 2; // text, or an ISO date for date fields, as the field says
+}
+
+message Asset {
+  string id = 1;
+  string workspace_id = 2;
+  string channel_id = 3;
+  string file_id = 4;
+  string kind = 5; // video | image | audio | document | other
+  string title = 6;
+  repeated string tags = 7;
+  repeated FieldValue fields = 8;
+  repeated string collection_ids = 9;
+  string created_by = 10;
+  google.protobuf.Timestamp created_at = 11;
+  google.protobuf.Timestamp updated_at = 12;
+  int64 size = 13;
+  int64 duration_ms = 14;
+  int32 width = 15;
+  int32 height = 16;
+  string mime = 17;
+  string thumbnail_url = 18;
+  // "pending", "ready" or "failed" for a video's playback and editing proxies.
+  string proxy_state = 19;
+  // Tags Neural suggested from the transcript and frames that nobody has accepted or dismissed.
+  repeated string suggested_tags = 20;
+  // A cut rendered in Blueprint names the asset it was cut from.
+  string source_asset_id = 21;
+  // The words of the transcript that matched a search, for showing why it came up.
+  string match_snippet = 22;
+}
+
+// A custom field the workspace defines for its assets: client, shoot date, location, rights expiry.
+message FieldDef {
+  string key = 1;
+  string label = 2;
+  string type = 3; // text | date | choice
+  repeated string choices = 4;
+}
+
+message Collection {
+  string id = 1;
+  string workspace_id = 2;
+  string channel_id = 3;
+  string name = 4;
+  int32 asset_count = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+message AssetFilter {
+  string query = 1; // title, tags, field values, transcript and frame captions
+  repeated string tags = 2; // all of them
+  string kind = 3;
+  string channel_id = 4;
+  string collection_id = 5;
+  repeated FieldValue fields = 6;
+}
+
+message SavedView {
+  string id = 1;
+  string workspace_id = 2;
+  string name = 3;
+  AssetFilter filter = 4;
+  string created_by = 5;
+}
+
+message CreateAssetRequest {
+  string file_id = 1;
+  string channel_id = 2;
+  string title = 3;
+  repeated string tags = 4;
+  repeated FieldValue fields = 5;
+  string collection_id = 6;
+}
+message CreateAssetResponse {
+  Asset asset = 1;
+}
+
+message GetAssetRequest {
+  string asset_id = 1;
+}
+message GetAssetResponse {
+  Asset asset = 1;
+}
+
+message SearchAssetsRequest {
+  string workspace_id = 1;
+  AssetFilter filter = 2;
+  string cursor = 3;
+  int32 limit = 4; // 50 when 0, at most 200
+}
+message SearchAssetsResponse {
+  repeated Asset assets = 1;
+  string next_cursor = 2;
+  // Tag counts over the whole result, for the filter side.
+  map<string, int32> tag_counts = 3;
+  int32 total = 4;
+}
+
+message UpdateAssetRequest {
+  string asset_id = 1;
+  string title = 2;
+  repeated FieldValue fields = 3;
+  // Which of the fields above to apply: "title", "fields".
+  repeated string update = 4;
+}
+message UpdateAssetResponse {
+  Asset asset = 1;
+}
+
+// Add and remove tags on many assets at once. Accepting a suggestion is adding it.
+message TagAssetsRequest {
+  repeated string asset_ids = 1;
+  repeated string add = 2;
+  repeated string remove = 3;
+  // Suggestions to drop without adding them.
+  repeated string dismiss_suggested = 4;
+}
+message TagAssetsResponse {
+  repeated Asset assets = 1;
+}
+
+message DeleteAssetRequest {
+  string asset_id = 1;
+}
+message DeleteAssetResponse {}
+
+message ListFieldDefsRequest {
+  string workspace_id = 1;
+}
+message ListFieldDefsResponse {
+  repeated FieldDef fields = 1;
+}
+
+message SetFieldDefsRequest {
+  string workspace_id = 1;
+  repeated FieldDef fields = 2;
+}
+message SetFieldDefsResponse {
+  repeated FieldDef fields = 1;
+}
+
+message CreateCollectionRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  string name = 3;
+}
+message CreateCollectionResponse {
+  Collection collection = 1;
+}
+
+message ListCollectionsRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+}
+message ListCollectionsResponse {
+  repeated Collection collections = 1;
+}
+
+message SetCollectionAssetsRequest {
+  string collection_id = 1;
+  repeated string add = 2;
+  repeated string remove = 3;
+}
+message SetCollectionAssetsResponse {
+  Collection collection = 1;
+}
+
+message DeleteCollectionRequest {
+  string collection_id = 1;
+}
+message DeleteCollectionResponse {}
+
+message SaveViewRequest {
+  string workspace_id = 1;
+  string name = 2;
+  AssetFilter filter = 3;
+}
+message SaveViewResponse {
+  SavedView view = 1;
+}
+
+message ListViewsRequest {
+  string workspace_id = 1;
+}
+message ListViewsResponse {
+  repeated SavedView views = 1;
+}
+
+message DeleteViewRequest {
+  string view_id = 1;
+}
+message DeleteViewResponse {}
+
+// One clip of a cut: a span of a source asset, in its own time.
+message CutClip {
+  string asset_id = 1;
+  int64 in_ms = 2;
+  int64 out_ms = 3;
+}
+
+// Render a cut list made on editing proxies from the masters, server-side, into a new asset.
+message RenderCutRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  string title = 3;
+  repeated CutClip clips = 4;
+  // The board and object the cut was made on, so the result can be placed back there.
+  string board_id = 5;
+  string object_id = 6;
+}
+message RenderCutResponse {
+  RenderJob job = 1;
+}
+
+message RenderJob {
+  string id = 1;
+  string state = 2; // queued | running | done | failed
+  int32 percent = 3;
+  string asset_id = 4; // the rendered asset, once done
+  string error = 5;
+  google.protobuf.Timestamp created_at = 6;
+}
+
+message GetRenderJobRequest {
+  string job_id = 1;
+}
+message GetRenderJobResponse {
+  RenderJob job = 1;
+}
+
+service AssetsService {
+  rpc CreateAsset(CreateAssetRequest) returns (CreateAssetResponse);
+  rpc GetAsset(GetAssetRequest) returns (GetAssetResponse);
+  rpc SearchAssets(SearchAssetsRequest) returns (SearchAssetsResponse);
+  rpc UpdateAsset(UpdateAssetRequest) returns (UpdateAssetResponse);
+  rpc TagAssets(TagAssetsRequest) returns (TagAssetsResponse);
+  rpc DeleteAsset(DeleteAssetRequest) returns (DeleteAssetResponse);
+  rpc ListFieldDefs(ListFieldDefsRequest) returns (ListFieldDefsResponse);
+  rpc SetFieldDefs(SetFieldDefsRequest) returns (SetFieldDefsResponse);
+  rpc CreateCollection(CreateCollectionRequest) returns (CreateCollectionResponse);
+  rpc ListCollections(ListCollectionsRequest) returns (ListCollectionsResponse);
+  rpc SetCollectionAssets(SetCollectionAssetsRequest) returns (SetCollectionAssetsResponse);
+  rpc DeleteCollection(DeleteCollectionRequest) returns (DeleteCollectionResponse);
+  rpc SaveView(SaveViewRequest) returns (SaveViewResponse);
+  rpc ListViews(ListViewsRequest) returns (ListViewsResponse);
+  rpc DeleteView(DeleteViewRequest) returns (DeleteViewResponse);
+  rpc RenderCut(RenderCutRequest) returns (RenderCutResponse);
+  rpc GetRenderJob(GetRenderJobRequest) returns (GetRenderJobResponse);
+}
