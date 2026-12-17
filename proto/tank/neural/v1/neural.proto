@@ -73,6 +73,8 @@ message UsageDay {
   int64 output_tokens = 5;
   double charge_usd = 6;
   string application = 7;  // empty = calls that named none
+  // What the calls were: "chat", "embed" or "call". Embeddings count input tokens only.
+  string kind = 8;
 }
 
 message GetApiUsageRequest {
@@ -178,6 +180,39 @@ message ChatResult {
   string text = 1;
   repeated ToolCall tool_calls = 2;
   ChatDone done = 3;
+}
+
+// Embeddings (Robby, 2026-12-17): vectors for a caller's own search, from Amazon Titan Text
+// Embeddings v2 on Bedrock, the one exception to TANK's own models. Callers name it
+// "neural-embed-1". Vectors are normalized, so cosine and dot product rank the same. Charged on
+// input tokens only, under the key and the application, and stopped at the monthly cap.
+// Changing the model behind a name means every caller embeds its corpus again, so a new model
+// gets a new name.
+message EmbedRequest {
+  // 1 to 96 texts, each at most 20000 characters. Empty texts are refused.
+  repeated string inputs = 1;
+  // "neural-embed-1" (default when empty).
+  string model = 2;
+  // 256, 512 or 1024; 0 = 1024.
+  int32 dimensions = 3;
+  // "document" (default) for what is stored, "query" for what is searched with.
+  string input_type = 4;
+  // As in ChatRequest: for the caller's own bookkeeping, at most 64 characters.
+  string application = 5;
+}
+
+// One input's vector.
+message Embedding {
+  int32 index = 1;  // the input's position in EmbedRequest.inputs
+  repeated float values = 2;
+}
+
+message EmbedResponse {
+  // One per input, in the order of inputs.
+  repeated Embedding data = 1;
+  string model = 2;
+  int32 input_tokens = 3;
+  double charge_usd = 4;
 }
 
 // A recorded call (Robby, 2026-12-10): a voice or video call a developer's own project already
@@ -301,4 +336,7 @@ service NeuralService {
   // A recorded call: its transcript, a summary and todos (StartCall, then GetCall until done).
   rpc StartCall(StartCallRequest) returns (StartCallResponse);
   rpc GetCall(GetCallRequest) returns (GetCallResponse);
+  // Needs a key with the neural:embed scope. Also served as POST /neural/v1/embeddings in
+  // OpenAI's request and response shape.
+  rpc Embed(EmbedRequest) returns (EmbedResponse);
 }

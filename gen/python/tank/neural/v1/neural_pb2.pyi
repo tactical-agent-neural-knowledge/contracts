@@ -82,7 +82,7 @@ class RevokeApiKeyResponse(_message.Message):
     def __init__(self) -> None: ...
 
 class UsageDay(_message.Message):
-    __slots__ = ("day", "key_id", "requests", "input_tokens", "output_tokens", "charge_usd", "application")
+    __slots__ = ("day", "key_id", "requests", "input_tokens", "output_tokens", "charge_usd", "application", "kind")
     DAY_FIELD_NUMBER: _ClassVar[int]
     KEY_ID_FIELD_NUMBER: _ClassVar[int]
     REQUESTS_FIELD_NUMBER: _ClassVar[int]
@@ -90,6 +90,7 @@ class UsageDay(_message.Message):
     OUTPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
     CHARGE_USD_FIELD_NUMBER: _ClassVar[int]
     APPLICATION_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
     day: str
     key_id: str
     requests: int
@@ -97,7 +98,8 @@ class UsageDay(_message.Message):
     output_tokens: int
     charge_usd: float
     application: str
-    def __init__(self, day: _Optional[str] = ..., key_id: _Optional[str] = ..., requests: _Optional[int] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., charge_usd: _Optional[float] = ..., application: _Optional[str] = ...) -> None: ...
+    kind: str
+    def __init__(self, day: _Optional[str] = ..., key_id: _Optional[str] = ..., requests: _Optional[int] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., charge_usd: _Optional[float] = ..., application: _Optional[str] = ..., kind: _Optional[str] = ...) -> None: ...
 
 class GetApiUsageRequest(_message.Message):
     __slots__ = ("workspace_id",)
@@ -220,6 +222,40 @@ class ChatResult(_message.Message):
     tool_calls: _containers.RepeatedCompositeFieldContainer[ToolCall]
     done: ChatDone
     def __init__(self, text: _Optional[str] = ..., tool_calls: _Optional[_Iterable[_Union[ToolCall, _Mapping]]] = ..., done: _Optional[_Union[ChatDone, _Mapping]] = ...) -> None: ...
+
+class EmbedRequest(_message.Message):
+    __slots__ = ("inputs", "model", "dimensions", "input_type", "application")
+    INPUTS_FIELD_NUMBER: _ClassVar[int]
+    MODEL_FIELD_NUMBER: _ClassVar[int]
+    DIMENSIONS_FIELD_NUMBER: _ClassVar[int]
+    INPUT_TYPE_FIELD_NUMBER: _ClassVar[int]
+    APPLICATION_FIELD_NUMBER: _ClassVar[int]
+    inputs: _containers.RepeatedScalarFieldContainer[str]
+    model: str
+    dimensions: int
+    input_type: str
+    application: str
+    def __init__(self, inputs: _Optional[_Iterable[str]] = ..., model: _Optional[str] = ..., dimensions: _Optional[int] = ..., input_type: _Optional[str] = ..., application: _Optional[str] = ...) -> None: ...
+
+class Embedding(_message.Message):
+    __slots__ = ("index", "values")
+    INDEX_FIELD_NUMBER: _ClassVar[int]
+    VALUES_FIELD_NUMBER: _ClassVar[int]
+    index: int
+    values: _containers.RepeatedScalarFieldContainer[float]
+    def __init__(self, index: _Optional[int] = ..., values: _Optional[_Iterable[float]] = ...) -> None: ...
+
+class EmbedResponse(_message.Message):
+    __slots__ = ("data", "model", "input_tokens", "charge_usd")
+    DATA_FIELD_NUMBER: _ClassVar[int]
+    MODEL_FIELD_NUMBER: _ClassVar[int]
+    INPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    CHARGE_USD_FIELD_NUMBER: _ClassVar[int]
+    data: _containers.RepeatedCompositeFieldContainer[Embedding]
+    model: str
+    input_tokens: int
+    charge_usd: float
+    def __init__(self, data: _Optional[_Iterable[_Union[Embedding, _Mapping]]] = ..., model: _Optional[str] = ..., input_tokens: _Optional[int] = ..., charge_usd: _Optional[float] = ...) -> None: ...
 
 class StartCallRequest(_message.Message):
     __slots__ = ("file_id", "language", "application", "instructions", "transcript_only", "moments", "skip_todos")
