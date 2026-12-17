@@ -1,0 +1,276 @@
+syntax = "proto3";
+
+package tank.capture.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// Camera to cloud and editor connections (2026-12-17), frame.io style. A camera, a recorder,
+// a phone or an editor's plugin (Premiere, Resolve, Final Cut) pairs with a workspace the way
+// a TV signs in: it asks for a short code, shows it, and a person enters that code in the app
+// and picks where its footage goes. The device then holds a token of its own, revocable from
+// the app, and never a person's password.
+//
+// A capture device's token only uploads, into the channel (and collection) it was paired to.
+// An editor plugin's token acts as the person who approved it, in that workspace only, so the
+// plugin can read the Library, its comments and versions, and post renders and replies back.
+
+enum DeviceKind {
+  DEVICE_KIND_UNSPECIFIED = 0;
+  DEVICE_KIND_CAMERA = 1;
+  DEVICE_KIND_RECORDER = 2; // an external recorder or encoder (Atomos, Teradek and the like)
+  DEVICE_KIND_PHONE = 3; // a phone or tablet shooting through an app
+  DEVICE_KIND_AUDIO = 4; // a field audio recorder
+  DEVICE_KIND_EDITOR = 5; // an editing application's plugin; see editor
+}
+
+enum PairingState {
+  PAIRING_STATE_UNSPECIFIED = 0;
+  PAIRING_STATE_PENDING = 1; // waiting for a person to enter the code
+  PAIRING_STATE_APPROVED = 2;
+  PAIRING_STATE_DENIED = 3;
+  PAIRING_STATE_EXPIRED = 4;
+}
+
+// Which copy of a clip an upload is. Cameras send a small proxy as soon as a take ends so
+// review can start at once, and the original later (or never, when the link is slow).
+enum ClipQuality {
+  CLIP_QUALITY_UNSPECIFIED = 0;
+  CLIP_QUALITY_PROXY = 1;
+  CLIP_QUALITY_ORIGINAL = 2;
+  CLIP_QUALITY_AUDIO = 3;
+}
+
+message CaptureDevice {
+  string id = 1;
+  string workspace_id = 2;
+  // Where uploads land: every clip becomes an asset in this channel's Library, in this collection.
+  string channel_id = 3;
+  string collection_id = 4;
+  string name = 5;
+  DeviceKind kind = 6;
+  string make = 7;
+  string model = 8;
+  string serial = 9;
+  // For an editor plugin: "premiere", "resolve" or "fcp".
+  string editor = 10;
+  // The person who approved the pairing; an editor plugin acts as them.
+  string approved_by = 11;
+  google.protobuf.Timestamp created_at = 12;
+  google.protobuf.Timestamp last_seen_at = 13;
+  // A paused device keeps its token but its uploads are refused until it is resumed.
+  bool paused = 14;
+  google.protobuf.Timestamp revoked_at = 15;
+  int64 clip_count = 16;
+  int64 bytes_uploaded = 17;
+  DeviceStatus status = 18;
+}
+
+// What a device last said about itself.
+message DeviceStatus {
+  bool recording = 1;
+  int32 battery_percent = 2; // -1 when unknown
+  int64 media_free_bytes = 3; // -1 when unknown
+  int32 queued_clips = 4;
+  string firmware = 5;
+  google.protobuf.Timestamp reported_at = 6;
+}
+
+// What a camera knows about a take. Every field is optional.
+message ClipMetadata {
+  string reel = 1;
+  string scene = 2;
+  string take = 3;
+  string camera_label = 4; // A cam, B cam
+  string start_timecode = 5; // SMPTE, HH:MM:SS:FF
+  int32 fps_num = 6;
+  int32 fps_den = 7;
+  string codec = 8;
+  string lens = 9;
+  google.protobuf.Timestamp recorded_at = 10;
+  // Free form key and value pairs the device adds (ISO, shutter, white balance).
+  map<string, string> extra = 11;
+}
+
+message CaptureClip {
+  string id = 1;
+  string device_id = 2;
+  // The Library asset this clip is; a proxy and its original share one asset.
+  string asset_id = 3;
+  string file_id = 4;
+  ClipQuality quality = 5;
+  string name = 6;
+  int64 size = 7;
+  ClipMetadata metadata = 8;
+  // "uploading", "ready" or "failed".
+  string state = 9;
+  google.protobuf.Timestamp created_at = 10;
+}
+
+// ---- Device side: no account, then the device's own token ----
+
+message StartPairingRequest {
+  DeviceKind kind = 1;
+  string name = 2; // what the device calls itself; the person can rename it
+  string make = 3;
+  string model = 4;
+  string serial = 5;
+  string editor = 6;
+}
+message StartPairingResponse {
+  string pairing_id = 1;
+  // Shown on the device, e.g. "KQ7-4MZ"; a person types it at verification_url.
+  string user_code = 2;
+  // Proves to PollPairing that this is the device that asked; never shown.
+  string poll_secret = 3;
+  string verification_url = 4;
+  google.protobuf.Timestamp expires_at = 5;
+  int32 poll_interval_seconds = 6;
+}
+
+message PollPairingRequest {
+  string pairing_id = 1;
+  string poll_secret = 2;
+}
+message PollPairingResponse {
+  PairingState state = 1;
+  // Given once, on the first poll after approval; the device keeps it.
+  string device_token = 2;
+  CaptureDevice device = 3;
+}
+
+message ReportStatusRequest {
+  DeviceStatus status = 1;
+}
+message ReportStatusResponse {
+  // The device's current settings, so a re-target or a pause in the app reaches it.
+  CaptureDevice device = 1;
+}
+
+message CreateClipUploadRequest {
+  string name = 1;
+  string mime = 2;
+  int64 size = 3;
+  ClipQuality quality = 4;
+  ClipMetadata metadata = 5;
+  // The original of a proxy sent before names that proxy's clip, so both are one asset.
+  string proxy_clip_id = 6;
+}
+message CreateClipUploadResponse {
+  CaptureClip clip = 1;
+  string upload_id = 2;
+  int64 part_size = 3;
+  int32 part_count = 4;
+}
+
+message SignClipPartsRequest {
+  string clip_id = 1;
+  repeated int32 part_numbers = 2;
+}
+message SignClipPartsResponse {
+  map<int32, string> part_urls = 1;
+  google.protobuf.Timestamp expires_at = 2;
+}
+
+message ClipPart {
+  int32 part_number = 1;
+  string etag = 2;
+  int64 size = 3;
+}
+
+message CompleteClipUploadRequest {
+  string clip_id = 1;
+  repeated ClipPart parts = 2;
+}
+message CompleteClipUploadResponse {
+  CaptureClip clip = 1;
+}
+
+// For the device itself. StartPairing and PollPairing take no credential; every other call
+// carries the device token as a bearer token.
+service CaptureDeviceService {
+  rpc StartPairing(StartPairingRequest) returns (StartPairingResponse);
+  rpc PollPairing(PollPairingRequest) returns (PollPairingResponse);
+  rpc ReportStatus(ReportStatusRequest) returns (ReportStatusResponse);
+  rpc CreateClipUpload(CreateClipUploadRequest) returns (CreateClipUploadResponse);
+  rpc SignClipParts(SignClipPartsRequest) returns (SignClipPartsResponse);
+  rpc CompleteClipUpload(CompleteClipUploadRequest) returns (CompleteClipUploadResponse);
+}
+
+// ---- People in the workspace ----
+
+message LookupPairingRequest {
+  string user_code = 1;
+}
+message LookupPairingResponse {
+  // What asked, so the person sees which device they are letting in.
+  DeviceKind kind = 1;
+  string name = 2;
+  string make = 3;
+  string model = 4;
+  string editor = 5;
+  google.protobuf.Timestamp expires_at = 6;
+}
+
+message ApprovePairingRequest {
+  string user_code = 1;
+  string workspace_id = 2;
+  // Required for a capture device; an editor plugin may leave them empty.
+  string channel_id = 3;
+  string collection_id = 4;
+  string name = 5;
+}
+message ApprovePairingResponse {
+  CaptureDevice device = 1;
+}
+
+message DenyPairingRequest {
+  string user_code = 1;
+}
+message DenyPairingResponse {}
+
+message ListDevicesRequest {
+  string workspace_id = 1;
+  string channel_id = 2; // optional
+  bool include_revoked = 3;
+}
+message ListDevicesResponse {
+  repeated CaptureDevice devices = 1;
+}
+
+message UpdateDeviceRequest {
+  string device_id = 1;
+  string name = 2;
+  string channel_id = 3;
+  string collection_id = 4;
+  optional bool paused = 5;
+}
+message UpdateDeviceResponse {
+  CaptureDevice device = 1;
+}
+
+message RevokeDeviceRequest {
+  string device_id = 1;
+}
+message RevokeDeviceResponse {
+  CaptureDevice device = 1;
+}
+
+message ListClipsRequest {
+  string device_id = 1;
+  int32 limit = 2;
+  string cursor = 3;
+}
+message ListClipsResponse {
+  repeated CaptureClip clips = 1;
+  string next_cursor = 2;
+}
+
+service CaptureService {
+  rpc LookupPairing(LookupPairingRequest) returns (LookupPairingResponse);
+  rpc ApprovePairing(ApprovePairingRequest) returns (ApprovePairingResponse);
+  rpc DenyPairing(DenyPairingRequest) returns (DenyPairingResponse);
+  rpc ListDevices(ListDevicesRequest) returns (ListDevicesResponse);
+  rpc UpdateDevice(UpdateDeviceRequest) returns (UpdateDeviceResponse);
+  rpc RevokeDevice(RevokeDeviceRequest) returns (RevokeDeviceResponse);
+  rpc ListClips(ListClipsRequest) returns (ListClipsResponse);
+}

@@ -1,10 +1,24 @@
 from google.protobuf import timestamp_pb2 as _timestamp_pb2
 from google.protobuf.internal import containers as _containers
+from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from typing import ClassVar as _ClassVar, Iterable as _Iterable, Mapping as _Mapping, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
+
+class MarkerFormat(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    MARKER_FORMAT_UNSPECIFIED: _ClassVar[MarkerFormat]
+    MARKER_FORMAT_FCPXML: _ClassVar[MarkerFormat]
+    MARKER_FORMAT_PREMIERE_XML: _ClassVar[MarkerFormat]
+    MARKER_FORMAT_RESOLVE_EDL: _ClassVar[MarkerFormat]
+    MARKER_FORMAT_CSV: _ClassVar[MarkerFormat]
+MARKER_FORMAT_UNSPECIFIED: MarkerFormat
+MARKER_FORMAT_FCPXML: MarkerFormat
+MARKER_FORMAT_PREMIERE_XML: MarkerFormat
+MARKER_FORMAT_RESOLVE_EDL: MarkerFormat
+MARKER_FORMAT_CSV: MarkerFormat
 
 class Stroke(_message.Message):
     __slots__ = ("tool", "color", "width", "points")
@@ -427,6 +441,54 @@ class GetTranscriptResponse(_message.Message):
     language: str
     state: str
     def __init__(self, segments: _Optional[_Iterable[_Union[TranscriptSegment, _Mapping]]] = ..., language: _Optional[str] = ..., state: _Optional[str] = ...) -> None: ...
+
+class ExportMarkersRequest(_message.Message):
+    __slots__ = ("asset_id", "format", "include_resolved", "fps_num", "fps_den", "start_timecode")
+    ASSET_ID_FIELD_NUMBER: _ClassVar[int]
+    FORMAT_FIELD_NUMBER: _ClassVar[int]
+    INCLUDE_RESOLVED_FIELD_NUMBER: _ClassVar[int]
+    FPS_NUM_FIELD_NUMBER: _ClassVar[int]
+    FPS_DEN_FIELD_NUMBER: _ClassVar[int]
+    START_TIMECODE_FIELD_NUMBER: _ClassVar[int]
+    asset_id: str
+    format: MarkerFormat
+    include_resolved: bool
+    fps_num: int
+    fps_den: int
+    start_timecode: str
+    def __init__(self, asset_id: _Optional[str] = ..., format: _Optional[_Union[MarkerFormat, str]] = ..., include_resolved: bool = ..., fps_num: _Optional[int] = ..., fps_den: _Optional[int] = ..., start_timecode: _Optional[str] = ...) -> None: ...
+
+class ExportMarkersResponse(_message.Message):
+    __slots__ = ("filename", "mime", "content", "marker_count")
+    FILENAME_FIELD_NUMBER: _ClassVar[int]
+    MIME_FIELD_NUMBER: _ClassVar[int]
+    CONTENT_FIELD_NUMBER: _ClassVar[int]
+    MARKER_COUNT_FIELD_NUMBER: _ClassVar[int]
+    filename: str
+    mime: str
+    content: bytes
+    marker_count: int
+    def __init__(self, filename: _Optional[str] = ..., mime: _Optional[str] = ..., content: _Optional[bytes] = ..., marker_count: _Optional[int] = ...) -> None: ...
+
+class ImportMarkersRequest(_message.Message):
+    __slots__ = ("asset_id", "format", "content", "skip_duplicates")
+    ASSET_ID_FIELD_NUMBER: _ClassVar[int]
+    FORMAT_FIELD_NUMBER: _ClassVar[int]
+    CONTENT_FIELD_NUMBER: _ClassVar[int]
+    SKIP_DUPLICATES_FIELD_NUMBER: _ClassVar[int]
+    asset_id: str
+    format: MarkerFormat
+    content: bytes
+    skip_duplicates: bool
+    def __init__(self, asset_id: _Optional[str] = ..., format: _Optional[_Union[MarkerFormat, str]] = ..., content: _Optional[bytes] = ..., skip_duplicates: bool = ...) -> None: ...
+
+class ImportMarkersResponse(_message.Message):
+    __slots__ = ("comments", "skipped")
+    COMMENTS_FIELD_NUMBER: _ClassVar[int]
+    SKIPPED_FIELD_NUMBER: _ClassVar[int]
+    comments: _containers.RepeatedCompositeFieldContainer[Comment]
+    skipped: int
+    def __init__(self, comments: _Optional[_Iterable[_Union[Comment, _Mapping]]] = ..., skipped: _Optional[int] = ...) -> None: ...
 
 class ReviewAsset(_message.Message):
     __slots__ = ("id", "title", "kind", "duration_ms", "width", "height", "thumbnail_url", "playback_url", "download_url", "approval_status", "versions", "version")

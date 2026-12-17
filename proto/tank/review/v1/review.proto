@@ -261,6 +261,45 @@ message GetTranscriptResponse {
   string state = 3;
 }
 
+// Comments as markers an editing application reads (2026-12-17): Final Cut Pro (FCPXML),
+// Premiere Pro (its XML), DaVinci Resolve (an EDL of markers) or a CSV. Import is the way
+// back: markers an editor left in Final Cut or Resolve become comments on the asset.
+enum MarkerFormat {
+  MARKER_FORMAT_UNSPECIFIED = 0;
+  MARKER_FORMAT_FCPXML = 1;
+  MARKER_FORMAT_PREMIERE_XML = 2;
+  MARKER_FORMAT_RESOLVE_EDL = 3;
+  MARKER_FORMAT_CSV = 4;
+}
+
+message ExportMarkersRequest {
+  string asset_id = 1;
+  MarkerFormat format = 2;
+  bool include_resolved = 3;
+  // The timeline's rate and start, when it differs from the asset's; 0 and "" take the asset's.
+  int32 fps_num = 4;
+  int32 fps_den = 5;
+  string start_timecode = 6;
+}
+message ExportMarkersResponse {
+  string filename = 1;
+  string mime = 2;
+  bytes content = 3;
+  int32 marker_count = 4;
+}
+
+message ImportMarkersRequest {
+  string asset_id = 1;
+  MarkerFormat format = 2;
+  bytes content = 3;
+  // Markers whose time and text match a comment already there are skipped.
+  bool skip_duplicates = 4;
+}
+message ImportMarkersResponse {
+  repeated Comment comments = 1;
+  int32 skipped = 2;
+}
+
 // For people in the workspace (and channels connected into it).
 service ReviewService {
   rpc ListComments(ListCommentsRequest) returns (ListCommentsResponse);
@@ -279,6 +318,8 @@ service ReviewService {
   rpc UpdateGuest(UpdateGuestRequest) returns (UpdateGuestResponse);
   rpc RemoveGuest(RemoveGuestRequest) returns (RemoveGuestResponse);
   rpc GetTranscript(GetTranscriptRequest) returns (GetTranscriptResponse);
+  rpc ExportMarkers(ExportMarkersRequest) returns (ExportMarkersResponse);
+  rpc ImportMarkers(ImportMarkersRequest) returns (ImportMarkersResponse);
 }
 
 // What a reviewer sees on a review link: no account, the link's token is the credential.
