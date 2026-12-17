@@ -73,7 +73,8 @@ message UsageDay {
   int64 output_tokens = 5;
   double charge_usd = 6;
   string application = 7;  // empty = calls that named none
-  // What the calls were: "chat", "embed" or "call". Embeddings count input tokens only.
+  // What the calls were: "chat" (recorded calls included) or "embed". Embeddings count input
+  // tokens only.
   string kind = 8;
 }
 

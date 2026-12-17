@@ -520,7 +520,8 @@ type UsageDay struct {
 	OutputTokens int64                  `protobuf:"varint,5,opt,name=output_tokens,json=outputTokens,proto3" json:"output_tokens,omitempty"`
 	ChargeUsd    float64                `protobuf:"fixed64,6,opt,name=charge_usd,json=chargeUsd,proto3" json:"charge_usd,omitempty"`
 	Application  string                 `protobuf:"bytes,7,opt,name=application,proto3" json:"application,omitempty"` // empty = calls that named none
-	// What the calls were: "chat", "embed" or "call". Embeddings count input tokens only.
+	// What the calls were: "chat" (recorded calls included) or "embed". Embeddings count input
+	// tokens only.
 	Kind          string `protobuf:"bytes,8,opt,name=kind,proto3" json:"kind,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

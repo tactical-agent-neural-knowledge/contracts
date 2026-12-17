@@ -285,7 +285,8 @@ export type UsageDay = Message<"tank.neural.v1.UsageDay"> & {
   application: string;
 
   /**
-   * What the calls were: "chat", "embed" or "call". Embeddings count input tokens only.
+   * What the calls were: "chat" (recorded calls included) or "embed". Embeddings count input
+   * tokens only.
    *
    * @generated from field: string kind = 8;
    */
