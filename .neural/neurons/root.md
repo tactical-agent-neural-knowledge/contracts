@@ -19,3 +19,6 @@ refreshed 2026-12-14 · 54f5f6a47657
 - `npx --yes @bufbuild/buf lint` — passed (exit 0)
 - `go build ./...` — passed
 - `go test ./wire/` — passed
+
+## Learned in runs
+- The sandbox has no terraform and is aarch64: fetch https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_arm64.zip and run `terraform fmt -recursive` before pushing infra (modules/platform-iam/main.tf), since aligning `=` by hand keeps failing TANK's terraform fmt check. (learned 2026-12-17, run 391848180770407931)
