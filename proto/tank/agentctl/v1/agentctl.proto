@@ -6,6 +6,7 @@ import "google/protobuf/struct.proto";
 import "google/protobuf/timestamp.proto";
 import "tank/agent/v1/agent.proto";
 import "tank/apps/v1/apps.proto";
+import "tank/assets/v1/assets.proto";
 import "tank/blocks/v1/blocks.proto";
 import "tank/board/v1/board.proto";
 import "tank/books/v1/books.proto";
@@ -1167,6 +1168,32 @@ message WebExportAsset {
   string url = 3;
 }
 
+// The content library (tank.assets.v1) for an agent: the workspace's footage and files with
+// their tags, fields, transcripts and frame captions, so an agent finds and organises them.
+// Answered as the person who asked: they see the assets of the channels they may read.
+message SearchLibraryRequest {
+  tank.assets.v1.AssetFilter filter = 1;
+  int32 limit = 2;               // 30 when 0, at most 100
+  string cursor = 3;
+}
+message SearchLibraryResponse {
+  repeated tank.assets.v1.Asset assets = 1;
+  string next_cursor = 2;
+  int32 total = 3;
+  map<string, int32> tag_counts = 4;
+}
+
+// Add and remove tags on library assets; accepting a Neural suggestion is adding it.
+message TagLibraryAssetsRequest {
+  repeated string asset_ids = 1;
+  repeated string add = 2;
+  repeated string remove = 3;
+  repeated string dismiss_suggested = 4;
+}
+message TagLibraryAssetsResponse {
+  repeated tank.assets.v1.Asset assets = 1;
+}
+
 // The asset browser: everything on the workspace's boards worth reusing.
 message SearchAssetsRequest {
   string query = 1;              // matches the name, tags, credit and caption
@@ -1733,6 +1760,8 @@ service RunnerService {
   rpc SearchAssets(SearchAssetsRequest) returns (SearchAssetsResponse);
   rpc AgentListLibraryItems(AgentListLibraryItemsRequest) returns (AgentListLibraryItemsResponse);
   rpc AgentUseLibraryItem(AgentUseLibraryItemRequest) returns (AgentUseLibraryItemResponse);
+  rpc SearchLibrary(SearchLibraryRequest) returns (SearchLibraryResponse);
+  rpc TagLibraryAssets(TagLibraryAssetsRequest) returns (TagLibraryAssetsResponse);
   rpc WorkbenchSteps(WorkbenchStepsRequest) returns (WorkbenchStepsResponse);
   rpc WorkbenchShow(WorkbenchShowRequest) returns (WorkbenchShowResponse);
   rpc PollInbox(PollInboxRequest) returns (PollInboxResponse);

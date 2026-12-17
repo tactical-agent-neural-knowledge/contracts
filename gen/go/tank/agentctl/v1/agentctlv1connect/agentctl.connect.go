@@ -263,6 +263,12 @@ const (
 	// RunnerServiceAgentUseLibraryItemProcedure is the fully-qualified name of the RunnerService's
 	// AgentUseLibraryItem RPC.
 	RunnerServiceAgentUseLibraryItemProcedure = "/tank.agentctl.v1.RunnerService/AgentUseLibraryItem"
+	// RunnerServiceSearchLibraryProcedure is the fully-qualified name of the RunnerService's
+	// SearchLibrary RPC.
+	RunnerServiceSearchLibraryProcedure = "/tank.agentctl.v1.RunnerService/SearchLibrary"
+	// RunnerServiceTagLibraryAssetsProcedure is the fully-qualified name of the RunnerService's
+	// TagLibraryAssets RPC.
+	RunnerServiceTagLibraryAssetsProcedure = "/tank.agentctl.v1.RunnerService/TagLibraryAssets"
 	// RunnerServiceWorkbenchStepsProcedure is the fully-qualified name of the RunnerService's
 	// WorkbenchSteps RPC.
 	RunnerServiceWorkbenchStepsProcedure = "/tank.agentctl.v1.RunnerService/WorkbenchSteps"
@@ -689,6 +695,8 @@ type RunnerServiceClient interface {
 	SearchAssets(context.Context, *connect.Request[v1.SearchAssetsRequest]) (*connect.Response[v1.SearchAssetsResponse], error)
 	AgentListLibraryItems(context.Context, *connect.Request[v1.AgentListLibraryItemsRequest]) (*connect.Response[v1.AgentListLibraryItemsResponse], error)
 	AgentUseLibraryItem(context.Context, *connect.Request[v1.AgentUseLibraryItemRequest]) (*connect.Response[v1.AgentUseLibraryItemResponse], error)
+	SearchLibrary(context.Context, *connect.Request[v1.SearchLibraryRequest]) (*connect.Response[v1.SearchLibraryResponse], error)
+	TagLibraryAssets(context.Context, *connect.Request[v1.TagLibraryAssetsRequest]) (*connect.Response[v1.TagLibraryAssetsResponse], error)
 	WorkbenchSteps(context.Context, *connect.Request[v1.WorkbenchStepsRequest]) (*connect.Response[v1.WorkbenchStepsResponse], error)
 	WorkbenchShow(context.Context, *connect.Request[v1.WorkbenchShowRequest]) (*connect.Response[v1.WorkbenchShowResponse], error)
 	PollInbox(context.Context, *connect.Request[v1.PollInboxRequest]) (*connect.Response[v1.PollInboxResponse], error)
@@ -1214,6 +1222,18 @@ func NewRunnerServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(runnerServiceMethods.ByName("AgentUseLibraryItem")),
 			connect.WithClientOptions(opts...),
 		),
+		searchLibrary: connect.NewClient[v1.SearchLibraryRequest, v1.SearchLibraryResponse](
+			httpClient,
+			baseURL+RunnerServiceSearchLibraryProcedure,
+			connect.WithSchema(runnerServiceMethods.ByName("SearchLibrary")),
+			connect.WithClientOptions(opts...),
+		),
+		tagLibraryAssets: connect.NewClient[v1.TagLibraryAssetsRequest, v1.TagLibraryAssetsResponse](
+			httpClient,
+			baseURL+RunnerServiceTagLibraryAssetsProcedure,
+			connect.WithSchema(runnerServiceMethods.ByName("TagLibraryAssets")),
+			connect.WithClientOptions(opts...),
+		),
 		workbenchSteps: connect.NewClient[v1.WorkbenchStepsRequest, v1.WorkbenchStepsResponse](
 			httpClient,
 			baseURL+RunnerServiceWorkbenchStepsProcedure,
@@ -1435,6 +1455,8 @@ type runnerServiceClient struct {
 	searchAssets             *connect.Client[v1.SearchAssetsRequest, v1.SearchAssetsResponse]
 	agentListLibraryItems    *connect.Client[v1.AgentListLibraryItemsRequest, v1.AgentListLibraryItemsResponse]
 	agentUseLibraryItem      *connect.Client[v1.AgentUseLibraryItemRequest, v1.AgentUseLibraryItemResponse]
+	searchLibrary            *connect.Client[v1.SearchLibraryRequest, v1.SearchLibraryResponse]
+	tagLibraryAssets         *connect.Client[v1.TagLibraryAssetsRequest, v1.TagLibraryAssetsResponse]
 	workbenchSteps           *connect.Client[v1.WorkbenchStepsRequest, v1.WorkbenchStepsResponse]
 	workbenchShow            *connect.Client[v1.WorkbenchShowRequest, v1.WorkbenchShowResponse]
 	pollInbox                *connect.Client[v1.PollInboxRequest, v1.PollInboxResponse]
@@ -1850,6 +1872,16 @@ func (c *runnerServiceClient) AgentUseLibraryItem(ctx context.Context, req *conn
 	return c.agentUseLibraryItem.CallUnary(ctx, req)
 }
 
+// SearchLibrary calls tank.agentctl.v1.RunnerService.SearchLibrary.
+func (c *runnerServiceClient) SearchLibrary(ctx context.Context, req *connect.Request[v1.SearchLibraryRequest]) (*connect.Response[v1.SearchLibraryResponse], error) {
+	return c.searchLibrary.CallUnary(ctx, req)
+}
+
+// TagLibraryAssets calls tank.agentctl.v1.RunnerService.TagLibraryAssets.
+func (c *runnerServiceClient) TagLibraryAssets(ctx context.Context, req *connect.Request[v1.TagLibraryAssetsRequest]) (*connect.Response[v1.TagLibraryAssetsResponse], error) {
+	return c.tagLibraryAssets.CallUnary(ctx, req)
+}
+
 // WorkbenchSteps calls tank.agentctl.v1.RunnerService.WorkbenchSteps.
 func (c *runnerServiceClient) WorkbenchSteps(ctx context.Context, req *connect.Request[v1.WorkbenchStepsRequest]) (*connect.Response[v1.WorkbenchStepsResponse], error) {
 	return c.workbenchSteps.CallUnary(ctx, req)
@@ -2068,6 +2100,8 @@ type RunnerServiceHandler interface {
 	SearchAssets(context.Context, *connect.Request[v1.SearchAssetsRequest]) (*connect.Response[v1.SearchAssetsResponse], error)
 	AgentListLibraryItems(context.Context, *connect.Request[v1.AgentListLibraryItemsRequest]) (*connect.Response[v1.AgentListLibraryItemsResponse], error)
 	AgentUseLibraryItem(context.Context, *connect.Request[v1.AgentUseLibraryItemRequest]) (*connect.Response[v1.AgentUseLibraryItemResponse], error)
+	SearchLibrary(context.Context, *connect.Request[v1.SearchLibraryRequest]) (*connect.Response[v1.SearchLibraryResponse], error)
+	TagLibraryAssets(context.Context, *connect.Request[v1.TagLibraryAssetsRequest]) (*connect.Response[v1.TagLibraryAssetsResponse], error)
 	WorkbenchSteps(context.Context, *connect.Request[v1.WorkbenchStepsRequest]) (*connect.Response[v1.WorkbenchStepsResponse], error)
 	WorkbenchShow(context.Context, *connect.Request[v1.WorkbenchShowRequest]) (*connect.Response[v1.WorkbenchShowResponse], error)
 	PollInbox(context.Context, *connect.Request[v1.PollInboxRequest]) (*connect.Response[v1.PollInboxResponse], error)
@@ -2589,6 +2623,18 @@ func NewRunnerServiceHandler(svc RunnerServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(runnerServiceMethods.ByName("AgentUseLibraryItem")),
 		connect.WithHandlerOptions(opts...),
 	)
+	runnerServiceSearchLibraryHandler := connect.NewUnaryHandler(
+		RunnerServiceSearchLibraryProcedure,
+		svc.SearchLibrary,
+		connect.WithSchema(runnerServiceMethods.ByName("SearchLibrary")),
+		connect.WithHandlerOptions(opts...),
+	)
+	runnerServiceTagLibraryAssetsHandler := connect.NewUnaryHandler(
+		RunnerServiceTagLibraryAssetsProcedure,
+		svc.TagLibraryAssets,
+		connect.WithSchema(runnerServiceMethods.ByName("TagLibraryAssets")),
+		connect.WithHandlerOptions(opts...),
+	)
 	runnerServiceWorkbenchStepsHandler := connect.NewUnaryHandler(
 		RunnerServiceWorkbenchStepsProcedure,
 		svc.WorkbenchSteps,
@@ -2885,6 +2931,10 @@ func NewRunnerServiceHandler(svc RunnerServiceHandler, opts ...connect.HandlerOp
 			runnerServiceAgentListLibraryItemsHandler.ServeHTTP(w, r)
 		case RunnerServiceAgentUseLibraryItemProcedure:
 			runnerServiceAgentUseLibraryItemHandler.ServeHTTP(w, r)
+		case RunnerServiceSearchLibraryProcedure:
+			runnerServiceSearchLibraryHandler.ServeHTTP(w, r)
+		case RunnerServiceTagLibraryAssetsProcedure:
+			runnerServiceTagLibraryAssetsHandler.ServeHTTP(w, r)
 		case RunnerServiceWorkbenchStepsProcedure:
 			runnerServiceWorkbenchStepsHandler.ServeHTTP(w, r)
 		case RunnerServiceWorkbenchShowProcedure:
@@ -3250,6 +3300,14 @@ func (UnimplementedRunnerServiceHandler) AgentListLibraryItems(context.Context, 
 
 func (UnimplementedRunnerServiceHandler) AgentUseLibraryItem(context.Context, *connect.Request[v1.AgentUseLibraryItemRequest]) (*connect.Response[v1.AgentUseLibraryItemResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.AgentUseLibraryItem is not implemented"))
+}
+
+func (UnimplementedRunnerServiceHandler) SearchLibrary(context.Context, *connect.Request[v1.SearchLibraryRequest]) (*connect.Response[v1.SearchLibraryResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.SearchLibrary is not implemented"))
+}
+
+func (UnimplementedRunnerServiceHandler) TagLibraryAssets(context.Context, *connect.Request[v1.TagLibraryAssetsRequest]) (*connect.Response[v1.TagLibraryAssetsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.TagLibraryAssets is not implemented"))
 }
 
 func (UnimplementedRunnerServiceHandler) WorkbenchSteps(context.Context, *connect.Request[v1.WorkbenchStepsRequest]) (*connect.Response[v1.WorkbenchStepsResponse], error) {
