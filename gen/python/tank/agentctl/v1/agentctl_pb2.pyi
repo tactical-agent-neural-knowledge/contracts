@@ -2,6 +2,7 @@ from google.protobuf import struct_pb2 as _struct_pb2
 from google.protobuf import timestamp_pb2 as _timestamp_pb2
 from tank.agent.v1 import agent_pb2 as _agent_pb2
 from tank.apps.v1 import apps_pb2 as _apps_pb2
+from tank.assets.v1 import assets_pb2 as _assets_pb2
 from tank.blocks.v1 import blocks_pb2 as _blocks_pb2
 from tank.board.v1 import board_pb2 as _board_pb2
 from tank.books.v1 import books_pb2 as _books_pb2
@@ -1847,6 +1848,53 @@ class WebExportAsset(_message.Message):
     file_id: str
     url: str
     def __init__(self, path: _Optional[str] = ..., file_id: _Optional[str] = ..., url: _Optional[str] = ...) -> None: ...
+
+class SearchLibraryRequest(_message.Message):
+    __slots__ = ("filter", "limit", "cursor")
+    FILTER_FIELD_NUMBER: _ClassVar[int]
+    LIMIT_FIELD_NUMBER: _ClassVar[int]
+    CURSOR_FIELD_NUMBER: _ClassVar[int]
+    filter: _assets_pb2.AssetFilter
+    limit: int
+    cursor: str
+    def __init__(self, filter: _Optional[_Union[_assets_pb2.AssetFilter, _Mapping]] = ..., limit: _Optional[int] = ..., cursor: _Optional[str] = ...) -> None: ...
+
+class SearchLibraryResponse(_message.Message):
+    __slots__ = ("assets", "next_cursor", "total", "tag_counts")
+    class TagCountsEntry(_message.Message):
+        __slots__ = ("key", "value")
+        KEY_FIELD_NUMBER: _ClassVar[int]
+        VALUE_FIELD_NUMBER: _ClassVar[int]
+        key: str
+        value: int
+        def __init__(self, key: _Optional[str] = ..., value: _Optional[int] = ...) -> None: ...
+    ASSETS_FIELD_NUMBER: _ClassVar[int]
+    NEXT_CURSOR_FIELD_NUMBER: _ClassVar[int]
+    TOTAL_FIELD_NUMBER: _ClassVar[int]
+    TAG_COUNTS_FIELD_NUMBER: _ClassVar[int]
+    assets: _containers.RepeatedCompositeFieldContainer[_assets_pb2.Asset]
+    next_cursor: str
+    total: int
+    tag_counts: _containers.ScalarMap[str, int]
+    def __init__(self, assets: _Optional[_Iterable[_Union[_assets_pb2.Asset, _Mapping]]] = ..., next_cursor: _Optional[str] = ..., total: _Optional[int] = ..., tag_counts: _Optional[_Mapping[str, int]] = ...) -> None: ...
+
+class TagLibraryAssetsRequest(_message.Message):
+    __slots__ = ("asset_ids", "add", "remove", "dismiss_suggested")
+    ASSET_IDS_FIELD_NUMBER: _ClassVar[int]
+    ADD_FIELD_NUMBER: _ClassVar[int]
+    REMOVE_FIELD_NUMBER: _ClassVar[int]
+    DISMISS_SUGGESTED_FIELD_NUMBER: _ClassVar[int]
+    asset_ids: _containers.RepeatedScalarFieldContainer[str]
+    add: _containers.RepeatedScalarFieldContainer[str]
+    remove: _containers.RepeatedScalarFieldContainer[str]
+    dismiss_suggested: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, asset_ids: _Optional[_Iterable[str]] = ..., add: _Optional[_Iterable[str]] = ..., remove: _Optional[_Iterable[str]] = ..., dismiss_suggested: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class TagLibraryAssetsResponse(_message.Message):
+    __slots__ = ("assets",)
+    ASSETS_FIELD_NUMBER: _ClassVar[int]
+    assets: _containers.RepeatedCompositeFieldContainer[_assets_pb2.Asset]
+    def __init__(self, assets: _Optional[_Iterable[_Union[_assets_pb2.Asset, _Mapping]]] = ...) -> None: ...
 
 class SearchAssetsRequest(_message.Message):
     __slots__ = ("query", "kind", "limit")
