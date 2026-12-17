@@ -1,0 +1,124 @@
+syntax = "proto3";
+
+package tank.channel.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// Breaking a channel out into a workspace of its own (2026-12-17), for every kind of content
+// the channel holds: messages and threads, files, boards, tasks, pages and agent runs. A
+// worker (cmd/worker -role breakout) does it in resumable, checkpointed steps; nothing of it
+// runs inside a request.
+
+enum BreakoutMode {
+  BREAKOUT_MODE_UNSPECIFIED = 0;
+  BREAKOUT_MODE_MOVE = 1; // the channel leaves the host, which keeps a tombstone
+  BREAKOUT_MODE_FORK = 2; // the target gets a full copy, the host keeps the original
+}
+
+enum BreakoutState {
+  BREAKOUT_STATE_UNSPECIFIED = 0;
+  BREAKOUT_STATE_REQUESTED = 1; // a guest asked; waits for a host admin
+  BREAKOUT_STATE_APPROVED = 2;  // queued for the worker
+  BREAKOUT_STATE_RUNNING = 3;
+  BREAKOUT_STATE_DONE = 4;
+  BREAKOUT_STATE_FAILED = 5;
+  BREAKOUT_STATE_CANCELLED = 6;
+  BREAKOUT_STATE_DECLINED = 7;
+}
+
+// One content type's share of the job, as its exporter reports it.
+message BreakoutPart {
+  string kind = 1; // messages | files | boards | tasks | pages | runs | ...
+  int64 total = 2;
+  int64 done = 3;
+}
+
+message BreakoutJob {
+  string id = 1;
+  string channel_id = 2;
+  string channel_name = 3;
+  string source_workspace_id = 4;
+  string target_workspace_id = 5;
+  string target_workspace_name = 6;
+  BreakoutMode mode = 7;
+  BreakoutState state = 8;
+  string requested_by = 9;
+  string approved_by = 10;
+  // Keep the source's channel connected to the new workspace afterwards.
+  bool stay_connected = 11;
+  repeated BreakoutPart parts = 12;
+  int64 bytes_total = 13;
+  int64 bytes_copied = 14;
+  // Estimated cost of the copy in US cents (S3 requests within a region), shown before approval.
+  int64 estimated_cost_cents = 15;
+  string error = 16;
+  google.protobuf.Timestamp created_at = 17;
+  google.protobuf.Timestamp started_at = 18;
+  google.protobuf.Timestamp finished_at = 19;
+}
+
+// Start a breakout. A host admin's request is approved at once; a request from a connected
+// guest's admin waits for a host admin. target_workspace_id may be empty: a new workspace
+// named target_workspace_name is made with the requester as its owner.
+message RequestBreakoutRequest {
+  string channel_id = 1;
+  BreakoutMode mode = 2;
+  string target_workspace_id = 3;
+  string target_workspace_name = 4;
+  bool stay_connected = 5;
+}
+message RequestBreakoutResponse {
+  BreakoutJob job = 1;
+}
+
+// What a breakout would carry, counted, with its cost, before anyone starts it.
+message EstimateBreakoutRequest {
+  string channel_id = 1;
+  BreakoutMode mode = 2;
+}
+message EstimateBreakoutResponse {
+  repeated BreakoutPart parts = 1;
+  int64 bytes_total = 2;
+  int64 estimated_cost_cents = 3;
+}
+
+message DecideBreakoutRequest {
+  string job_id = 1;
+  bool approve = 2;
+}
+message DecideBreakoutResponse {
+  BreakoutJob job = 1;
+}
+
+// Cancel before the final switch; a job past it answers FailedPrecondition.
+message CancelBreakoutRequest {
+  string job_id = 1;
+}
+message CancelBreakoutResponse {
+  BreakoutJob job = 1;
+}
+
+message GetBreakoutRequest {
+  string job_id = 1;
+}
+message GetBreakoutResponse {
+  BreakoutJob job = 1;
+}
+
+// Jobs touching the caller's workspace (as source or target), newest first.
+message ListBreakoutsRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+}
+message ListBreakoutsResponse {
+  repeated BreakoutJob jobs = 1;
+}
+
+service ChannelBreakoutService {
+  rpc EstimateBreakout(EstimateBreakoutRequest) returns (EstimateBreakoutResponse);
+  rpc RequestBreakout(RequestBreakoutRequest) returns (RequestBreakoutResponse);
+  rpc DecideBreakout(DecideBreakoutRequest) returns (DecideBreakoutResponse);
+  rpc CancelBreakout(CancelBreakoutRequest) returns (CancelBreakoutResponse);
+  rpc GetBreakout(GetBreakoutRequest) returns (GetBreakoutResponse);
+  rpc ListBreakouts(ListBreakoutsRequest) returns (ListBreakoutsResponse);
+}

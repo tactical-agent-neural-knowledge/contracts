@@ -1,0 +1,117 @@
+syntax = "proto3";
+
+package tank.channel.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// Connected channels (2026-12-17): a host workspace connects another workspace (the guest)
+// into one of its channels. People from the guest workspace that its admin picks become
+// members of that one channel and see nothing else of the host's. Messages and files stay
+// stored, and billed, in the host workspace.
+
+enum ConnectionRole {
+  CONNECTION_ROLE_UNSPECIFIED = 0;
+  CONNECTION_ROLE_VIEW = 1;       // read messages and files
+  CONNECTION_ROLE_CONTRIBUTE = 2; // post, upload, tag
+  CONNECTION_ROLE_MANAGE = 3;     // also invite more of their own people, ask for a breakout
+}
+
+enum ConnectionStatus {
+  CONNECTION_STATUS_UNSPECIFIED = 0;
+  CONNECTION_STATUS_PENDING = 1;
+  CONNECTION_STATUS_ACTIVE = 2;
+  CONNECTION_STATUS_REVOKED = 3;
+  CONNECTION_STATUS_DECLINED = 4;
+}
+
+message ChannelConnection {
+  string id = 1;
+  string channel_id = 2;
+  string channel_name = 3;
+  string host_workspace_id = 4;
+  string host_workspace_name = 5;
+  // Empty while an email invite waits for someone to sign in and create their workspace.
+  string guest_workspace_id = 6;
+  string guest_workspace_name = 7;
+  ConnectionRole role = 8;
+  ConnectionStatus status = 9;
+  string invited_by = 10;
+  string invited_email = 11;
+  // Every member of the guest workspace joins, now and later, when true; otherwise only member_ids.
+  bool all_members = 12;
+  repeated string member_ids = 13;
+  google.protobuf.Timestamp created_at = 14;
+  google.protobuf.Timestamp accepted_at = 15;
+  google.protobuf.Timestamp revoked_at = 16;
+}
+
+// A host admin connects a workspace into one of the host's channels. Name the guest either
+// by workspace_id (an existing workspace whose admin then accepts) or by email (a person who
+// has no workspace yet: their first sign-in creates a light workspace for their company).
+message ConnectWorkspaceRequest {
+  string channel_id = 1;
+  string guest_workspace_id = 2;
+  string email = 3;
+  ConnectionRole role = 4;
+}
+message ConnectWorkspaceResponse {
+  ChannelConnection connection = 1;
+}
+
+// A guest admin accepts and picks who joins: everyone, or the listed members.
+message AcceptConnectionRequest {
+  string connection_id = 1;
+  bool all_members = 2;
+  repeated string member_ids = 3;
+}
+message AcceptConnectionResponse {
+  ChannelConnection connection = 1;
+}
+
+message DeclineConnectionRequest {
+  string connection_id = 1;
+}
+message DeclineConnectionResponse {
+  ChannelConnection connection = 1;
+}
+
+// Change who of the guest's people are in the channel (guest admin) or the role (host admin).
+message UpdateConnectionRequest {
+  string connection_id = 1;
+  ConnectionRole role = 2;
+  bool all_members = 3;
+  repeated string member_ids = 4;
+  // Which of the fields above to apply: "role", "members".
+  repeated string fields = 5;
+}
+message UpdateConnectionResponse {
+  ChannelConnection connection = 1;
+}
+
+// Either side's admin ends the connection. Access ends at once; content stays with the host.
+message RevokeConnectionRequest {
+  string connection_id = 1;
+}
+message RevokeConnectionResponse {
+  ChannelConnection connection = 1;
+}
+
+// The connections the caller's workspace hosts (channel_id narrows to one channel) and those
+// it is a guest in, pending ones included, so an admin sees what waits on them.
+message ListConnectionsRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+}
+message ListConnectionsResponse {
+  repeated ChannelConnection hosted = 1;
+  repeated ChannelConnection guest_of = 2;
+}
+
+service ChannelConnectionService {
+  rpc ConnectWorkspace(ConnectWorkspaceRequest) returns (ConnectWorkspaceResponse);
+  rpc AcceptConnection(AcceptConnectionRequest) returns (AcceptConnectionResponse);
+  rpc DeclineConnection(DeclineConnectionRequest) returns (DeclineConnectionResponse);
+  rpc UpdateConnection(UpdateConnectionRequest) returns (UpdateConnectionResponse);
+  rpc RevokeConnection(RevokeConnectionRequest) returns (RevokeConnectionResponse);
+  rpc ListConnections(ListConnectionsRequest) returns (ListConnectionsResponse);
+}

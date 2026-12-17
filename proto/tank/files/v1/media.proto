@@ -1,0 +1,163 @@
+syntax = "proto3";
+
+package tank.files.v1;
+
+import "google/protobuf/timestamp.proto";
+import "tank/files/v1/files.proto";
+
+// Media storage (2026-12-17): video and other large masters go to the media bucket, up to
+// S3's 5 TB per object, in resumable multipart uploads whose parts the server remembers, so
+// an upload a dropped connection stopped picks up where it was. Each object is encrypted with
+// its workspace's own KMS key, set on the presigned part URLs themselves.
+
+enum StorageTier {
+  STORAGE_TIER_UNSPECIFIED = 0;
+  STORAGE_TIER_STANDARD = 1; // Intelligent-Tiering, readable at once
+  STORAGE_TIER_ARCHIVE = 2;  // Glacier: masters nobody needs this month; restored on request
+  STORAGE_TIER_PROXY = 3;    // playback and editing copies TANK made
+}
+
+message CreateMediaUploadRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  string name = 3;
+  string mime = 4;
+  int64 size = 5;
+  // A folder upload keeps its relative path, so the library can keep the structure as collections.
+  string relative_path = 6;
+}
+message CreateMediaUploadResponse {
+  File file = 1;
+  string upload_id = 2;
+  int64 part_size = 3;
+  int32 part_count = 4;
+}
+
+// Presigned URLs for the parts still to send, numbered from 1. A client asks in batches
+// rather than for every part of a 5 TB file at once.
+message SignMediaPartsRequest {
+  string file_id = 1;
+  string upload_id = 2;
+  repeated int32 part_numbers = 3;
+}
+message SignMediaPartsResponse {
+  map<int32, string> part_urls = 1;
+  google.protobuf.Timestamp expires_at = 2;
+}
+
+message UploadedPart {
+  int32 part_number = 1;
+  string etag = 2;
+  int64 size = 3;
+}
+
+// A client that comes back (a reload, another day) learns which parts arrived.
+message RecordMediaPartRequest {
+  string file_id = 1;
+  string upload_id = 2;
+  UploadedPart part = 3;
+}
+message RecordMediaPartResponse {
+  int64 bytes_received = 1;
+}
+
+message GetMediaUploadRequest {
+  string file_id = 1;
+}
+message GetMediaUploadResponse {
+  File file = 1;
+  string upload_id = 2;
+  int64 part_size = 3;
+  int32 part_count = 4;
+  repeated UploadedPart parts = 5;
+  int64 bytes_received = 6;
+}
+
+// The caller's uploads that are not finished, so the uploader can offer to resume them.
+message ListMediaUploadsRequest {
+  string workspace_id = 1;
+}
+message ListMediaUploadsResponse {
+  repeated GetMediaUploadResponse uploads = 1;
+}
+
+message CompleteMediaUploadRequest {
+  string file_id = 1;
+  string upload_id = 2;
+}
+message CompleteMediaUploadResponse {
+  File file = 1;
+}
+
+message AbortMediaUploadRequest {
+  string file_id = 1;
+  string upload_id = 2;
+}
+message AbortMediaUploadResponse {}
+
+// Bring an archived master back to the standard tier for days days.
+message RestoreMediaRequest {
+  string file_id = 1;
+  int32 days = 2;
+}
+message RestoreMediaResponse {
+  // When S3 says the copy will be readable; empty when it already is.
+  google.protobuf.Timestamp ready_at = 1;
+}
+
+message ArchiveMediaRequest {
+  string file_id = 1;
+}
+message ArchiveMediaResponse {}
+
+message StorageTierUsage {
+  StorageTier tier = 1;
+  int64 bytes = 2;
+}
+
+message GetStorageUsageRequest {
+  string workspace_id = 1;
+}
+message GetStorageUsageResponse {
+  repeated StorageTierUsage tiers = 1;
+  int64 bytes_total = 2;
+  // 0 when the workspace's plan sets no limit.
+  int64 quota_bytes = 3;
+  // Bytes delivered (downloads and playback) this calendar month.
+  int64 egress_bytes_month = 4;
+  google.protobuf.Timestamp as_of = 5;
+  // Bytes above quota_bytes this month, which the plan bills as overage.
+  int64 overage_bytes = 6;
+}
+
+// Playback of a video's HLS proxy through the signed CDN, for someone who may read the file.
+message GetPlaybackRequest {
+  string file_id = 1;
+  // "hls" (default) or "proxy" (the low-res MP4 the editor cuts on).
+  string rendition = 2;
+}
+message GetPlaybackResponse {
+  string url = 1;
+  string poster_url = 2;
+  // A sprite of evenly spaced frames for scrubbing, with how many and how far apart.
+  string thumbnail_strip_url = 3;
+  int32 strip_frames = 4;
+  int64 strip_interval_ms = 5;
+  google.protobuf.Timestamp expires_at = 6;
+  // "pending", "ready" or "failed": the proxies come from the transcode worker after upload.
+  string state = 7;
+}
+
+service MediaService {
+  rpc CreateMediaUpload(CreateMediaUploadRequest) returns (CreateMediaUploadResponse);
+  rpc SignMediaParts(SignMediaPartsRequest) returns (SignMediaPartsResponse);
+  rpc RecordMediaPart(RecordMediaPartRequest) returns (RecordMediaPartResponse);
+  rpc GetMediaUpload(GetMediaUploadRequest) returns (GetMediaUploadResponse);
+  rpc ListMediaUploads(ListMediaUploadsRequest) returns (ListMediaUploadsResponse);
+  rpc CompleteMediaUpload(CompleteMediaUploadRequest) returns (CompleteMediaUploadResponse);
+  rpc AbortMediaUpload(AbortMediaUploadRequest) returns (AbortMediaUploadResponse);
+  rpc ArchiveMedia(ArchiveMediaRequest) returns (ArchiveMediaResponse);
+  rpc RestoreMedia(RestoreMediaRequest) returns (RestoreMediaResponse);
+  rpc GetStorageUsage(GetStorageUsageRequest) returns (GetStorageUsageResponse);
+  rpc GetPlayback(GetPlaybackRequest) returns (GetPlaybackResponse);
+}
