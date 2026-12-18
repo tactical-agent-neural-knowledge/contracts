@@ -39,6 +39,18 @@ message Comment {
   int32 version = 14;
   // Left by Neural (FirstReview, SplitNotes drafts), not by a person.
   bool neural = 15;
+  // Seen only by people in the workspace: never on a review link or by a guest.
+  bool internal = 16;
+  // Files attached to the comment (tank.files.v1 ids): a reference picture, a PDF of notes.
+  repeated CommentAttachment attachments = 17;
+}
+
+// A file on a comment. A reviewer on a link reads it through the link's session.
+message CommentAttachment {
+  string file_id = 1;
+  string name = 2;
+  string content_type = 3;
+  int64 size_bytes = 4;
 }
 
 // none | in_progress | needs_review | changes_requested | approved
@@ -90,6 +102,12 @@ message ShareLink {
   // A guest's personal link names them; empty for a link anyone with it may open.
   string recipient_email = 17;
   google.protobuf.Timestamp last_viewed_at = 18;
+  // none | visible (name and time, as watermark) | session (name, email, address and time,
+  // moving across the frame) | forensic (also an invisible per-viewer mark in the picture).
+  string watermark_mode = 19;
+  // Ask the viewer's browser to keep the picture off screen captures and recordings where it
+  // can (blur on lost focus, no picture-in-picture, no right-click save). A deterrent only.
+  bool capture_deterrence = 20;
 }
 
 // A person from outside the workspace invited to one project (a collection) with a role.
@@ -129,6 +147,9 @@ message AddCommentRequest {
   int64 timecode_ms = 4;
   int64 end_ms = 5;
   repeated Stroke strokes = 6;
+  bool internal = 7;
+  // Files already uploaded through tank.files.v1 (ready), at most 10.
+  repeated string file_ids = 8;
 }
 message AddCommentResponse {
   Comment comment = 1;
@@ -193,6 +214,8 @@ message CreateShareLinkRequest {
   bool allow_download = 8;
   bool watermark = 9;
   bool show_all_versions = 10;
+  string watermark_mode = 11;
+  bool capture_deterrence = 12;
 }
 message CreateShareLinkResponse {
   ShareLink link = 1;
@@ -215,8 +238,11 @@ message UpdateShareLinkRequest {
   bool allow_download = 6;
   bool watermark = 7;
   bool revoked = 8;
-  // Which fields to apply: name, password, expires_at, allow_comments, allow_download, watermark, revoked.
+  // Which fields to apply: name, password, expires_at, allow_comments, allow_download, watermark,
+  // revoked, watermark_mode, capture_deterrence.
   repeated string update = 9;
+  string watermark_mode = 10;
+  bool capture_deterrence = 11;
 }
 message UpdateShareLinkResponse {
   ShareLink link = 1;
@@ -365,6 +391,12 @@ message OpenReviewResponse {
   // reviewer and editor guests may set approval; anyone else on a link may not.
   bool can_approve = 10;
   google.protobuf.Timestamp expires_at = 11;
+  // How to draw the watermark (ShareLink.watermark_mode) and whether to deter capture.
+  string watermark_mode = 12;
+  bool capture_deterrence = 13;
+  // The viewer's session mark for a session or forensic watermark: a short code the server
+  // can trace back to this session from a leaked frame.
+  string viewer_mark = 14;
 }
 
 message ListReviewCommentsRequest {

@@ -1,0 +1,482 @@
+syntax = "proto3";
+
+package tank.review.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// The rest of frame.io's review and workflow features (2026-12-18, frame.io/features):
+// upload links people outside the workspace send files through, branded presentations,
+// workflow tasks on assets, retention policies, a bucket of the customer's own, and the
+// mounted drive the desktop app shows. Internal-only comments, attachments on comments and
+// session / forensic watermarks are fields in review.proto.
+
+// ---- Upload links -------------------------------------------------------------------------
+
+// A link that lets somebody without an account send files into a channel's Keyframe
+// (frame.io "Request files"). What they send lands as assets, tagged with the sender's name.
+message UploadLink {
+  string id = 1;
+  string workspace_id = 2;
+  string channel_id = 3;
+  // Where uploads land; empty for the channel's Keyframe as a whole.
+  string collection_id = 4;
+  string name = 5;
+  // Shown to the sender above the drop zone.
+  string message = 6;
+  string url = 7; // full address to send
+  bool has_password = 8;
+  google.protobuf.Timestamp expires_at = 9; // unset when it never expires
+  // 0 for no limit.
+  int64 max_bytes_per_file = 10;
+  int32 max_files = 11;
+  // video, image, audio, document; empty for anything.
+  repeated string kinds = 12;
+  bool revoked = 13;
+  int32 upload_count = 14;
+  int64 bytes_received = 15;
+  string created_by = 16;
+  google.protobuf.Timestamp created_at = 17;
+  google.protobuf.Timestamp last_upload_at = 18;
+}
+
+message CreateUploadLinkRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  string collection_id = 3;
+  string name = 4;
+  string message = 5;
+  string password = 6; // empty for none
+  google.protobuf.Timestamp expires_at = 7;
+  int64 max_bytes_per_file = 8;
+  int32 max_files = 9;
+  repeated string kinds = 10;
+}
+message CreateUploadLinkResponse {
+  UploadLink link = 1;
+}
+
+message ListUploadLinksRequest {
+  string workspace_id = 1;
+  string channel_id = 2; // empty for every channel the caller is in
+}
+message ListUploadLinksResponse {
+  repeated UploadLink links = 1;
+}
+
+message RevokeUploadLinkRequest {
+  string link_id = 1;
+}
+message RevokeUploadLinkResponse {
+  UploadLink link = 1;
+}
+
+// Served without sign-in: the token is the credential.
+message OpenUploadLinkRequest {
+  string token = 1;
+  string password = 2;
+  // The sender's name and email, asked once; kept on every asset they send.
+  string sender_name = 3;
+  string sender_email = 4;
+}
+message OpenUploadLinkResponse {
+  bool needs_password = 1;
+  bool needs_name = 2;
+  // Sent back on every later call in place of the token and password.
+  string session = 3;
+  string name = 4;
+  string message = 5;
+  string workspace_name = 6;
+  int64 max_bytes_per_file = 7;
+  int32 files_left = 8; // -1 for no limit
+  repeated string kinds = 9;
+  google.protobuf.Timestamp expires_at = 10;
+}
+
+// One file through the link: the same resumable multipart upload as files.v1 media uploads.
+message StartLinkUploadRequest {
+  string session = 1;
+  string name = 2;
+  string mime = 3;
+  int64 size = 4;
+}
+message StartLinkUploadResponse {
+  string file_id = 1;
+  string upload_id = 2;
+  int64 part_size = 3;
+  int32 part_count = 4;
+}
+
+message SignLinkPartsRequest {
+  string session = 1;
+  string file_id = 2;
+  string upload_id = 3;
+  repeated int32 part_numbers = 4;
+}
+message SignLinkPartsResponse {
+  map<int32, string> part_urls = 1;
+  google.protobuf.Timestamp expires_at = 2;
+}
+
+message LinkUploadedPart {
+  int32 part_number = 1;
+  string etag = 2;
+}
+
+message FinishLinkUploadRequest {
+  string session = 1;
+  string file_id = 2;
+  string upload_id = 3;
+  repeated LinkUploadedPart parts = 4;
+}
+message FinishLinkUploadResponse {
+  // The asset made from the file.
+  string asset_id = 1;
+  int32 files_left = 2;
+}
+
+// ---- Presentations ------------------------------------------------------------------------
+
+// How a presentation looks: the workspace's brand rather than TANK's.
+message PresentationBrand {
+  string logo_file_id = 1;
+  string accent_color = 2; // #rrggbb
+  string background_color = 3; // #rrggbb
+  string header = 4;
+  string description = 5;
+  // grid | reel (one after another) | single
+  string layout = 6;
+  bool dark = 7;
+}
+
+// A hand-picked, branded showcase of assets for a client (frame.io "Presentations"): a page
+// with no comments, opened by its link like a review link.
+message Presentation {
+  string id = 1;
+  string workspace_id = 2;
+  string channel_id = 3;
+  string title = 4;
+  repeated string asset_ids = 5;
+  PresentationBrand brand = 6;
+  string url = 7;
+  bool has_password = 8;
+  google.protobuf.Timestamp expires_at = 9;
+  bool allow_download = 10;
+  bool revoked = 11;
+  int32 view_count = 12;
+  string created_by = 13;
+  google.protobuf.Timestamp created_at = 14;
+  google.protobuf.Timestamp updated_at = 15;
+}
+
+message CreatePresentationRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  string title = 3;
+  repeated string asset_ids = 4;
+  PresentationBrand brand = 5;
+  string password = 6;
+  google.protobuf.Timestamp expires_at = 7;
+  bool allow_download = 8;
+}
+message CreatePresentationResponse {
+  Presentation presentation = 1;
+}
+
+message UpdatePresentationRequest {
+  string presentation_id = 1;
+  string title = 2;
+  repeated string asset_ids = 3;
+  PresentationBrand brand = 4;
+  string password = 5;
+  google.protobuf.Timestamp expires_at = 6;
+  bool allow_download = 7;
+  bool revoked = 8;
+  // Which fields to apply: title, asset_ids, brand, password, expires_at, allow_download, revoked.
+  repeated string update = 9;
+}
+message UpdatePresentationResponse {
+  Presentation presentation = 1;
+}
+
+message ListPresentationsRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+}
+message ListPresentationsResponse {
+  repeated Presentation presentations = 1;
+}
+
+message DeletePresentationRequest {
+  string presentation_id = 1;
+}
+message DeletePresentationResponse {}
+
+// Served without sign-in.
+message OpenPresentationRequest {
+  string token = 1;
+  string password = 2;
+}
+message PresentationItem {
+  string asset_id = 1;
+  string title = 2;
+  string description = 3;
+  string kind = 4;
+  int64 duration_ms = 5;
+  string poster_url = 6;
+  // HLS playlist (signed) for video and audio; the picture for an image.
+  string play_url = 7;
+  string download_url = 8; // empty unless the presentation allows downloads
+}
+message OpenPresentationResponse {
+  bool needs_password = 1;
+  string title = 2;
+  string workspace_name = 3;
+  PresentationBrand brand = 4;
+  // A signed address for the brand's logo, when it has one.
+  string logo_url = 5;
+  repeated PresentationItem items = 6;
+}
+
+// ---- Workflow tasks -----------------------------------------------------------------------
+
+// A to-do on an asset (frame.io "Tasks"): who does it, by when, optionally from a comment.
+message AssetTask {
+  string id = 1;
+  string asset_id = 2;
+  string title = 3;
+  string assignee_id = 4; // empty for nobody yet
+  string assignee_name = 5;
+  google.protobuf.Timestamp due_at = 6;
+  bool done = 7;
+  // The comment it was made from, when it was.
+  string comment_id = 8;
+  string created_by = 9;
+  google.protobuf.Timestamp created_at = 10;
+  google.protobuf.Timestamp done_at = 11;
+  string asset_title = 12;
+}
+
+message ListAssetTasksRequest {
+  string workspace_id = 1;
+  string asset_id = 2; // empty for every asset
+  string assignee_id = 3; // "me" for the caller
+  bool include_done = 4;
+}
+message ListAssetTasksResponse {
+  repeated AssetTask tasks = 1;
+}
+
+message AddAssetTaskRequest {
+  string asset_id = 1;
+  string title = 2;
+  string assignee_id = 3;
+  google.protobuf.Timestamp due_at = 4;
+  string comment_id = 5;
+}
+message AddAssetTaskResponse {
+  AssetTask task = 1;
+}
+
+message UpdateAssetTaskRequest {
+  string task_id = 1;
+  string title = 2;
+  string assignee_id = 3;
+  google.protobuf.Timestamp due_at = 4;
+  bool done = 5;
+  // Which fields to apply: title, assignee_id, due_at, done.
+  repeated string update = 6;
+}
+message UpdateAssetTaskResponse {
+  AssetTask task = 1;
+}
+
+message DeleteAssetTaskRequest {
+  string task_id = 1;
+}
+message DeleteAssetTaskResponse {}
+
+// ---- Retention ----------------------------------------------------------------------------
+
+// How long assets are kept (frame.io "Retention policies"). The narrowest policy wins: a
+// channel's over the workspace's. Assets on a legal hold are never touched.
+message RetentionPolicy {
+  string id = 1;
+  string workspace_id = 2;
+  string channel_id = 3; // empty for the whole workspace
+  // Days after upload (or after the last change, when from_last_change).
+  int32 days = 4;
+  bool from_last_change = 5;
+  // archive (move masters to the archive tier) | delete (to the trash, then gone after 30 days)
+  string action = 6;
+  // Only these kinds; empty for every kind.
+  repeated string kinds = 7;
+  // Assets with any of these approval statuses are kept; e.g. approved.
+  repeated string keep_statuses = 8;
+  bool enabled = 9;
+  string updated_by = 10;
+  google.protobuf.Timestamp updated_at = 11;
+  // How many assets the policy would act on at its next run, and when that is.
+  int32 due_count = 12;
+  google.protobuf.Timestamp next_run_at = 13;
+}
+
+message ListRetentionPoliciesRequest {
+  string workspace_id = 1;
+}
+message ListRetentionPoliciesResponse {
+  repeated RetentionPolicy policies = 1;
+}
+
+message SetRetentionPolicyRequest {
+  // An empty id makes one.
+  RetentionPolicy policy = 1;
+}
+message SetRetentionPolicyResponse {
+  RetentionPolicy policy = 1;
+}
+
+message DeleteRetentionPolicyRequest {
+  string policy_id = 1;
+}
+message DeleteRetentionPolicyResponse {}
+
+// Keep one asset whatever the policy says.
+message SetLegalHoldRequest {
+  string asset_id = 1;
+  bool hold = 2;
+}
+message SetLegalHoldResponse {
+  bool hold = 1;
+}
+
+// ---- Bring your own bucket ----------------------------------------------------------------
+
+// A bucket the customer owns that the workspace's masters live in (frame.io "Bring your own
+// storage"). TANK reaches it through a role it assumes with the external id; it never holds a key.
+message StorageTarget {
+  string workspace_id = 1;
+  string provider = 2; // s3
+  string bucket = 3;
+  string region = 4;
+  string prefix = 5;
+  string role_arn = 6;
+  // What the customer puts in the role's trust policy; made by TANK, shown to copy.
+  string external_id = 7;
+  // unverified | verified | failed
+  string state = 8;
+  string error = 9;
+  google.protobuf.Timestamp verified_at = 10;
+  // New uploads go to the bucket once verified and enabled; existing ones stay where they are.
+  bool enabled = 11;
+  // The trust policy and bucket policy to paste, filled in.
+  string trust_policy_json = 12;
+  string bucket_policy_json = 13;
+}
+
+message GetStorageTargetRequest {
+  string workspace_id = 1;
+}
+message GetStorageTargetResponse {
+  // Unset when the workspace stores in TANK's bucket; external_id and the policies are still
+  // filled in, ready to set one up.
+  StorageTarget target = 1;
+}
+
+message SetStorageTargetRequest {
+  string workspace_id = 1;
+  string bucket = 2;
+  string region = 3;
+  string prefix = 4;
+  string role_arn = 5;
+  bool enabled = 6;
+}
+message SetStorageTargetResponse {
+  StorageTarget target = 1;
+}
+
+// Assume the role, write, read and delete one small object, and say what failed.
+message VerifyStorageTargetRequest {
+  string workspace_id = 1;
+}
+message VerifyStorageTargetResponse {
+  StorageTarget target = 1;
+}
+
+message RemoveStorageTargetRequest {
+  string workspace_id = 1;
+}
+message RemoveStorageTargetResponse {}
+
+// ---- Mounted drive ------------------------------------------------------------------------
+
+// The desktop app mounts Keyframe as a drive over WebDAV at drive_url, signed in with a
+// token made here (never the person's password). Folders are channels, then collections.
+message DriveAccess {
+  string drive_url = 1;
+  string username = 2;
+  // Shown once, when made.
+  string token = 3;
+  string token_id = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp last_used_at = 6;
+  // read | read_write
+  string mode = 7;
+}
+
+message CreateDriveAccessRequest {
+  string workspace_id = 1;
+  string mode = 2;
+  // Names the token in the list, e.g. "Robby's MacBook".
+  string device_name = 3;
+}
+message CreateDriveAccessResponse {
+  DriveAccess access = 1;
+}
+
+message ListDriveAccessRequest {
+  string workspace_id = 1;
+}
+message ListDriveAccessResponse {
+  repeated DriveAccess access = 1; // token is empty here
+}
+
+message RevokeDriveAccessRequest {
+  string workspace_id = 1;
+  string token_id = 2;
+}
+message RevokeDriveAccessResponse {}
+
+// For people in the workspace.
+service CollabService {
+  rpc CreateUploadLink(CreateUploadLinkRequest) returns (CreateUploadLinkResponse);
+  rpc ListUploadLinks(ListUploadLinksRequest) returns (ListUploadLinksResponse);
+  rpc RevokeUploadLink(RevokeUploadLinkRequest) returns (RevokeUploadLinkResponse);
+  rpc CreatePresentation(CreatePresentationRequest) returns (CreatePresentationResponse);
+  rpc UpdatePresentation(UpdatePresentationRequest) returns (UpdatePresentationResponse);
+  rpc ListPresentations(ListPresentationsRequest) returns (ListPresentationsResponse);
+  rpc DeletePresentation(DeletePresentationRequest) returns (DeletePresentationResponse);
+  rpc ListAssetTasks(ListAssetTasksRequest) returns (ListAssetTasksResponse);
+  rpc AddAssetTask(AddAssetTaskRequest) returns (AddAssetTaskResponse);
+  rpc UpdateAssetTask(UpdateAssetTaskRequest) returns (UpdateAssetTaskResponse);
+  rpc DeleteAssetTask(DeleteAssetTaskRequest) returns (DeleteAssetTaskResponse);
+  rpc ListRetentionPolicies(ListRetentionPoliciesRequest) returns (ListRetentionPoliciesResponse);
+  rpc SetRetentionPolicy(SetRetentionPolicyRequest) returns (SetRetentionPolicyResponse);
+  rpc DeleteRetentionPolicy(DeleteRetentionPolicyRequest) returns (DeleteRetentionPolicyResponse);
+  rpc SetLegalHold(SetLegalHoldRequest) returns (SetLegalHoldResponse);
+  rpc GetStorageTarget(GetStorageTargetRequest) returns (GetStorageTargetResponse);
+  rpc SetStorageTarget(SetStorageTargetRequest) returns (SetStorageTargetResponse);
+  rpc VerifyStorageTarget(VerifyStorageTargetRequest) returns (VerifyStorageTargetResponse);
+  rpc RemoveStorageTarget(RemoveStorageTargetRequest) returns (RemoveStorageTargetResponse);
+  rpc CreateDriveAccess(CreateDriveAccessRequest) returns (CreateDriveAccessResponse);
+  rpc ListDriveAccess(ListDriveAccessRequest) returns (ListDriveAccessResponse);
+  rpc RevokeDriveAccess(RevokeDriveAccessRequest) returns (RevokeDriveAccessResponse);
+}
+
+// Served without sign-in: upload links and presentations.
+service PublicCollabService {
+  rpc OpenUploadLink(OpenUploadLinkRequest) returns (OpenUploadLinkResponse);
+  rpc StartLinkUpload(StartLinkUploadRequest) returns (StartLinkUploadResponse);
+  rpc SignLinkParts(SignLinkPartsRequest) returns (SignLinkPartsResponse);
+  rpc FinishLinkUpload(FinishLinkUploadRequest) returns (FinishLinkUploadResponse);
+  rpc OpenPresentation(OpenPresentationRequest) returns (OpenPresentationResponse);
+}

@@ -33,7 +33,7 @@ class Stroke(_message.Message):
     def __init__(self, tool: _Optional[str] = ..., color: _Optional[str] = ..., width: _Optional[float] = ..., points: _Optional[_Iterable[float]] = ...) -> None: ...
 
 class Comment(_message.Message):
-    __slots__ = ("id", "asset_id", "parent_id", "body", "timecode_ms", "end_ms", "strokes", "author_id", "author_name", "guest", "resolved", "created_at", "updated_at", "version", "neural")
+    __slots__ = ("id", "asset_id", "parent_id", "body", "timecode_ms", "end_ms", "strokes", "author_id", "author_name", "guest", "resolved", "created_at", "updated_at", "version", "neural", "internal", "attachments")
     ID_FIELD_NUMBER: _ClassVar[int]
     ASSET_ID_FIELD_NUMBER: _ClassVar[int]
     PARENT_ID_FIELD_NUMBER: _ClassVar[int]
@@ -49,6 +49,8 @@ class Comment(_message.Message):
     UPDATED_AT_FIELD_NUMBER: _ClassVar[int]
     VERSION_FIELD_NUMBER: _ClassVar[int]
     NEURAL_FIELD_NUMBER: _ClassVar[int]
+    INTERNAL_FIELD_NUMBER: _ClassVar[int]
+    ATTACHMENTS_FIELD_NUMBER: _ClassVar[int]
     id: str
     asset_id: str
     parent_id: str
@@ -64,7 +66,21 @@ class Comment(_message.Message):
     updated_at: _timestamp_pb2.Timestamp
     version: int
     neural: bool
-    def __init__(self, id: _Optional[str] = ..., asset_id: _Optional[str] = ..., parent_id: _Optional[str] = ..., body: _Optional[str] = ..., timecode_ms: _Optional[int] = ..., end_ms: _Optional[int] = ..., strokes: _Optional[_Iterable[_Union[Stroke, _Mapping]]] = ..., author_id: _Optional[str] = ..., author_name: _Optional[str] = ..., guest: bool = ..., resolved: bool = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., version: _Optional[int] = ..., neural: bool = ...) -> None: ...
+    internal: bool
+    attachments: _containers.RepeatedCompositeFieldContainer[CommentAttachment]
+    def __init__(self, id: _Optional[str] = ..., asset_id: _Optional[str] = ..., parent_id: _Optional[str] = ..., body: _Optional[str] = ..., timecode_ms: _Optional[int] = ..., end_ms: _Optional[int] = ..., strokes: _Optional[_Iterable[_Union[Stroke, _Mapping]]] = ..., author_id: _Optional[str] = ..., author_name: _Optional[str] = ..., guest: bool = ..., resolved: bool = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., version: _Optional[int] = ..., neural: bool = ..., internal: bool = ..., attachments: _Optional[_Iterable[_Union[CommentAttachment, _Mapping]]] = ...) -> None: ...
+
+class CommentAttachment(_message.Message):
+    __slots__ = ("file_id", "name", "content_type", "size_bytes")
+    FILE_ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    CONTENT_TYPE_FIELD_NUMBER: _ClassVar[int]
+    SIZE_BYTES_FIELD_NUMBER: _ClassVar[int]
+    file_id: str
+    name: str
+    content_type: str
+    size_bytes: int
+    def __init__(self, file_id: _Optional[str] = ..., name: _Optional[str] = ..., content_type: _Optional[str] = ..., size_bytes: _Optional[int] = ...) -> None: ...
 
 class Approval(_message.Message):
     __slots__ = ("asset_id", "status", "set_by", "set_by_name", "set_at")
@@ -111,7 +127,7 @@ class VersionStack(_message.Message):
     def __init__(self, id: _Optional[str] = ..., versions: _Optional[_Iterable[_Union[Version, _Mapping]]] = ...) -> None: ...
 
 class ShareLink(_message.Message):
-    __slots__ = ("id", "workspace_id", "asset_ids", "collection_id", "name", "url", "has_password", "expires_at", "allow_comments", "allow_download", "watermark", "show_all_versions", "revoked", "view_count", "created_by", "created_at", "recipient_email", "last_viewed_at")
+    __slots__ = ("id", "workspace_id", "asset_ids", "collection_id", "name", "url", "has_password", "expires_at", "allow_comments", "allow_download", "watermark", "show_all_versions", "revoked", "view_count", "created_by", "created_at", "recipient_email", "last_viewed_at", "watermark_mode", "capture_deterrence")
     ID_FIELD_NUMBER: _ClassVar[int]
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     ASSET_IDS_FIELD_NUMBER: _ClassVar[int]
@@ -130,6 +146,8 @@ class ShareLink(_message.Message):
     CREATED_AT_FIELD_NUMBER: _ClassVar[int]
     RECIPIENT_EMAIL_FIELD_NUMBER: _ClassVar[int]
     LAST_VIEWED_AT_FIELD_NUMBER: _ClassVar[int]
+    WATERMARK_MODE_FIELD_NUMBER: _ClassVar[int]
+    CAPTURE_DETERRENCE_FIELD_NUMBER: _ClassVar[int]
     id: str
     workspace_id: str
     asset_ids: _containers.RepeatedScalarFieldContainer[str]
@@ -148,7 +166,9 @@ class ShareLink(_message.Message):
     created_at: _timestamp_pb2.Timestamp
     recipient_email: str
     last_viewed_at: _timestamp_pb2.Timestamp
-    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., asset_ids: _Optional[_Iterable[str]] = ..., collection_id: _Optional[str] = ..., name: _Optional[str] = ..., url: _Optional[str] = ..., has_password: bool = ..., expires_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., allow_comments: bool = ..., allow_download: bool = ..., watermark: bool = ..., show_all_versions: bool = ..., revoked: bool = ..., view_count: _Optional[int] = ..., created_by: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., recipient_email: _Optional[str] = ..., last_viewed_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    watermark_mode: str
+    capture_deterrence: bool
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., asset_ids: _Optional[_Iterable[str]] = ..., collection_id: _Optional[str] = ..., name: _Optional[str] = ..., url: _Optional[str] = ..., has_password: bool = ..., expires_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., allow_comments: bool = ..., allow_download: bool = ..., watermark: bool = ..., show_all_versions: bool = ..., revoked: bool = ..., view_count: _Optional[int] = ..., created_by: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., recipient_email: _Optional[str] = ..., last_viewed_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., watermark_mode: _Optional[str] = ..., capture_deterrence: bool = ...) -> None: ...
 
 class Guest(_message.Message):
     __slots__ = ("id", "collection_id", "email", "name", "role", "invited_by", "invited_at", "last_seen_at", "link_url")
@@ -199,20 +219,24 @@ class ListCommentsResponse(_message.Message):
     def __init__(self, comments: _Optional[_Iterable[_Union[Comment, _Mapping]]] = ...) -> None: ...
 
 class AddCommentRequest(_message.Message):
-    __slots__ = ("asset_id", "parent_id", "body", "timecode_ms", "end_ms", "strokes")
+    __slots__ = ("asset_id", "parent_id", "body", "timecode_ms", "end_ms", "strokes", "internal", "file_ids")
     ASSET_ID_FIELD_NUMBER: _ClassVar[int]
     PARENT_ID_FIELD_NUMBER: _ClassVar[int]
     BODY_FIELD_NUMBER: _ClassVar[int]
     TIMECODE_MS_FIELD_NUMBER: _ClassVar[int]
     END_MS_FIELD_NUMBER: _ClassVar[int]
     STROKES_FIELD_NUMBER: _ClassVar[int]
+    INTERNAL_FIELD_NUMBER: _ClassVar[int]
+    FILE_IDS_FIELD_NUMBER: _ClassVar[int]
     asset_id: str
     parent_id: str
     body: str
     timecode_ms: int
     end_ms: int
     strokes: _containers.RepeatedCompositeFieldContainer[Stroke]
-    def __init__(self, asset_id: _Optional[str] = ..., parent_id: _Optional[str] = ..., body: _Optional[str] = ..., timecode_ms: _Optional[int] = ..., end_ms: _Optional[int] = ..., strokes: _Optional[_Iterable[_Union[Stroke, _Mapping]]] = ...) -> None: ...
+    internal: bool
+    file_ids: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, asset_id: _Optional[str] = ..., parent_id: _Optional[str] = ..., body: _Optional[str] = ..., timecode_ms: _Optional[int] = ..., end_ms: _Optional[int] = ..., strokes: _Optional[_Iterable[_Union[Stroke, _Mapping]]] = ..., internal: bool = ..., file_ids: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class AddCommentResponse(_message.Message):
     __slots__ = ("comment",)
@@ -301,7 +325,7 @@ class RemoveVersionResponse(_message.Message):
     def __init__(self, stack: _Optional[_Union[VersionStack, _Mapping]] = ...) -> None: ...
 
 class CreateShareLinkRequest(_message.Message):
-    __slots__ = ("workspace_id", "asset_ids", "collection_id", "name", "password", "expires_at", "allow_comments", "allow_download", "watermark", "show_all_versions")
+    __slots__ = ("workspace_id", "asset_ids", "collection_id", "name", "password", "expires_at", "allow_comments", "allow_download", "watermark", "show_all_versions", "watermark_mode", "capture_deterrence")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     ASSET_IDS_FIELD_NUMBER: _ClassVar[int]
     COLLECTION_ID_FIELD_NUMBER: _ClassVar[int]
@@ -312,6 +336,8 @@ class CreateShareLinkRequest(_message.Message):
     ALLOW_DOWNLOAD_FIELD_NUMBER: _ClassVar[int]
     WATERMARK_FIELD_NUMBER: _ClassVar[int]
     SHOW_ALL_VERSIONS_FIELD_NUMBER: _ClassVar[int]
+    WATERMARK_MODE_FIELD_NUMBER: _ClassVar[int]
+    CAPTURE_DETERRENCE_FIELD_NUMBER: _ClassVar[int]
     workspace_id: str
     asset_ids: _containers.RepeatedScalarFieldContainer[str]
     collection_id: str
@@ -322,7 +348,9 @@ class CreateShareLinkRequest(_message.Message):
     allow_download: bool
     watermark: bool
     show_all_versions: bool
-    def __init__(self, workspace_id: _Optional[str] = ..., asset_ids: _Optional[_Iterable[str]] = ..., collection_id: _Optional[str] = ..., name: _Optional[str] = ..., password: _Optional[str] = ..., expires_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., allow_comments: bool = ..., allow_download: bool = ..., watermark: bool = ..., show_all_versions: bool = ...) -> None: ...
+    watermark_mode: str
+    capture_deterrence: bool
+    def __init__(self, workspace_id: _Optional[str] = ..., asset_ids: _Optional[_Iterable[str]] = ..., collection_id: _Optional[str] = ..., name: _Optional[str] = ..., password: _Optional[str] = ..., expires_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., allow_comments: bool = ..., allow_download: bool = ..., watermark: bool = ..., show_all_versions: bool = ..., watermark_mode: _Optional[str] = ..., capture_deterrence: bool = ...) -> None: ...
 
 class CreateShareLinkResponse(_message.Message):
     __slots__ = ("link",)
@@ -345,7 +373,7 @@ class ListShareLinksResponse(_message.Message):
     def __init__(self, links: _Optional[_Iterable[_Union[ShareLink, _Mapping]]] = ...) -> None: ...
 
 class UpdateShareLinkRequest(_message.Message):
-    __slots__ = ("link_id", "name", "password", "expires_at", "allow_comments", "allow_download", "watermark", "revoked", "update")
+    __slots__ = ("link_id", "name", "password", "expires_at", "allow_comments", "allow_download", "watermark", "revoked", "update", "watermark_mode", "capture_deterrence")
     LINK_ID_FIELD_NUMBER: _ClassVar[int]
     NAME_FIELD_NUMBER: _ClassVar[int]
     PASSWORD_FIELD_NUMBER: _ClassVar[int]
@@ -355,6 +383,8 @@ class UpdateShareLinkRequest(_message.Message):
     WATERMARK_FIELD_NUMBER: _ClassVar[int]
     REVOKED_FIELD_NUMBER: _ClassVar[int]
     UPDATE_FIELD_NUMBER: _ClassVar[int]
+    WATERMARK_MODE_FIELD_NUMBER: _ClassVar[int]
+    CAPTURE_DETERRENCE_FIELD_NUMBER: _ClassVar[int]
     link_id: str
     name: str
     password: str
@@ -364,7 +394,9 @@ class UpdateShareLinkRequest(_message.Message):
     watermark: bool
     revoked: bool
     update: _containers.RepeatedScalarFieldContainer[str]
-    def __init__(self, link_id: _Optional[str] = ..., name: _Optional[str] = ..., password: _Optional[str] = ..., expires_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., allow_comments: bool = ..., allow_download: bool = ..., watermark: bool = ..., revoked: bool = ..., update: _Optional[_Iterable[str]] = ...) -> None: ...
+    watermark_mode: str
+    capture_deterrence: bool
+    def __init__(self, link_id: _Optional[str] = ..., name: _Optional[str] = ..., password: _Optional[str] = ..., expires_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., allow_comments: bool = ..., allow_download: bool = ..., watermark: bool = ..., revoked: bool = ..., update: _Optional[_Iterable[str]] = ..., watermark_mode: _Optional[str] = ..., capture_deterrence: bool = ...) -> None: ...
 
 class UpdateShareLinkResponse(_message.Message):
     __slots__ = ("link",)
@@ -533,7 +565,7 @@ class OpenReviewRequest(_message.Message):
     def __init__(self, token: _Optional[str] = ..., password: _Optional[str] = ..., name: _Optional[str] = ..., email: _Optional[str] = ...) -> None: ...
 
 class OpenReviewResponse(_message.Message):
-    __slots__ = ("needs_password", "needs_name", "session", "name", "workspace_name", "assets", "allow_comments", "allow_download", "watermark", "can_approve", "expires_at")
+    __slots__ = ("needs_password", "needs_name", "session", "name", "workspace_name", "assets", "allow_comments", "allow_download", "watermark", "can_approve", "expires_at", "watermark_mode", "capture_deterrence", "viewer_mark")
     NEEDS_PASSWORD_FIELD_NUMBER: _ClassVar[int]
     NEEDS_NAME_FIELD_NUMBER: _ClassVar[int]
     SESSION_FIELD_NUMBER: _ClassVar[int]
@@ -545,6 +577,9 @@ class OpenReviewResponse(_message.Message):
     WATERMARK_FIELD_NUMBER: _ClassVar[int]
     CAN_APPROVE_FIELD_NUMBER: _ClassVar[int]
     EXPIRES_AT_FIELD_NUMBER: _ClassVar[int]
+    WATERMARK_MODE_FIELD_NUMBER: _ClassVar[int]
+    CAPTURE_DETERRENCE_FIELD_NUMBER: _ClassVar[int]
+    VIEWER_MARK_FIELD_NUMBER: _ClassVar[int]
     needs_password: bool
     needs_name: bool
     session: str
@@ -556,7 +591,10 @@ class OpenReviewResponse(_message.Message):
     watermark: str
     can_approve: bool
     expires_at: _timestamp_pb2.Timestamp
-    def __init__(self, needs_password: bool = ..., needs_name: bool = ..., session: _Optional[str] = ..., name: _Optional[str] = ..., workspace_name: _Optional[str] = ..., assets: _Optional[_Iterable[_Union[ReviewAsset, _Mapping]]] = ..., allow_comments: bool = ..., allow_download: bool = ..., watermark: _Optional[str] = ..., can_approve: bool = ..., expires_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    watermark_mode: str
+    capture_deterrence: bool
+    viewer_mark: str
+    def __init__(self, needs_password: bool = ..., needs_name: bool = ..., session: _Optional[str] = ..., name: _Optional[str] = ..., workspace_name: _Optional[str] = ..., assets: _Optional[_Iterable[_Union[ReviewAsset, _Mapping]]] = ..., allow_comments: bool = ..., allow_download: bool = ..., watermark: _Optional[str] = ..., can_approve: bool = ..., expires_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., watermark_mode: _Optional[str] = ..., capture_deterrence: bool = ..., viewer_mark: _Optional[str] = ...) -> None: ...
 
 class ListReviewCommentsRequest(_message.Message):
     __slots__ = ("session", "asset_id")
