@@ -537,6 +537,17 @@ message GetGuestSharedBoardResponse {
   repeated tank.board.v1.BoardObject objects = 4;
   repeated BoardPresence pointers = 5;        // everyone's pointer in it now
 }
+// An admitted guest's view of the Library clip on the stage: watch only, polled while the
+// meeting runs. A guest cannot read the Library, so the reply carries the clip's own signed
+// playback, and server_time lets the guest place the playhead without trusting its clock.
+message GetGuestSharedAssetRequest { string token = 1; }
+message GetGuestSharedAssetResponse {
+  SharedAsset shared_asset = 1;               // empty when no clip is on the stage
+  string playback_url = 2;                    // signed HLS, short-lived; ask again before expires_at
+  string thumbnail_url = 3;
+  google.protobuf.Timestamp expires_at = 4;   // when playback_url stops working
+  google.protobuf.Timestamp server_time = 5;
+}
 message BoardPresence {
   string user_id = 1;
   string guest_id = 2;
@@ -814,4 +825,5 @@ service GuestService {
   rpc GetAdmission(GetAdmissionRequest) returns (GetAdmissionResponse);
   rpc SendGuestLiveAudio(SendGuestLiveAudioRequest) returns (SendGuestLiveAudioResponse);
   rpc GetGuestSharedBoard(GetGuestSharedBoardRequest) returns (GetGuestSharedBoardResponse);
+  rpc GetGuestSharedAsset(GetGuestSharedAssetRequest) returns (GetGuestSharedAssetResponse);
 }

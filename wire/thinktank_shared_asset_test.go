@@ -29,3 +29,24 @@ func TestThinkTankSharedAssetSurvivesTheWire(t *testing.T) {
 		t.Fatalf("shared asset lost: %v", got)
 	}
 }
+
+// A guest from the outside link sees the clip on the stage: its playhead and its own signed
+// playback, since a guest cannot read the Library.
+func TestGuestSharedAssetSurvivesTheWire(t *testing.T) {
+	if thinktankv1connect.GuestServiceGetGuestSharedAssetProcedure == "" {
+		t.Fatal("no guest shared asset call")
+	}
+	at := timestamppb.New(timestamppb.Now().AsTime().Truncate(1e9))
+	got := roundTrip(t, &thinktankv1.GetGuestSharedAssetResponse{
+		SharedAsset: &thinktankv1.SharedAsset{AssetId: "a1", Title: "Harbour week", PositionMs: 102000, Playing: true, MovedAt: at, DurationMs: 180000},
+		PlaybackUrl: "https://cdn.example/a1/index.m3u8?sig=x", ThumbnailUrl: "https://cdn.example/a1/poster.jpg",
+		ExpiresAt: at, ServerTime: at,
+	}, &thinktankv1.GetGuestSharedAssetResponse{})
+	if got.GetSharedAsset().GetPositionMs() != 102000 || !got.GetSharedAsset().GetPlaying() || got.GetPlaybackUrl() == "" || got.GetThumbnailUrl() == "" || !got.GetServerTime().AsTime().Equal(at.AsTime()) || !got.GetExpiresAt().AsTime().Equal(at.AsTime()) {
+		t.Fatalf("guest shared asset lost: %v", got)
+	}
+	req := roundTrip(t, &thinktankv1.GetGuestSharedAssetRequest{Token: "tok"}, &thinktankv1.GetGuestSharedAssetRequest{})
+	if req.GetToken() != "tok" {
+		t.Fatalf("token lost: %v", req)
+	}
+}

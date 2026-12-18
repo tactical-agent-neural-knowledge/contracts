@@ -1224,6 +1224,26 @@ class GetGuestSharedBoardResponse(_message.Message):
     pointers: _containers.RepeatedCompositeFieldContainer[BoardPresence]
     def __init__(self, shared_board: _Optional[_Union[SharedBoard, _Mapping]] = ..., version: _Optional[int] = ..., changed: bool = ..., objects: _Optional[_Iterable[_Union[_board_pb2.BoardObject, _Mapping]]] = ..., pointers: _Optional[_Iterable[_Union[BoardPresence, _Mapping]]] = ...) -> None: ...
 
+class GetGuestSharedAssetRequest(_message.Message):
+    __slots__ = ("token",)
+    TOKEN_FIELD_NUMBER: _ClassVar[int]
+    token: str
+    def __init__(self, token: _Optional[str] = ...) -> None: ...
+
+class GetGuestSharedAssetResponse(_message.Message):
+    __slots__ = ("shared_asset", "playback_url", "thumbnail_url", "expires_at", "server_time")
+    SHARED_ASSET_FIELD_NUMBER: _ClassVar[int]
+    PLAYBACK_URL_FIELD_NUMBER: _ClassVar[int]
+    THUMBNAIL_URL_FIELD_NUMBER: _ClassVar[int]
+    EXPIRES_AT_FIELD_NUMBER: _ClassVar[int]
+    SERVER_TIME_FIELD_NUMBER: _ClassVar[int]
+    shared_asset: SharedAsset
+    playback_url: str
+    thumbnail_url: str
+    expires_at: _timestamp_pb2.Timestamp
+    server_time: _timestamp_pb2.Timestamp
+    def __init__(self, shared_asset: _Optional[_Union[SharedAsset, _Mapping]] = ..., playback_url: _Optional[str] = ..., thumbnail_url: _Optional[str] = ..., expires_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., server_time: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
 class BoardPresence(_message.Message):
     __slots__ = ("user_id", "guest_id", "name", "x", "y")
     USER_ID_FIELD_NUMBER: _ClassVar[int]
