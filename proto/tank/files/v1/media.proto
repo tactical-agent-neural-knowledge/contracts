@@ -131,6 +131,32 @@ message GetStorageUsageResponse {
   google.protobuf.Timestamp as_of = 5;
   // Bytes above quota_bytes this month, which the plan bills as overage.
   int64 overage_bytes = 6;
+  // The Neural video add-on this calendar month: what was used, what the plan includes and the cap.
+  NeuralVideoUsage neural_video = 7;
+}
+
+// Neural video use this calendar month; cents are past the allowance, at the add-on's prices.
+message NeuralVideoUsage {
+  int64 footage_ms = 1;
+  int64 included_footage_ms = 2;
+  int64 render_ms = 3;
+  int64 included_render_ms = 4;
+  int64 ordered_cuts = 5;
+  int64 included_ordered_cuts = 6;
+  int64 charged_cents = 7;
+  // The monthly spend cap; Neural video stops once charged_cents reaches it. 0 stops it past the allowance.
+  int64 cap_cents = 8;
+  // Whether the caller may change the cap (owners and admins).
+  bool can_set_cap = 9;
+}
+
+// Sets the workspace's monthly cap on Neural video spend; owners and admins only.
+message SetNeuralVideoCapRequest {
+  string workspace_id = 1;
+  int64 cap_cents = 2;
+}
+message SetNeuralVideoCapResponse {
+  NeuralVideoUsage neural_video = 1;
 }
 
 // Playback of a video's HLS proxy through the signed CDN, for someone who may read the file.
@@ -162,5 +188,6 @@ service MediaService {
   rpc ArchiveMedia(ArchiveMediaRequest) returns (ArchiveMediaResponse);
   rpc RestoreMedia(RestoreMediaRequest) returns (RestoreMediaResponse);
   rpc GetStorageUsage(GetStorageUsageRequest) returns (GetStorageUsageResponse);
+  rpc SetNeuralVideoCap(SetNeuralVideoCapRequest) returns (SetNeuralVideoCapResponse);
   rpc GetPlayback(GetPlaybackRequest) returns (GetPlaybackResponse);
 }

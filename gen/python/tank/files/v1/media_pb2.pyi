@@ -199,20 +199,58 @@ class GetStorageUsageRequest(_message.Message):
     def __init__(self, workspace_id: _Optional[str] = ...) -> None: ...
 
 class GetStorageUsageResponse(_message.Message):
-    __slots__ = ("tiers", "bytes_total", "quota_bytes", "egress_bytes_month", "as_of", "overage_bytes")
+    __slots__ = ("tiers", "bytes_total", "quota_bytes", "egress_bytes_month", "as_of", "overage_bytes", "neural_video")
     TIERS_FIELD_NUMBER: _ClassVar[int]
     BYTES_TOTAL_FIELD_NUMBER: _ClassVar[int]
     QUOTA_BYTES_FIELD_NUMBER: _ClassVar[int]
     EGRESS_BYTES_MONTH_FIELD_NUMBER: _ClassVar[int]
     AS_OF_FIELD_NUMBER: _ClassVar[int]
     OVERAGE_BYTES_FIELD_NUMBER: _ClassVar[int]
+    NEURAL_VIDEO_FIELD_NUMBER: _ClassVar[int]
     tiers: _containers.RepeatedCompositeFieldContainer[StorageTierUsage]
     bytes_total: int
     quota_bytes: int
     egress_bytes_month: int
     as_of: _timestamp_pb2.Timestamp
     overage_bytes: int
-    def __init__(self, tiers: _Optional[_Iterable[_Union[StorageTierUsage, _Mapping]]] = ..., bytes_total: _Optional[int] = ..., quota_bytes: _Optional[int] = ..., egress_bytes_month: _Optional[int] = ..., as_of: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., overage_bytes: _Optional[int] = ...) -> None: ...
+    neural_video: NeuralVideoUsage
+    def __init__(self, tiers: _Optional[_Iterable[_Union[StorageTierUsage, _Mapping]]] = ..., bytes_total: _Optional[int] = ..., quota_bytes: _Optional[int] = ..., egress_bytes_month: _Optional[int] = ..., as_of: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., overage_bytes: _Optional[int] = ..., neural_video: _Optional[_Union[NeuralVideoUsage, _Mapping]] = ...) -> None: ...
+
+class NeuralVideoUsage(_message.Message):
+    __slots__ = ("footage_ms", "included_footage_ms", "render_ms", "included_render_ms", "ordered_cuts", "included_ordered_cuts", "charged_cents", "cap_cents", "can_set_cap")
+    FOOTAGE_MS_FIELD_NUMBER: _ClassVar[int]
+    INCLUDED_FOOTAGE_MS_FIELD_NUMBER: _ClassVar[int]
+    RENDER_MS_FIELD_NUMBER: _ClassVar[int]
+    INCLUDED_RENDER_MS_FIELD_NUMBER: _ClassVar[int]
+    ORDERED_CUTS_FIELD_NUMBER: _ClassVar[int]
+    INCLUDED_ORDERED_CUTS_FIELD_NUMBER: _ClassVar[int]
+    CHARGED_CENTS_FIELD_NUMBER: _ClassVar[int]
+    CAP_CENTS_FIELD_NUMBER: _ClassVar[int]
+    CAN_SET_CAP_FIELD_NUMBER: _ClassVar[int]
+    footage_ms: int
+    included_footage_ms: int
+    render_ms: int
+    included_render_ms: int
+    ordered_cuts: int
+    included_ordered_cuts: int
+    charged_cents: int
+    cap_cents: int
+    can_set_cap: bool
+    def __init__(self, footage_ms: _Optional[int] = ..., included_footage_ms: _Optional[int] = ..., render_ms: _Optional[int] = ..., included_render_ms: _Optional[int] = ..., ordered_cuts: _Optional[int] = ..., included_ordered_cuts: _Optional[int] = ..., charged_cents: _Optional[int] = ..., cap_cents: _Optional[int] = ..., can_set_cap: bool = ...) -> None: ...
+
+class SetNeuralVideoCapRequest(_message.Message):
+    __slots__ = ("workspace_id", "cap_cents")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    CAP_CENTS_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    cap_cents: int
+    def __init__(self, workspace_id: _Optional[str] = ..., cap_cents: _Optional[int] = ...) -> None: ...
+
+class SetNeuralVideoCapResponse(_message.Message):
+    __slots__ = ("neural_video",)
+    NEURAL_VIDEO_FIELD_NUMBER: _ClassVar[int]
+    neural_video: NeuralVideoUsage
+    def __init__(self, neural_video: _Optional[_Union[NeuralVideoUsage, _Mapping]] = ...) -> None: ...
 
 class GetPlaybackRequest(_message.Message):
     __slots__ = ("file_id", "rendition")

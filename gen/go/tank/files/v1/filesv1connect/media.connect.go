@@ -63,6 +63,9 @@ const (
 	// MediaServiceGetStorageUsageProcedure is the fully-qualified name of the MediaService's
 	// GetStorageUsage RPC.
 	MediaServiceGetStorageUsageProcedure = "/tank.files.v1.MediaService/GetStorageUsage"
+	// MediaServiceSetNeuralVideoCapProcedure is the fully-qualified name of the MediaService's
+	// SetNeuralVideoCap RPC.
+	MediaServiceSetNeuralVideoCapProcedure = "/tank.files.v1.MediaService/SetNeuralVideoCap"
 	// MediaServiceGetPlaybackProcedure is the fully-qualified name of the MediaService's GetPlayback
 	// RPC.
 	MediaServiceGetPlaybackProcedure = "/tank.files.v1.MediaService/GetPlayback"
@@ -80,6 +83,7 @@ type MediaServiceClient interface {
 	ArchiveMedia(context.Context, *connect.Request[v1.ArchiveMediaRequest]) (*connect.Response[v1.ArchiveMediaResponse], error)
 	RestoreMedia(context.Context, *connect.Request[v1.RestoreMediaRequest]) (*connect.Response[v1.RestoreMediaResponse], error)
 	GetStorageUsage(context.Context, *connect.Request[v1.GetStorageUsageRequest]) (*connect.Response[v1.GetStorageUsageResponse], error)
+	SetNeuralVideoCap(context.Context, *connect.Request[v1.SetNeuralVideoCapRequest]) (*connect.Response[v1.SetNeuralVideoCapResponse], error)
 	GetPlayback(context.Context, *connect.Request[v1.GetPlaybackRequest]) (*connect.Response[v1.GetPlaybackResponse], error)
 }
 
@@ -154,6 +158,12 @@ func NewMediaServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			connect.WithSchema(mediaServiceMethods.ByName("GetStorageUsage")),
 			connect.WithClientOptions(opts...),
 		),
+		setNeuralVideoCap: connect.NewClient[v1.SetNeuralVideoCapRequest, v1.SetNeuralVideoCapResponse](
+			httpClient,
+			baseURL+MediaServiceSetNeuralVideoCapProcedure,
+			connect.WithSchema(mediaServiceMethods.ByName("SetNeuralVideoCap")),
+			connect.WithClientOptions(opts...),
+		),
 		getPlayback: connect.NewClient[v1.GetPlaybackRequest, v1.GetPlaybackResponse](
 			httpClient,
 			baseURL+MediaServiceGetPlaybackProcedure,
@@ -175,6 +185,7 @@ type mediaServiceClient struct {
 	archiveMedia        *connect.Client[v1.ArchiveMediaRequest, v1.ArchiveMediaResponse]
 	restoreMedia        *connect.Client[v1.RestoreMediaRequest, v1.RestoreMediaResponse]
 	getStorageUsage     *connect.Client[v1.GetStorageUsageRequest, v1.GetStorageUsageResponse]
+	setNeuralVideoCap   *connect.Client[v1.SetNeuralVideoCapRequest, v1.SetNeuralVideoCapResponse]
 	getPlayback         *connect.Client[v1.GetPlaybackRequest, v1.GetPlaybackResponse]
 }
 
@@ -228,6 +239,11 @@ func (c *mediaServiceClient) GetStorageUsage(ctx context.Context, req *connect.R
 	return c.getStorageUsage.CallUnary(ctx, req)
 }
 
+// SetNeuralVideoCap calls tank.files.v1.MediaService.SetNeuralVideoCap.
+func (c *mediaServiceClient) SetNeuralVideoCap(ctx context.Context, req *connect.Request[v1.SetNeuralVideoCapRequest]) (*connect.Response[v1.SetNeuralVideoCapResponse], error) {
+	return c.setNeuralVideoCap.CallUnary(ctx, req)
+}
+
 // GetPlayback calls tank.files.v1.MediaService.GetPlayback.
 func (c *mediaServiceClient) GetPlayback(ctx context.Context, req *connect.Request[v1.GetPlaybackRequest]) (*connect.Response[v1.GetPlaybackResponse], error) {
 	return c.getPlayback.CallUnary(ctx, req)
@@ -245,6 +261,7 @@ type MediaServiceHandler interface {
 	ArchiveMedia(context.Context, *connect.Request[v1.ArchiveMediaRequest]) (*connect.Response[v1.ArchiveMediaResponse], error)
 	RestoreMedia(context.Context, *connect.Request[v1.RestoreMediaRequest]) (*connect.Response[v1.RestoreMediaResponse], error)
 	GetStorageUsage(context.Context, *connect.Request[v1.GetStorageUsageRequest]) (*connect.Response[v1.GetStorageUsageResponse], error)
+	SetNeuralVideoCap(context.Context, *connect.Request[v1.SetNeuralVideoCapRequest]) (*connect.Response[v1.SetNeuralVideoCapResponse], error)
 	GetPlayback(context.Context, *connect.Request[v1.GetPlaybackRequest]) (*connect.Response[v1.GetPlaybackResponse], error)
 }
 
@@ -315,6 +332,12 @@ func NewMediaServiceHandler(svc MediaServiceHandler, opts ...connect.HandlerOpti
 		connect.WithSchema(mediaServiceMethods.ByName("GetStorageUsage")),
 		connect.WithHandlerOptions(opts...),
 	)
+	mediaServiceSetNeuralVideoCapHandler := connect.NewUnaryHandler(
+		MediaServiceSetNeuralVideoCapProcedure,
+		svc.SetNeuralVideoCap,
+		connect.WithSchema(mediaServiceMethods.ByName("SetNeuralVideoCap")),
+		connect.WithHandlerOptions(opts...),
+	)
 	mediaServiceGetPlaybackHandler := connect.NewUnaryHandler(
 		MediaServiceGetPlaybackProcedure,
 		svc.GetPlayback,
@@ -343,6 +366,8 @@ func NewMediaServiceHandler(svc MediaServiceHandler, opts ...connect.HandlerOpti
 			mediaServiceRestoreMediaHandler.ServeHTTP(w, r)
 		case MediaServiceGetStorageUsageProcedure:
 			mediaServiceGetStorageUsageHandler.ServeHTTP(w, r)
+		case MediaServiceSetNeuralVideoCapProcedure:
+			mediaServiceSetNeuralVideoCapHandler.ServeHTTP(w, r)
 		case MediaServiceGetPlaybackProcedure:
 			mediaServiceGetPlaybackHandler.ServeHTTP(w, r)
 		default:
@@ -392,6 +417,10 @@ func (UnimplementedMediaServiceHandler) RestoreMedia(context.Context, *connect.R
 
 func (UnimplementedMediaServiceHandler) GetStorageUsage(context.Context, *connect.Request[v1.GetStorageUsageRequest]) (*connect.Response[v1.GetStorageUsageResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.files.v1.MediaService.GetStorageUsage is not implemented"))
+}
+
+func (UnimplementedMediaServiceHandler) SetNeuralVideoCap(context.Context, *connect.Request[v1.SetNeuralVideoCapRequest]) (*connect.Response[v1.SetNeuralVideoCapResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.files.v1.MediaService.SetNeuralVideoCap is not implemented"))
 }
 
 func (UnimplementedMediaServiceHandler) GetPlayback(context.Context, *connect.Request[v1.GetPlaybackRequest]) (*connect.Response[v1.GetPlaybackResponse], error) {
