@@ -48,6 +48,8 @@ message Asset {
   string version_stack_id = 25;
   int32 version = 26;
   int32 version_count = 27;
+  // A Live Photo: a signed link to the motion clip taken with the still (empty for anything else).
+  string live_video_url = 28;
 }
 
 // A custom field the workspace defines for its assets: client, shoot date, location, rights expiry.
