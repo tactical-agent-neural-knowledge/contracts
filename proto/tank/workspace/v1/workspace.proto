@@ -146,6 +146,52 @@ message GetBootstrapResponse {
   bool thread_live_stream_default = 13;
   // The workspace's tools (WorkspaceTool), in the order they were added.
   repeated WorkspaceTool tools = 14;
+  // Guide's tailored setup of this workspace (WorkspaceSetup). Unset for a workspace Guide
+  // never set up, which shows everything as it always did.
+  WorkspaceSetup setup = 15;
+}
+
+// Guide's tailored setup (Robby, 2026-12-18, from the Mike K conversation): "Hey, let's get
+// started tailoring your workspace!" Guide asks one question at a time in #onboarding and
+// builds only what the answers ask for: "the UI is just what they ask for, nothing more".
+// While it is set, a client shows #onboarding, what Guide built (pieces) and the workspace's
+// tools, and nothing else. A piece appears live: workspace_setup.updated says to read it again.
+message WorkspaceSetup {
+  // "asking" while the conversation is open, "done" once it closed. A done workspace still
+  // shows only its pieces until Guide adds more ("guide continues throughout the lifetime of
+  // the customer").
+  string state = 1;
+  // Questions answered so far, and how many there are as the conversation stands: follow-ups
+  // (a designer is asked about video) make total grow, so progress is answered of total.
+  int32 answered = 2;
+  int32 total = 3;
+  // What Guide built, in the order it built them.
+  repeated SetupPiece pieces = 4;
+  // Products on a free trial, ending soonest first.
+  repeated ProductTrial trials = 5;
+}
+
+// One thing Guide put in the workspace because an answer asked for it.
+message SetupPiece {
+  // What it is: "channel", "crew" (an agent), "code" (a repository), or a product: "blueprint",
+  // "keyframe", "atlas", "books", "thinktank".
+  string kind = 1;
+  // As shown: "#design", "@researcher", "acme/site", "Blueprint".
+  string label = 2;
+  // Where it opens: the channel's or agent's id, empty for a product (the client knows its route).
+  string ref_id = 3;
+  google.protobuf.Timestamp added_at = 4;
+  // The answer that asked for it, in Guide's words: "You work with three customers".
+  string because = 5;
+}
+
+// A product a workspace is trying free (Robby: "give them a 1 week trial or something like that
+// for atlas"). Its add-on is on until ends_at, then off by itself unless it was paid for.
+message ProductTrial {
+  // The add-on key: "atlas", "blueprint", "books".
+  string addon = 1;
+  google.protobuf.Timestamp started_at = 2;
+  google.protobuf.Timestamp ends_at = 3;
 }
 
 // Everything Slack does is free. The agent and the Neural Vault are what a
@@ -873,6 +919,10 @@ service WorkspaceService {
   rpc SetWorkspaceTheme(SetWorkspaceThemeRequest) returns (SetWorkspaceThemeResponse);
   // Admins only: how active @neural is across the workspace, 0 (off) to 4.
   rpc SetNeuralInvolvement(SetNeuralInvolvementRequest) returns (SetNeuralInvolvementResponse);
+  // Start a product's one-week free trial for the workspace (any member while it is being set
+  // up, admins after). Refused for a product with no trial (Premium, Overdrive) and for one the
+  // workspace already tried or has.
+  rpc StartProductTrial(StartProductTrialRequest) returns (StartProductTrialResponse);
   // Turn up to fifteen words into an icon or emoji picture. The file is saved; nothing is applied.
   rpc GenerateArt(GenerateArtRequest) returns (GenerateArtResponse);
   // A photo-style picture from a written prompt (Amazon Nova Canvas): new, or a fill or an
@@ -926,6 +976,15 @@ message SetNeuralInvolvementRequest {
 }
 message SetNeuralInvolvementResponse {
   Workspace workspace = 1;
+}
+
+message StartProductTrialRequest {
+  string workspace_id = 1;
+  // The add-on key, as ProductTrial.addon.
+  string addon = 2;
+}
+message StartProductTrialResponse {
+  ProductTrial trial = 1;
 }
 
 // What a generated picture is for. It changes the brief, not the pipeline.

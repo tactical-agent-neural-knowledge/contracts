@@ -180,6 +180,12 @@ message EmojiChanged {
 message WorkspaceChannelGroupsUpdated {
   string workspace_id = 1;
 }
+// workspace_setup.updated on evt.{ws}.ws: Guide built a piece, a question was answered or a
+// trial started or ended. Carries the whole setup, so a client replaces what it holds.
+message WorkspaceSetupUpdated {
+  string workspace_id = 1;
+  tank.workspace.v1.WorkspaceSetup setup = 2;
+}
 // preferences.updated on evt.{ws}.user.{uid}: cross-device sync.
 message PreferencesUpdated {
   string user_id = 1;

@@ -192,7 +192,7 @@ class GetBootstrapRequest(_message.Message):
     def __init__(self, workspace_id: _Optional[str] = ...) -> None: ...
 
 class GetBootstrapResponse(_message.Message):
-    __slots__ = ("workspace", "me", "channels", "read_states", "members", "custom_emoji_hash", "unread_notification_count", "preferences", "user_groups", "entitlements", "thread_read_states", "thread_live_streams", "thread_live_stream_default", "tools")
+    __slots__ = ("workspace", "me", "channels", "read_states", "members", "custom_emoji_hash", "unread_notification_count", "preferences", "user_groups", "entitlements", "thread_read_states", "thread_live_streams", "thread_live_stream_default", "tools", "setup")
     WORKSPACE_FIELD_NUMBER: _ClassVar[int]
     ME_FIELD_NUMBER: _ClassVar[int]
     CHANNELS_FIELD_NUMBER: _ClassVar[int]
@@ -207,6 +207,7 @@ class GetBootstrapResponse(_message.Message):
     THREAD_LIVE_STREAMS_FIELD_NUMBER: _ClassVar[int]
     THREAD_LIVE_STREAM_DEFAULT_FIELD_NUMBER: _ClassVar[int]
     TOOLS_FIELD_NUMBER: _ClassVar[int]
+    SETUP_FIELD_NUMBER: _ClassVar[int]
     workspace: Workspace
     me: Member
     channels: _containers.RepeatedCompositeFieldContainer[_channel_pb2.Channel]
@@ -221,7 +222,46 @@ class GetBootstrapResponse(_message.Message):
     thread_live_streams: _containers.RepeatedCompositeFieldContainer[ThreadLiveStream]
     thread_live_stream_default: bool
     tools: _containers.RepeatedCompositeFieldContainer[WorkspaceTool]
-    def __init__(self, workspace: _Optional[_Union[Workspace, _Mapping]] = ..., me: _Optional[_Union[Member, _Mapping]] = ..., channels: _Optional[_Iterable[_Union[_channel_pb2.Channel, _Mapping]]] = ..., read_states: _Optional[_Iterable[_Union[_channel_pb2.ChannelReadState, _Mapping]]] = ..., members: _Optional[_Iterable[_Union[Member, _Mapping]]] = ..., custom_emoji_hash: _Optional[str] = ..., unread_notification_count: _Optional[int] = ..., preferences: _Optional[_Union[Preferences, _Mapping]] = ..., user_groups: _Optional[_Iterable[_Union[UserGroup, _Mapping]]] = ..., entitlements: _Optional[_Union[Entitlements, _Mapping]] = ..., thread_read_states: _Optional[_Iterable[_Union[_channel_pb2.ThreadReadState, _Mapping]]] = ..., thread_live_streams: _Optional[_Iterable[_Union[ThreadLiveStream, _Mapping]]] = ..., thread_live_stream_default: bool = ..., tools: _Optional[_Iterable[_Union[WorkspaceTool, _Mapping]]] = ...) -> None: ...
+    setup: WorkspaceSetup
+    def __init__(self, workspace: _Optional[_Union[Workspace, _Mapping]] = ..., me: _Optional[_Union[Member, _Mapping]] = ..., channels: _Optional[_Iterable[_Union[_channel_pb2.Channel, _Mapping]]] = ..., read_states: _Optional[_Iterable[_Union[_channel_pb2.ChannelReadState, _Mapping]]] = ..., members: _Optional[_Iterable[_Union[Member, _Mapping]]] = ..., custom_emoji_hash: _Optional[str] = ..., unread_notification_count: _Optional[int] = ..., preferences: _Optional[_Union[Preferences, _Mapping]] = ..., user_groups: _Optional[_Iterable[_Union[UserGroup, _Mapping]]] = ..., entitlements: _Optional[_Union[Entitlements, _Mapping]] = ..., thread_read_states: _Optional[_Iterable[_Union[_channel_pb2.ThreadReadState, _Mapping]]] = ..., thread_live_streams: _Optional[_Iterable[_Union[ThreadLiveStream, _Mapping]]] = ..., thread_live_stream_default: bool = ..., tools: _Optional[_Iterable[_Union[WorkspaceTool, _Mapping]]] = ..., setup: _Optional[_Union[WorkspaceSetup, _Mapping]] = ...) -> None: ...
+
+class WorkspaceSetup(_message.Message):
+    __slots__ = ("state", "answered", "total", "pieces", "trials")
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    ANSWERED_FIELD_NUMBER: _ClassVar[int]
+    TOTAL_FIELD_NUMBER: _ClassVar[int]
+    PIECES_FIELD_NUMBER: _ClassVar[int]
+    TRIALS_FIELD_NUMBER: _ClassVar[int]
+    state: str
+    answered: int
+    total: int
+    pieces: _containers.RepeatedCompositeFieldContainer[SetupPiece]
+    trials: _containers.RepeatedCompositeFieldContainer[ProductTrial]
+    def __init__(self, state: _Optional[str] = ..., answered: _Optional[int] = ..., total: _Optional[int] = ..., pieces: _Optional[_Iterable[_Union[SetupPiece, _Mapping]]] = ..., trials: _Optional[_Iterable[_Union[ProductTrial, _Mapping]]] = ...) -> None: ...
+
+class SetupPiece(_message.Message):
+    __slots__ = ("kind", "label", "ref_id", "added_at", "because")
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    LABEL_FIELD_NUMBER: _ClassVar[int]
+    REF_ID_FIELD_NUMBER: _ClassVar[int]
+    ADDED_AT_FIELD_NUMBER: _ClassVar[int]
+    BECAUSE_FIELD_NUMBER: _ClassVar[int]
+    kind: str
+    label: str
+    ref_id: str
+    added_at: _timestamp_pb2.Timestamp
+    because: str
+    def __init__(self, kind: _Optional[str] = ..., label: _Optional[str] = ..., ref_id: _Optional[str] = ..., added_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., because: _Optional[str] = ...) -> None: ...
+
+class ProductTrial(_message.Message):
+    __slots__ = ("addon", "started_at", "ends_at")
+    ADDON_FIELD_NUMBER: _ClassVar[int]
+    STARTED_AT_FIELD_NUMBER: _ClassVar[int]
+    ENDS_AT_FIELD_NUMBER: _ClassVar[int]
+    addon: str
+    started_at: _timestamp_pb2.Timestamp
+    ends_at: _timestamp_pb2.Timestamp
+    def __init__(self, addon: _Optional[str] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ends_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class Entitlements(_message.Message):
     __slots__ = ("plan", "agent_runs", "neural_vault", "agent_runs_used", "agent_runs_limit", "vault_queries_used", "vault_queries_limit", "contact_email", "conditional_sends", "addons", "agent_usage_cents", "agent_cap_cents", "payment_state", "agent_time_state", "agent_time_available_cents", "agent_time_low_cents", "agent_time_auto_refill", "neural_agent")
@@ -1176,6 +1216,20 @@ class SetNeuralInvolvementResponse(_message.Message):
     WORKSPACE_FIELD_NUMBER: _ClassVar[int]
     workspace: Workspace
     def __init__(self, workspace: _Optional[_Union[Workspace, _Mapping]] = ...) -> None: ...
+
+class StartProductTrialRequest(_message.Message):
+    __slots__ = ("workspace_id", "addon")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    ADDON_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    addon: str
+    def __init__(self, workspace_id: _Optional[str] = ..., addon: _Optional[str] = ...) -> None: ...
+
+class StartProductTrialResponse(_message.Message):
+    __slots__ = ("trial",)
+    TRIAL_FIELD_NUMBER: _ClassVar[int]
+    trial: ProductTrial
+    def __init__(self, trial: _Optional[_Union[ProductTrial, _Mapping]] = ...) -> None: ...
 
 class GenerateArtRequest(_message.Message):
     __slots__ = ("workspace_id", "kind", "description")

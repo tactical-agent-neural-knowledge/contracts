@@ -123,6 +123,9 @@ const (
 	// WorkspaceServiceSetNeuralInvolvementProcedure is the fully-qualified name of the
 	// WorkspaceService's SetNeuralInvolvement RPC.
 	WorkspaceServiceSetNeuralInvolvementProcedure = "/tank.workspace.v1.WorkspaceService/SetNeuralInvolvement"
+	// WorkspaceServiceStartProductTrialProcedure is the fully-qualified name of the WorkspaceService's
+	// StartProductTrial RPC.
+	WorkspaceServiceStartProductTrialProcedure = "/tank.workspace.v1.WorkspaceService/StartProductTrial"
 	// WorkspaceServiceGenerateArtProcedure is the fully-qualified name of the WorkspaceService's
 	// GenerateArt RPC.
 	WorkspaceServiceGenerateArtProcedure = "/tank.workspace.v1.WorkspaceService/GenerateArt"
@@ -243,6 +246,10 @@ type WorkspaceServiceClient interface {
 	SetWorkspaceTheme(context.Context, *connect.Request[v1.SetWorkspaceThemeRequest]) (*connect.Response[v1.SetWorkspaceThemeResponse], error)
 	// Admins only: how active @neural is across the workspace, 0 (off) to 4.
 	SetNeuralInvolvement(context.Context, *connect.Request[v1.SetNeuralInvolvementRequest]) (*connect.Response[v1.SetNeuralInvolvementResponse], error)
+	// Start a product's one-week free trial for the workspace (any member while it is being set
+	// up, admins after). Refused for a product with no trial (Premium, Overdrive) and for one the
+	// workspace already tried or has.
+	StartProductTrial(context.Context, *connect.Request[v1.StartProductTrialRequest]) (*connect.Response[v1.StartProductTrialResponse], error)
 	// Turn up to fifteen words into an icon or emoji picture. The file is saved; nothing is applied.
 	GenerateArt(context.Context, *connect.Request[v1.GenerateArtRequest]) (*connect.Response[v1.GenerateArtResponse], error)
 	// A photo-style picture from a written prompt (Amazon Nova Canvas): new, or a fill or an
@@ -464,6 +471,12 @@ func NewWorkspaceServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			connect.WithSchema(workspaceServiceMethods.ByName("SetNeuralInvolvement")),
 			connect.WithClientOptions(opts...),
 		),
+		startProductTrial: connect.NewClient[v1.StartProductTrialRequest, v1.StartProductTrialResponse](
+			httpClient,
+			baseURL+WorkspaceServiceStartProductTrialProcedure,
+			connect.WithSchema(workspaceServiceMethods.ByName("StartProductTrial")),
+			connect.WithClientOptions(opts...),
+		),
 		generateArt: connect.NewClient[v1.GenerateArtRequest, v1.GenerateArtResponse](
 			httpClient,
 			baseURL+WorkspaceServiceGenerateArtProcedure,
@@ -643,6 +656,7 @@ type workspaceServiceClient struct {
 	generateTheme             *connect.Client[v1.GenerateThemeRequest, v1.GenerateThemeResponse]
 	setWorkspaceTheme         *connect.Client[v1.SetWorkspaceThemeRequest, v1.SetWorkspaceThemeResponse]
 	setNeuralInvolvement      *connect.Client[v1.SetNeuralInvolvementRequest, v1.SetNeuralInvolvementResponse]
+	startProductTrial         *connect.Client[v1.StartProductTrialRequest, v1.StartProductTrialResponse]
 	generateArt               *connect.Client[v1.GenerateArtRequest, v1.GenerateArtResponse]
 	generateImage             *connect.Client[v1.GenerateImageRequest, v1.GenerateImageResponse]
 	setWorkspaceIcon          *connect.Client[v1.SetWorkspaceIconRequest, v1.SetWorkspaceIconResponse]
@@ -821,6 +835,11 @@ func (c *workspaceServiceClient) SetNeuralInvolvement(ctx context.Context, req *
 	return c.setNeuralInvolvement.CallUnary(ctx, req)
 }
 
+// StartProductTrial calls tank.workspace.v1.WorkspaceService.StartProductTrial.
+func (c *workspaceServiceClient) StartProductTrial(ctx context.Context, req *connect.Request[v1.StartProductTrialRequest]) (*connect.Response[v1.StartProductTrialResponse], error) {
+	return c.startProductTrial.CallUnary(ctx, req)
+}
+
 // GenerateArt calls tank.workspace.v1.WorkspaceService.GenerateArt.
 func (c *workspaceServiceClient) GenerateArt(ctx context.Context, req *connect.Request[v1.GenerateArtRequest]) (*connect.Response[v1.GenerateArtResponse], error) {
 	return c.generateArt.CallUnary(ctx, req)
@@ -987,6 +1006,10 @@ type WorkspaceServiceHandler interface {
 	SetWorkspaceTheme(context.Context, *connect.Request[v1.SetWorkspaceThemeRequest]) (*connect.Response[v1.SetWorkspaceThemeResponse], error)
 	// Admins only: how active @neural is across the workspace, 0 (off) to 4.
 	SetNeuralInvolvement(context.Context, *connect.Request[v1.SetNeuralInvolvementRequest]) (*connect.Response[v1.SetNeuralInvolvementResponse], error)
+	// Start a product's one-week free trial for the workspace (any member while it is being set
+	// up, admins after). Refused for a product with no trial (Premium, Overdrive) and for one the
+	// workspace already tried or has.
+	StartProductTrial(context.Context, *connect.Request[v1.StartProductTrialRequest]) (*connect.Response[v1.StartProductTrialResponse], error)
 	// Turn up to fifteen words into an icon or emoji picture. The file is saved; nothing is applied.
 	GenerateArt(context.Context, *connect.Request[v1.GenerateArtRequest]) (*connect.Response[v1.GenerateArtResponse], error)
 	// A photo-style picture from a written prompt (Amazon Nova Canvas): new, or a fill or an
@@ -1204,6 +1227,12 @@ func NewWorkspaceServiceHandler(svc WorkspaceServiceHandler, opts ...connect.Han
 		connect.WithSchema(workspaceServiceMethods.ByName("SetNeuralInvolvement")),
 		connect.WithHandlerOptions(opts...),
 	)
+	workspaceServiceStartProductTrialHandler := connect.NewUnaryHandler(
+		WorkspaceServiceStartProductTrialProcedure,
+		svc.StartProductTrial,
+		connect.WithSchema(workspaceServiceMethods.ByName("StartProductTrial")),
+		connect.WithHandlerOptions(opts...),
+	)
 	workspaceServiceGenerateArtHandler := connect.NewUnaryHandler(
 		WorkspaceServiceGenerateArtProcedure,
 		svc.GenerateArt,
@@ -1410,6 +1439,8 @@ func NewWorkspaceServiceHandler(svc WorkspaceServiceHandler, opts ...connect.Han
 			workspaceServiceSetWorkspaceThemeHandler.ServeHTTP(w, r)
 		case WorkspaceServiceSetNeuralInvolvementProcedure:
 			workspaceServiceSetNeuralInvolvementHandler.ServeHTTP(w, r)
+		case WorkspaceServiceStartProductTrialProcedure:
+			workspaceServiceStartProductTrialHandler.ServeHTTP(w, r)
 		case WorkspaceServiceGenerateArtProcedure:
 			workspaceServiceGenerateArtHandler.ServeHTTP(w, r)
 		case WorkspaceServiceGenerateImageProcedure:
@@ -1585,6 +1616,10 @@ func (UnimplementedWorkspaceServiceHandler) SetWorkspaceTheme(context.Context, *
 
 func (UnimplementedWorkspaceServiceHandler) SetNeuralInvolvement(context.Context, *connect.Request[v1.SetNeuralInvolvementRequest]) (*connect.Response[v1.SetNeuralInvolvementResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.workspace.v1.WorkspaceService.SetNeuralInvolvement is not implemented"))
+}
+
+func (UnimplementedWorkspaceServiceHandler) StartProductTrial(context.Context, *connect.Request[v1.StartProductTrialRequest]) (*connect.Response[v1.StartProductTrialResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.workspace.v1.WorkspaceService.StartProductTrial is not implemented"))
 }
 
 func (UnimplementedWorkspaceServiceHandler) GenerateArt(context.Context, *connect.Request[v1.GenerateArtRequest]) (*connect.Response[v1.GenerateArtResponse], error) {
