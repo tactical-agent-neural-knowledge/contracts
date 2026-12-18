@@ -20,20 +20,22 @@ STORAGE_TIER_ARCHIVE: StorageTier
 STORAGE_TIER_PROXY: StorageTier
 
 class CreateMediaUploadRequest(_message.Message):
-    __slots__ = ("workspace_id", "channel_id", "name", "mime", "size", "relative_path")
+    __slots__ = ("workspace_id", "channel_id", "name", "mime", "size", "relative_path", "live_photo_of_file_id")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
     NAME_FIELD_NUMBER: _ClassVar[int]
     MIME_FIELD_NUMBER: _ClassVar[int]
     SIZE_FIELD_NUMBER: _ClassVar[int]
     RELATIVE_PATH_FIELD_NUMBER: _ClassVar[int]
+    LIVE_PHOTO_OF_FILE_ID_FIELD_NUMBER: _ClassVar[int]
     workspace_id: str
     channel_id: str
     name: str
     mime: str
     size: int
     relative_path: str
-    def __init__(self, workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., name: _Optional[str] = ..., mime: _Optional[str] = ..., size: _Optional[int] = ..., relative_path: _Optional[str] = ...) -> None: ...
+    live_photo_of_file_id: str
+    def __init__(self, workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., name: _Optional[str] = ..., mime: _Optional[str] = ..., size: _Optional[int] = ..., relative_path: _Optional[str] = ..., live_photo_of_file_id: _Optional[str] = ...) -> None: ...
 
 class CreateMediaUploadResponse(_message.Message):
     __slots__ = ("file", "upload_id", "part_size", "part_count")

@@ -15,7 +15,7 @@ class FieldValue(_message.Message):
     def __init__(self, key: _Optional[str] = ..., value: _Optional[str] = ...) -> None: ...
 
 class Asset(_message.Message):
-    __slots__ = ("id", "workspace_id", "channel_id", "file_id", "kind", "title", "tags", "fields", "collection_ids", "created_by", "created_at", "updated_at", "size", "duration_ms", "width", "height", "mime", "thumbnail_url", "proxy_state", "suggested_tags", "source_asset_id", "match_snippet", "approval_status", "comment_count", "version_stack_id", "version", "version_count", "description", "description_long", "shot_log", "neural_state", "match_start_ms", "match_kind", "similar_asset_ids")
+    __slots__ = ("id", "workspace_id", "channel_id", "file_id", "kind", "title", "tags", "fields", "collection_ids", "created_by", "created_at", "updated_at", "size", "duration_ms", "width", "height", "mime", "thumbnail_url", "proxy_state", "suggested_tags", "source_asset_id", "match_snippet", "approval_status", "comment_count", "version_stack_id", "version", "version_count", "live_video_url", "description", "description_long", "shot_log", "neural_state", "match_start_ms", "match_kind", "similar_asset_ids")
     ID_FIELD_NUMBER: _ClassVar[int]
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
@@ -43,6 +43,7 @@ class Asset(_message.Message):
     VERSION_STACK_ID_FIELD_NUMBER: _ClassVar[int]
     VERSION_FIELD_NUMBER: _ClassVar[int]
     VERSION_COUNT_FIELD_NUMBER: _ClassVar[int]
+    LIVE_VIDEO_URL_FIELD_NUMBER: _ClassVar[int]
     DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
     DESCRIPTION_LONG_FIELD_NUMBER: _ClassVar[int]
     SHOT_LOG_FIELD_NUMBER: _ClassVar[int]
@@ -77,6 +78,7 @@ class Asset(_message.Message):
     version_stack_id: str
     version: int
     version_count: int
+    live_video_url: str
     description: str
     description_long: str
     shot_log: _containers.RepeatedCompositeFieldContainer[ShotLogEntry]
@@ -84,7 +86,7 @@ class Asset(_message.Message):
     match_start_ms: int
     match_kind: str
     similar_asset_ids: _containers.RepeatedScalarFieldContainer[str]
-    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., file_id: _Optional[str] = ..., kind: _Optional[str] = ..., title: _Optional[str] = ..., tags: _Optional[_Iterable[str]] = ..., fields: _Optional[_Iterable[_Union[FieldValue, _Mapping]]] = ..., collection_ids: _Optional[_Iterable[str]] = ..., created_by: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., size: _Optional[int] = ..., duration_ms: _Optional[int] = ..., width: _Optional[int] = ..., height: _Optional[int] = ..., mime: _Optional[str] = ..., thumbnail_url: _Optional[str] = ..., proxy_state: _Optional[str] = ..., suggested_tags: _Optional[_Iterable[str]] = ..., source_asset_id: _Optional[str] = ..., match_snippet: _Optional[str] = ..., approval_status: _Optional[str] = ..., comment_count: _Optional[int] = ..., version_stack_id: _Optional[str] = ..., version: _Optional[int] = ..., version_count: _Optional[int] = ..., description: _Optional[str] = ..., description_long: _Optional[str] = ..., shot_log: _Optional[_Iterable[_Union[ShotLogEntry, _Mapping]]] = ..., neural_state: _Optional[str] = ..., match_start_ms: _Optional[int] = ..., match_kind: _Optional[str] = ..., similar_asset_ids: _Optional[_Iterable[str]] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., file_id: _Optional[str] = ..., kind: _Optional[str] = ..., title: _Optional[str] = ..., tags: _Optional[_Iterable[str]] = ..., fields: _Optional[_Iterable[_Union[FieldValue, _Mapping]]] = ..., collection_ids: _Optional[_Iterable[str]] = ..., created_by: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., size: _Optional[int] = ..., duration_ms: _Optional[int] = ..., width: _Optional[int] = ..., height: _Optional[int] = ..., mime: _Optional[str] = ..., thumbnail_url: _Optional[str] = ..., proxy_state: _Optional[str] = ..., suggested_tags: _Optional[_Iterable[str]] = ..., source_asset_id: _Optional[str] = ..., match_snippet: _Optional[str] = ..., approval_status: _Optional[str] = ..., comment_count: _Optional[int] = ..., version_stack_id: _Optional[str] = ..., version: _Optional[int] = ..., version_count: _Optional[int] = ..., live_video_url: _Optional[str] = ..., description: _Optional[str] = ..., description_long: _Optional[str] = ..., shot_log: _Optional[_Iterable[_Union[ShotLogEntry, _Mapping]]] = ..., neural_state: _Optional[str] = ..., match_start_ms: _Optional[int] = ..., match_kind: _Optional[str] = ..., similar_asset_ids: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class ShotLogEntry(_message.Message):
     __slots__ = ("start_ms", "text")
