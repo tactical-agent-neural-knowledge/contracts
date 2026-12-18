@@ -37,6 +37,8 @@ message Comment {
   google.protobuf.Timestamp updated_at = 13;
   // The version number of the stack the comment was made on.
   int32 version = 14;
+  // Left by Neural (FirstReview, SplitNotes drafts), not by a person.
+  bool neural = 15;
 }
 
 // none | in_progress | needs_review | changes_requested | approved

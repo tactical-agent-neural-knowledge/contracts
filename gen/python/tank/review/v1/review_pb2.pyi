@@ -33,7 +33,7 @@ class Stroke(_message.Message):
     def __init__(self, tool: _Optional[str] = ..., color: _Optional[str] = ..., width: _Optional[float] = ..., points: _Optional[_Iterable[float]] = ...) -> None: ...
 
 class Comment(_message.Message):
-    __slots__ = ("id", "asset_id", "parent_id", "body", "timecode_ms", "end_ms", "strokes", "author_id", "author_name", "guest", "resolved", "created_at", "updated_at", "version")
+    __slots__ = ("id", "asset_id", "parent_id", "body", "timecode_ms", "end_ms", "strokes", "author_id", "author_name", "guest", "resolved", "created_at", "updated_at", "version", "neural")
     ID_FIELD_NUMBER: _ClassVar[int]
     ASSET_ID_FIELD_NUMBER: _ClassVar[int]
     PARENT_ID_FIELD_NUMBER: _ClassVar[int]
@@ -48,6 +48,7 @@ class Comment(_message.Message):
     CREATED_AT_FIELD_NUMBER: _ClassVar[int]
     UPDATED_AT_FIELD_NUMBER: _ClassVar[int]
     VERSION_FIELD_NUMBER: _ClassVar[int]
+    NEURAL_FIELD_NUMBER: _ClassVar[int]
     id: str
     asset_id: str
     parent_id: str
@@ -62,7 +63,8 @@ class Comment(_message.Message):
     created_at: _timestamp_pb2.Timestamp
     updated_at: _timestamp_pb2.Timestamp
     version: int
-    def __init__(self, id: _Optional[str] = ..., asset_id: _Optional[str] = ..., parent_id: _Optional[str] = ..., body: _Optional[str] = ..., timecode_ms: _Optional[int] = ..., end_ms: _Optional[int] = ..., strokes: _Optional[_Iterable[_Union[Stroke, _Mapping]]] = ..., author_id: _Optional[str] = ..., author_name: _Optional[str] = ..., guest: bool = ..., resolved: bool = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., version: _Optional[int] = ...) -> None: ...
+    neural: bool
+    def __init__(self, id: _Optional[str] = ..., asset_id: _Optional[str] = ..., parent_id: _Optional[str] = ..., body: _Optional[str] = ..., timecode_ms: _Optional[int] = ..., end_ms: _Optional[int] = ..., strokes: _Optional[_Iterable[_Union[Stroke, _Mapping]]] = ..., author_id: _Optional[str] = ..., author_name: _Optional[str] = ..., guest: bool = ..., resolved: bool = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., version: _Optional[int] = ..., neural: bool = ...) -> None: ...
 
 class Approval(_message.Message):
     __slots__ = ("asset_id", "status", "set_by", "set_by_name", "set_at")
