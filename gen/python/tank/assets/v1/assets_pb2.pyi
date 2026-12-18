@@ -15,7 +15,7 @@ class FieldValue(_message.Message):
     def __init__(self, key: _Optional[str] = ..., value: _Optional[str] = ...) -> None: ...
 
 class Asset(_message.Message):
-    __slots__ = ("id", "workspace_id", "channel_id", "file_id", "kind", "title", "tags", "fields", "collection_ids", "created_by", "created_at", "updated_at", "size", "duration_ms", "width", "height", "mime", "thumbnail_url", "proxy_state", "suggested_tags", "source_asset_id", "match_snippet", "approval_status", "comment_count", "version_stack_id", "version", "version_count")
+    __slots__ = ("id", "workspace_id", "channel_id", "file_id", "kind", "title", "tags", "fields", "collection_ids", "created_by", "created_at", "updated_at", "size", "duration_ms", "width", "height", "mime", "thumbnail_url", "proxy_state", "suggested_tags", "source_asset_id", "match_snippet", "approval_status", "comment_count", "version_stack_id", "version", "version_count", "live_video_url")
     ID_FIELD_NUMBER: _ClassVar[int]
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
@@ -43,6 +43,7 @@ class Asset(_message.Message):
     VERSION_STACK_ID_FIELD_NUMBER: _ClassVar[int]
     VERSION_FIELD_NUMBER: _ClassVar[int]
     VERSION_COUNT_FIELD_NUMBER: _ClassVar[int]
+    LIVE_VIDEO_URL_FIELD_NUMBER: _ClassVar[int]
     id: str
     workspace_id: str
     channel_id: str
@@ -70,7 +71,8 @@ class Asset(_message.Message):
     version_stack_id: str
     version: int
     version_count: int
-    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., file_id: _Optional[str] = ..., kind: _Optional[str] = ..., title: _Optional[str] = ..., tags: _Optional[_Iterable[str]] = ..., fields: _Optional[_Iterable[_Union[FieldValue, _Mapping]]] = ..., collection_ids: _Optional[_Iterable[str]] = ..., created_by: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., size: _Optional[int] = ..., duration_ms: _Optional[int] = ..., width: _Optional[int] = ..., height: _Optional[int] = ..., mime: _Optional[str] = ..., thumbnail_url: _Optional[str] = ..., proxy_state: _Optional[str] = ..., suggested_tags: _Optional[_Iterable[str]] = ..., source_asset_id: _Optional[str] = ..., match_snippet: _Optional[str] = ..., approval_status: _Optional[str] = ..., comment_count: _Optional[int] = ..., version_stack_id: _Optional[str] = ..., version: _Optional[int] = ..., version_count: _Optional[int] = ...) -> None: ...
+    live_video_url: str
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., file_id: _Optional[str] = ..., kind: _Optional[str] = ..., title: _Optional[str] = ..., tags: _Optional[_Iterable[str]] = ..., fields: _Optional[_Iterable[_Union[FieldValue, _Mapping]]] = ..., collection_ids: _Optional[_Iterable[str]] = ..., created_by: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., size: _Optional[int] = ..., duration_ms: _Optional[int] = ..., width: _Optional[int] = ..., height: _Optional[int] = ..., mime: _Optional[str] = ..., thumbnail_url: _Optional[str] = ..., proxy_state: _Optional[str] = ..., suggested_tags: _Optional[_Iterable[str]] = ..., source_asset_id: _Optional[str] = ..., match_snippet: _Optional[str] = ..., approval_status: _Optional[str] = ..., comment_count: _Optional[int] = ..., version_stack_id: _Optional[str] = ..., version: _Optional[int] = ..., version_count: _Optional[int] = ..., live_video_url: _Optional[str] = ...) -> None: ...
 
 class FieldDef(_message.Message):
     __slots__ = ("key", "label", "type", "choices")

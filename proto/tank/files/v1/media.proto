@@ -25,6 +25,9 @@ message CreateMediaUploadRequest {
   int64 size = 5;
   // A folder upload keeps its relative path, so the library can keep the structure as collections.
   string relative_path = 6;
+  // The still of a Live Photo this upload is the motion clip of: the clip is kept with that
+  // still's library entry instead of becoming one of its own.
+  string live_photo_of_file_id = 7;
 }
 message CreateMediaUploadResponse {
   File file = 1;
