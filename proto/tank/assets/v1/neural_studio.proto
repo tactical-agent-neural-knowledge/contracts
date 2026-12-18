@@ -1,0 +1,259 @@
+syntax = "proto3";
+
+package tank.assets.v1;
+
+import "google/protobuf/timestamp.proto";
+import "tank/assets/v1/assets.proto";
+import "tank/assets/v1/neural_edit.proto";
+
+// Neural across a channel's whole library (2026-12-18, ideas 7, 13-16, 32, 33, 43, 45, 46, 50
+// and 57 on the Atlas page "Neural in Library and Blueprint"): the best frame of a Live Photo,
+// the day's highlight reel, a brief turned into a shot plan, footage that knows its rights, the
+// library time machine, a case study that re-cuts itself, the morning report, and Neural
+// looking after the library (risk flags, duplicates, questions, where a new clip fits). They work from what
+// Neural already wrote per asset (transcript, shot log, description, passages), and every call
+// is metered on the workspace's Neural video add-on and refused at its spend cap.
+
+// Idea 7: the best frame of a Live Photo's motion clip.
+message BestFrameRequest {
+  string asset_id = 1;
+  // Make the frame the asset's thumbnail.
+  bool use_as_thumbnail = 2;
+}
+message BestFrameResponse {
+  int64 at_ms = 1;
+  string reason = 2;
+  // The asset's thumbnail, once use_as_thumbnail made it.
+  string thumbnail_url = 3;
+}
+
+// Idea 32: a reel of the day's good takes in a channel, posted to the channel when rendered.
+message DayReelRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  // The day, as YYYY-MM-DD in UTC; empty is today.
+  string day = 3;
+  int32 target_seconds = 4; // 30 when unset
+  bool render = 5;
+}
+message DayReelResponse {
+  NeuralCut cut = 1;
+  RenderJob job = 2; // set when render was asked
+}
+
+// Idea 33: a brief turned into what to shoot. The shot list and script go straight into the
+// Neural camera (StartTakeRequest), and the prompt into RoughCut once it is shot.
+message PlanFromBriefRequest {
+  string channel_id = 1;
+  string brief = 2;
+}
+message PlanFromBriefResponse {
+  repeated string shot_list = 1;
+  string script = 2;
+  repeated string questions = 3; // for an interview
+  string cut_prompt = 4;
+  int32 target_seconds = 5;
+}
+
+// Idea 43: what an asset may be used for, and until when.
+message AssetRights {
+  string asset_id = 1;
+  string talent_release = 2; // who signed, or empty
+  string music_licence = 3;
+  string notes = 4;
+  // When the rights end; unset never.
+  google.protobuf.Timestamp expires_at = 5;
+}
+message GetRightsRequest {
+  string asset_id = 1;
+}
+message GetRightsResponse {
+  AssetRights rights = 1;
+}
+message SetRightsRequest {
+  AssetRights rights = 1;
+}
+message SetRightsResponse {
+  AssetRights rights = 1;
+}
+
+// Idea 43: a clip whose rights have ended or end soon, where it is used, and what could replace it.
+message RightsAlert {
+  AssetRights rights = 1;
+  string title = 2;
+  bool expired = 3;
+  // Cuts rendered from it (their asset ids) and live review links showing it.
+  repeated string used_in_asset_ids = 4;
+  repeated string review_link_ids = 5;
+  repeated CutChoice replacements = 6;
+}
+message ListRightsAlertsRequest {
+  string channel_id = 1;
+  int32 within_days = 2; // 30 when unset
+}
+message ListRightsAlertsResponse {
+  repeated RightsAlert alerts = 1;
+}
+
+// Idea 45: one place over time, from footage shot there.
+message TimeMachineRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  string place = 3; // "the storefront"
+  google.protobuf.Timestamp from = 4;
+  google.protobuf.Timestamp to = 5;
+  int64 clip_ms = 6; // each moment's length; 1500 when unset
+  bool render = 7;
+}
+message TimeMachineMoment {
+  CutChoice choice = 1;
+  google.protobuf.Timestamp shot_at = 2;
+}
+message TimeMachineResponse {
+  repeated TimeMachineMoment moments = 1;
+  NeuralCut cut = 2;
+  RenderJob job = 3;
+}
+
+// Idea 50: a cut that re-cuts itself when new footage matching its query lands, each re-cut a
+// new version in the cut's stack.
+message LivingCut {
+  string id = 1;
+  string channel_id = 2;
+  // The rendered cut it keeps current; re-cuts join its version stack.
+  string asset_id = 3;
+  string prompt = 4;
+  int32 target_seconds = 5;
+  string aspect = 6;
+  bool paused = 7;
+  google.protobuf.Timestamp last_recut_at = 8;
+  int32 versions = 9;
+}
+message SetLivingCutRequest {
+  LivingCut living = 1;
+}
+message SetLivingCutResponse {
+  LivingCut living = 1;
+}
+message ListLivingCutsRequest {
+  string channel_id = 1;
+}
+message ListLivingCutsResponse {
+  repeated LivingCut living = 1;
+}
+message RecutNowRequest {
+  string id = 1;
+}
+message RecutNowResponse {
+  RenderJob job = 1; // unset when no new footage matched since the last re-cut
+}
+
+// Idea 57: what landed overnight and what is still missing.
+message MorningReportItem {
+  CutChoice choice = 1;
+  string kind = 2; // best | unused | missing
+}
+message MorningReport {
+  string channel_id = 1;
+  google.protobuf.Timestamp since = 2;
+  int32 new_assets = 3;
+  repeated MorningReportItem best = 4;
+  repeated MorningReportItem unused = 5;
+  // Lines of open shot lists nobody has shot yet.
+  repeated string missing = 6;
+  string summary = 7;
+}
+message MorningReportRequest {
+  string channel_id = 1;
+  // Post it to the channel as well, as the nightly run does.
+  bool post = 2;
+}
+message MorningReportResponse {
+  MorningReport report = 1;
+}
+
+service NeuralStudioService {
+  rpc BestFrame(BestFrameRequest) returns (BestFrameResponse);
+  rpc DayReel(DayReelRequest) returns (DayReelResponse);
+  rpc PlanFromBrief(PlanFromBriefRequest) returns (PlanFromBriefResponse);
+  rpc GetRights(GetRightsRequest) returns (GetRightsResponse);
+  rpc SetRights(SetRightsRequest) returns (SetRightsResponse);
+  rpc ListRightsAlerts(ListRightsAlertsRequest) returns (ListRightsAlertsResponse);
+  rpc TimeMachine(TimeMachineRequest) returns (TimeMachineResponse);
+  rpc SetLivingCut(SetLivingCutRequest) returns (SetLivingCutResponse);
+  rpc ListLivingCuts(ListLivingCutsRequest) returns (ListLivingCutsResponse);
+  rpc RecutNow(RecutNowRequest) returns (RecutNowResponse);
+  rpc MorningReport(MorningReportRequest) returns (MorningReportResponse);
+}
+
+// Ideas 13, 15, 16 and 46: Neural looking after the library itself.
+
+// Idea 13: something in a frame or the sound to check before sharing outside.
+message RiskFlag {
+  int64 at_ms = 1;
+  // logo | plate | screen | minor | music | other
+  string kind = 2;
+  string text = 3;
+}
+message CheckRisksRequest {
+  string asset_id = 1;
+}
+message CheckRisksResponse {
+  repeated RiskFlag flags = 1;
+  // No flag would stop it going on a review link.
+  bool safe_to_share = 2;
+}
+
+// Idea 15: takes that are the same shot, and the one to keep.
+message DuplicateGroup {
+  repeated string asset_ids = 1;
+  string keep_asset_id = 2;
+  string reason = 3;
+  // What deleting the others would free.
+  int64 bytes_saved = 4;
+}
+message FindDuplicatesRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+}
+message FindDuplicatesResponse {
+  repeated DuplicateGroup groups = 1;
+}
+
+// Idea 16: a question to the library in plain words.
+message AskLibraryRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  string question = 3;
+  // When the answer is a set of clips, keep them as a collection with this name.
+  string collection_name = 4;
+}
+message AskLibraryResponse {
+  string answer = 1;
+  repeated CutChoice clips = 2;
+  // Set when collection_name made one.
+  string collection_id = 3;
+}
+
+// Idea 46: a draft in progress that a new clip fits.
+message ClipUse {
+  // A living cut or an unapproved cut the clip could go into.
+  string cut_asset_id = 1;
+  string living_cut_id = 2;
+  string title = 3;
+  string reason = 4;
+  CutChoice choice = 5;
+}
+message FindUsesRequest {
+  string asset_id = 1;
+}
+message FindUsesResponse {
+  repeated ClipUse uses = 1;
+}
+
+service NeuralLibraryService {
+  rpc CheckRisks(CheckRisksRequest) returns (CheckRisksResponse);
+  rpc FindDuplicates(FindDuplicatesRequest) returns (FindDuplicatesResponse);
+  rpc AskLibrary(AskLibraryRequest) returns (AskLibraryResponse);
+  rpc FindUses(FindUsesRequest) returns (FindUsesResponse);
+}

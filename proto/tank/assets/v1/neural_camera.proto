@@ -45,15 +45,20 @@ message StartTakeRequest {
   string script = 4;
   // The take before, for the continuity guard (idea 5) and the ghost take (idea 38).
   string previous_asset_id = 5;
-  // notes | interview | presenter; turns on the interview copilot (idea 6) or the earpiece
-  // coach (idea 53) beside the notes every take gets.
+  // notes | interview | presenter | scout; turns on the interview copilot (idea 6), the earpiece
+  // coach (idea 53) or scouting a venue (idea 52) beside the notes every take gets.
   string mode = 6;
+  // Idea 37: takes that share a shoot id are one shoot seen from several phones. Neural compares
+  // their frames and tells each phone which angle is still missing. Empty starts a new shoot;
+  // StartTakeResponse.shoot_id is the id to pass to the other phones.
+  string shoot_id = 7;
 }
 message StartTakeResponse {
   string take_id = 1;
   repeated ShotListItem shots = 2;
   // A still of the take before to show faintly over the viewfinder (idea 38); empty when none.
   string ghost_url = 3;
+  string shoot_id = 4;
 }
 
 message TakeTickRequest {
@@ -73,6 +78,28 @@ message TakeTickResponse {
   string follow_up = 5;
   // For a presenter: one or two words ("slower", "look at the lens"); empty when all is well.
   string whisper = 6;
+  // Idea 37: what this phone should get that no other phone in the shoot has ("get the hands").
+  string missing_angle = 7;
+  // Idea 37: the other phones recording in the same shoot now.
+  int32 other_cameras = 8;
+}
+
+// Idea 52: one spot of a venue walked in scout mode.
+message ScoutSpot {
+  int64 at_ms = 1;
+  string place = 2; // where in the venue, from the frame ("by the east window")
+  string light = 3; // the light now and through the day, from window direction
+  string noise = 4; // quiet | some | loud, with what makes it
+  repeated string power = 5; // outlets and sockets seen
+  string best_angle = 6;
+}
+
+// Idea 52: the shot plan written from a scouting walk.
+message ScoutPlan {
+  repeated ScoutSpot spots = 1;
+  // A shot list for the room, ready to pass as StartTakeRequest.shot_list.
+  repeated string shot_list = 2;
+  string summary = 3;
 }
 
 // Idea 54: how the take went, scored from its speech and frames.
@@ -96,6 +123,8 @@ message FinishTakeResponse {
   repeated LiveNote notes = 2;
   // Set when this take scored best of the takes for the same shot list, and was starred.
   bool best_take = 3;
+  // Set for a take recorded in scout mode (idea 52).
+  ScoutPlan scout = 4;
 }
 
 service NeuralCameraService {

@@ -109,20 +109,22 @@ class FieldDef(_message.Message):
     def __init__(self, key: _Optional[str] = ..., label: _Optional[str] = ..., type: _Optional[str] = ..., choices: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class Collection(_message.Message):
-    __slots__ = ("id", "workspace_id", "channel_id", "name", "asset_count", "created_at")
+    __slots__ = ("id", "workspace_id", "channel_id", "name", "asset_count", "created_at", "smart_query")
     ID_FIELD_NUMBER: _ClassVar[int]
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
     NAME_FIELD_NUMBER: _ClassVar[int]
     ASSET_COUNT_FIELD_NUMBER: _ClassVar[int]
     CREATED_AT_FIELD_NUMBER: _ClassVar[int]
+    SMART_QUERY_FIELD_NUMBER: _ClassVar[int]
     id: str
     workspace_id: str
     channel_id: str
     name: str
     asset_count: int
     created_at: _timestamp_pb2.Timestamp
-    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., name: _Optional[str] = ..., asset_count: _Optional[int] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    smart_query: str
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., name: _Optional[str] = ..., asset_count: _Optional[int] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., smart_query: _Optional[str] = ...) -> None: ...
 
 class AssetFilter(_message.Message):
     __slots__ = ("query", "tags", "kind", "channel_id", "collection_id", "fields")
@@ -296,14 +298,16 @@ class SetFieldDefsResponse(_message.Message):
     def __init__(self, fields: _Optional[_Iterable[_Union[FieldDef, _Mapping]]] = ...) -> None: ...
 
 class CreateCollectionRequest(_message.Message):
-    __slots__ = ("workspace_id", "channel_id", "name")
+    __slots__ = ("workspace_id", "channel_id", "name", "smart_query")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
     NAME_FIELD_NUMBER: _ClassVar[int]
+    SMART_QUERY_FIELD_NUMBER: _ClassVar[int]
     workspace_id: str
     channel_id: str
     name: str
-    def __init__(self, workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., name: _Optional[str] = ...) -> None: ...
+    smart_query: str
+    def __init__(self, workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., name: _Optional[str] = ..., smart_query: _Optional[str] = ...) -> None: ...
 
 class CreateCollectionResponse(_message.Message):
     __slots__ = ("collection",)
