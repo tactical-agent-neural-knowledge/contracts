@@ -83,6 +83,12 @@ const (
 	// ReviewServiceGetTranscriptProcedure is the fully-qualified name of the ReviewService's
 	// GetTranscript RPC.
 	ReviewServiceGetTranscriptProcedure = "/tank.review.v1.ReviewService/GetTranscript"
+	// ReviewServiceExportMarkersProcedure is the fully-qualified name of the ReviewService's
+	// ExportMarkers RPC.
+	ReviewServiceExportMarkersProcedure = "/tank.review.v1.ReviewService/ExportMarkers"
+	// ReviewServiceImportMarkersProcedure is the fully-qualified name of the ReviewService's
+	// ImportMarkers RPC.
+	ReviewServiceImportMarkersProcedure = "/tank.review.v1.ReviewService/ImportMarkers"
 	// PublicReviewServiceOpenReviewProcedure is the fully-qualified name of the PublicReviewService's
 	// OpenReview RPC.
 	PublicReviewServiceOpenReviewProcedure = "/tank.review.v1.PublicReviewService/OpenReview"
@@ -118,6 +124,8 @@ type ReviewServiceClient interface {
 	UpdateGuest(context.Context, *connect.Request[v1.UpdateGuestRequest]) (*connect.Response[v1.UpdateGuestResponse], error)
 	RemoveGuest(context.Context, *connect.Request[v1.RemoveGuestRequest]) (*connect.Response[v1.RemoveGuestResponse], error)
 	GetTranscript(context.Context, *connect.Request[v1.GetTranscriptRequest]) (*connect.Response[v1.GetTranscriptResponse], error)
+	ExportMarkers(context.Context, *connect.Request[v1.ExportMarkersRequest]) (*connect.Response[v1.ExportMarkersResponse], error)
+	ImportMarkers(context.Context, *connect.Request[v1.ImportMarkersRequest]) (*connect.Response[v1.ImportMarkersResponse], error)
 }
 
 // NewReviewServiceClient constructs a client for the tank.review.v1.ReviewService service. By
@@ -227,6 +235,18 @@ func NewReviewServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(reviewServiceMethods.ByName("GetTranscript")),
 			connect.WithClientOptions(opts...),
 		),
+		exportMarkers: connect.NewClient[v1.ExportMarkersRequest, v1.ExportMarkersResponse](
+			httpClient,
+			baseURL+ReviewServiceExportMarkersProcedure,
+			connect.WithSchema(reviewServiceMethods.ByName("ExportMarkers")),
+			connect.WithClientOptions(opts...),
+		),
+		importMarkers: connect.NewClient[v1.ImportMarkersRequest, v1.ImportMarkersResponse](
+			httpClient,
+			baseURL+ReviewServiceImportMarkersProcedure,
+			connect.WithSchema(reviewServiceMethods.ByName("ImportMarkers")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -248,6 +268,8 @@ type reviewServiceClient struct {
 	updateGuest     *connect.Client[v1.UpdateGuestRequest, v1.UpdateGuestResponse]
 	removeGuest     *connect.Client[v1.RemoveGuestRequest, v1.RemoveGuestResponse]
 	getTranscript   *connect.Client[v1.GetTranscriptRequest, v1.GetTranscriptResponse]
+	exportMarkers   *connect.Client[v1.ExportMarkersRequest, v1.ExportMarkersResponse]
+	importMarkers   *connect.Client[v1.ImportMarkersRequest, v1.ImportMarkersResponse]
 }
 
 // ListComments calls tank.review.v1.ReviewService.ListComments.
@@ -330,6 +352,16 @@ func (c *reviewServiceClient) GetTranscript(ctx context.Context, req *connect.Re
 	return c.getTranscript.CallUnary(ctx, req)
 }
 
+// ExportMarkers calls tank.review.v1.ReviewService.ExportMarkers.
+func (c *reviewServiceClient) ExportMarkers(ctx context.Context, req *connect.Request[v1.ExportMarkersRequest]) (*connect.Response[v1.ExportMarkersResponse], error) {
+	return c.exportMarkers.CallUnary(ctx, req)
+}
+
+// ImportMarkers calls tank.review.v1.ReviewService.ImportMarkers.
+func (c *reviewServiceClient) ImportMarkers(ctx context.Context, req *connect.Request[v1.ImportMarkersRequest]) (*connect.Response[v1.ImportMarkersResponse], error) {
+	return c.importMarkers.CallUnary(ctx, req)
+}
+
 // ReviewServiceHandler is an implementation of the tank.review.v1.ReviewService service.
 type ReviewServiceHandler interface {
 	ListComments(context.Context, *connect.Request[v1.ListCommentsRequest]) (*connect.Response[v1.ListCommentsResponse], error)
@@ -348,6 +380,8 @@ type ReviewServiceHandler interface {
 	UpdateGuest(context.Context, *connect.Request[v1.UpdateGuestRequest]) (*connect.Response[v1.UpdateGuestResponse], error)
 	RemoveGuest(context.Context, *connect.Request[v1.RemoveGuestRequest]) (*connect.Response[v1.RemoveGuestResponse], error)
 	GetTranscript(context.Context, *connect.Request[v1.GetTranscriptRequest]) (*connect.Response[v1.GetTranscriptResponse], error)
+	ExportMarkers(context.Context, *connect.Request[v1.ExportMarkersRequest]) (*connect.Response[v1.ExportMarkersResponse], error)
+	ImportMarkers(context.Context, *connect.Request[v1.ImportMarkersRequest]) (*connect.Response[v1.ImportMarkersResponse], error)
 }
 
 // NewReviewServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -453,6 +487,18 @@ func NewReviewServiceHandler(svc ReviewServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(reviewServiceMethods.ByName("GetTranscript")),
 		connect.WithHandlerOptions(opts...),
 	)
+	reviewServiceExportMarkersHandler := connect.NewUnaryHandler(
+		ReviewServiceExportMarkersProcedure,
+		svc.ExportMarkers,
+		connect.WithSchema(reviewServiceMethods.ByName("ExportMarkers")),
+		connect.WithHandlerOptions(opts...),
+	)
+	reviewServiceImportMarkersHandler := connect.NewUnaryHandler(
+		ReviewServiceImportMarkersProcedure,
+		svc.ImportMarkers,
+		connect.WithSchema(reviewServiceMethods.ByName("ImportMarkers")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.review.v1.ReviewService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case ReviewServiceListCommentsProcedure:
@@ -487,6 +533,10 @@ func NewReviewServiceHandler(svc ReviewServiceHandler, opts ...connect.HandlerOp
 			reviewServiceRemoveGuestHandler.ServeHTTP(w, r)
 		case ReviewServiceGetTranscriptProcedure:
 			reviewServiceGetTranscriptHandler.ServeHTTP(w, r)
+		case ReviewServiceExportMarkersProcedure:
+			reviewServiceExportMarkersHandler.ServeHTTP(w, r)
+		case ReviewServiceImportMarkersProcedure:
+			reviewServiceImportMarkersHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -558,6 +608,14 @@ func (UnimplementedReviewServiceHandler) RemoveGuest(context.Context, *connect.R
 
 func (UnimplementedReviewServiceHandler) GetTranscript(context.Context, *connect.Request[v1.GetTranscriptRequest]) (*connect.Response[v1.GetTranscriptResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.review.v1.ReviewService.GetTranscript is not implemented"))
+}
+
+func (UnimplementedReviewServiceHandler) ExportMarkers(context.Context, *connect.Request[v1.ExportMarkersRequest]) (*connect.Response[v1.ExportMarkersResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.review.v1.ReviewService.ExportMarkers is not implemented"))
+}
+
+func (UnimplementedReviewServiceHandler) ImportMarkers(context.Context, *connect.Request[v1.ImportMarkersRequest]) (*connect.Response[v1.ImportMarkersResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.review.v1.ReviewService.ImportMarkers is not implemented"))
 }
 
 // PublicReviewServiceClient is a client for the tank.review.v1.PublicReviewService service.
