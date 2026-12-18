@@ -23,6 +23,8 @@ const _ = connect.IsAtLeastVersion1_13_0
 const (
 	// NeuralStudioServiceName is the fully-qualified name of the NeuralStudioService service.
 	NeuralStudioServiceName = "tank.assets.v1.NeuralStudioService"
+	// NeuralLibraryServiceName is the fully-qualified name of the NeuralLibraryService service.
+	NeuralLibraryServiceName = "tank.assets.v1.NeuralLibraryService"
 )
 
 // These constants are the fully-qualified names of the RPCs defined in this package. They're
@@ -66,6 +68,18 @@ const (
 	// NeuralStudioServiceMorningReportProcedure is the fully-qualified name of the
 	// NeuralStudioService's MorningReport RPC.
 	NeuralStudioServiceMorningReportProcedure = "/tank.assets.v1.NeuralStudioService/MorningReport"
+	// NeuralLibraryServiceCheckRisksProcedure is the fully-qualified name of the NeuralLibraryService's
+	// CheckRisks RPC.
+	NeuralLibraryServiceCheckRisksProcedure = "/tank.assets.v1.NeuralLibraryService/CheckRisks"
+	// NeuralLibraryServiceFindDuplicatesProcedure is the fully-qualified name of the
+	// NeuralLibraryService's FindDuplicates RPC.
+	NeuralLibraryServiceFindDuplicatesProcedure = "/tank.assets.v1.NeuralLibraryService/FindDuplicates"
+	// NeuralLibraryServiceAskLibraryProcedure is the fully-qualified name of the NeuralLibraryService's
+	// AskLibrary RPC.
+	NeuralLibraryServiceAskLibraryProcedure = "/tank.assets.v1.NeuralLibraryService/AskLibrary"
+	// NeuralLibraryServiceFindUsesProcedure is the fully-qualified name of the NeuralLibraryService's
+	// FindUses RPC.
+	NeuralLibraryServiceFindUsesProcedure = "/tank.assets.v1.NeuralLibraryService/FindUses"
 )
 
 // NeuralStudioServiceClient is a client for the tank.assets.v1.NeuralStudioService service.
@@ -397,4 +411,153 @@ func (UnimplementedNeuralStudioServiceHandler) RecutNow(context.Context, *connec
 
 func (UnimplementedNeuralStudioServiceHandler) MorningReport(context.Context, *connect.Request[v1.MorningReportRequest]) (*connect.Response[v1.MorningReportResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.assets.v1.NeuralStudioService.MorningReport is not implemented"))
+}
+
+// NeuralLibraryServiceClient is a client for the tank.assets.v1.NeuralLibraryService service.
+type NeuralLibraryServiceClient interface {
+	CheckRisks(context.Context, *connect.Request[v1.CheckRisksRequest]) (*connect.Response[v1.CheckRisksResponse], error)
+	FindDuplicates(context.Context, *connect.Request[v1.FindDuplicatesRequest]) (*connect.Response[v1.FindDuplicatesResponse], error)
+	AskLibrary(context.Context, *connect.Request[v1.AskLibraryRequest]) (*connect.Response[v1.AskLibraryResponse], error)
+	FindUses(context.Context, *connect.Request[v1.FindUsesRequest]) (*connect.Response[v1.FindUsesResponse], error)
+}
+
+// NewNeuralLibraryServiceClient constructs a client for the tank.assets.v1.NeuralLibraryService
+// service. By default, it uses the Connect protocol with the binary Protobuf Codec, asks for
+// gzipped responses, and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply
+// the connect.WithGRPC() or connect.WithGRPCWeb() options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewNeuralLibraryServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) NeuralLibraryServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	neuralLibraryServiceMethods := v1.File_tank_assets_v1_neural_studio_proto.Services().ByName("NeuralLibraryService").Methods()
+	return &neuralLibraryServiceClient{
+		checkRisks: connect.NewClient[v1.CheckRisksRequest, v1.CheckRisksResponse](
+			httpClient,
+			baseURL+NeuralLibraryServiceCheckRisksProcedure,
+			connect.WithSchema(neuralLibraryServiceMethods.ByName("CheckRisks")),
+			connect.WithClientOptions(opts...),
+		),
+		findDuplicates: connect.NewClient[v1.FindDuplicatesRequest, v1.FindDuplicatesResponse](
+			httpClient,
+			baseURL+NeuralLibraryServiceFindDuplicatesProcedure,
+			connect.WithSchema(neuralLibraryServiceMethods.ByName("FindDuplicates")),
+			connect.WithClientOptions(opts...),
+		),
+		askLibrary: connect.NewClient[v1.AskLibraryRequest, v1.AskLibraryResponse](
+			httpClient,
+			baseURL+NeuralLibraryServiceAskLibraryProcedure,
+			connect.WithSchema(neuralLibraryServiceMethods.ByName("AskLibrary")),
+			connect.WithClientOptions(opts...),
+		),
+		findUses: connect.NewClient[v1.FindUsesRequest, v1.FindUsesResponse](
+			httpClient,
+			baseURL+NeuralLibraryServiceFindUsesProcedure,
+			connect.WithSchema(neuralLibraryServiceMethods.ByName("FindUses")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// neuralLibraryServiceClient implements NeuralLibraryServiceClient.
+type neuralLibraryServiceClient struct {
+	checkRisks     *connect.Client[v1.CheckRisksRequest, v1.CheckRisksResponse]
+	findDuplicates *connect.Client[v1.FindDuplicatesRequest, v1.FindDuplicatesResponse]
+	askLibrary     *connect.Client[v1.AskLibraryRequest, v1.AskLibraryResponse]
+	findUses       *connect.Client[v1.FindUsesRequest, v1.FindUsesResponse]
+}
+
+// CheckRisks calls tank.assets.v1.NeuralLibraryService.CheckRisks.
+func (c *neuralLibraryServiceClient) CheckRisks(ctx context.Context, req *connect.Request[v1.CheckRisksRequest]) (*connect.Response[v1.CheckRisksResponse], error) {
+	return c.checkRisks.CallUnary(ctx, req)
+}
+
+// FindDuplicates calls tank.assets.v1.NeuralLibraryService.FindDuplicates.
+func (c *neuralLibraryServiceClient) FindDuplicates(ctx context.Context, req *connect.Request[v1.FindDuplicatesRequest]) (*connect.Response[v1.FindDuplicatesResponse], error) {
+	return c.findDuplicates.CallUnary(ctx, req)
+}
+
+// AskLibrary calls tank.assets.v1.NeuralLibraryService.AskLibrary.
+func (c *neuralLibraryServiceClient) AskLibrary(ctx context.Context, req *connect.Request[v1.AskLibraryRequest]) (*connect.Response[v1.AskLibraryResponse], error) {
+	return c.askLibrary.CallUnary(ctx, req)
+}
+
+// FindUses calls tank.assets.v1.NeuralLibraryService.FindUses.
+func (c *neuralLibraryServiceClient) FindUses(ctx context.Context, req *connect.Request[v1.FindUsesRequest]) (*connect.Response[v1.FindUsesResponse], error) {
+	return c.findUses.CallUnary(ctx, req)
+}
+
+// NeuralLibraryServiceHandler is an implementation of the tank.assets.v1.NeuralLibraryService
+// service.
+type NeuralLibraryServiceHandler interface {
+	CheckRisks(context.Context, *connect.Request[v1.CheckRisksRequest]) (*connect.Response[v1.CheckRisksResponse], error)
+	FindDuplicates(context.Context, *connect.Request[v1.FindDuplicatesRequest]) (*connect.Response[v1.FindDuplicatesResponse], error)
+	AskLibrary(context.Context, *connect.Request[v1.AskLibraryRequest]) (*connect.Response[v1.AskLibraryResponse], error)
+	FindUses(context.Context, *connect.Request[v1.FindUsesRequest]) (*connect.Response[v1.FindUsesResponse], error)
+}
+
+// NewNeuralLibraryServiceHandler builds an HTTP handler from the service implementation. It returns
+// the path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewNeuralLibraryServiceHandler(svc NeuralLibraryServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	neuralLibraryServiceMethods := v1.File_tank_assets_v1_neural_studio_proto.Services().ByName("NeuralLibraryService").Methods()
+	neuralLibraryServiceCheckRisksHandler := connect.NewUnaryHandler(
+		NeuralLibraryServiceCheckRisksProcedure,
+		svc.CheckRisks,
+		connect.WithSchema(neuralLibraryServiceMethods.ByName("CheckRisks")),
+		connect.WithHandlerOptions(opts...),
+	)
+	neuralLibraryServiceFindDuplicatesHandler := connect.NewUnaryHandler(
+		NeuralLibraryServiceFindDuplicatesProcedure,
+		svc.FindDuplicates,
+		connect.WithSchema(neuralLibraryServiceMethods.ByName("FindDuplicates")),
+		connect.WithHandlerOptions(opts...),
+	)
+	neuralLibraryServiceAskLibraryHandler := connect.NewUnaryHandler(
+		NeuralLibraryServiceAskLibraryProcedure,
+		svc.AskLibrary,
+		connect.WithSchema(neuralLibraryServiceMethods.ByName("AskLibrary")),
+		connect.WithHandlerOptions(opts...),
+	)
+	neuralLibraryServiceFindUsesHandler := connect.NewUnaryHandler(
+		NeuralLibraryServiceFindUsesProcedure,
+		svc.FindUses,
+		connect.WithSchema(neuralLibraryServiceMethods.ByName("FindUses")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/tank.assets.v1.NeuralLibraryService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case NeuralLibraryServiceCheckRisksProcedure:
+			neuralLibraryServiceCheckRisksHandler.ServeHTTP(w, r)
+		case NeuralLibraryServiceFindDuplicatesProcedure:
+			neuralLibraryServiceFindDuplicatesHandler.ServeHTTP(w, r)
+		case NeuralLibraryServiceAskLibraryProcedure:
+			neuralLibraryServiceAskLibraryHandler.ServeHTTP(w, r)
+		case NeuralLibraryServiceFindUsesProcedure:
+			neuralLibraryServiceFindUsesHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedNeuralLibraryServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedNeuralLibraryServiceHandler struct{}
+
+func (UnimplementedNeuralLibraryServiceHandler) CheckRisks(context.Context, *connect.Request[v1.CheckRisksRequest]) (*connect.Response[v1.CheckRisksResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.assets.v1.NeuralLibraryService.CheckRisks is not implemented"))
+}
+
+func (UnimplementedNeuralLibraryServiceHandler) FindDuplicates(context.Context, *connect.Request[v1.FindDuplicatesRequest]) (*connect.Response[v1.FindDuplicatesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.assets.v1.NeuralLibraryService.FindDuplicates is not implemented"))
+}
+
+func (UnimplementedNeuralLibraryServiceHandler) AskLibrary(context.Context, *connect.Request[v1.AskLibraryRequest]) (*connect.Response[v1.AskLibraryResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.assets.v1.NeuralLibraryService.AskLibrary is not implemented"))
+}
+
+func (UnimplementedNeuralLibraryServiceHandler) FindUses(context.Context, *connect.Request[v1.FindUsesRequest]) (*connect.Response[v1.FindUsesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.assets.v1.NeuralLibraryService.FindUses is not implemented"))
 }

@@ -89,6 +89,9 @@ message Collection {
   string name = 4;
   int32 asset_count = 5;
   google.protobuf.Timestamp created_at = 6;
+  // A smart collection (idea 14): a search by meaning that fills the collection, re-run as new
+  // assets are read by Neural. Empty for a collection people fill by hand.
+  string smart_query = 7;
 }
 
 message AssetFilter {
@@ -190,6 +193,8 @@ message CreateCollectionRequest {
   string workspace_id = 1;
   string channel_id = 2;
   string name = 3;
+  // Makes it a smart collection (idea 14).
+  string smart_query = 4;
 }
 message CreateCollectionResponse {
   Collection collection = 1;

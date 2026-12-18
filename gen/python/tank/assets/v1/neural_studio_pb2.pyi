@@ -270,3 +270,101 @@ class MorningReportResponse(_message.Message):
     REPORT_FIELD_NUMBER: _ClassVar[int]
     report: MorningReport
     def __init__(self, report: _Optional[_Union[MorningReport, _Mapping]] = ...) -> None: ...
+
+class RiskFlag(_message.Message):
+    __slots__ = ("at_ms", "kind", "text")
+    AT_MS_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    at_ms: int
+    kind: str
+    text: str
+    def __init__(self, at_ms: _Optional[int] = ..., kind: _Optional[str] = ..., text: _Optional[str] = ...) -> None: ...
+
+class CheckRisksRequest(_message.Message):
+    __slots__ = ("asset_id",)
+    ASSET_ID_FIELD_NUMBER: _ClassVar[int]
+    asset_id: str
+    def __init__(self, asset_id: _Optional[str] = ...) -> None: ...
+
+class CheckRisksResponse(_message.Message):
+    __slots__ = ("flags", "safe_to_share")
+    FLAGS_FIELD_NUMBER: _ClassVar[int]
+    SAFE_TO_SHARE_FIELD_NUMBER: _ClassVar[int]
+    flags: _containers.RepeatedCompositeFieldContainer[RiskFlag]
+    safe_to_share: bool
+    def __init__(self, flags: _Optional[_Iterable[_Union[RiskFlag, _Mapping]]] = ..., safe_to_share: bool = ...) -> None: ...
+
+class DuplicateGroup(_message.Message):
+    __slots__ = ("asset_ids", "keep_asset_id", "reason", "bytes_saved")
+    ASSET_IDS_FIELD_NUMBER: _ClassVar[int]
+    KEEP_ASSET_ID_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    BYTES_SAVED_FIELD_NUMBER: _ClassVar[int]
+    asset_ids: _containers.RepeatedScalarFieldContainer[str]
+    keep_asset_id: str
+    reason: str
+    bytes_saved: int
+    def __init__(self, asset_ids: _Optional[_Iterable[str]] = ..., keep_asset_id: _Optional[str] = ..., reason: _Optional[str] = ..., bytes_saved: _Optional[int] = ...) -> None: ...
+
+class FindDuplicatesRequest(_message.Message):
+    __slots__ = ("workspace_id", "channel_id")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    channel_id: str
+    def __init__(self, workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ...) -> None: ...
+
+class FindDuplicatesResponse(_message.Message):
+    __slots__ = ("groups",)
+    GROUPS_FIELD_NUMBER: _ClassVar[int]
+    groups: _containers.RepeatedCompositeFieldContainer[DuplicateGroup]
+    def __init__(self, groups: _Optional[_Iterable[_Union[DuplicateGroup, _Mapping]]] = ...) -> None: ...
+
+class AskLibraryRequest(_message.Message):
+    __slots__ = ("workspace_id", "channel_id", "question", "collection_name")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    QUESTION_FIELD_NUMBER: _ClassVar[int]
+    COLLECTION_NAME_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    channel_id: str
+    question: str
+    collection_name: str
+    def __init__(self, workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., question: _Optional[str] = ..., collection_name: _Optional[str] = ...) -> None: ...
+
+class AskLibraryResponse(_message.Message):
+    __slots__ = ("answer", "clips", "collection_id")
+    ANSWER_FIELD_NUMBER: _ClassVar[int]
+    CLIPS_FIELD_NUMBER: _ClassVar[int]
+    COLLECTION_ID_FIELD_NUMBER: _ClassVar[int]
+    answer: str
+    clips: _containers.RepeatedCompositeFieldContainer[_neural_edit_pb2.CutChoice]
+    collection_id: str
+    def __init__(self, answer: _Optional[str] = ..., clips: _Optional[_Iterable[_Union[_neural_edit_pb2.CutChoice, _Mapping]]] = ..., collection_id: _Optional[str] = ...) -> None: ...
+
+class ClipUse(_message.Message):
+    __slots__ = ("cut_asset_id", "living_cut_id", "title", "reason", "choice")
+    CUT_ASSET_ID_FIELD_NUMBER: _ClassVar[int]
+    LIVING_CUT_ID_FIELD_NUMBER: _ClassVar[int]
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    CHOICE_FIELD_NUMBER: _ClassVar[int]
+    cut_asset_id: str
+    living_cut_id: str
+    title: str
+    reason: str
+    choice: _neural_edit_pb2.CutChoice
+    def __init__(self, cut_asset_id: _Optional[str] = ..., living_cut_id: _Optional[str] = ..., title: _Optional[str] = ..., reason: _Optional[str] = ..., choice: _Optional[_Union[_neural_edit_pb2.CutChoice, _Mapping]] = ...) -> None: ...
+
+class FindUsesRequest(_message.Message):
+    __slots__ = ("asset_id",)
+    ASSET_ID_FIELD_NUMBER: _ClassVar[int]
+    asset_id: str
+    def __init__(self, asset_id: _Optional[str] = ...) -> None: ...
+
+class FindUsesResponse(_message.Message):
+    __slots__ = ("uses",)
+    USES_FIELD_NUMBER: _ClassVar[int]
+    uses: _containers.RepeatedCompositeFieldContainer[ClipUse]
+    def __init__(self, uses: _Optional[_Iterable[_Union[ClipUse, _Mapping]]] = ...) -> None: ...

@@ -55,3 +55,27 @@ func TestNeuralCameraShootAndScoutSurviveTheWire(t *testing.T) {
 		t.Fatalf("scout plan lost: %v", f)
 	}
 }
+
+// Neural looking after the library: risk flags, duplicates, a question and a clip's uses, and
+// a smart collection's query on the collection itself.
+func TestNeuralLibraryCareSurvivesTheWire(t *testing.T) {
+	if assetsv1connect.NeuralLibraryServiceAskLibraryProcedure == "" {
+		t.Fatal("no Neural library calls")
+	}
+	r := roundTrip(t, &assetsv1.CheckRisksResponse{Flags: []*assetsv1.RiskFlag{{AtMs: 4000, Kind: "plate"}}}, &assetsv1.CheckRisksResponse{})
+	if r.GetSafeToShare() || r.GetFlags()[0].GetAtMs() != 4000 {
+		t.Fatalf("risk flags lost: %v", r)
+	}
+	d := roundTrip(t, &assetsv1.FindDuplicatesResponse{Groups: []*assetsv1.DuplicateGroup{{AssetIds: []string{"a1", "a2"}, KeepAssetId: "a2", BytesSaved: 1 << 33}}}, &assetsv1.FindDuplicatesResponse{})
+	if d.GetGroups()[0].GetBytesSaved() != 1<<33 || d.GetGroups()[0].GetKeepAssetId() != "a2" {
+		t.Fatalf("duplicates lost: %v", d)
+	}
+	u := roundTrip(t, &assetsv1.FindUsesResponse{Uses: []*assetsv1.ClipUse{{LivingCutId: "lc1", Reason: "the new store"}}}, &assetsv1.FindUsesResponse{})
+	if u.GetUses()[0].GetLivingCutId() != "lc1" {
+		t.Fatalf("uses lost: %v", u)
+	}
+	c := roundTrip(t, &assetsv1.Collection{Id: "c1", SmartQuery: "B-roll of the new store"}, &assetsv1.Collection{})
+	if c.GetSmartQuery() != "B-roll of the new store" {
+		t.Fatalf("smart query lost: %v", c)
+	}
+}
