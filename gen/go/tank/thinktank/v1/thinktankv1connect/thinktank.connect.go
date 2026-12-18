@@ -235,6 +235,9 @@ const (
 	// GuestServiceGetGuestSharedBoardProcedure is the fully-qualified name of the GuestService's
 	// GetGuestSharedBoard RPC.
 	GuestServiceGetGuestSharedBoardProcedure = "/tank.thinktank.v1.GuestService/GetGuestSharedBoard"
+	// GuestServiceGetGuestSharedAssetProcedure is the fully-qualified name of the GuestService's
+	// GetGuestSharedAsset RPC.
+	GuestServiceGetGuestSharedAssetProcedure = "/tank.thinktank.v1.GuestService/GetGuestSharedAsset"
 )
 
 // ThinkTankServiceClient is a client for the tank.thinktank.v1.ThinkTankService service.
@@ -1900,6 +1903,7 @@ type GuestServiceClient interface {
 	GetAdmission(context.Context, *connect.Request[v1.GetAdmissionRequest]) (*connect.Response[v1.GetAdmissionResponse], error)
 	SendGuestLiveAudio(context.Context, *connect.Request[v1.SendGuestLiveAudioRequest]) (*connect.Response[v1.SendGuestLiveAudioResponse], error)
 	GetGuestSharedBoard(context.Context, *connect.Request[v1.GetGuestSharedBoardRequest]) (*connect.Response[v1.GetGuestSharedBoardResponse], error)
+	GetGuestSharedAsset(context.Context, *connect.Request[v1.GetGuestSharedAssetRequest]) (*connect.Response[v1.GetGuestSharedAssetResponse], error)
 }
 
 // NewGuestServiceClient constructs a client for the tank.thinktank.v1.GuestService service. By
@@ -1943,6 +1947,12 @@ func NewGuestServiceClient(httpClient connect.HTTPClient, baseURL string, opts .
 			connect.WithSchema(guestServiceMethods.ByName("GetGuestSharedBoard")),
 			connect.WithClientOptions(opts...),
 		),
+		getGuestSharedAsset: connect.NewClient[v1.GetGuestSharedAssetRequest, v1.GetGuestSharedAssetResponse](
+			httpClient,
+			baseURL+GuestServiceGetGuestSharedAssetProcedure,
+			connect.WithSchema(guestServiceMethods.ByName("GetGuestSharedAsset")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -1953,6 +1963,7 @@ type guestServiceClient struct {
 	getAdmission        *connect.Client[v1.GetAdmissionRequest, v1.GetAdmissionResponse]
 	sendGuestLiveAudio  *connect.Client[v1.SendGuestLiveAudioRequest, v1.SendGuestLiveAudioResponse]
 	getGuestSharedBoard *connect.Client[v1.GetGuestSharedBoardRequest, v1.GetGuestSharedBoardResponse]
+	getGuestSharedAsset *connect.Client[v1.GetGuestSharedAssetRequest, v1.GetGuestSharedAssetResponse]
 }
 
 // GetGuestInvite calls tank.thinktank.v1.GuestService.GetGuestInvite.
@@ -1980,6 +1991,11 @@ func (c *guestServiceClient) GetGuestSharedBoard(ctx context.Context, req *conne
 	return c.getGuestSharedBoard.CallUnary(ctx, req)
 }
 
+// GetGuestSharedAsset calls tank.thinktank.v1.GuestService.GetGuestSharedAsset.
+func (c *guestServiceClient) GetGuestSharedAsset(ctx context.Context, req *connect.Request[v1.GetGuestSharedAssetRequest]) (*connect.Response[v1.GetGuestSharedAssetResponse], error) {
+	return c.getGuestSharedAsset.CallUnary(ctx, req)
+}
+
 // GuestServiceHandler is an implementation of the tank.thinktank.v1.GuestService service.
 type GuestServiceHandler interface {
 	GetGuestInvite(context.Context, *connect.Request[v1.GetGuestInviteRequest]) (*connect.Response[v1.GetGuestInviteResponse], error)
@@ -1987,6 +2003,7 @@ type GuestServiceHandler interface {
 	GetAdmission(context.Context, *connect.Request[v1.GetAdmissionRequest]) (*connect.Response[v1.GetAdmissionResponse], error)
 	SendGuestLiveAudio(context.Context, *connect.Request[v1.SendGuestLiveAudioRequest]) (*connect.Response[v1.SendGuestLiveAudioResponse], error)
 	GetGuestSharedBoard(context.Context, *connect.Request[v1.GetGuestSharedBoardRequest]) (*connect.Response[v1.GetGuestSharedBoardResponse], error)
+	GetGuestSharedAsset(context.Context, *connect.Request[v1.GetGuestSharedAssetRequest]) (*connect.Response[v1.GetGuestSharedAssetResponse], error)
 }
 
 // NewGuestServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -2026,6 +2043,12 @@ func NewGuestServiceHandler(svc GuestServiceHandler, opts ...connect.HandlerOpti
 		connect.WithSchema(guestServiceMethods.ByName("GetGuestSharedBoard")),
 		connect.WithHandlerOptions(opts...),
 	)
+	guestServiceGetGuestSharedAssetHandler := connect.NewUnaryHandler(
+		GuestServiceGetGuestSharedAssetProcedure,
+		svc.GetGuestSharedAsset,
+		connect.WithSchema(guestServiceMethods.ByName("GetGuestSharedAsset")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.thinktank.v1.GuestService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case GuestServiceGetGuestInviteProcedure:
@@ -2038,6 +2061,8 @@ func NewGuestServiceHandler(svc GuestServiceHandler, opts ...connect.HandlerOpti
 			guestServiceSendGuestLiveAudioHandler.ServeHTTP(w, r)
 		case GuestServiceGetGuestSharedBoardProcedure:
 			guestServiceGetGuestSharedBoardHandler.ServeHTTP(w, r)
+		case GuestServiceGetGuestSharedAssetProcedure:
+			guestServiceGetGuestSharedAssetHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -2065,4 +2090,8 @@ func (UnimplementedGuestServiceHandler) SendGuestLiveAudio(context.Context, *con
 
 func (UnimplementedGuestServiceHandler) GetGuestSharedBoard(context.Context, *connect.Request[v1.GetGuestSharedBoardRequest]) (*connect.Response[v1.GetGuestSharedBoardResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.GuestService.GetGuestSharedBoard is not implemented"))
+}
+
+func (UnimplementedGuestServiceHandler) GetGuestSharedAsset(context.Context, *connect.Request[v1.GetGuestSharedAssetRequest]) (*connect.Response[v1.GetGuestSharedAssetResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.GuestService.GetGuestSharedAsset is not implemented"))
 }
