@@ -1,0 +1,141 @@
+syntax = "proto3";
+
+package tank.review.v1;
+
+import "tank/review/v1/review.proto";
+
+// Neural in review (2026-12-18, ideas 17-22, 39 and 47 on the Atlas page "Neural in Library
+// and Blueprint"): Neural reads an asset's transcript, word times and shot log and helps the
+// people reviewing it. Every call is metered on the workspace's Neural video add-on.
+
+// A point or span on the asset's timeline with what Neural says about it.
+message TimedNote {
+  int64 start_ms = 1;
+  int64 end_ms = 2; // 0 for a single point
+  string text = 3;
+}
+
+// Idea 17: Neural leaves timecoded comments before a person opens the cut: long silences,
+// words it heard unsure, filler words, names that do not match the brief.
+message FirstReviewRequest {
+  string asset_id = 1;
+  // What the cut is meant to say or show, checked against what is said and seen.
+  string brief = 2;
+}
+message FirstReviewResponse {
+  // Saved on the asset with neural set, each one resolvable like any other comment.
+  repeated Comment comments = 1;
+}
+
+// Idea 18: a spoken note (already transcribed by the client) split into separate comments.
+message SplitNotesRequest {
+  string asset_id = 1;
+  string text = 2;
+  // Where the playhead was when the person started speaking.
+  int64 at_ms = 3;
+  // Save the comments; false returns drafts for the person to check first.
+  bool save = 4;
+}
+message SplitNotesResponse {
+  repeated Comment comments = 1;
+}
+
+// Idea 19: every open comment on the asset rolled up into one change list.
+message RollUpCommentsRequest {
+  string asset_id = 1;
+}
+message ChangeItem {
+  string text = 1;
+  repeated string comment_ids = 2;
+}
+message ChangeGroup {
+  string kind = 1; // audio | picture | colour | copy | pacing | other
+  repeated ChangeItem items = 2;
+}
+message RollUpCommentsResponse {
+  repeated ChangeGroup groups = 1;
+  // Notes that ask for opposite things ("Sam wants it shorter, Lee wants the extra shot").
+  repeated ChangeItem conflicts = 2;
+}
+
+// Idea 20: whether the newest version of a stack fixed the open comments of the one before.
+message CheckFixesRequest {
+  // Any asset in the stack; the newest version is checked against the one before it.
+  string asset_id = 1;
+}
+message FixCheck {
+  string comment_id = 1;
+  bool looks_fixed = 2;
+  string why = 3;
+}
+message CheckFixesResponse {
+  repeated FixCheck checks = 1;
+  int32 from_version = 2;
+  int32 to_version = 3;
+}
+
+// Idea 22: a captions file from the transcript, translated when a language is given.
+message SubtitlesRequest {
+  string asset_id = 1;
+  string format = 2; // srt | vtt
+  // BCP 47, e.g. "es"; empty keeps the language spoken.
+  string language = 3;
+}
+message SubtitlesResponse {
+  string text = 1;
+  string filename = 2;
+  string language = 3;
+}
+
+// Idea 39: Neural watches the cut as each persona and says where they would stop watching.
+message PracticeAudienceRequest {
+  string asset_id = 1;
+  // e.g. "busy CEO", "Gen Z scroller", "the client"; empty asks for three sensible ones.
+  repeated string personas = 2;
+}
+message PersonaWatch {
+  string persona = 1;
+  // Where they would stop; -1 when they would watch to the end.
+  int64 leaves_at_ms = 2;
+  string why = 3;
+  repeated TimedNote moments = 4;
+}
+message PracticeAudienceResponse {
+  repeated PersonaWatch watches = 1;
+}
+
+// Idea 47: a question answered from the asset's own words and shots, at the right second.
+message AskVideoRequest {
+  string asset_id = 1;
+  string question = 2;
+}
+message AskVideoResponse {
+  string answer = 1;
+  repeated TimedNote moments = 2;
+}
+
+// The same question from someone on a review link, without an account.
+message AskReviewVideoRequest {
+  string session = 1;
+  string asset_id = 2;
+  string question = 3;
+}
+message AskReviewVideoResponse {
+  string answer = 1;
+  repeated TimedNote moments = 2;
+}
+
+service NeuralReviewService {
+  rpc FirstReview(FirstReviewRequest) returns (FirstReviewResponse);
+  rpc SplitNotes(SplitNotesRequest) returns (SplitNotesResponse);
+  rpc RollUpComments(RollUpCommentsRequest) returns (RollUpCommentsResponse);
+  rpc CheckFixes(CheckFixesRequest) returns (CheckFixesResponse);
+  rpc Subtitles(SubtitlesRequest) returns (SubtitlesResponse);
+  rpc PracticeAudience(PracticeAudienceRequest) returns (PracticeAudienceResponse);
+  rpc AskVideo(AskVideoRequest) returns (AskVideoResponse);
+}
+
+// Served without sign-in, on a review link's session.
+service PublicNeuralReviewService {
+  rpc AskReviewVideo(AskReviewVideoRequest) returns (AskReviewVideoResponse);
+}

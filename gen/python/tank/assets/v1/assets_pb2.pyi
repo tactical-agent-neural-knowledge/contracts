@@ -390,17 +390,21 @@ class DeleteViewResponse(_message.Message):
     def __init__(self) -> None: ...
 
 class CutClip(_message.Message):
-    __slots__ = ("asset_id", "in_ms", "out_ms")
+    __slots__ = ("asset_id", "in_ms", "out_ms", "focus_x", "focus_y")
     ASSET_ID_FIELD_NUMBER: _ClassVar[int]
     IN_MS_FIELD_NUMBER: _ClassVar[int]
     OUT_MS_FIELD_NUMBER: _ClassVar[int]
+    FOCUS_X_FIELD_NUMBER: _ClassVar[int]
+    FOCUS_Y_FIELD_NUMBER: _ClassVar[int]
     asset_id: str
     in_ms: int
     out_ms: int
-    def __init__(self, asset_id: _Optional[str] = ..., in_ms: _Optional[int] = ..., out_ms: _Optional[int] = ...) -> None: ...
+    focus_x: float
+    focus_y: float
+    def __init__(self, asset_id: _Optional[str] = ..., in_ms: _Optional[int] = ..., out_ms: _Optional[int] = ..., focus_x: _Optional[float] = ..., focus_y: _Optional[float] = ...) -> None: ...
 
 class RenderCutRequest(_message.Message):
-    __slots__ = ("workspace_id", "channel_id", "title", "clips", "board_id", "object_id", "version_of_asset_id")
+    __slots__ = ("workspace_id", "channel_id", "title", "clips", "board_id", "object_id", "version_of_asset_id", "aspect")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
     TITLE_FIELD_NUMBER: _ClassVar[int]
@@ -408,6 +412,7 @@ class RenderCutRequest(_message.Message):
     BOARD_ID_FIELD_NUMBER: _ClassVar[int]
     OBJECT_ID_FIELD_NUMBER: _ClassVar[int]
     VERSION_OF_ASSET_ID_FIELD_NUMBER: _ClassVar[int]
+    ASPECT_FIELD_NUMBER: _ClassVar[int]
     workspace_id: str
     channel_id: str
     title: str
@@ -415,7 +420,8 @@ class RenderCutRequest(_message.Message):
     board_id: str
     object_id: str
     version_of_asset_id: str
-    def __init__(self, workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., title: _Optional[str] = ..., clips: _Optional[_Iterable[_Union[CutClip, _Mapping]]] = ..., board_id: _Optional[str] = ..., object_id: _Optional[str] = ..., version_of_asset_id: _Optional[str] = ...) -> None: ...
+    aspect: str
+    def __init__(self, workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., title: _Optional[str] = ..., clips: _Optional[_Iterable[_Union[CutClip, _Mapping]]] = ..., board_id: _Optional[str] = ..., object_id: _Optional[str] = ..., version_of_asset_id: _Optional[str] = ..., aspect: _Optional[str] = ...) -> None: ...
 
 class RenderCutResponse(_message.Message):
     __slots__ = ("job",)

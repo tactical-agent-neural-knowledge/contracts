@@ -1,0 +1,229 @@
+syntax = "proto3";
+
+package tank.assets.v1;
+
+import "tank/assets/v1/assets.proto";
+
+// Neural editing in Blueprint (2026-12-18, ideas 21, 23-31, 40-42, 48, 49, 51 and 56 on the
+// Atlas page "Neural in Library and Blueprint"). Neural works from what it already wrote
+// about each asset (transcript with word times, shot log, descriptions, embeddings) and
+// answers with cut lists in the CutClip shape Blueprint and RenderCut already use. Every call
+// is metered on the workspace's Neural video add-on.
+
+// One clip Neural chose, with why and what is said in it.
+message CutChoice {
+  CutClip clip = 1;
+  string reason = 2;
+  string text = 3;
+}
+
+message NeuralCut {
+  // Who this version is for (idea 40); empty for a single cut.
+  string audience = 1;
+  string title = 2;
+  repeated CutChoice choices = 3;
+  int64 duration_ms = 4;
+}
+
+// A point on the energy curve a person drew (idea 56): energy 0 (calm) to 1 (peak).
+message EnergyPoint {
+  int64 at_ms = 1;
+  float energy = 2;
+}
+
+// Ideas 23, 40, 41, 56: a cut from a sentence.
+message RoughCutRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  string prompt = 3;
+  int32 target_seconds = 4;
+  // Only from these assets; empty searches the channel's library by meaning.
+  repeated string asset_ids = 5;
+  // Cut it like this one (idea 41): its shot lengths and order are the model.
+  string style_asset_id = 6;
+  // Cut to this shape (idea 56).
+  repeated EnergyPoint curve = 7;
+  // One cut per audience from the same footage (idea 40), e.g. investor, customer, recruiting.
+  repeated string audiences = 8;
+}
+message RoughCutResponse {
+  repeated NeuralCut cuts = 1;
+}
+
+// Idea 24: the strongest quotes of an interview as subclips.
+message SelectsRequest {
+  string asset_id = 1;
+  int32 count = 2; // 12 when 0
+  string brief = 3;
+}
+message Select {
+  CutChoice choice = 1;
+  string kind = 2; // quote | story | soundbite
+}
+message SelectsResponse {
+  repeated Select selects = 1;
+}
+
+// Idea 25: where the subject is in each clip, for a render to another aspect.
+message ReframeRequest {
+  repeated CutClip clips = 1;
+  string aspect = 2; // 9:16 | 1:1 | 4:5 | 16:9
+}
+message ReframeResponse {
+  repeated CutClip clips = 1; // with focus_x and focus_y set
+}
+
+// Idea 26: the beats of a music asset, and the cut's edits moved onto the nearest beat.
+message BeatsRequest {
+  string music_asset_id = 1;
+  repeated CutClip clips = 2;
+}
+message BeatsResponse {
+  repeated int64 beat_ms = 1;
+  float bpm = 2;
+  repeated CutClip clips = 3;
+}
+
+// Idea 27: B-roll from the library for what is said in one stretch.
+message BRollRequest {
+  string asset_id = 1;
+  int64 in_ms = 2;
+  int64 out_ms = 3;
+  int32 limit = 4; // 6 when 0
+}
+message BRollResponse {
+  // What is said in the stretch, as Neural searched for it.
+  string said = 1;
+  repeated CutChoice choices = 2;
+}
+
+// Idea 28: the cut read back as a story.
+message StoryCheckRequest {
+  repeated CutClip clips = 1;
+}
+message StoryNote {
+  int64 at_ms = 1; // in the cut's own time
+  string text = 2;
+}
+message StoryCheckResponse {
+  repeated StoryNote notes = 1;
+  // When the hook lands, in the cut's time; -1 when Neural found none.
+  int64 hook_ms = 2;
+}
+
+// Ideas 29 and 42: change the cut by asking, or ask why a clip is there.
+message EditCutRequest {
+  repeated CutClip clips = 1;
+  // "tighten the pauses", "remove the ums", "swap the second and third shots".
+  string instruction = 2;
+}
+message EditCutResponse {
+  repeated CutClip clips = 1;
+  string summary = 2;
+}
+message ExplainCutRequest {
+  repeated CutClip clips = 1;
+  int32 index = 2;
+  string question = 3; // "why this shot?"; empty asks exactly that
+}
+message ExplainCutResponse {
+  string answer = 1;
+  repeated CutChoice alternatives = 2;
+}
+
+// Idea 30: thumbnails and titles for an export.
+message TitleLabRequest {
+  string asset_id = 1;
+}
+message ThumbnailPick {
+  int64 at_ms = 1;
+  string text = 2; // the words to set on it
+  string reason = 3;
+}
+message TitleLabResponse {
+  repeated string titles = 1;
+  repeated ThumbnailPick thumbnails = 2;
+}
+
+// Idea 31: chapters from topic shifts in the transcript.
+message ChaptersRequest {
+  string asset_id = 1;
+}
+message Chapter {
+  int64 start_ms = 1;
+  string title = 2;
+}
+message ChaptersResponse {
+  repeated Chapter chapters = 1;
+  // Ready to paste into a YouTube description ("0:00 Intro").
+  string text = 2;
+}
+
+// Idea 21: delete words in the transcript and the cut follows.
+message TimeRange {
+  int64 start_ms = 1;
+  int64 end_ms = 2;
+}
+message CutFromTranscriptRequest {
+  string asset_id = 1;
+  repeated TimeRange removed = 2;
+}
+message CutFromTranscriptResponse {
+  repeated CutClip clips = 1;
+}
+
+// Idea 49: what a client always wants and always rejects, learned from their approvals and
+// comments, and applied to every rough cut for them.
+message TasteNote {
+  string text = 1;
+  int32 evidence = 2; // approvals and comments it rests on
+}
+message GetTasteRequest {
+  string channel_id = 1;
+}
+message GetTasteResponse {
+  repeated TasteNote notes = 1;
+}
+
+// Idea 48: a customer orders a cut in a sentence; Neural cuts and renders it and someone in
+// the channel approves it. Billed per ordered cut.
+message OrderCutRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  string prompt = 3;
+  int32 target_seconds = 4;
+  string aspect = 5;
+}
+message OrderCutResponse {
+  NeuralCut cut = 1;
+  RenderJob job = 2;
+}
+
+// Idea 51: everything one shoot can become.
+message RepurposeRequest {
+  repeated string asset_ids = 1;
+}
+message RepurposeResponse {
+  repeated CutChoice quotes = 1;
+  string blog_post = 2;
+  repeated string social_posts = 3;
+  repeated ThumbnailPick stills = 4;
+  string press_kit = 5;
+}
+
+service NeuralEditService {
+  rpc RoughCut(RoughCutRequest) returns (RoughCutResponse);
+  rpc Selects(SelectsRequest) returns (SelectsResponse);
+  rpc Reframe(ReframeRequest) returns (ReframeResponse);
+  rpc Beats(BeatsRequest) returns (BeatsResponse);
+  rpc BRoll(BRollRequest) returns (BRollResponse);
+  rpc StoryCheck(StoryCheckRequest) returns (StoryCheckResponse);
+  rpc EditCut(EditCutRequest) returns (EditCutResponse);
+  rpc ExplainCut(ExplainCutRequest) returns (ExplainCutResponse);
+  rpc TitleLab(TitleLabRequest) returns (TitleLabResponse);
+  rpc Chapters(ChaptersRequest) returns (ChaptersResponse);
+  rpc CutFromTranscript(CutFromTranscriptRequest) returns (CutFromTranscriptResponse);
+  rpc GetTaste(GetTasteRequest) returns (GetTasteResponse);
+  rpc OrderCut(OrderCutRequest) returns (OrderCutResponse);
+  rpc Repurpose(RepurposeRequest) returns (RepurposeResponse);
+}

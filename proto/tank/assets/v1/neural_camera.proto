@@ -1,0 +1,105 @@
+syntax = "proto3";
+
+package tank.assets.v1;
+
+// The Neural camera (2026-12-18, ideas 1-6, 38, 53 and 54 on the Atlas page "Neural in Library
+// and Blueprint"): someone records in the browser or on a phone, and every few seconds the
+// client sends what was said since the last call and one frame. Neural answers with live
+// notes, spoken commands, the shot list ticked off, the script lines covered, a follow-up
+// question for an interviewer and a word for the presenter. When the take stops it is uploaded
+// to Library as any other video, with the take's notes. Every call is metered on the
+// workspace's Neural video add-on.
+
+message LiveNote {
+  int64 at_ms = 1;
+  // note | logo | product | name | continuity | coach
+  string kind = 2;
+  string text = 3;
+}
+
+// Idea 2: "mark that", "good take", "bad take", "tag this kitchen".
+message LiveCommand {
+  int64 at_ms = 1;
+  string kind = 2; // mark | good_take | bad_take | tag
+  string value = 3; // the tag for "tag"
+}
+
+// Idea 3: a line of the shot list and whether Neural has seen it.
+message ShotListItem {
+  string text = 1;
+  bool seen = 2;
+  int64 seen_at_ms = 3;
+}
+
+// Idea 4: a line of the script and how it was read.
+message ScriptLine {
+  int32 index = 1;
+  bool covered = 2;
+  bool fluffed = 3;
+}
+
+message StartTakeRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  repeated string shot_list = 3;
+  string script = 4;
+  // The take before, for the continuity guard (idea 5) and the ghost take (idea 38).
+  string previous_asset_id = 5;
+  // notes | interview | presenter; turns on the interview copilot (idea 6) or the earpiece
+  // coach (idea 53) beside the notes every take gets.
+  string mode = 6;
+}
+message StartTakeResponse {
+  string take_id = 1;
+  repeated ShotListItem shots = 2;
+  // A still of the take before to show faintly over the viewfinder (idea 38); empty when none.
+  string ghost_url = 3;
+}
+
+message TakeTickRequest {
+  string take_id = 1;
+  int64 at_ms = 2;
+  // What was said since the last tick, transcribed by the client.
+  string text = 3;
+  // One JPEG frame from now; empty skips the look.
+  bytes frame_jpeg = 4;
+}
+message TakeTickResponse {
+  repeated LiveNote notes = 1;
+  repeated LiveCommand commands = 2;
+  repeated ShotListItem shots = 3;
+  repeated ScriptLine lines = 4;
+  // For an interviewer: a follow-up question worth asking now.
+  string follow_up = 5;
+  // For a presenter: one or two words ("slower", "look at the lens"); empty when all is well.
+  string whisper = 6;
+}
+
+// Idea 54: how the take went, scored from its speech and frames.
+message TakeScore {
+  float energy = 1; // 0 to 1
+  float delivery = 2;
+  int32 filler_words = 3;
+  float eyes_on_lens = 4;
+  float overall = 5;
+  string summary = 6;
+}
+
+message FinishTakeRequest {
+  string take_id = 1;
+  // The uploaded take, once its media upload is complete.
+  string asset_id = 2;
+}
+message FinishTakeResponse {
+  TakeScore score = 1;
+  // The take's notes, saved on the asset as Neural's comments at their times.
+  repeated LiveNote notes = 2;
+  // Set when this take scored best of the takes for the same shot list, and was starred.
+  bool best_take = 3;
+}
+
+service NeuralCameraService {
+  rpc StartTake(StartTakeRequest) returns (StartTakeResponse);
+  rpc TakeTick(TakeTickRequest) returns (TakeTickResponse);
+  rpc FinishTake(FinishTakeRequest) returns (FinishTakeResponse);
+}

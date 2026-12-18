@@ -243,6 +243,10 @@ message CutClip {
   string asset_id = 1;
   int64 in_ms = 2;
   int64 out_ms = 3;
+  // Where the subject is in the source frame (0 to 1), so a render to another aspect keeps
+  // it in frame (idea 25). Unset centres the crop.
+  optional float focus_x = 4;
+  optional float focus_y = 5;
 }
 
 // Render a cut list made on editing proxies from the masters, server-side, into a new asset.
@@ -256,6 +260,8 @@ message RenderCutRequest {
   string object_id = 6;
   // Put the render on top of this asset's version stack instead of leaving it on its own.
   string version_of_asset_id = 7;
+  // 16:9 | 9:16 | 1:1 | 4:5; empty keeps the sources' own shape.
+  string aspect = 8;
 }
 message RenderCutResponse {
   RenderJob job = 1;
