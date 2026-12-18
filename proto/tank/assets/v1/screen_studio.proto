@@ -1,0 +1,682 @@
+syntax = "proto3";
+
+package tank.assets.v1;
+
+import "google/protobuf/timestamp.proto";
+import "tank/assets/v1/assets.proto";
+import "tank/assets/v1/neural_edit.proto";
+
+// Camtasia parity in Keyframe and Blueprint (2026-12-18, techsmith.com/camtasia/features):
+// screen recording with camera, microphone and system audio, the cursor's path, clicks and
+// keystrokes as tracks of their own, PowerPoint import, an effects timeline the server render
+// draws (callouts, zoom-n-pan, transitions, filters, motion, cursor effects, backgrounds),
+// text-based editing, audio clean-up, captions, quizzes and hotspots, chapters, brand kits and
+// templates, a stock library and export presets. Anything a model does is TANK Neural.
+
+// ---- Recording ----------------------------------------------------------------------------
+
+// One input recorded in a session, uploaded as its own file (files.v1 media upload).
+message RecordingInput {
+  // screen | camera | microphone | system_audio
+  string kind = 1;
+  string file_id = 2;
+  // What was captured: monitor, window, tab or region; the camera's or microphone's name.
+  string source_label = 3;
+  int32 width = 4;
+  int32 height = 5;
+  int32 fps = 6;
+  // Where the input starts against the session's clock.
+  int64 offset_ms = 7;
+}
+
+// The cursor and keyboard while recording, kept as data so the editor can restyle them.
+message CursorEvent {
+  int64 t_ms = 1;
+  // move | down | up | click | double_click | right_click | scroll | key
+  string kind = 2;
+  // In the screen recording's pixels, 0 to 1.
+  float x = 3;
+  float y = 4;
+  // For key: what was pressed, e.g. "⌘S"; never typed text, only shortcuts and named keys.
+  string key = 5;
+  // arrow | pointer | text | crosshair | …
+  string cursor = 6;
+}
+
+// A region of the screen recording (0 to 1); unset for the whole screen.
+message Region {
+  float x = 1;
+  float y = 2;
+  float w = 3;
+  float h = 4;
+}
+
+message RecordingSession {
+  string id = 1;
+  string workspace_id = 2;
+  string channel_id = 3;
+  string title = 4;
+  // recording | uploading | ready | failed
+  string state = 5;
+  repeated RecordingInput inputs = 6;
+  int64 duration_ms = 7;
+  Region region = 8;
+  // The asset the session became once ready: the screen with camera, audio and cursor tracks.
+  string asset_id = 9;
+  int32 cursor_event_count = 10;
+  google.protobuf.Timestamp created_at = 11;
+  string error = 12;
+}
+
+message StartRecordingRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  string title = 3;
+  Region region = 4;
+}
+message StartRecordingResponse {
+  RecordingSession session = 1;
+}
+
+// Called once every input's upload has completed.
+message FinishRecordingRequest {
+  string session_id = 1;
+  repeated RecordingInput inputs = 2;
+  int64 duration_ms = 3;
+  repeated CursorEvent cursor = 4;
+}
+message FinishRecordingResponse {
+  RecordingSession session = 1;
+}
+
+message GetRecordingRequest {
+  string session_id = 1;
+}
+message GetRecordingResponse {
+  RecordingSession session = 1;
+}
+
+message GetCursorTrackRequest {
+  string asset_id = 1;
+}
+message GetCursorTrackResponse {
+  repeated CursorEvent events = 1;
+}
+
+// A .pptx (or .key exported as .pptx) in the workspace's files becomes one image asset per
+// slide, with its speaker notes as the description, in a collection named after the deck.
+message ImportSlidesRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  string file_id = 3;
+}
+message ImportSlidesResponse {
+  string collection_id = 1;
+  repeated string asset_ids = 2;
+  repeated string notes = 3;
+}
+
+// ---- The effects timeline -----------------------------------------------------------------
+
+message Keyframe {
+  int64 t_ms = 1; // on the sequence's clock
+  float value = 2;
+  // linear | ease_in | ease_out | ease_in_out | hold
+  string ease = 3;
+}
+
+// A property of a clip or overlay animated over time.
+message Animation {
+  // x | y | scale | rotation | opacity | crop_x | crop_y | crop_w | crop_h
+  string property = 1;
+  repeated Keyframe keys = 2;
+}
+
+// A filter or effect on a clip.
+message ClipEffect {
+  // Video: blur | sharpen | brightness | contrast | saturation | hue | grayscale | sepia |
+  // vignette | glow | color_lut | chroma_key (green screen) | remove_background (Neural) |
+  // device_frame | drop_shadow | corner_round | mosaic.
+  // Audio: level | normalize | noise_removal | plosive_removal | fade_in | fade_out |
+  // duck (under the track named in params.under) | compressor | eq | pitch | speed.
+  string kind = 1;
+  map<string, string> params = 2;
+  int64 start_ms = 3; // within the clip; 0 and 0 for the whole clip
+  int64 end_ms = 4;
+}
+
+// What sits on top of the picture: callouts, highlights, text, shapes, sketch motion, a Lottie.
+message Overlay {
+  string id = 1;
+  // callout | arrow | highlight | spotlight | blur_region | text | shape | sketch | lottie |
+  // image | keystroke | lower_third | visualizer
+  string kind = 2;
+  int64 start_ms = 3;
+  int64 end_ms = 4;
+  Region box = 5;
+  string text = 6;
+  string style = 7; // a named style from the brand kit, or a template's
+  string fill = 8;
+  string stroke = 9;
+  string font = 10;
+  float font_size = 11;
+  // For lottie and image: the file; for visualizer: bars | wave | circle.
+  string file_id = 12;
+  string variant = 13;
+  repeated Animation animations = 14;
+  // in and out behaviours: fade | slide | pop | type_on | draw | none
+  string enter = 15;
+  string exit = 16;
+}
+
+// Zoom-n-pan: a move of the virtual camera over the frame.
+message CameraMove {
+  int64 start_ms = 1;
+  int64 end_ms = 2;
+  Region to = 3;
+  string ease = 4;
+  // Made by auto zoom from clicks and typing, rather than by a person.
+  bool auto = 5;
+}
+
+message CursorStyle {
+  float scale = 1; // 1 is as recorded
+  bool highlight = 2;
+  string highlight_color = 3;
+  bool spotlight = 4;
+  bool magnify = 5;
+  // ripple | ring | none
+  string click_effect = 6;
+  bool click_sound = 7;
+  // 0 to 1: how much the path is smoothed
+  float smoothing = 8;
+  // An image file for a custom cursor; empty keeps the recorded cursor.
+  string custom_cursor_file_id = 9;
+  bool hide = 10;
+  // Hide the cursor when it has not moved for this long; 0 never.
+  int64 hide_idle_ms = 11;
+}
+
+message Background {
+  // none | color | gradient | image | video | motion (a moving gradient)
+  string kind = 1;
+  repeated string colors = 2;
+  string file_id = 3;
+  float padding = 4; // share of the frame around the recording
+  float corner_radius = 5;
+  bool shadow = 6;
+}
+
+message Transition {
+  // fade | dissolve | dip_black | dip_white | wipe_left | wipe_right | slide_left |
+  // slide_right | push | zoom | cube | page_peel | blur | glitch | circle | barn_door | …
+  string kind = 1;
+  string from_clip_id = 2;
+  string to_clip_id = 3;
+  int64 duration_ms = 4;
+}
+
+message SequenceClip {
+  string id = 1;
+  string track_id = 2;
+  string asset_id = 3;
+  int64 in_ms = 4;
+  int64 out_ms = 5;
+  int64 start_ms = 6; // on the sequence
+  float speed = 7; // 1 when unset
+  float volume = 8; // 1 when unset
+  repeated ClipEffect effects = 9;
+  repeated Animation animations = 10;
+  // On a screen recording: how its cursor is drawn.
+  CursorStyle cursor = 11;
+}
+
+message SequenceTrack {
+  string id = 1;
+  string kind = 2; // video | audio | overlay | captions
+  string name = 3;
+  bool mute = 4;
+  repeated ClipEffect effects = 5;
+}
+
+message CaptionStyle {
+  // standard (closed captions) | burned (subtitles drawn in) | dynamic (word by word, the
+  // spoken word lit)
+  string mode = 1;
+  string font = 2;
+  float font_size = 3;
+  string color = 4;
+  string highlight_color = 5;
+  string background = 6;
+  // bottom | top | middle
+  string position = 7;
+  int32 max_words_per_line = 8;
+  // The language to show; empty for as spoken. Translated by Neural.
+  string language = 9;
+}
+
+// What Blueprint's video editor holds, as the server render reads it.
+message Sequence {
+  int32 width = 1;
+  int32 height = 2;
+  int32 fps = 3;
+  repeated SequenceTrack tracks = 4;
+  repeated SequenceClip clips = 5;
+  repeated Transition transitions = 6;
+  repeated Overlay overlays = 7;
+  repeated CameraMove camera = 8;
+  Background background = 9;
+  CaptionStyle captions = 10;
+  string brand_kit_id = 11;
+}
+
+// ---- Export -------------------------------------------------------------------------------
+
+message ExportPreset {
+  string id = 1;
+  string name = 2;
+  // mp4 | webm | gif | mov | mp3 | wav | m4a | srt | vtt
+  string format = 3;
+  int32 width = 4; // 0 keeps the sequence's
+  int32 height = 5;
+  int32 fps = 6;
+  int32 video_kbps = 7;
+  int32 audio_kbps = 8;
+  bool burn_captions = 9;
+}
+
+// Render a sequence from the masters into a new asset (or the next version of one).
+message RenderSequenceRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  string title = 3;
+  Sequence sequence = 4;
+  string preset_id = 5; // one of ListExportPresets; empty for MP4 at the sequence's size
+  string version_of_asset_id = 6;
+  string board_id = 7;
+  string object_id = 8;
+}
+message RenderSequenceResponse {
+  RenderJob job = 1;
+}
+
+message ListExportPresetsRequest {
+  string workspace_id = 1;
+}
+message ListExportPresetsResponse {
+  repeated ExportPreset presets = 1;
+}
+
+// ---- Text-based editing and audio ---------------------------------------------------------
+
+message TranscriptWord {
+  int64 start_ms = 1;
+  int64 end_ms = 2;
+  string text = 3;
+  // filler (um, uh, like) | hesitation (a pause longer than the setting) | repeat | ""
+  string flag = 4;
+}
+
+message GetWordsRequest {
+  string asset_id = 1;
+  // A pause at least this long is a hesitation; 0 for 700 ms.
+  int64 min_pause_ms = 2;
+}
+message GetWordsResponse {
+  repeated TranscriptWord words = 1;
+}
+
+// Deleting words in the transcript cuts them from the clip: the clips that keep what is left.
+message EditByTextRequest {
+  string asset_id = 1;
+  // Word index ranges to cut, as [from, to) pairs.
+  repeated int32 cut_ranges = 2;
+  bool remove_fillers = 3;
+  bool remove_hesitations = 4;
+  // Keep this much of a hesitation rather than none.
+  int64 keep_pause_ms = 5;
+}
+message EditByTextResponse {
+  repeated CutClip clips = 1;
+  int64 removed_ms = 2;
+  int32 fillers_removed = 3;
+}
+
+// Neural reads the audio levels and says what to put on each audio clip: level, normalize,
+// noise and plosive removal, and ducking music under voice.
+message SuggestAudioRequest {
+  Sequence sequence = 1;
+}
+message AudioSuggestion {
+  string clip_id = 1;
+  repeated ClipEffect effects = 2;
+  string why = 3;
+}
+message SuggestAudioResponse {
+  repeated AudioSuggestion suggestions = 1;
+}
+
+// ---- Captions, translation, script and chapters (TANK Neural) -----------------------------
+
+message CaptionCue {
+  int64 start_ms = 1;
+  int64 end_ms = 2;
+  string text = 3;
+  repeated TranscriptWord words = 4; // for dynamic captions
+}
+
+message MakeCaptionsRequest {
+  string asset_id = 1;
+  string language = 2; // empty for as spoken; otherwise translated
+  int32 max_chars_per_line = 3;
+}
+message MakeCaptionsResponse {
+  repeated CaptionCue cues = 1;
+  string language = 2;
+}
+
+message WriteScriptRequest {
+  string workspace_id = 1;
+  string brief = 2;
+  int32 target_seconds = 3;
+  // tutorial | demo | explainer | social | training
+  string style = 4;
+  // The slides (ImportSlides assets) to narrate over, in order.
+  repeated string slide_asset_ids = 5;
+}
+message ScriptBeat {
+  string narration = 1;
+  string on_screen = 2;
+  int32 seconds = 3;
+  string slide_asset_id = 4;
+}
+message WriteScriptResponse {
+  string title = 1;
+  repeated ScriptBeat beats = 2;
+}
+
+message TranslateTextRequest {
+  string workspace_id = 1;
+  repeated string texts = 2;
+  string language = 3;
+}
+message TranslateTextResponse {
+  repeated string texts = 1;
+}
+
+message MakeChaptersRequest {
+  string asset_id = 1;
+  // Also write a title and a description from the transcript and shot log.
+  bool with_title = 2;
+}
+message MakeChaptersResponse {
+  repeated Chapter chapters = 1;
+  string title = 2;
+  string description = 3;
+}
+
+message SetChaptersRequest {
+  string asset_id = 1;
+  repeated Chapter chapters = 2;
+}
+message SetChaptersResponse {
+  repeated Chapter chapters = 1;
+}
+
+// ---- Quizzes and hotspots -----------------------------------------------------------------
+
+message QuizQuestion {
+  string id = 1;
+  // multiple_choice | multiple_answer | true_false | fill_in | short_answer
+  string kind = 2;
+  string text = 3;
+  repeated string choices = 4;
+  // Indexes into choices that are right; for fill_in the accepted answers are in choices.
+  repeated int32 correct = 5;
+  string feedback_right = 6;
+  string feedback_wrong = 7;
+}
+
+// Questions that pause the player at a time.
+message Quiz {
+  string id = 1;
+  string asset_id = 2;
+  string title = 3;
+  int64 at_ms = 4;
+  repeated QuizQuestion questions = 5;
+  // Must the viewer answer before the video carries on.
+  bool required = 6;
+  bool show_answers = 7;
+}
+
+// A clickable area in the player: jump to a time, open a link, or pause.
+message Hotspot {
+  string id = 1;
+  string asset_id = 2;
+  int64 start_ms = 3;
+  int64 end_ms = 4;
+  Region box = 5;
+  string label = 6;
+  // seek | link | pause | next_marker
+  string action = 7;
+  int64 seek_ms = 8;
+  string url = 9;
+}
+
+message GetInteractivityRequest {
+  string asset_id = 1;
+}
+message GetInteractivityResponse {
+  repeated Quiz quizzes = 1;
+  repeated Hotspot hotspots = 2;
+  repeated Chapter chapters = 3;
+}
+
+message SetInteractivityRequest {
+  string asset_id = 1;
+  repeated Quiz quizzes = 2;
+  repeated Hotspot hotspots = 3;
+}
+message SetInteractivityResponse {
+  repeated Quiz quizzes = 1;
+  repeated Hotspot hotspots = 2;
+}
+
+// Neural drafts questions from the transcript.
+message DraftQuizRequest {
+  string asset_id = 1;
+  int32 questions = 2;
+}
+message DraftQuizResponse {
+  repeated Quiz quizzes = 1;
+}
+
+message QuizAnswer {
+  string question_id = 1;
+  repeated int32 choices = 2;
+  string text = 3;
+}
+
+// From the player: a person in the workspace, or a reviewer through a review link session.
+message SubmitQuizRequest {
+  string quiz_id = 1;
+  string review_session = 2; // empty when signed in
+  repeated QuizAnswer answers = 3;
+  string viewer_name = 4;
+  string viewer_email = 5;
+}
+message SubmitQuizResponse {
+  int32 right = 1;
+  int32 total = 2;
+  repeated string feedback = 3;
+}
+
+message QuizResultRow {
+  string viewer_name = 1;
+  string viewer_email = 2;
+  string quiz_id = 3;
+  int32 right = 4;
+  int32 total = 5;
+  google.protobuf.Timestamp at = 6;
+  // How far they watched, 0 to 1.
+  float watched = 7;
+}
+
+message ListQuizResultsRequest {
+  string asset_id = 1;
+}
+message ListQuizResultsResponse {
+  repeated QuizResultRow rows = 1;
+  // As CSV, ready to download.
+  string csv = 2;
+}
+
+// ---- Brand kits, templates, stock and pictures --------------------------------------------
+
+message BrandKit {
+  string id = 1;
+  string workspace_id = 2;
+  string name = 3;
+  repeated string colors = 4;
+  string heading_font = 5;
+  string body_font = 6;
+  string logo_file_id = 7;
+  // Named styles for overlays: "callout", "lower third", …
+  repeated Overlay styles = 8;
+  string intro_template_id = 9;
+  string outro_template_id = 10;
+  CaptionStyle captions = 11;
+  Background background = 12;
+}
+
+// A saved sequence to start from: an intro, an outro, a tutorial layout, a theme.
+message Template {
+  string id = 1;
+  string workspace_id = 2; // empty for TANK's own
+  string name = 3;
+  // intro | outro | lower_third | layout | theme | project
+  string kind = 4;
+  Sequence sequence = 5;
+  string poster_url = 6;
+  // Text placeholders, by overlay id, a person fills in.
+  map<string, string> placeholders = 7;
+}
+
+message ListBrandKitsRequest {
+  string workspace_id = 1;
+}
+message ListBrandKitsResponse {
+  repeated BrandKit kits = 1;
+}
+
+message SetBrandKitRequest {
+  BrandKit kit = 1; // empty id makes one
+}
+message SetBrandKitResponse {
+  BrandKit kit = 1;
+}
+
+message DeleteBrandKitRequest {
+  string kit_id = 1;
+}
+message DeleteBrandKitResponse {}
+
+message ListTemplatesRequest {
+  string workspace_id = 1;
+  string kind = 2;
+}
+message ListTemplatesResponse {
+  repeated Template templates = 1;
+}
+
+message SaveTemplateRequest {
+  Template template = 1;
+}
+message SaveTemplateResponse {
+  Template template = 1;
+}
+
+message DeleteTemplateRequest {
+  string template_id = 1;
+}
+message DeleteTemplateResponse {}
+
+message StockItem {
+  string id = 1;
+  // music | sound | video | photo | icon
+  string kind = 2;
+  string title = 3;
+  string preview_url = 4;
+  int64 duration_ms = 5;
+  // Who made it and the licence, shown as the credit.
+  string author = 6;
+  string licence = 7;
+  string source = 8; // the library it came from
+  repeated string tags = 9;
+}
+
+message SearchStockRequest {
+  string workspace_id = 1;
+  string kind = 2;
+  string query = 3;
+  int32 limit = 4;
+  string cursor = 5;
+}
+message SearchStockResponse {
+  repeated StockItem items = 1;
+  string next_cursor = 2;
+}
+
+// Copies a stock item into the channel's Keyframe as an asset, with its credit.
+message AddStockRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  string stock_id = 3;
+}
+message AddStockResponse {
+  string asset_id = 1;
+}
+
+message MakeImageRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  string prompt = 3;
+  // 16:9 | 9:16 | 1:1 | 4:5
+  string aspect = 4;
+  string brand_kit_id = 5;
+}
+message MakeImageResponse {
+  string asset_id = 1;
+}
+
+service ScreenStudioService {
+  rpc StartRecording(StartRecordingRequest) returns (StartRecordingResponse);
+  rpc FinishRecording(FinishRecordingRequest) returns (FinishRecordingResponse);
+  rpc GetRecording(GetRecordingRequest) returns (GetRecordingResponse);
+  rpc GetCursorTrack(GetCursorTrackRequest) returns (GetCursorTrackResponse);
+  rpc ImportSlides(ImportSlidesRequest) returns (ImportSlidesResponse);
+  rpc RenderSequence(RenderSequenceRequest) returns (RenderSequenceResponse);
+  rpc ListExportPresets(ListExportPresetsRequest) returns (ListExportPresetsResponse);
+  rpc GetWords(GetWordsRequest) returns (GetWordsResponse);
+  rpc EditByText(EditByTextRequest) returns (EditByTextResponse);
+  rpc SuggestAudio(SuggestAudioRequest) returns (SuggestAudioResponse);
+  rpc MakeCaptions(MakeCaptionsRequest) returns (MakeCaptionsResponse);
+  rpc WriteScript(WriteScriptRequest) returns (WriteScriptResponse);
+  rpc TranslateText(TranslateTextRequest) returns (TranslateTextResponse);
+  rpc MakeChapters(MakeChaptersRequest) returns (MakeChaptersResponse);
+  rpc SetChapters(SetChaptersRequest) returns (SetChaptersResponse);
+  rpc GetInteractivity(GetInteractivityRequest) returns (GetInteractivityResponse);
+  rpc SetInteractivity(SetInteractivityRequest) returns (SetInteractivityResponse);
+  rpc DraftQuiz(DraftQuizRequest) returns (DraftQuizResponse);
+  rpc SubmitQuiz(SubmitQuizRequest) returns (SubmitQuizResponse);
+  rpc ListQuizResults(ListQuizResultsRequest) returns (ListQuizResultsResponse);
+  rpc ListBrandKits(ListBrandKitsRequest) returns (ListBrandKitsResponse);
+  rpc SetBrandKit(SetBrandKitRequest) returns (SetBrandKitResponse);
+  rpc DeleteBrandKit(DeleteBrandKitRequest) returns (DeleteBrandKitResponse);
+  rpc ListTemplates(ListTemplatesRequest) returns (ListTemplatesResponse);
+  rpc SaveTemplate(SaveTemplateRequest) returns (SaveTemplateResponse);
+  rpc DeleteTemplate(DeleteTemplateRequest) returns (DeleteTemplateResponse);
+  rpc SearchStock(SearchStockRequest) returns (SearchStockResponse);
+  rpc AddStock(AddStockRequest) returns (AddStockResponse);
+  rpc MakeImage(MakeImageRequest) returns (MakeImageResponse);
+}
