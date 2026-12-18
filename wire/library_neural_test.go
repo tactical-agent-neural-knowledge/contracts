@@ -13,14 +13,14 @@ import (
 // by meaning, so the player opens at that second; the workspace's vocabulary and a re-read of
 // an asset are calls of the library's own service.
 func TestNeuralLibrarySurvivesTheWire(t *testing.T) {
-	if assetsv1connect.AssetServiceGetVocabularyProcedure == "" || assetsv1connect.AssetServiceSetVocabularyProcedure == "" ||
-		assetsv1connect.AssetServiceAnalyzeAssetProcedure == "" {
+	if assetsv1connect.AssetsServiceGetVocabularyProcedure == "" || assetsv1connect.AssetsServiceSetVocabularyProcedure == "" ||
+		assetsv1connect.AssetsServiceAnalyzeAssetProcedure == "" {
 		t.Fatal("the asset service has no vocabulary or analyze calls")
 	}
 	in := &assetsv1.Asset{
 		Id: "a1", Description: "Drone shot over the lake at sunset", DescriptionLong: "A slow pass over the lake.",
-		ShotLog:      []*assetsv1.ShotLogEntry{{StartMs: 0, Text: "wide of the lake"}, {StartMs: 12000, Text: "the jetty"}},
-		NeuralState:  "ready", MatchStartMs: 12000, MatchKind: "meaning", SimilarAssetIds: []string{"a7"},
+		ShotLog:     []*assetsv1.ShotLogEntry{{StartMs: 0, Text: "wide of the lake"}, {StartMs: 12000, Text: "the jetty"}},
+		NeuralState: "ready", MatchStartMs: 12000, MatchKind: "meaning", SimilarAssetIds: []string{"a7"},
 	}
 	raw, err := proto.Marshal(in)
 	if err != nil {
