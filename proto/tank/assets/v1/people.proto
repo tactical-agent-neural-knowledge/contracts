@@ -1,0 +1,202 @@
+syntax = "proto3";
+
+package tank.assets.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// People and voices in Keyframe, opt-in only (Robby, 2026-12-18: "Build both, only for people
+// who have opted in themselves"). Ideas 12 (find every clip with a person) and 55 (fix a word in
+// the speaker's own voice), and Camtasia's AI narration voices.
+//
+// Consent is always the person's own: nobody turns it on for somebody else, an admin included.
+// A face is matched only against people who enrolled their own face; a voice is copied only for
+// the person who recorded their own consent. Withdrawing deletes the face or voice sample and
+// every match made from it. Stock narration voices are nobody's voice and need no consent.
+
+// ---- Consent ------------------------------------------------------------------------------
+
+// What a person agreed to, in one workspace.
+message PeopleConsent {
+  string workspace_id = 1;
+  string user_id = 2;
+  // face | voice
+  string kind = 3;
+  // The words they agreed to, exactly as shown (CONSENT_STATEMENT_* on the server).
+  string statement = 4;
+  string statement_version = 5;
+  google.protobuf.Timestamp granted_at = 6;
+  // enrolling | ready | failed
+  string state = 7;
+  string error = 8;
+  // Faces: how many reference photos are held. Voices: seconds of sample held.
+  int32 samples = 9;
+}
+
+message GetMyConsentRequest {
+  string workspace_id = 1;
+}
+message GetMyConsentResponse {
+  // Only kinds the person agreed to and has not withdrawn.
+  repeated PeopleConsent consents = 1;
+  // The statements to show before agreeing.
+  string face_statement = 2;
+  string voice_statement = 3;
+  string statement_version = 4;
+}
+
+// Agree for yourself, with the photos of your own face (one to five, files.v1 file ids).
+message EnrollMyFaceRequest {
+  string workspace_id = 1;
+  repeated string file_ids = 2;
+  // Must equal the statement version the person was shown.
+  string statement_version = 3;
+}
+message EnrollMyFaceResponse {
+  PeopleConsent consent = 1;
+}
+
+// Agree for yourself with a recording of you reading the voice statement aloud (a files.v1
+// audio or video file). The server checks the recording says the statement before keeping it.
+message EnrollMyVoiceRequest {
+  string workspace_id = 1;
+  string file_id = 2;
+  string statement_version = 3;
+}
+message EnrollMyVoiceResponse {
+  PeopleConsent consent = 1;
+}
+
+// Take it back: the face or voice sample and every match made from it are deleted.
+message WithdrawConsentRequest {
+  string workspace_id = 1;
+  // face | voice
+  string kind = 2;
+}
+message WithdrawConsentResponse {}
+
+// Members who have opted in, so "find Dana" and "in Dana's voice" can only name them.
+message ListConsentingPeopleRequest {
+  string workspace_id = 1;
+  // face | voice
+  string kind = 2;
+}
+message ConsentingPerson {
+  string user_id = 1;
+  string display_name = 2;
+  string avatar_url = 3;
+}
+message ListConsentingPeopleResponse {
+  repeated ConsentingPerson people = 1;
+}
+
+// ---- Faces --------------------------------------------------------------------------------
+
+// One stretch of an asset where an opted-in person is on screen.
+message PersonAppearance {
+  string asset_id = 1;
+  string user_id = 2;
+  string display_name = 3;
+  int64 start_ms = 4;
+  int64 end_ms = 5;
+  // 0 to 100.
+  float confidence = 6;
+  string asset_title = 7;
+  string poster_url = 8;
+}
+
+// Look for opted-in people in a video or picture. Runs in the background.
+message ScanAssetForPeopleRequest {
+  string asset_id = 1;
+}
+message ScanAssetForPeopleResponse {
+  // queued | running | done | failed
+  string state = 1;
+}
+
+message ListPeopleInAssetRequest {
+  string asset_id = 1;
+}
+message ListPeopleInAssetResponse {
+  // queued | running | done | failed | never
+  string scan_state = 1;
+  string scan_error = 2;
+  repeated PersonAppearance appearances = 3;
+}
+
+// "Show me every clip with Dana": only a person who opted in can be found.
+message FindPersonRequest {
+  string workspace_id = 1;
+  string user_id = 2;
+  string channel_id = 3;
+  int32 limit = 4;
+}
+message FindPersonResponse {
+  repeated PersonAppearance appearances = 1;
+}
+
+// ---- Voices -------------------------------------------------------------------------------
+
+message Voice {
+  string id = 1;
+  string name = 2;
+  // stock | person
+  string kind = 3;
+  // For stock voices: the language and accent, e.g. en-US.
+  string language = 4;
+  // female | male | neutral; empty for a person.
+  string gender = 5;
+  // For a person's own voice.
+  string user_id = 6;
+}
+
+message ListVoicesRequest {
+  string workspace_id = 1;
+}
+message ListVoicesResponse {
+  repeated Voice voices = 1;
+  // Empty when copying a person's voice is available; otherwise why not.
+  string person_voices_unavailable = 2;
+}
+
+// Speak a script as a new audio asset in Keyframe.
+message NarrateRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  string text = 3;
+  string voice_id = 4;
+  string title = 5;
+}
+message NarrateResponse {
+  string asset_id = 1;
+  int64 duration_ms = 2;
+}
+
+// Re-speak a stretch of an asset's speech in the speaker's own voice and make a new version.
+message FixWordsRequest {
+  string asset_id = 1;
+  int64 start_ms = 2;
+  int64 end_ms = 3;
+  string text = 4;
+  // The person speaking; must have their own voice consent on file.
+  string speaker_user_id = 5;
+}
+message FixWordsResponse {
+  // The new version's asset.
+  string asset_id = 1;
+}
+
+service PeopleService {
+  rpc GetMyConsent(GetMyConsentRequest) returns (GetMyConsentResponse);
+  rpc EnrollMyFace(EnrollMyFaceRequest) returns (EnrollMyFaceResponse);
+  rpc EnrollMyVoice(EnrollMyVoiceRequest) returns (EnrollMyVoiceResponse);
+  rpc WithdrawConsent(WithdrawConsentRequest) returns (WithdrawConsentResponse);
+  rpc ListConsentingPeople(ListConsentingPeopleRequest) returns (ListConsentingPeopleResponse);
+
+  rpc ScanAssetForPeople(ScanAssetForPeopleRequest) returns (ScanAssetForPeopleResponse);
+  rpc ListPeopleInAsset(ListPeopleInAssetRequest) returns (ListPeopleInAssetResponse);
+  rpc FindPerson(FindPersonRequest) returns (FindPersonResponse);
+
+  rpc ListVoices(ListVoicesRequest) returns (ListVoicesResponse);
+  rpc Narrate(NarrateRequest) returns (NarrateResponse);
+  rpc FixWords(FixWordsRequest) returns (FixWordsResponse);
+}
