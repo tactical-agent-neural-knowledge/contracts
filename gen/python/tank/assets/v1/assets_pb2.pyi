@@ -15,7 +15,7 @@ class FieldValue(_message.Message):
     def __init__(self, key: _Optional[str] = ..., value: _Optional[str] = ...) -> None: ...
 
 class Asset(_message.Message):
-    __slots__ = ("id", "workspace_id", "channel_id", "file_id", "kind", "title", "tags", "fields", "collection_ids", "created_by", "created_at", "updated_at", "size", "duration_ms", "width", "height", "mime", "thumbnail_url", "proxy_state", "suggested_tags", "source_asset_id", "match_snippet", "approval_status", "comment_count", "version_stack_id", "version", "version_count")
+    __slots__ = ("id", "workspace_id", "channel_id", "file_id", "kind", "title", "tags", "fields", "collection_ids", "created_by", "created_at", "updated_at", "size", "duration_ms", "width", "height", "mime", "thumbnail_url", "proxy_state", "suggested_tags", "source_asset_id", "match_snippet", "approval_status", "comment_count", "version_stack_id", "version", "version_count", "description", "description_long", "shot_log", "neural_state", "match_start_ms", "match_kind", "similar_asset_ids")
     ID_FIELD_NUMBER: _ClassVar[int]
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
@@ -43,6 +43,13 @@ class Asset(_message.Message):
     VERSION_STACK_ID_FIELD_NUMBER: _ClassVar[int]
     VERSION_FIELD_NUMBER: _ClassVar[int]
     VERSION_COUNT_FIELD_NUMBER: _ClassVar[int]
+    DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
+    DESCRIPTION_LONG_FIELD_NUMBER: _ClassVar[int]
+    SHOT_LOG_FIELD_NUMBER: _ClassVar[int]
+    NEURAL_STATE_FIELD_NUMBER: _ClassVar[int]
+    MATCH_START_MS_FIELD_NUMBER: _ClassVar[int]
+    MATCH_KIND_FIELD_NUMBER: _ClassVar[int]
+    SIMILAR_ASSET_IDS_FIELD_NUMBER: _ClassVar[int]
     id: str
     workspace_id: str
     channel_id: str
@@ -70,7 +77,22 @@ class Asset(_message.Message):
     version_stack_id: str
     version: int
     version_count: int
-    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., file_id: _Optional[str] = ..., kind: _Optional[str] = ..., title: _Optional[str] = ..., tags: _Optional[_Iterable[str]] = ..., fields: _Optional[_Iterable[_Union[FieldValue, _Mapping]]] = ..., collection_ids: _Optional[_Iterable[str]] = ..., created_by: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., size: _Optional[int] = ..., duration_ms: _Optional[int] = ..., width: _Optional[int] = ..., height: _Optional[int] = ..., mime: _Optional[str] = ..., thumbnail_url: _Optional[str] = ..., proxy_state: _Optional[str] = ..., suggested_tags: _Optional[_Iterable[str]] = ..., source_asset_id: _Optional[str] = ..., match_snippet: _Optional[str] = ..., approval_status: _Optional[str] = ..., comment_count: _Optional[int] = ..., version_stack_id: _Optional[str] = ..., version: _Optional[int] = ..., version_count: _Optional[int] = ...) -> None: ...
+    description: str
+    description_long: str
+    shot_log: _containers.RepeatedCompositeFieldContainer[ShotLogEntry]
+    neural_state: str
+    match_start_ms: int
+    match_kind: str
+    similar_asset_ids: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., file_id: _Optional[str] = ..., kind: _Optional[str] = ..., title: _Optional[str] = ..., tags: _Optional[_Iterable[str]] = ..., fields: _Optional[_Iterable[_Union[FieldValue, _Mapping]]] = ..., collection_ids: _Optional[_Iterable[str]] = ..., created_by: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., size: _Optional[int] = ..., duration_ms: _Optional[int] = ..., width: _Optional[int] = ..., height: _Optional[int] = ..., mime: _Optional[str] = ..., thumbnail_url: _Optional[str] = ..., proxy_state: _Optional[str] = ..., suggested_tags: _Optional[_Iterable[str]] = ..., source_asset_id: _Optional[str] = ..., match_snippet: _Optional[str] = ..., approval_status: _Optional[str] = ..., comment_count: _Optional[int] = ..., version_stack_id: _Optional[str] = ..., version: _Optional[int] = ..., version_count: _Optional[int] = ..., description: _Optional[str] = ..., description_long: _Optional[str] = ..., shot_log: _Optional[_Iterable[_Union[ShotLogEntry, _Mapping]]] = ..., neural_state: _Optional[str] = ..., match_start_ms: _Optional[int] = ..., match_kind: _Optional[str] = ..., similar_asset_ids: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class ShotLogEntry(_message.Message):
+    __slots__ = ("start_ms", "text")
+    START_MS_FIELD_NUMBER: _ClassVar[int]
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    start_ms: int
+    text: str
+    def __init__(self, start_ms: _Optional[int] = ..., text: _Optional[str] = ...) -> None: ...
 
 class FieldDef(_message.Message):
     __slots__ = ("key", "label", "type", "choices")
@@ -196,16 +218,20 @@ class SearchAssetsResponse(_message.Message):
     def __init__(self, assets: _Optional[_Iterable[_Union[Asset, _Mapping]]] = ..., next_cursor: _Optional[str] = ..., tag_counts: _Optional[_Mapping[str, int]] = ..., total: _Optional[int] = ...) -> None: ...
 
 class UpdateAssetRequest(_message.Message):
-    __slots__ = ("asset_id", "title", "fields", "update")
+    __slots__ = ("asset_id", "title", "fields", "update", "description", "description_long")
     ASSET_ID_FIELD_NUMBER: _ClassVar[int]
     TITLE_FIELD_NUMBER: _ClassVar[int]
     FIELDS_FIELD_NUMBER: _ClassVar[int]
     UPDATE_FIELD_NUMBER: _ClassVar[int]
+    DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
+    DESCRIPTION_LONG_FIELD_NUMBER: _ClassVar[int]
     asset_id: str
     title: str
     fields: _containers.RepeatedCompositeFieldContainer[FieldValue]
     update: _containers.RepeatedScalarFieldContainer[str]
-    def __init__(self, asset_id: _Optional[str] = ..., title: _Optional[str] = ..., fields: _Optional[_Iterable[_Union[FieldValue, _Mapping]]] = ..., update: _Optional[_Iterable[str]] = ...) -> None: ...
+    description: str
+    description_long: str
+    def __init__(self, asset_id: _Optional[str] = ..., title: _Optional[str] = ..., fields: _Optional[_Iterable[_Union[FieldValue, _Mapping]]] = ..., update: _Optional[_Iterable[str]] = ..., description: _Optional[str] = ..., description_long: _Optional[str] = ...) -> None: ...
 
 class UpdateAssetResponse(_message.Message):
     __slots__ = ("asset",)
@@ -422,3 +448,51 @@ class GetRenderJobResponse(_message.Message):
     JOB_FIELD_NUMBER: _ClassVar[int]
     job: RenderJob
     def __init__(self, job: _Optional[_Union[RenderJob, _Mapping]] = ...) -> None: ...
+
+class VocabularyTerm(_message.Message):
+    __slots__ = ("term", "source", "uses")
+    TERM_FIELD_NUMBER: _ClassVar[int]
+    SOURCE_FIELD_NUMBER: _ClassVar[int]
+    USES_FIELD_NUMBER: _ClassVar[int]
+    term: str
+    source: str
+    uses: int
+    def __init__(self, term: _Optional[str] = ..., source: _Optional[str] = ..., uses: _Optional[int] = ...) -> None: ...
+
+class GetVocabularyRequest(_message.Message):
+    __slots__ = ("workspace_id",)
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    def __init__(self, workspace_id: _Optional[str] = ...) -> None: ...
+
+class GetVocabularyResponse(_message.Message):
+    __slots__ = ("terms",)
+    TERMS_FIELD_NUMBER: _ClassVar[int]
+    terms: _containers.RepeatedCompositeFieldContainer[VocabularyTerm]
+    def __init__(self, terms: _Optional[_Iterable[_Union[VocabularyTerm, _Mapping]]] = ...) -> None: ...
+
+class SetVocabularyRequest(_message.Message):
+    __slots__ = ("workspace_id", "terms")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    TERMS_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    terms: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, workspace_id: _Optional[str] = ..., terms: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class SetVocabularyResponse(_message.Message):
+    __slots__ = ("terms",)
+    TERMS_FIELD_NUMBER: _ClassVar[int]
+    terms: _containers.RepeatedCompositeFieldContainer[VocabularyTerm]
+    def __init__(self, terms: _Optional[_Iterable[_Union[VocabularyTerm, _Mapping]]] = ...) -> None: ...
+
+class AnalyzeAssetRequest(_message.Message):
+    __slots__ = ("asset_id",)
+    ASSET_ID_FIELD_NUMBER: _ClassVar[int]
+    asset_id: str
+    def __init__(self, asset_id: _Optional[str] = ...) -> None: ...
+
+class AnalyzeAssetResponse(_message.Message):
+    __slots__ = ("asset",)
+    ASSET_FIELD_NUMBER: _ClassVar[int]
+    asset: Asset
+    def __init__(self, asset: _Optional[_Union[Asset, _Mapping]] = ...) -> None: ...

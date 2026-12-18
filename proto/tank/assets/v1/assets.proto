@@ -48,6 +48,29 @@ message Asset {
   string version_stack_id = 25;
   int32 version = 26;
   int32 version_count = 27;
+  // 28 and 29 are left for the Live Photo fields (agent/live-photos).
+
+  // Neural (2026-12-18): what Neural wrote about the asset from its transcript and frames.
+  // A one-line caption, a paragraph for the catalogue and a shot-by-shot log. People may edit
+  // the first two through UpdateAsset; Neural does not write over an edited one.
+  string description = 30;
+  string description_long = 31;
+  repeated ShotLogEntry shot_log = 32;
+  // none | pending | ready | failed: whether Neural has read the asset yet.
+  string neural_state = 33;
+  // Where in the asset a search matched by meaning, so the player opens at that second.
+  // Zero with match_kind "words" or "".
+  int64 match_start_ms = 34;
+  // "words" when the search words are in the asset, "meaning" when it matched by meaning.
+  string match_kind = 35;
+  // Assets in the library that look and sound nearly the same ("you already shot this").
+  repeated string similar_asset_ids = 36;
+}
+
+// One line of an asset's shot log: what is seen or said from start_ms.
+message ShotLogEntry {
+  int64 start_ms = 1;
+  string text = 2;
 }
 
 // A custom field the workspace defines for its assets: client, shoot date, location, rights expiry.
@@ -121,8 +144,10 @@ message UpdateAssetRequest {
   string asset_id = 1;
   string title = 2;
   repeated FieldValue fields = 3;
-  // Which of the fields above to apply: "title", "fields".
+  // Which of the fields above to apply: "title", "fields", "description", "description_long".
   repeated string update = 4;
+  string description = 5;
+  string description_long = 6;
 }
 message UpdateAssetResponse {
   Asset asset = 1;
@@ -269,4 +294,38 @@ service AssetsService {
   rpc DeleteView(DeleteViewRequest) returns (DeleteViewResponse);
   rpc RenderCut(RenderCutRequest) returns (RenderCutResponse);
   rpc GetRenderJob(GetRenderJobRequest) returns (GetRenderJobResponse);
+  // The workspace's own words that Neural uses when it tags, describes and transcribes: its
+  // names, products and places, learned from accepted tags and field values, plus terms people add.
+  rpc GetVocabulary(GetVocabularyRequest) returns (GetVocabularyResponse);
+  rpc SetVocabulary(SetVocabularyRequest) returns (SetVocabularyResponse);
+  // Read the asset again with Neural: description, tags, transcript and search by meaning.
+  rpc AnalyzeAsset(AnalyzeAssetRequest) returns (AnalyzeAssetResponse);
+}
+
+message VocabularyTerm {
+  string term = 1;
+  // "added" by a person, or "learned" from tags and fields.
+  string source = 2;
+  int32 uses = 3;
+}
+message GetVocabularyRequest {
+  string workspace_id = 1;
+}
+message GetVocabularyResponse {
+  repeated VocabularyTerm terms = 1;
+}
+// Replaces the terms people added; learned terms are kept.
+message SetVocabularyRequest {
+  string workspace_id = 1;
+  repeated string terms = 2;
+}
+message SetVocabularyResponse {
+  repeated VocabularyTerm terms = 1;
+}
+
+message AnalyzeAssetRequest {
+  string asset_id = 1;
+}
+message AnalyzeAssetResponse {
+  Asset asset = 1;
 }
