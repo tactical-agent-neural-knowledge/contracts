@@ -56,6 +56,8 @@ const (
 	NeuralServiceStartCallProcedure = "/tank.neural.v1.NeuralService/StartCall"
 	// NeuralServiceGetCallProcedure is the fully-qualified name of the NeuralService's GetCall RPC.
 	NeuralServiceGetCallProcedure = "/tank.neural.v1.NeuralService/GetCall"
+	// NeuralServiceEmbedProcedure is the fully-qualified name of the NeuralService's Embed RPC.
+	NeuralServiceEmbedProcedure = "/tank.neural.v1.NeuralService/Embed"
 )
 
 // NeuralKeyServiceClient is a client for the tank.neural.v1.NeuralKeyService service.
@@ -238,6 +240,9 @@ type NeuralServiceClient interface {
 	// A recorded call: its transcript, a summary and todos (StartCall, then GetCall until done).
 	StartCall(context.Context, *connect.Request[v1.StartCallRequest]) (*connect.Response[v1.StartCallResponse], error)
 	GetCall(context.Context, *connect.Request[v1.GetCallRequest]) (*connect.Response[v1.GetCallResponse], error)
+	// Needs a key with the neural:embed scope. Also served as POST /neural/v1/embeddings in
+	// OpenAI's request and response shape.
+	Embed(context.Context, *connect.Request[v1.EmbedRequest]) (*connect.Response[v1.EmbedResponse], error)
 }
 
 // NewNeuralServiceClient constructs a client for the tank.neural.v1.NeuralService service. By
@@ -269,6 +274,12 @@ func NewNeuralServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(neuralServiceMethods.ByName("GetCall")),
 			connect.WithClientOptions(opts...),
 		),
+		embed: connect.NewClient[v1.EmbedRequest, v1.EmbedResponse](
+			httpClient,
+			baseURL+NeuralServiceEmbedProcedure,
+			connect.WithSchema(neuralServiceMethods.ByName("Embed")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -277,6 +288,7 @@ type neuralServiceClient struct {
 	chat      *connect.Client[v1.ChatRequest, v1.ChatResponse]
 	startCall *connect.Client[v1.StartCallRequest, v1.StartCallResponse]
 	getCall   *connect.Client[v1.GetCallRequest, v1.GetCallResponse]
+	embed     *connect.Client[v1.EmbedRequest, v1.EmbedResponse]
 }
 
 // Chat calls tank.neural.v1.NeuralService.Chat.
@@ -294,12 +306,20 @@ func (c *neuralServiceClient) GetCall(ctx context.Context, req *connect.Request[
 	return c.getCall.CallUnary(ctx, req)
 }
 
+// Embed calls tank.neural.v1.NeuralService.Embed.
+func (c *neuralServiceClient) Embed(ctx context.Context, req *connect.Request[v1.EmbedRequest]) (*connect.Response[v1.EmbedResponse], error) {
+	return c.embed.CallUnary(ctx, req)
+}
+
 // NeuralServiceHandler is an implementation of the tank.neural.v1.NeuralService service.
 type NeuralServiceHandler interface {
 	Chat(context.Context, *connect.Request[v1.ChatRequest], *connect.ServerStream[v1.ChatResponse]) error
 	// A recorded call: its transcript, a summary and todos (StartCall, then GetCall until done).
 	StartCall(context.Context, *connect.Request[v1.StartCallRequest]) (*connect.Response[v1.StartCallResponse], error)
 	GetCall(context.Context, *connect.Request[v1.GetCallRequest]) (*connect.Response[v1.GetCallResponse], error)
+	// Needs a key with the neural:embed scope. Also served as POST /neural/v1/embeddings in
+	// OpenAI's request and response shape.
+	Embed(context.Context, *connect.Request[v1.EmbedRequest]) (*connect.Response[v1.EmbedResponse], error)
 }
 
 // NewNeuralServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -327,6 +347,12 @@ func NewNeuralServiceHandler(svc NeuralServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(neuralServiceMethods.ByName("GetCall")),
 		connect.WithHandlerOptions(opts...),
 	)
+	neuralServiceEmbedHandler := connect.NewUnaryHandler(
+		NeuralServiceEmbedProcedure,
+		svc.Embed,
+		connect.WithSchema(neuralServiceMethods.ByName("Embed")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.neural.v1.NeuralService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case NeuralServiceChatProcedure:
@@ -335,6 +361,8 @@ func NewNeuralServiceHandler(svc NeuralServiceHandler, opts ...connect.HandlerOp
 			neuralServiceStartCallHandler.ServeHTTP(w, r)
 		case NeuralServiceGetCallProcedure:
 			neuralServiceGetCallHandler.ServeHTTP(w, r)
+		case NeuralServiceEmbedProcedure:
+			neuralServiceEmbedHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -354,4 +382,8 @@ func (UnimplementedNeuralServiceHandler) StartCall(context.Context, *connect.Req
 
 func (UnimplementedNeuralServiceHandler) GetCall(context.Context, *connect.Request[v1.GetCallRequest]) (*connect.Response[v1.GetCallResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.neural.v1.NeuralService.GetCall is not implemented"))
+}
+
+func (UnimplementedNeuralServiceHandler) Embed(context.Context, *connect.Request[v1.EmbedRequest]) (*connect.Response[v1.EmbedResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.neural.v1.NeuralService.Embed is not implemented"))
 }
