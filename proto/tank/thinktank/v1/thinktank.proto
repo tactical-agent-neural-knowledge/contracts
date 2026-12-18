@@ -52,6 +52,7 @@ message ThinkTank {
   // A guest from outside the workspace is in the room: backgrounds switch to the workspace's
   // client-safe set and anything internal behind people is blurred.
   bool client_safe = 20;
+  SharedAsset shared_asset = 21;               // a Library clip playing for everyone; empty when none
 }
 
 // A Blueprint board (a design, a whiteboard or a live app frame) open on the call's stage in
@@ -64,6 +65,25 @@ message SharedBoard {
   string shared_by = 3;
   google.protobuf.Timestamp shared_at = 4;
   string title = 5;
+}
+
+// A Library asset (a cut or a clip) on the call's stage, played in step for everyone (Neural
+// joins the edit as a voice, 2026-12-18). The playhead is position_ms at moved_at, moving
+// when playing; anyone in the workspace may move it, and Neural moves it when asked
+// "Neural, pull up where she mentions the budget". Guests only watch.
+message SharedAsset {
+  string asset_id = 1;
+  string title = 2;
+  string shared_by = 3;
+  google.protobuf.Timestamp shared_at = 4;
+  int64 position_ms = 5;
+  bool playing = 6;
+  google.protobuf.Timestamp moved_at = 7;
+  string moved_by = 8;                         // a user id; empty when Neural moved it
+  // What Neural said when it moved the playhead ("She mentions the budget at 1:42"); empty
+  // when a person moved it.
+  string neural_note = 9;
+  int64 duration_ms = 10;
 }
 
 enum AgendaItemState {
@@ -684,6 +704,27 @@ message ShareBoardResponse { ThinkTank think_tank = 1; }
 message StopSharingBoardRequest { string think_tank_id = 1; }
 message StopSharingBoardResponse { ThinkTank think_tank = 1; }
 
+// Put a Library asset on the stage, replacing any asset already there, paused at the start.
+// The asset must be in a channel the person can see.
+message ShareAssetRequest { string think_tank_id = 1; string asset_id = 2; }
+message ShareAssetResponse { ThinkTank think_tank = 1; }
+// The person who shared it, or a host.
+message StopSharingAssetRequest { string think_tank_id = 1; }
+message StopSharingAssetResponse { ThinkTank think_tank = 1; }
+// Move or pause the shared playhead for everyone.
+message SeekSharedAssetRequest { string think_tank_id = 1; int64 position_ms = 2; bool playing = 3; }
+message SeekSharedAssetResponse { ThinkTank think_tank = 1; }
+// Ask Neural for a moment in the shared asset ("where she mentions the budget"). Neural
+// answers from the asset's transcript and shot log and moves the playhead there for
+// everyone; found is false, and the playhead stays, when nothing in the asset matches.
+// The same happens when someone says "Neural, pull up ..." in the call with Neural on.
+message AskSharedAssetRequest { string think_tank_id = 1; string question = 2; }
+message AskSharedAssetResponse {
+  ThinkTank think_tank = 1;
+  bool found = 2;
+  string answer = 3;
+}
+
 // When the call ends, each tile turns into that person's card before the window closes.
 message RecapCard {
   string user_id = 1;
@@ -758,6 +799,10 @@ service ThinkTankService {
   rpc SendWhiteboardSnapshot(SendWhiteboardSnapshotRequest) returns (SendWhiteboardSnapshotResponse);
   rpc ShareBoard(ShareBoardRequest) returns (ShareBoardResponse);
   rpc StopSharingBoard(StopSharingBoardRequest) returns (StopSharingBoardResponse);
+  rpc ShareAsset(ShareAssetRequest) returns (ShareAssetResponse);
+  rpc StopSharingAsset(StopSharingAssetRequest) returns (StopSharingAssetResponse);
+  rpc SeekSharedAsset(SeekSharedAssetRequest) returns (SeekSharedAssetResponse);
+  rpc AskSharedAsset(AskSharedAssetRequest) returns (AskSharedAssetResponse);
   rpc GetRecap(GetRecapRequest) returns (GetRecapResponse);
 }
 

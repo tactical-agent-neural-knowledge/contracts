@@ -206,6 +206,18 @@ const (
 	// ThinkTankServiceStopSharingBoardProcedure is the fully-qualified name of the ThinkTankService's
 	// StopSharingBoard RPC.
 	ThinkTankServiceStopSharingBoardProcedure = "/tank.thinktank.v1.ThinkTankService/StopSharingBoard"
+	// ThinkTankServiceShareAssetProcedure is the fully-qualified name of the ThinkTankService's
+	// ShareAsset RPC.
+	ThinkTankServiceShareAssetProcedure = "/tank.thinktank.v1.ThinkTankService/ShareAsset"
+	// ThinkTankServiceStopSharingAssetProcedure is the fully-qualified name of the ThinkTankService's
+	// StopSharingAsset RPC.
+	ThinkTankServiceStopSharingAssetProcedure = "/tank.thinktank.v1.ThinkTankService/StopSharingAsset"
+	// ThinkTankServiceSeekSharedAssetProcedure is the fully-qualified name of the ThinkTankService's
+	// SeekSharedAsset RPC.
+	ThinkTankServiceSeekSharedAssetProcedure = "/tank.thinktank.v1.ThinkTankService/SeekSharedAsset"
+	// ThinkTankServiceAskSharedAssetProcedure is the fully-qualified name of the ThinkTankService's
+	// AskSharedAsset RPC.
+	ThinkTankServiceAskSharedAssetProcedure = "/tank.thinktank.v1.ThinkTankService/AskSharedAsset"
 	// ThinkTankServiceGetRecapProcedure is the fully-qualified name of the ThinkTankService's GetRecap
 	// RPC.
 	ThinkTankServiceGetRecapProcedure = "/tank.thinktank.v1.ThinkTankService/GetRecap"
@@ -284,6 +296,10 @@ type ThinkTankServiceClient interface {
 	SendWhiteboardSnapshot(context.Context, *connect.Request[v1.SendWhiteboardSnapshotRequest]) (*connect.Response[v1.SendWhiteboardSnapshotResponse], error)
 	ShareBoard(context.Context, *connect.Request[v1.ShareBoardRequest]) (*connect.Response[v1.ShareBoardResponse], error)
 	StopSharingBoard(context.Context, *connect.Request[v1.StopSharingBoardRequest]) (*connect.Response[v1.StopSharingBoardResponse], error)
+	ShareAsset(context.Context, *connect.Request[v1.ShareAssetRequest]) (*connect.Response[v1.ShareAssetResponse], error)
+	StopSharingAsset(context.Context, *connect.Request[v1.StopSharingAssetRequest]) (*connect.Response[v1.StopSharingAssetResponse], error)
+	SeekSharedAsset(context.Context, *connect.Request[v1.SeekSharedAssetRequest]) (*connect.Response[v1.SeekSharedAssetResponse], error)
+	AskSharedAsset(context.Context, *connect.Request[v1.AskSharedAssetRequest]) (*connect.Response[v1.AskSharedAssetResponse], error)
 	GetRecap(context.Context, *connect.Request[v1.GetRecapRequest]) (*connect.Response[v1.GetRecapResponse], error)
 }
 
@@ -640,6 +656,30 @@ func NewThinkTankServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			connect.WithSchema(thinkTankServiceMethods.ByName("StopSharingBoard")),
 			connect.WithClientOptions(opts...),
 		),
+		shareAsset: connect.NewClient[v1.ShareAssetRequest, v1.ShareAssetResponse](
+			httpClient,
+			baseURL+ThinkTankServiceShareAssetProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("ShareAsset")),
+			connect.WithClientOptions(opts...),
+		),
+		stopSharingAsset: connect.NewClient[v1.StopSharingAssetRequest, v1.StopSharingAssetResponse](
+			httpClient,
+			baseURL+ThinkTankServiceStopSharingAssetProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("StopSharingAsset")),
+			connect.WithClientOptions(opts...),
+		),
+		seekSharedAsset: connect.NewClient[v1.SeekSharedAssetRequest, v1.SeekSharedAssetResponse](
+			httpClient,
+			baseURL+ThinkTankServiceSeekSharedAssetProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("SeekSharedAsset")),
+			connect.WithClientOptions(opts...),
+		),
+		askSharedAsset: connect.NewClient[v1.AskSharedAssetRequest, v1.AskSharedAssetResponse](
+			httpClient,
+			baseURL+ThinkTankServiceAskSharedAssetProcedure,
+			connect.WithSchema(thinkTankServiceMethods.ByName("AskSharedAsset")),
+			connect.WithClientOptions(opts...),
+		),
 		getRecap: connect.NewClient[v1.GetRecapRequest, v1.GetRecapResponse](
 			httpClient,
 			baseURL+ThinkTankServiceGetRecapProcedure,
@@ -708,6 +748,10 @@ type thinkTankServiceClient struct {
 	sendWhiteboardSnapshot   *connect.Client[v1.SendWhiteboardSnapshotRequest, v1.SendWhiteboardSnapshotResponse]
 	shareBoard               *connect.Client[v1.ShareBoardRequest, v1.ShareBoardResponse]
 	stopSharingBoard         *connect.Client[v1.StopSharingBoardRequest, v1.StopSharingBoardResponse]
+	shareAsset               *connect.Client[v1.ShareAssetRequest, v1.ShareAssetResponse]
+	stopSharingAsset         *connect.Client[v1.StopSharingAssetRequest, v1.StopSharingAssetResponse]
+	seekSharedAsset          *connect.Client[v1.SeekSharedAssetRequest, v1.SeekSharedAssetResponse]
+	askSharedAsset           *connect.Client[v1.AskSharedAssetRequest, v1.AskSharedAssetResponse]
 	getRecap                 *connect.Client[v1.GetRecapRequest, v1.GetRecapResponse]
 }
 
@@ -996,6 +1040,26 @@ func (c *thinkTankServiceClient) StopSharingBoard(ctx context.Context, req *conn
 	return c.stopSharingBoard.CallUnary(ctx, req)
 }
 
+// ShareAsset calls tank.thinktank.v1.ThinkTankService.ShareAsset.
+func (c *thinkTankServiceClient) ShareAsset(ctx context.Context, req *connect.Request[v1.ShareAssetRequest]) (*connect.Response[v1.ShareAssetResponse], error) {
+	return c.shareAsset.CallUnary(ctx, req)
+}
+
+// StopSharingAsset calls tank.thinktank.v1.ThinkTankService.StopSharingAsset.
+func (c *thinkTankServiceClient) StopSharingAsset(ctx context.Context, req *connect.Request[v1.StopSharingAssetRequest]) (*connect.Response[v1.StopSharingAssetResponse], error) {
+	return c.stopSharingAsset.CallUnary(ctx, req)
+}
+
+// SeekSharedAsset calls tank.thinktank.v1.ThinkTankService.SeekSharedAsset.
+func (c *thinkTankServiceClient) SeekSharedAsset(ctx context.Context, req *connect.Request[v1.SeekSharedAssetRequest]) (*connect.Response[v1.SeekSharedAssetResponse], error) {
+	return c.seekSharedAsset.CallUnary(ctx, req)
+}
+
+// AskSharedAsset calls tank.thinktank.v1.ThinkTankService.AskSharedAsset.
+func (c *thinkTankServiceClient) AskSharedAsset(ctx context.Context, req *connect.Request[v1.AskSharedAssetRequest]) (*connect.Response[v1.AskSharedAssetResponse], error) {
+	return c.askSharedAsset.CallUnary(ctx, req)
+}
+
 // GetRecap calls tank.thinktank.v1.ThinkTankService.GetRecap.
 func (c *thinkTankServiceClient) GetRecap(ctx context.Context, req *connect.Request[v1.GetRecapRequest]) (*connect.Response[v1.GetRecapResponse], error) {
 	return c.getRecap.CallUnary(ctx, req)
@@ -1060,6 +1124,10 @@ type ThinkTankServiceHandler interface {
 	SendWhiteboardSnapshot(context.Context, *connect.Request[v1.SendWhiteboardSnapshotRequest]) (*connect.Response[v1.SendWhiteboardSnapshotResponse], error)
 	ShareBoard(context.Context, *connect.Request[v1.ShareBoardRequest]) (*connect.Response[v1.ShareBoardResponse], error)
 	StopSharingBoard(context.Context, *connect.Request[v1.StopSharingBoardRequest]) (*connect.Response[v1.StopSharingBoardResponse], error)
+	ShareAsset(context.Context, *connect.Request[v1.ShareAssetRequest]) (*connect.Response[v1.ShareAssetResponse], error)
+	StopSharingAsset(context.Context, *connect.Request[v1.StopSharingAssetRequest]) (*connect.Response[v1.StopSharingAssetResponse], error)
+	SeekSharedAsset(context.Context, *connect.Request[v1.SeekSharedAssetRequest]) (*connect.Response[v1.SeekSharedAssetResponse], error)
+	AskSharedAsset(context.Context, *connect.Request[v1.AskSharedAssetRequest]) (*connect.Response[v1.AskSharedAssetResponse], error)
 	GetRecap(context.Context, *connect.Request[v1.GetRecapRequest]) (*connect.Response[v1.GetRecapResponse], error)
 }
 
@@ -1412,6 +1480,30 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 		connect.WithSchema(thinkTankServiceMethods.ByName("StopSharingBoard")),
 		connect.WithHandlerOptions(opts...),
 	)
+	thinkTankServiceShareAssetHandler := connect.NewUnaryHandler(
+		ThinkTankServiceShareAssetProcedure,
+		svc.ShareAsset,
+		connect.WithSchema(thinkTankServiceMethods.ByName("ShareAsset")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceStopSharingAssetHandler := connect.NewUnaryHandler(
+		ThinkTankServiceStopSharingAssetProcedure,
+		svc.StopSharingAsset,
+		connect.WithSchema(thinkTankServiceMethods.ByName("StopSharingAsset")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceSeekSharedAssetHandler := connect.NewUnaryHandler(
+		ThinkTankServiceSeekSharedAssetProcedure,
+		svc.SeekSharedAsset,
+		connect.WithSchema(thinkTankServiceMethods.ByName("SeekSharedAsset")),
+		connect.WithHandlerOptions(opts...),
+	)
+	thinkTankServiceAskSharedAssetHandler := connect.NewUnaryHandler(
+		ThinkTankServiceAskSharedAssetProcedure,
+		svc.AskSharedAsset,
+		connect.WithSchema(thinkTankServiceMethods.ByName("AskSharedAsset")),
+		connect.WithHandlerOptions(opts...),
+	)
 	thinkTankServiceGetRecapHandler := connect.NewUnaryHandler(
 		ThinkTankServiceGetRecapProcedure,
 		svc.GetRecap,
@@ -1534,6 +1626,14 @@ func NewThinkTankServiceHandler(svc ThinkTankServiceHandler, opts ...connect.Han
 			thinkTankServiceShareBoardHandler.ServeHTTP(w, r)
 		case ThinkTankServiceStopSharingBoardProcedure:
 			thinkTankServiceStopSharingBoardHandler.ServeHTTP(w, r)
+		case ThinkTankServiceShareAssetProcedure:
+			thinkTankServiceShareAssetHandler.ServeHTTP(w, r)
+		case ThinkTankServiceStopSharingAssetProcedure:
+			thinkTankServiceStopSharingAssetHandler.ServeHTTP(w, r)
+		case ThinkTankServiceSeekSharedAssetProcedure:
+			thinkTankServiceSeekSharedAssetHandler.ServeHTTP(w, r)
+		case ThinkTankServiceAskSharedAssetProcedure:
+			thinkTankServiceAskSharedAssetHandler.ServeHTTP(w, r)
 		case ThinkTankServiceGetRecapProcedure:
 			thinkTankServiceGetRecapHandler.ServeHTTP(w, r)
 		default:
@@ -1771,6 +1871,22 @@ func (UnimplementedThinkTankServiceHandler) ShareBoard(context.Context, *connect
 
 func (UnimplementedThinkTankServiceHandler) StopSharingBoard(context.Context, *connect.Request[v1.StopSharingBoardRequest]) (*connect.Response[v1.StopSharingBoardResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.StopSharingBoard is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) ShareAsset(context.Context, *connect.Request[v1.ShareAssetRequest]) (*connect.Response[v1.ShareAssetResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.ShareAsset is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) StopSharingAsset(context.Context, *connect.Request[v1.StopSharingAssetRequest]) (*connect.Response[v1.StopSharingAssetResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.StopSharingAsset is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) SeekSharedAsset(context.Context, *connect.Request[v1.SeekSharedAssetRequest]) (*connect.Response[v1.SeekSharedAssetResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.SeekSharedAsset is not implemented"))
+}
+
+func (UnimplementedThinkTankServiceHandler) AskSharedAsset(context.Context, *connect.Request[v1.AskSharedAssetRequest]) (*connect.Response[v1.AskSharedAssetResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.thinktank.v1.ThinkTankService.AskSharedAsset is not implemented"))
 }
 
 func (UnimplementedThinkTankServiceHandler) GetRecap(context.Context, *connect.Request[v1.GetRecapRequest]) (*connect.Response[v1.GetRecapResponse], error) {

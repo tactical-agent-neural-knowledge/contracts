@@ -171,7 +171,7 @@ class ThinkTankParticipant(_message.Message):
     def __init__(self, user_id: _Optional[str] = ..., joined_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., muted: bool = ..., video_on: bool = ..., sharing: bool = ..., hand_raised: bool = ..., is_host: bool = ..., guest_id: _Optional[str] = ..., name: _Optional[str] = ...) -> None: ...
 
 class ThinkTank(_message.Message):
-    __slots__ = ("id", "workspace_id", "channel_id", "title", "room_name", "started_by", "state", "started_at", "ended_at", "participants", "locked", "recording", "neural_enabled", "scheduled_id", "calendar_event_id", "lobby", "neural_listening", "shared_board", "agenda", "client_safe")
+    __slots__ = ("id", "workspace_id", "channel_id", "title", "room_name", "started_by", "state", "started_at", "ended_at", "participants", "locked", "recording", "neural_enabled", "scheduled_id", "calendar_event_id", "lobby", "neural_listening", "shared_board", "agenda", "client_safe", "shared_asset")
     ID_FIELD_NUMBER: _ClassVar[int]
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
@@ -192,6 +192,7 @@ class ThinkTank(_message.Message):
     SHARED_BOARD_FIELD_NUMBER: _ClassVar[int]
     AGENDA_FIELD_NUMBER: _ClassVar[int]
     CLIENT_SAFE_FIELD_NUMBER: _ClassVar[int]
+    SHARED_ASSET_FIELD_NUMBER: _ClassVar[int]
     id: str
     workspace_id: str
     channel_id: str
@@ -212,7 +213,8 @@ class ThinkTank(_message.Message):
     shared_board: SharedBoard
     agenda: _containers.RepeatedCompositeFieldContainer[AgendaItem]
     client_safe: bool
-    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., title: _Optional[str] = ..., room_name: _Optional[str] = ..., started_by: _Optional[str] = ..., state: _Optional[_Union[ThinkTankState, str]] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ended_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., participants: _Optional[_Iterable[_Union[ThinkTankParticipant, _Mapping]]] = ..., locked: bool = ..., recording: _Optional[_Union[Recording, _Mapping]] = ..., neural_enabled: bool = ..., scheduled_id: _Optional[str] = ..., calendar_event_id: _Optional[str] = ..., lobby: _Optional[_Iterable[_Union[LobbyGuest, _Mapping]]] = ..., neural_listening: bool = ..., shared_board: _Optional[_Union[SharedBoard, _Mapping]] = ..., agenda: _Optional[_Iterable[_Union[AgendaItem, _Mapping]]] = ..., client_safe: bool = ...) -> None: ...
+    shared_asset: SharedAsset
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., title: _Optional[str] = ..., room_name: _Optional[str] = ..., started_by: _Optional[str] = ..., state: _Optional[_Union[ThinkTankState, str]] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ended_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., participants: _Optional[_Iterable[_Union[ThinkTankParticipant, _Mapping]]] = ..., locked: bool = ..., recording: _Optional[_Union[Recording, _Mapping]] = ..., neural_enabled: bool = ..., scheduled_id: _Optional[str] = ..., calendar_event_id: _Optional[str] = ..., lobby: _Optional[_Iterable[_Union[LobbyGuest, _Mapping]]] = ..., neural_listening: bool = ..., shared_board: _Optional[_Union[SharedBoard, _Mapping]] = ..., agenda: _Optional[_Iterable[_Union[AgendaItem, _Mapping]]] = ..., client_safe: bool = ..., shared_asset: _Optional[_Union[SharedAsset, _Mapping]] = ...) -> None: ...
 
 class SharedBoard(_message.Message):
     __slots__ = ("board_id", "frame_id", "shared_by", "shared_at", "title")
@@ -227,6 +229,30 @@ class SharedBoard(_message.Message):
     shared_at: _timestamp_pb2.Timestamp
     title: str
     def __init__(self, board_id: _Optional[str] = ..., frame_id: _Optional[str] = ..., shared_by: _Optional[str] = ..., shared_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., title: _Optional[str] = ...) -> None: ...
+
+class SharedAsset(_message.Message):
+    __slots__ = ("asset_id", "title", "shared_by", "shared_at", "position_ms", "playing", "moved_at", "moved_by", "neural_note", "duration_ms")
+    ASSET_ID_FIELD_NUMBER: _ClassVar[int]
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    SHARED_BY_FIELD_NUMBER: _ClassVar[int]
+    SHARED_AT_FIELD_NUMBER: _ClassVar[int]
+    POSITION_MS_FIELD_NUMBER: _ClassVar[int]
+    PLAYING_FIELD_NUMBER: _ClassVar[int]
+    MOVED_AT_FIELD_NUMBER: _ClassVar[int]
+    MOVED_BY_FIELD_NUMBER: _ClassVar[int]
+    NEURAL_NOTE_FIELD_NUMBER: _ClassVar[int]
+    DURATION_MS_FIELD_NUMBER: _ClassVar[int]
+    asset_id: str
+    title: str
+    shared_by: str
+    shared_at: _timestamp_pb2.Timestamp
+    position_ms: int
+    playing: bool
+    moved_at: _timestamp_pb2.Timestamp
+    moved_by: str
+    neural_note: str
+    duration_ms: int
+    def __init__(self, asset_id: _Optional[str] = ..., title: _Optional[str] = ..., shared_by: _Optional[str] = ..., shared_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., position_ms: _Optional[int] = ..., playing: bool = ..., moved_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., moved_by: _Optional[str] = ..., neural_note: _Optional[str] = ..., duration_ms: _Optional[int] = ...) -> None: ...
 
 class AgendaItem(_message.Message):
     __slots__ = ("id", "title", "minutes", "state", "started_at", "done_at")
@@ -1531,6 +1557,66 @@ class StopSharingBoardResponse(_message.Message):
     THINK_TANK_FIELD_NUMBER: _ClassVar[int]
     think_tank: ThinkTank
     def __init__(self, think_tank: _Optional[_Union[ThinkTank, _Mapping]] = ...) -> None: ...
+
+class ShareAssetRequest(_message.Message):
+    __slots__ = ("think_tank_id", "asset_id")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    ASSET_ID_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    asset_id: str
+    def __init__(self, think_tank_id: _Optional[str] = ..., asset_id: _Optional[str] = ...) -> None: ...
+
+class ShareAssetResponse(_message.Message):
+    __slots__ = ("think_tank",)
+    THINK_TANK_FIELD_NUMBER: _ClassVar[int]
+    think_tank: ThinkTank
+    def __init__(self, think_tank: _Optional[_Union[ThinkTank, _Mapping]] = ...) -> None: ...
+
+class StopSharingAssetRequest(_message.Message):
+    __slots__ = ("think_tank_id",)
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    def __init__(self, think_tank_id: _Optional[str] = ...) -> None: ...
+
+class StopSharingAssetResponse(_message.Message):
+    __slots__ = ("think_tank",)
+    THINK_TANK_FIELD_NUMBER: _ClassVar[int]
+    think_tank: ThinkTank
+    def __init__(self, think_tank: _Optional[_Union[ThinkTank, _Mapping]] = ...) -> None: ...
+
+class SeekSharedAssetRequest(_message.Message):
+    __slots__ = ("think_tank_id", "position_ms", "playing")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    POSITION_MS_FIELD_NUMBER: _ClassVar[int]
+    PLAYING_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    position_ms: int
+    playing: bool
+    def __init__(self, think_tank_id: _Optional[str] = ..., position_ms: _Optional[int] = ..., playing: bool = ...) -> None: ...
+
+class SeekSharedAssetResponse(_message.Message):
+    __slots__ = ("think_tank",)
+    THINK_TANK_FIELD_NUMBER: _ClassVar[int]
+    think_tank: ThinkTank
+    def __init__(self, think_tank: _Optional[_Union[ThinkTank, _Mapping]] = ...) -> None: ...
+
+class AskSharedAssetRequest(_message.Message):
+    __slots__ = ("think_tank_id", "question")
+    THINK_TANK_ID_FIELD_NUMBER: _ClassVar[int]
+    QUESTION_FIELD_NUMBER: _ClassVar[int]
+    think_tank_id: str
+    question: str
+    def __init__(self, think_tank_id: _Optional[str] = ..., question: _Optional[str] = ...) -> None: ...
+
+class AskSharedAssetResponse(_message.Message):
+    __slots__ = ("think_tank", "found", "answer")
+    THINK_TANK_FIELD_NUMBER: _ClassVar[int]
+    FOUND_FIELD_NUMBER: _ClassVar[int]
+    ANSWER_FIELD_NUMBER: _ClassVar[int]
+    think_tank: ThinkTank
+    found: bool
+    answer: str
+    def __init__(self, think_tank: _Optional[_Union[ThinkTank, _Mapping]] = ..., found: bool = ..., answer: _Optional[str] = ...) -> None: ...
 
 class RecapCard(_message.Message):
     __slots__ = ("user_id", "guest_id", "name", "said", "todos")
