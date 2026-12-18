@@ -79,6 +79,15 @@ const (
 	// AssetsServiceGetRenderJobProcedure is the fully-qualified name of the AssetsService's
 	// GetRenderJob RPC.
 	AssetsServiceGetRenderJobProcedure = "/tank.assets.v1.AssetsService/GetRenderJob"
+	// AssetsServiceGetVocabularyProcedure is the fully-qualified name of the AssetsService's
+	// GetVocabulary RPC.
+	AssetsServiceGetVocabularyProcedure = "/tank.assets.v1.AssetsService/GetVocabulary"
+	// AssetsServiceSetVocabularyProcedure is the fully-qualified name of the AssetsService's
+	// SetVocabulary RPC.
+	AssetsServiceSetVocabularyProcedure = "/tank.assets.v1.AssetsService/SetVocabulary"
+	// AssetsServiceAnalyzeAssetProcedure is the fully-qualified name of the AssetsService's
+	// AnalyzeAsset RPC.
+	AssetsServiceAnalyzeAssetProcedure = "/tank.assets.v1.AssetsService/AnalyzeAsset"
 )
 
 // AssetsServiceClient is a client for the tank.assets.v1.AssetsService service.
@@ -100,6 +109,12 @@ type AssetsServiceClient interface {
 	DeleteView(context.Context, *connect.Request[v1.DeleteViewRequest]) (*connect.Response[v1.DeleteViewResponse], error)
 	RenderCut(context.Context, *connect.Request[v1.RenderCutRequest]) (*connect.Response[v1.RenderCutResponse], error)
 	GetRenderJob(context.Context, *connect.Request[v1.GetRenderJobRequest]) (*connect.Response[v1.GetRenderJobResponse], error)
+	// The workspace's own words that Neural uses when it tags, describes and transcribes: its
+	// names, products and places, learned from accepted tags and field values, plus terms people add.
+	GetVocabulary(context.Context, *connect.Request[v1.GetVocabularyRequest]) (*connect.Response[v1.GetVocabularyResponse], error)
+	SetVocabulary(context.Context, *connect.Request[v1.SetVocabularyRequest]) (*connect.Response[v1.SetVocabularyResponse], error)
+	// Read the asset again with Neural: description, tags, transcript and search by meaning.
+	AnalyzeAsset(context.Context, *connect.Request[v1.AnalyzeAssetRequest]) (*connect.Response[v1.AnalyzeAssetResponse], error)
 }
 
 // NewAssetsServiceClient constructs a client for the tank.assets.v1.AssetsService service. By
@@ -215,6 +230,24 @@ func NewAssetsServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(assetsServiceMethods.ByName("GetRenderJob")),
 			connect.WithClientOptions(opts...),
 		),
+		getVocabulary: connect.NewClient[v1.GetVocabularyRequest, v1.GetVocabularyResponse](
+			httpClient,
+			baseURL+AssetsServiceGetVocabularyProcedure,
+			connect.WithSchema(assetsServiceMethods.ByName("GetVocabulary")),
+			connect.WithClientOptions(opts...),
+		),
+		setVocabulary: connect.NewClient[v1.SetVocabularyRequest, v1.SetVocabularyResponse](
+			httpClient,
+			baseURL+AssetsServiceSetVocabularyProcedure,
+			connect.WithSchema(assetsServiceMethods.ByName("SetVocabulary")),
+			connect.WithClientOptions(opts...),
+		),
+		analyzeAsset: connect.NewClient[v1.AnalyzeAssetRequest, v1.AnalyzeAssetResponse](
+			httpClient,
+			baseURL+AssetsServiceAnalyzeAssetProcedure,
+			connect.WithSchema(assetsServiceMethods.ByName("AnalyzeAsset")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -237,6 +270,9 @@ type assetsServiceClient struct {
 	deleteView          *connect.Client[v1.DeleteViewRequest, v1.DeleteViewResponse]
 	renderCut           *connect.Client[v1.RenderCutRequest, v1.RenderCutResponse]
 	getRenderJob        *connect.Client[v1.GetRenderJobRequest, v1.GetRenderJobResponse]
+	getVocabulary       *connect.Client[v1.GetVocabularyRequest, v1.GetVocabularyResponse]
+	setVocabulary       *connect.Client[v1.SetVocabularyRequest, v1.SetVocabularyResponse]
+	analyzeAsset        *connect.Client[v1.AnalyzeAssetRequest, v1.AnalyzeAssetResponse]
 }
 
 // CreateAsset calls tank.assets.v1.AssetsService.CreateAsset.
@@ -324,6 +360,21 @@ func (c *assetsServiceClient) GetRenderJob(ctx context.Context, req *connect.Req
 	return c.getRenderJob.CallUnary(ctx, req)
 }
 
+// GetVocabulary calls tank.assets.v1.AssetsService.GetVocabulary.
+func (c *assetsServiceClient) GetVocabulary(ctx context.Context, req *connect.Request[v1.GetVocabularyRequest]) (*connect.Response[v1.GetVocabularyResponse], error) {
+	return c.getVocabulary.CallUnary(ctx, req)
+}
+
+// SetVocabulary calls tank.assets.v1.AssetsService.SetVocabulary.
+func (c *assetsServiceClient) SetVocabulary(ctx context.Context, req *connect.Request[v1.SetVocabularyRequest]) (*connect.Response[v1.SetVocabularyResponse], error) {
+	return c.setVocabulary.CallUnary(ctx, req)
+}
+
+// AnalyzeAsset calls tank.assets.v1.AssetsService.AnalyzeAsset.
+func (c *assetsServiceClient) AnalyzeAsset(ctx context.Context, req *connect.Request[v1.AnalyzeAssetRequest]) (*connect.Response[v1.AnalyzeAssetResponse], error) {
+	return c.analyzeAsset.CallUnary(ctx, req)
+}
+
 // AssetsServiceHandler is an implementation of the tank.assets.v1.AssetsService service.
 type AssetsServiceHandler interface {
 	CreateAsset(context.Context, *connect.Request[v1.CreateAssetRequest]) (*connect.Response[v1.CreateAssetResponse], error)
@@ -343,6 +394,12 @@ type AssetsServiceHandler interface {
 	DeleteView(context.Context, *connect.Request[v1.DeleteViewRequest]) (*connect.Response[v1.DeleteViewResponse], error)
 	RenderCut(context.Context, *connect.Request[v1.RenderCutRequest]) (*connect.Response[v1.RenderCutResponse], error)
 	GetRenderJob(context.Context, *connect.Request[v1.GetRenderJobRequest]) (*connect.Response[v1.GetRenderJobResponse], error)
+	// The workspace's own words that Neural uses when it tags, describes and transcribes: its
+	// names, products and places, learned from accepted tags and field values, plus terms people add.
+	GetVocabulary(context.Context, *connect.Request[v1.GetVocabularyRequest]) (*connect.Response[v1.GetVocabularyResponse], error)
+	SetVocabulary(context.Context, *connect.Request[v1.SetVocabularyRequest]) (*connect.Response[v1.SetVocabularyResponse], error)
+	// Read the asset again with Neural: description, tags, transcript and search by meaning.
+	AnalyzeAsset(context.Context, *connect.Request[v1.AnalyzeAssetRequest]) (*connect.Response[v1.AnalyzeAssetResponse], error)
 }
 
 // NewAssetsServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -454,6 +511,24 @@ func NewAssetsServiceHandler(svc AssetsServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(assetsServiceMethods.ByName("GetRenderJob")),
 		connect.WithHandlerOptions(opts...),
 	)
+	assetsServiceGetVocabularyHandler := connect.NewUnaryHandler(
+		AssetsServiceGetVocabularyProcedure,
+		svc.GetVocabulary,
+		connect.WithSchema(assetsServiceMethods.ByName("GetVocabulary")),
+		connect.WithHandlerOptions(opts...),
+	)
+	assetsServiceSetVocabularyHandler := connect.NewUnaryHandler(
+		AssetsServiceSetVocabularyProcedure,
+		svc.SetVocabulary,
+		connect.WithSchema(assetsServiceMethods.ByName("SetVocabulary")),
+		connect.WithHandlerOptions(opts...),
+	)
+	assetsServiceAnalyzeAssetHandler := connect.NewUnaryHandler(
+		AssetsServiceAnalyzeAssetProcedure,
+		svc.AnalyzeAsset,
+		connect.WithSchema(assetsServiceMethods.ByName("AnalyzeAsset")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.assets.v1.AssetsService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case AssetsServiceCreateAssetProcedure:
@@ -490,6 +565,12 @@ func NewAssetsServiceHandler(svc AssetsServiceHandler, opts ...connect.HandlerOp
 			assetsServiceRenderCutHandler.ServeHTTP(w, r)
 		case AssetsServiceGetRenderJobProcedure:
 			assetsServiceGetRenderJobHandler.ServeHTTP(w, r)
+		case AssetsServiceGetVocabularyProcedure:
+			assetsServiceGetVocabularyHandler.ServeHTTP(w, r)
+		case AssetsServiceSetVocabularyProcedure:
+			assetsServiceSetVocabularyHandler.ServeHTTP(w, r)
+		case AssetsServiceAnalyzeAssetProcedure:
+			assetsServiceAnalyzeAssetHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -565,4 +646,16 @@ func (UnimplementedAssetsServiceHandler) RenderCut(context.Context, *connect.Req
 
 func (UnimplementedAssetsServiceHandler) GetRenderJob(context.Context, *connect.Request[v1.GetRenderJobRequest]) (*connect.Response[v1.GetRenderJobResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.assets.v1.AssetsService.GetRenderJob is not implemented"))
+}
+
+func (UnimplementedAssetsServiceHandler) GetVocabulary(context.Context, *connect.Request[v1.GetVocabularyRequest]) (*connect.Response[v1.GetVocabularyResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.assets.v1.AssetsService.GetVocabulary is not implemented"))
+}
+
+func (UnimplementedAssetsServiceHandler) SetVocabulary(context.Context, *connect.Request[v1.SetVocabularyRequest]) (*connect.Response[v1.SetVocabularyResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.assets.v1.AssetsService.SetVocabulary is not implemented"))
+}
+
+func (UnimplementedAssetsServiceHandler) AnalyzeAsset(context.Context, *connect.Request[v1.AnalyzeAssetRequest]) (*connect.Response[v1.AnalyzeAssetResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.assets.v1.AssetsService.AnalyzeAsset is not implemented"))
 }
