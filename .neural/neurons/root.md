@@ -22,3 +22,4 @@ refreshed 2026-12-14 · 54f5f6a47657
 
 ## Learned in runs
 - The sandbox has no terraform and is aarch64: fetch https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_arm64.zip and run `terraform fmt -recursive` before pushing infra (modules/platform-iam/main.tf), since aligning `=` by hand keeps failing TANK's terraform fmt check. (learned 2026-12-17, run 391848180770407931)
+- open_pull_request's `make test` runs `go test -race`, which needs cgo, and the sandbox has no C compiler and read-only PATH dirs: extract zig (aarch64; unpack with /opt/py/bin/python tarfile since xz is missing) into $HOME, write $HOME/bin/cc and c++ wrappers, then `go env -w CC=... CXX=... CGO_ENABLED=1`. (learned 2026-12-19, run 392690480729825265)
