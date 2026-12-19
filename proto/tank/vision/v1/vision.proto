@@ -1,0 +1,174 @@
+syntax = "proto3";
+
+package tank.vision.v1;
+
+// Camera to 3D (2026-12-19): a photo, a few frames or a short clip from any camera in TANK
+// becomes a real 3D object. Neural (tank-vision) reads a frame into parameters: what the
+// subject is, where it sits in the frame, how big it is in the world and which of its sides
+// the camera cannot see. neural-shape, TANK's own GPU service, cuts the subject out and
+// rebuilds it: one view becomes a textured GLB (monocular reconstruction), several views or a
+// moving camera become a GLB and a Gaussian splat (photogrammetry). Code scales the result to
+// metres and stands it on the ground. PlaceOnBoard puts it in Blueprint as a 3D model object.
+// Nothing here calls another company's model.
+
+// One part of the subject Neural named ("rider", "bicycle").
+message SubjectPart {
+  string name = 1;
+  // The part's box in the frame, 0..1 of the width and height: x, y, w, h.
+  repeated float box = 2;
+}
+
+// What Neural read from a frame, checked by code before anything uses it.
+message ReconstructParams {
+  // A short name for the object, used as its label ("Cyclist on a road bike").
+  string subject = 1;
+  // person | vehicle | animal | furniture | product | building | plant | other
+  string category = 2;
+  repeated SubjectPart parts = 3;
+  // The whole subject's box in the frame, 0..1: x, y, w, h. The cut-out starts from it.
+  repeated float box = 4;
+  // front | back | left | right | top | three_quarter
+  string visible_side = 5;
+  // The subject's largest extent in the world, in metres, as a range Neural believes.
+  float size_min_m = 6;
+  float size_max_m = 7;
+  // The axis that extent runs along: height | length | width.
+  string size_axis = 8;
+  repeated string colours = 9;
+  repeated string materials = 10;
+  // 0..1: how sure Neural is the hidden sides can be guessed from this view.
+  float confidence = 11;
+  // What the reconstruction will have to invent ("the rider's back and the left crank").
+  string guessed = 12;
+  // A short line for the person holding the camera ("Step to the side for the back wheel");
+  // empty when the view is enough.
+  string coach = 13;
+}
+
+message ReadFrameRequest {
+  string workspace_id = 1;
+  // One JPEG frame, at most 2 MB.
+  bytes frame_jpeg = 2;
+  // What the person said they want, if anything ("the cyclist").
+  string hint = 3;
+}
+message ReadFrameResponse {
+  ReconstructParams params = 1;
+  // Set when nothing in the frame can be made into an object.
+  bool nothing_found = 2;
+}
+
+enum ReconstructMode {
+  RECONSTRUCT_MODE_UNSPECIFIED = 0;
+  // One picture: monocular reconstruction to a GLB.
+  RECONSTRUCT_MODE_SINGLE = 1;
+  // Several pictures of the same thing from around it.
+  RECONSTRUCT_MODE_MULTI = 2;
+  // A short clip from a moving camera; frames are picked by code.
+  RECONSTRUCT_MODE_VIDEO = 3;
+}
+
+message StartReconstructionRequest {
+  string workspace_id = 1;
+  // The channel the outputs are filed in; empty files them in the person's own space.
+  string channel_id = 2;
+  ReconstructMode mode = 3;
+  // Uploaded pictures (single, multi) or one clip (video), from FilesService.
+  repeated string file_ids = 4;
+  // Or frames sent inline, JPEG, at most 2 MB each and 24 in all.
+  repeated bytes frames_jpeg = 5;
+  // What the person asked for ("just the bike").
+  string hint = 6;
+  // Parameters a client already read with ReadFrame; empty has the server read them.
+  ReconstructParams params = 7;
+}
+message StartReconstructionResponse {
+  Reconstruction reconstruction = 1;
+}
+
+enum ReconstructState {
+  RECONSTRUCT_STATE_UNSPECIFIED = 0;
+  RECONSTRUCT_STATE_QUEUED = 1;
+  RECONSTRUCT_STATE_READING = 2;    // Neural is reading the frame
+  RECONSTRUCT_STATE_WAKING = 3;     // the GPU was asleep
+  RECONSTRUCT_STATE_SEGMENTING = 4; // cutting the subject out
+  RECONSTRUCT_STATE_BUILDING = 5;   // the shape and its texture
+  RECONSTRUCT_STATE_FINISHING = 6;  // scale, ground, size, turntable
+  RECONSTRUCT_STATE_DONE = 7;
+  RECONSTRUCT_STATE_FAILED = 8;
+}
+
+message Reconstruction {
+  string id = 1;
+  string workspace_id = 2;
+  ReconstructMode mode = 3;
+  ReconstructState state = 4;
+  // 0..1 through the stages.
+  float progress = 5;
+  ReconstructParams params = 6;
+  // The textured mesh, a GLB in FilesService; Blueprint's 3D editor opens it.
+  string model_file_id = 7;
+  // The Gaussian splat (.ply) when the input had several views; empty otherwise.
+  string splat_file_id = 8;
+  // A turntable of the result, a PNG strip of 8 views left to right.
+  string preview_file_id = 9;
+  // The model's size in metres after scaling: x (width), y (height), z (depth).
+  repeated float size_m = 10;
+  int32 triangles = 11;
+  // Copy for the person when it failed, under 140 characters.
+  string error = 12;
+  string created_at = 13;
+  string finished_at = 14;
+  // Where PlaceOnBoard put it, once it has.
+  string board_id = 15;
+  string object_id = 16;
+}
+
+message GetReconstructionRequest {
+  string id = 1;
+}
+message GetReconstructionResponse {
+  Reconstruction reconstruction = 1;
+}
+
+message WatchReconstructionRequest {
+  string id = 1;
+}
+message WatchReconstructionResponse {
+  Reconstruction reconstruction = 1;
+}
+
+message ListReconstructionsRequest {
+  string workspace_id = 1;
+  int32 limit = 2;
+}
+message ListReconstructionsResponse {
+  repeated Reconstruction reconstructions = 1;
+}
+
+message PlaceOnBoardRequest {
+  string id = 1;
+  // The board to place it on; empty uses the workspace's Workbench board for the person.
+  string board_id = 2;
+  // Where on the board; zero places it right of everything already there.
+  double x = 3;
+  double y = 4;
+}
+message PlaceOnBoardResponse {
+  string board_id = 1;
+  // The frame holding the model, its turntable and its label.
+  string frame_id = 2;
+  // The model object itself.
+  string object_id = 3;
+}
+
+service ReconstructService {
+  // Neural's look at one frame, for the live camera's coaching line. Fast; no GPU job.
+  rpc ReadFrame(ReadFrameRequest) returns (ReadFrameResponse);
+  rpc StartReconstruction(StartReconstructionRequest) returns (StartReconstructionResponse);
+  rpc GetReconstruction(GetReconstructionRequest) returns (GetReconstructionResponse);
+  // Every change of state until it is done or failed.
+  rpc WatchReconstruction(WatchReconstructionRequest) returns (stream WatchReconstructionResponse);
+  rpc ListReconstructions(ListReconstructionsRequest) returns (ListReconstructionsResponse);
+  rpc PlaceOnBoard(PlaceOnBoardRequest) returns (PlaceOnBoardResponse);
+}
