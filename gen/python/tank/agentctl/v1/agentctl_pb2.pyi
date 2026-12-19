@@ -12,6 +12,7 @@ from tank.guardrails.v1 import guardrails_pb2 as _guardrails_pb2
 from tank.infra.v1 import infra_pb2 as _infra_pb2
 from tank.neural.v1 import neural_pb2 as _neural_pb2
 from tank.social.v1 import social_pb2 as _social_pb2
+from tank.vision.v1 import vision_pb2 as _vision_pb2
 from tank.workspace.v1 import workspace_pb2 as _workspace_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
@@ -1895,6 +1896,48 @@ class TagLibraryAssetsResponse(_message.Message):
     ASSETS_FIELD_NUMBER: _ClassVar[int]
     assets: _containers.RepeatedCompositeFieldContainer[_assets_pb2.Asset]
     def __init__(self, assets: _Optional[_Iterable[_Union[_assets_pb2.Asset, _Mapping]]] = ...) -> None: ...
+
+class RunReconstruct3DRequest(_message.Message):
+    __slots__ = ("file_ids", "mode", "hint", "workspace_id")
+    FILE_IDS_FIELD_NUMBER: _ClassVar[int]
+    MODE_FIELD_NUMBER: _ClassVar[int]
+    HINT_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    file_ids: _containers.RepeatedScalarFieldContainer[str]
+    mode: _vision_pb2.ReconstructMode
+    hint: str
+    workspace_id: str
+    def __init__(self, file_ids: _Optional[_Iterable[str]] = ..., mode: _Optional[_Union[_vision_pb2.ReconstructMode, str]] = ..., hint: _Optional[str] = ..., workspace_id: _Optional[str] = ...) -> None: ...
+
+class RunReconstruct3DResponse(_message.Message):
+    __slots__ = ("reconstruction",)
+    RECONSTRUCTION_FIELD_NUMBER: _ClassVar[int]
+    reconstruction: _vision_pb2.Reconstruction
+    def __init__(self, reconstruction: _Optional[_Union[_vision_pb2.Reconstruction, _Mapping]] = ...) -> None: ...
+
+class RunGetReconstructionRequest(_message.Message):
+    __slots__ = ("id", "board_id", "x", "y", "workspace_id")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    BOARD_ID_FIELD_NUMBER: _ClassVar[int]
+    X_FIELD_NUMBER: _ClassVar[int]
+    Y_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    board_id: str
+    x: float
+    y: float
+    workspace_id: str
+    def __init__(self, id: _Optional[str] = ..., board_id: _Optional[str] = ..., x: _Optional[float] = ..., y: _Optional[float] = ..., workspace_id: _Optional[str] = ...) -> None: ...
+
+class RunGetReconstructionResponse(_message.Message):
+    __slots__ = ("reconstruction", "frame_id", "object_id")
+    RECONSTRUCTION_FIELD_NUMBER: _ClassVar[int]
+    FRAME_ID_FIELD_NUMBER: _ClassVar[int]
+    OBJECT_ID_FIELD_NUMBER: _ClassVar[int]
+    reconstruction: _vision_pb2.Reconstruction
+    frame_id: str
+    object_id: str
+    def __init__(self, reconstruction: _Optional[_Union[_vision_pb2.Reconstruction, _Mapping]] = ..., frame_id: _Optional[str] = ..., object_id: _Optional[str] = ...) -> None: ...
 
 class SearchAssetsRequest(_message.Message):
     __slots__ = ("query", "kind", "limit")
