@@ -22,3 +22,4 @@ refreshed 2026-12-14 · 54f5f6a47657
 
 ## Learned in runs
 - The sandbox has no terraform and is aarch64: fetch https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_arm64.zip and run `terraform fmt -recursive` before pushing infra (modules/platform-iam/main.tf), since aligning `=` by hand keeps failing TANK's terraform fmt check. (learned 2026-12-17, run 391848180770407931)
+- api's `make test` runs `go test -race`, which needs cgo, and the arm64 agent sandbox has no gcc or root; fetch zig-linux-aarch64 (unpack the .tar.xz with python3's tarfile, since there is no xz) and `go env -w CC="<zig> cc" CGO_ENABLED=1` (Makefile test target). (learned 2026-12-19, run 392728617504061719)
