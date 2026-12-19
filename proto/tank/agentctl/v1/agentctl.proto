@@ -16,6 +16,7 @@ import "tank/guardrails/v1/guardrails.proto";
 import "tank/infra/v1/infra.proto";
 import "tank/neural/v1/neural.proto";
 import "tank/social/v1/social.proto";
+import "tank/vision/v1/vision.proto";
 import "tank/workspace/v1/workspace.proto";
 
 // Runner <-> control-plane contract. The in-sandbox agent runner talks only to
@@ -1194,6 +1195,39 @@ message TagLibraryAssetsResponse {
   repeated tank.assets.v1.Asset assets = 1;
 }
 
+// Camera to 3D for an agent (the reconstruct_3d tool): the run's own pictures or clip
+// (upload_board_file ids) go to the api's ReconstructService in the run's workspace, with
+// the run's own token; the sandbox never holds an api credential.
+message RunReconstruct3DRequest {
+  // One of this run's own files per picture, or one clip.
+  repeated string file_ids = 1;
+  tank.vision.v1.ReconstructMode mode = 2;
+  // What to keep ("just the bike").
+  string hint = 3;
+  // A workspace the run made (create_workspace); empty is the run's own.
+  string workspace_id = 4;
+}
+message RunReconstruct3DResponse {
+  tank.vision.v1.Reconstruction reconstruction = 1;
+}
+
+// Where a build stands. With board_id and the build done, it is placed on that board
+// (a frame holding the model, its turntable and Neural's label) once; asking again
+// answers where it went.
+message RunGetReconstructionRequest {
+  string id = 1;
+  string board_id = 2;
+  double x = 3;
+  double y = 4;
+  string workspace_id = 5;
+}
+message RunGetReconstructionResponse {
+  tank.vision.v1.Reconstruction reconstruction = 1;
+  // Set once it is on the board.
+  string frame_id = 2;
+  string object_id = 3;
+}
+
 // The asset browser: everything on the workspace's boards worth reusing.
 message SearchAssetsRequest {
   string query = 1;              // matches the name, tags, credit and caption
@@ -1756,6 +1790,10 @@ service RunnerService {
   rpc RunCreateWorkspace(RunCreateWorkspaceRequest) returns (RunCreateWorkspaceResponse);
   rpc RunCreateChannel(RunCreateChannelRequest) returns (RunCreateChannelResponse);
   rpc PlaceMedia(PlaceMediaRequest) returns (PlaceMediaResponse);
+  // Camera to 3D (2026-12-19): start a reconstruction from the run's files, then watch it
+  // and place the result on a board.
+  rpc RunReconstruct3D(RunReconstruct3DRequest) returns (RunReconstruct3DResponse);
+  rpc RunGetReconstruction(RunGetReconstructionRequest) returns (RunGetReconstructionResponse);
   rpc ExportFrameWeb(ExportFrameWebRequest) returns (ExportFrameWebResponse);
   rpc SearchAssets(SearchAssetsRequest) returns (SearchAssetsResponse);
   rpc AgentListLibraryItems(AgentListLibraryItemsRequest) returns (AgentListLibraryItemsResponse);
