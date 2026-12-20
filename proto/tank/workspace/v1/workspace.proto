@@ -86,6 +86,9 @@ message CreateWorkspaceRequest {
 }
 message CreateWorkspaceResponse {
   Workspace workspace = 1;
+  // Where the client opens a new workspace: the Guide screen while its setup is asking (Robby,
+  // 2026-12-19: "Just directly into the guide interaction"), so it never shows Home first.
+  WorkspaceSetup setup = 2;
 }
 
 message ListWorkspacesRequest {}
@@ -169,6 +172,12 @@ message WorkspaceSetup {
   repeated SetupPiece pieces = 4;
   // Products on a free trial, ending soonest first.
   repeated ProductTrial trials = 5;
+  // True while the client shows the setup as the Guide screen: a blank, full-screen conversation
+  // with Guide and nothing else (no Home, sidebar or channel), until the setup closes.
+  bool guide_screen = 6;
+  // The channel the conversation runs in, hidden behind the Guide screen: its messages are Guide's
+  // questions and the person's answers.
+  string channel_id = 7;
 }
 
 // One thing Guide put in the workspace because an answer asked for it.
