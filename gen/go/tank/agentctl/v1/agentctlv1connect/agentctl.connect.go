@@ -251,6 +251,12 @@ const (
 	// RunnerServicePlaceMediaProcedure is the fully-qualified name of the RunnerService's PlaceMedia
 	// RPC.
 	RunnerServicePlaceMediaProcedure = "/tank.agentctl.v1.RunnerService/PlaceMedia"
+	// RunnerServiceRunReconstruct3DProcedure is the fully-qualified name of the RunnerService's
+	// RunReconstruct3D RPC.
+	RunnerServiceRunReconstruct3DProcedure = "/tank.agentctl.v1.RunnerService/RunReconstruct3D"
+	// RunnerServiceRunGetReconstructionProcedure is the fully-qualified name of the RunnerService's
+	// RunGetReconstruction RPC.
+	RunnerServiceRunGetReconstructionProcedure = "/tank.agentctl.v1.RunnerService/RunGetReconstruction"
 	// RunnerServiceExportFrameWebProcedure is the fully-qualified name of the RunnerService's
 	// ExportFrameWeb RPC.
 	RunnerServiceExportFrameWebProcedure = "/tank.agentctl.v1.RunnerService/ExportFrameWeb"
@@ -691,6 +697,10 @@ type RunnerServiceClient interface {
 	RunCreateWorkspace(context.Context, *connect.Request[v1.RunCreateWorkspaceRequest]) (*connect.Response[v1.RunCreateWorkspaceResponse], error)
 	RunCreateChannel(context.Context, *connect.Request[v1.RunCreateChannelRequest]) (*connect.Response[v1.RunCreateChannelResponse], error)
 	PlaceMedia(context.Context, *connect.Request[v1.PlaceMediaRequest]) (*connect.Response[v1.PlaceMediaResponse], error)
+	// Camera to 3D (2026-12-19): start a reconstruction from the run's files, then watch it
+	// and place the result on a board.
+	RunReconstruct3D(context.Context, *connect.Request[v1.RunReconstruct3DRequest]) (*connect.Response[v1.RunReconstruct3DResponse], error)
+	RunGetReconstruction(context.Context, *connect.Request[v1.RunGetReconstructionRequest]) (*connect.Response[v1.RunGetReconstructionResponse], error)
 	ExportFrameWeb(context.Context, *connect.Request[v1.ExportFrameWebRequest]) (*connect.Response[v1.ExportFrameWebResponse], error)
 	SearchAssets(context.Context, *connect.Request[v1.SearchAssetsRequest]) (*connect.Response[v1.SearchAssetsResponse], error)
 	AgentListLibraryItems(context.Context, *connect.Request[v1.AgentListLibraryItemsRequest]) (*connect.Response[v1.AgentListLibraryItemsResponse], error)
@@ -1198,6 +1208,18 @@ func NewRunnerServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(runnerServiceMethods.ByName("PlaceMedia")),
 			connect.WithClientOptions(opts...),
 		),
+		runReconstruct3D: connect.NewClient[v1.RunReconstruct3DRequest, v1.RunReconstruct3DResponse](
+			httpClient,
+			baseURL+RunnerServiceRunReconstruct3DProcedure,
+			connect.WithSchema(runnerServiceMethods.ByName("RunReconstruct3D")),
+			connect.WithClientOptions(opts...),
+		),
+		runGetReconstruction: connect.NewClient[v1.RunGetReconstructionRequest, v1.RunGetReconstructionResponse](
+			httpClient,
+			baseURL+RunnerServiceRunGetReconstructionProcedure,
+			connect.WithSchema(runnerServiceMethods.ByName("RunGetReconstruction")),
+			connect.WithClientOptions(opts...),
+		),
 		exportFrameWeb: connect.NewClient[v1.ExportFrameWebRequest, v1.ExportFrameWebResponse](
 			httpClient,
 			baseURL+RunnerServiceExportFrameWebProcedure,
@@ -1451,6 +1473,8 @@ type runnerServiceClient struct {
 	runCreateWorkspace       *connect.Client[v1.RunCreateWorkspaceRequest, v1.RunCreateWorkspaceResponse]
 	runCreateChannel         *connect.Client[v1.RunCreateChannelRequest, v1.RunCreateChannelResponse]
 	placeMedia               *connect.Client[v1.PlaceMediaRequest, v1.PlaceMediaResponse]
+	runReconstruct3D         *connect.Client[v1.RunReconstruct3DRequest, v1.RunReconstruct3DResponse]
+	runGetReconstruction     *connect.Client[v1.RunGetReconstructionRequest, v1.RunGetReconstructionResponse]
 	exportFrameWeb           *connect.Client[v1.ExportFrameWebRequest, v1.ExportFrameWebResponse]
 	searchAssets             *connect.Client[v1.SearchAssetsRequest, v1.SearchAssetsResponse]
 	agentListLibraryItems    *connect.Client[v1.AgentListLibraryItemsRequest, v1.AgentListLibraryItemsResponse]
@@ -1852,6 +1876,16 @@ func (c *runnerServiceClient) PlaceMedia(ctx context.Context, req *connect.Reque
 	return c.placeMedia.CallUnary(ctx, req)
 }
 
+// RunReconstruct3D calls tank.agentctl.v1.RunnerService.RunReconstruct3D.
+func (c *runnerServiceClient) RunReconstruct3D(ctx context.Context, req *connect.Request[v1.RunReconstruct3DRequest]) (*connect.Response[v1.RunReconstruct3DResponse], error) {
+	return c.runReconstruct3D.CallUnary(ctx, req)
+}
+
+// RunGetReconstruction calls tank.agentctl.v1.RunnerService.RunGetReconstruction.
+func (c *runnerServiceClient) RunGetReconstruction(ctx context.Context, req *connect.Request[v1.RunGetReconstructionRequest]) (*connect.Response[v1.RunGetReconstructionResponse], error) {
+	return c.runGetReconstruction.CallUnary(ctx, req)
+}
+
 // ExportFrameWeb calls tank.agentctl.v1.RunnerService.ExportFrameWeb.
 func (c *runnerServiceClient) ExportFrameWeb(ctx context.Context, req *connect.Request[v1.ExportFrameWebRequest]) (*connect.Response[v1.ExportFrameWebResponse], error) {
 	return c.exportFrameWeb.CallUnary(ctx, req)
@@ -2096,6 +2130,10 @@ type RunnerServiceHandler interface {
 	RunCreateWorkspace(context.Context, *connect.Request[v1.RunCreateWorkspaceRequest]) (*connect.Response[v1.RunCreateWorkspaceResponse], error)
 	RunCreateChannel(context.Context, *connect.Request[v1.RunCreateChannelRequest]) (*connect.Response[v1.RunCreateChannelResponse], error)
 	PlaceMedia(context.Context, *connect.Request[v1.PlaceMediaRequest]) (*connect.Response[v1.PlaceMediaResponse], error)
+	// Camera to 3D (2026-12-19): start a reconstruction from the run's files, then watch it
+	// and place the result on a board.
+	RunReconstruct3D(context.Context, *connect.Request[v1.RunReconstruct3DRequest]) (*connect.Response[v1.RunReconstruct3DResponse], error)
+	RunGetReconstruction(context.Context, *connect.Request[v1.RunGetReconstructionRequest]) (*connect.Response[v1.RunGetReconstructionResponse], error)
 	ExportFrameWeb(context.Context, *connect.Request[v1.ExportFrameWebRequest]) (*connect.Response[v1.ExportFrameWebResponse], error)
 	SearchAssets(context.Context, *connect.Request[v1.SearchAssetsRequest]) (*connect.Response[v1.SearchAssetsResponse], error)
 	AgentListLibraryItems(context.Context, *connect.Request[v1.AgentListLibraryItemsRequest]) (*connect.Response[v1.AgentListLibraryItemsResponse], error)
@@ -2599,6 +2637,18 @@ func NewRunnerServiceHandler(svc RunnerServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(runnerServiceMethods.ByName("PlaceMedia")),
 		connect.WithHandlerOptions(opts...),
 	)
+	runnerServiceRunReconstruct3DHandler := connect.NewUnaryHandler(
+		RunnerServiceRunReconstruct3DProcedure,
+		svc.RunReconstruct3D,
+		connect.WithSchema(runnerServiceMethods.ByName("RunReconstruct3D")),
+		connect.WithHandlerOptions(opts...),
+	)
+	runnerServiceRunGetReconstructionHandler := connect.NewUnaryHandler(
+		RunnerServiceRunGetReconstructionProcedure,
+		svc.RunGetReconstruction,
+		connect.WithSchema(runnerServiceMethods.ByName("RunGetReconstruction")),
+		connect.WithHandlerOptions(opts...),
+	)
 	runnerServiceExportFrameWebHandler := connect.NewUnaryHandler(
 		RunnerServiceExportFrameWebProcedure,
 		svc.ExportFrameWeb,
@@ -2923,6 +2973,10 @@ func NewRunnerServiceHandler(svc RunnerServiceHandler, opts ...connect.HandlerOp
 			runnerServiceRunCreateChannelHandler.ServeHTTP(w, r)
 		case RunnerServicePlaceMediaProcedure:
 			runnerServicePlaceMediaHandler.ServeHTTP(w, r)
+		case RunnerServiceRunReconstruct3DProcedure:
+			runnerServiceRunReconstruct3DHandler.ServeHTTP(w, r)
+		case RunnerServiceRunGetReconstructionProcedure:
+			runnerServiceRunGetReconstructionHandler.ServeHTTP(w, r)
 		case RunnerServiceExportFrameWebProcedure:
 			runnerServiceExportFrameWebHandler.ServeHTTP(w, r)
 		case RunnerServiceSearchAssetsProcedure:
@@ -3284,6 +3338,14 @@ func (UnimplementedRunnerServiceHandler) RunCreateChannel(context.Context, *conn
 
 func (UnimplementedRunnerServiceHandler) PlaceMedia(context.Context, *connect.Request[v1.PlaceMediaRequest]) (*connect.Response[v1.PlaceMediaResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.PlaceMedia is not implemented"))
+}
+
+func (UnimplementedRunnerServiceHandler) RunReconstruct3D(context.Context, *connect.Request[v1.RunReconstruct3DRequest]) (*connect.Response[v1.RunReconstruct3DResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.RunReconstruct3D is not implemented"))
+}
+
+func (UnimplementedRunnerServiceHandler) RunGetReconstruction(context.Context, *connect.Request[v1.RunGetReconstructionRequest]) (*connect.Response[v1.RunGetReconstructionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.RunnerService.RunGetReconstruction is not implemented"))
 }
 
 func (UnimplementedRunnerServiceHandler) ExportFrameWeb(context.Context, *connect.Request[v1.ExportFrameWebRequest]) (*connect.Response[v1.ExportFrameWebResponse], error) {
