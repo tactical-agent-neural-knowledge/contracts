@@ -150,10 +150,12 @@ class CreateWorkspaceRequest(_message.Message):
     def __init__(self, name: _Optional[str] = ..., slug: _Optional[str] = ...) -> None: ...
 
 class CreateWorkspaceResponse(_message.Message):
-    __slots__ = ("workspace",)
+    __slots__ = ("workspace", "setup")
     WORKSPACE_FIELD_NUMBER: _ClassVar[int]
+    SETUP_FIELD_NUMBER: _ClassVar[int]
     workspace: Workspace
-    def __init__(self, workspace: _Optional[_Union[Workspace, _Mapping]] = ...) -> None: ...
+    setup: WorkspaceSetup
+    def __init__(self, workspace: _Optional[_Union[Workspace, _Mapping]] = ..., setup: _Optional[_Union[WorkspaceSetup, _Mapping]] = ...) -> None: ...
 
 class ListWorkspacesRequest(_message.Message):
     __slots__ = ()
@@ -226,18 +228,22 @@ class GetBootstrapResponse(_message.Message):
     def __init__(self, workspace: _Optional[_Union[Workspace, _Mapping]] = ..., me: _Optional[_Union[Member, _Mapping]] = ..., channels: _Optional[_Iterable[_Union[_channel_pb2.Channel, _Mapping]]] = ..., read_states: _Optional[_Iterable[_Union[_channel_pb2.ChannelReadState, _Mapping]]] = ..., members: _Optional[_Iterable[_Union[Member, _Mapping]]] = ..., custom_emoji_hash: _Optional[str] = ..., unread_notification_count: _Optional[int] = ..., preferences: _Optional[_Union[Preferences, _Mapping]] = ..., user_groups: _Optional[_Iterable[_Union[UserGroup, _Mapping]]] = ..., entitlements: _Optional[_Union[Entitlements, _Mapping]] = ..., thread_read_states: _Optional[_Iterable[_Union[_channel_pb2.ThreadReadState, _Mapping]]] = ..., thread_live_streams: _Optional[_Iterable[_Union[ThreadLiveStream, _Mapping]]] = ..., thread_live_stream_default: bool = ..., tools: _Optional[_Iterable[_Union[WorkspaceTool, _Mapping]]] = ..., setup: _Optional[_Union[WorkspaceSetup, _Mapping]] = ...) -> None: ...
 
 class WorkspaceSetup(_message.Message):
-    __slots__ = ("state", "answered", "total", "pieces", "trials")
+    __slots__ = ("state", "answered", "total", "pieces", "trials", "guide_screen", "channel_id")
     STATE_FIELD_NUMBER: _ClassVar[int]
     ANSWERED_FIELD_NUMBER: _ClassVar[int]
     TOTAL_FIELD_NUMBER: _ClassVar[int]
     PIECES_FIELD_NUMBER: _ClassVar[int]
     TRIALS_FIELD_NUMBER: _ClassVar[int]
+    GUIDE_SCREEN_FIELD_NUMBER: _ClassVar[int]
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
     state: str
     answered: int
     total: int
     pieces: _containers.RepeatedCompositeFieldContainer[SetupPiece]
     trials: _containers.RepeatedCompositeFieldContainer[ProductTrial]
-    def __init__(self, state: _Optional[str] = ..., answered: _Optional[int] = ..., total: _Optional[int] = ..., pieces: _Optional[_Iterable[_Union[SetupPiece, _Mapping]]] = ..., trials: _Optional[_Iterable[_Union[ProductTrial, _Mapping]]] = ...) -> None: ...
+    guide_screen: bool
+    channel_id: str
+    def __init__(self, state: _Optional[str] = ..., answered: _Optional[int] = ..., total: _Optional[int] = ..., pieces: _Optional[_Iterable[_Union[SetupPiece, _Mapping]]] = ..., trials: _Optional[_Iterable[_Union[ProductTrial, _Mapping]]] = ..., guide_screen: bool = ..., channel_id: _Optional[str] = ...) -> None: ...
 
 class SetupPiece(_message.Message):
     __slots__ = ("kind", "label", "ref_id", "added_at", "because")
