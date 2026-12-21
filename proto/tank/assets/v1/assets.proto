@@ -19,7 +19,7 @@ message Asset {
   string workspace_id = 2;
   string channel_id = 3;
   string file_id = 4;
-  string kind = 5; // video | image | audio | document | other
+  string kind = 5; // video | image | audio | document | model | other
   string title = 6;
   repeated string tags = 7;
   repeated FieldValue fields = 8;
@@ -66,6 +66,9 @@ message Asset {
   string match_kind = 35;
   // Assets in the library that look and sound nearly the same ("you already shot this").
   repeated string similar_asset_ids = 36;
+  // For a model (kind "model"): the reconstruction it came from, for measurements, rescaling and
+  // export through ReconstructService.
+  string reconstruction_id = 37;
 }
 
 // One line of an asset's shot log: what is seen or said from start_ms.
