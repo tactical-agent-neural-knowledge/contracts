@@ -1,0 +1,329 @@
+syntax = "proto3";
+
+package tank.flow.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// Flow (2026-12-21): what the air (later, water) does around any shape. The shape is a closed
+// surface from a reconstruction, a model on a board or an uploaded file; the situation it is in
+// is a FlowCase. Nothing here knows what the object is: a bicycle, a car and a truck are the same
+// calls with different cases. A run is either solved (TANK's own CFD solver on TANK's machines)
+// or estimated (TANK's own fast model), and every figure says which. The TANK app and the Neural
+// API run the same jobs on the same meter.
+
+// Where the object is and what holds it.
+enum Scenario {
+  SCENARIO_UNSPECIFIED = 0;
+  // On a road: the ground moves under it and its wheels may turn.
+  SCENARIO_GROUND_VEHICLE = 1;
+  // In open air with nothing near it: a drone, a rider measured alone, a projectile.
+  SCENARIO_FREE_AIR = 2;
+  // Fixed to the ground in wind: a building, a sign, a mast.
+  SCENARIO_STRUCTURE = 3;
+}
+
+enum Fluid {
+  FLUID_UNSPECIFIED = 0;
+  FLUID_AIR = 1;
+  // Reserved for later; refused until the solver templates exist.
+  FLUID_WATER = 2;
+}
+
+// One direction the flow arrives from, and how much it counts when several are averaged.
+message YawPoint {
+  // Degrees between the object's forward axis and the oncoming flow; 0 is head on.
+  float yaw_deg = 1;
+  // Relative weight; all zero or absent means equal weights.
+  float weight = 2;
+}
+
+// A part that turns (a wheel, a propeller), by the name in the run's part map.
+message RotatingPart {
+  string part = 1;
+  // Axis of rotation in the model's own frame, unit length: x, y, z.
+  repeated float axis = 2;
+  // A point on the axis, metres: x, y, z. Empty means the part's centre.
+  repeated float origin_m = 3;
+  // Radians per second. Zero means "rolls without slipping at the case's speed" for a wheel.
+  float omega_rad_s = 4;
+}
+
+// The geometry a run is about. Exactly one of the three is set.
+message Geometry {
+  // A finished reconstruction (tank.vision.v1): its repaired, scaled model is used.
+  string reconstruction_id = 1;
+  // An uploaded file (FilesService): STL, OBJ, GLB, STEP and the other formats the converter reads.
+  string file_id = 2;
+  // A model object on a board: board id and object id.
+  string board_id = 3;
+  string object_id = 4;
+  // What one model unit is in metres when the file does not say; 0 means "already metres".
+  float unit_m = 5;
+  // Which model axis points forward and which up: "+x" "-x" "+y" "-y" "+z" "-z". Empty means the
+  // server's reading of the shape (longest horizontal extent forward, +y up).
+  string forward = 6;
+  string up = 7;
+}
+
+// The situation: everything the solver and the fast model are told besides the shape.
+message FlowCase {
+  Geometry geometry = 1;
+  Scenario scenario = 2;
+  Fluid fluid = 3;
+  // Speed of the oncoming flow relative to the object, metres per second.
+  float speed_mps = 4;
+  // The directions to run. Empty means one run head on.
+  repeated YawPoint yaw = 5;
+  // Air state. Zeros mean sea level at 15 °C.
+  float altitude_m = 6;
+  float temperature_c = 7;
+  // Ground vehicles: the road moves with the flow (true unless told otherwise), and the gap under
+  // the object's lowest point in metres (0 keeps the model as it stands).
+  bool fixed_ground = 8;
+  float ground_clearance_m = 9;
+  repeated RotatingPart rotating = 10;
+  // The area coefficients are referred to, square metres. 0 means the frontal area, measured by code.
+  float reference_area_m2 = 11;
+}
+
+// Solved by the CFD solver, or estimated by the fast model.
+enum RunKind {
+  RUN_KIND_UNSPECIFIED = 0;
+  RUN_KIND_SOLVE = 1;
+  RUN_KIND_ESTIMATE = 2;
+}
+
+// How fine a solve is. Coarser is cheaper and less exact; the quote says what each costs.
+enum Fidelity {
+  FIDELITY_UNSPECIFIED = 0;
+  FIDELITY_DRAFT = 1;
+  FIDELITY_STANDARD = 2;
+  FIDELITY_FINE = 3;
+}
+
+enum RunState {
+  RUN_STATE_UNSPECIFIED = 0;
+  RUN_STATE_QUEUED = 1;
+  // Reading, repairing and orienting the shape.
+  RUN_STATE_PREPARING = 2;
+  RUN_STATE_MESHING = 3;
+  RUN_STATE_SOLVING = 4;
+  // Writing fields, streamlines and figures.
+  RUN_STATE_FINISHING = 5;
+  RUN_STATE_DONE = 6;
+  RUN_STATE_FAILED = 7;
+  RUN_STATE_CANCELLED = 8;
+  // The price is above what the account lets run unasked; ApproveFlow starts it.
+  RUN_STATE_NEEDS_APPROVAL = 9;
+}
+
+// What a run will cost and how long it should take, said before it starts.
+message Quote {
+  RunKind kind = 1;
+  Fidelity fidelity = 2;
+  // Cells the mesh is expected to have.
+  int64 cells = 3;
+  // Metered units: solve minutes (normalised CPU minutes) or estimates.
+  double units = 4;
+  string unit = 5;
+  // US cents, as the account will be charged.
+  int64 cost_cents = 6;
+  // Seconds until the result, as a range.
+  int32 seconds_min = 7;
+  int32 seconds_max = 8;
+  // True when starting needs an admin's yes (above the threshold, or the cap is reached).
+  bool needs_approval = 9;
+  // One sentence for the person, written by the server.
+  string note = 10;
+}
+
+// Forces and their coefficients for one direction, or the weighted average over all of them.
+message Forces {
+  float yaw_deg = 1;
+  // Coefficients on the reference area: drag, lift, side.
+  float cd = 2;
+  float cl = 3;
+  float cs = 4;
+  // Moment coefficients about the reference point: roll, pitch, yaw.
+  float cm_roll = 5;
+  float cm_pitch = 6;
+  float cm_yaw = 7;
+  // Drag area, square metres.
+  float cda_m2 = 8;
+  // Newtons.
+  float drag_n = 9;
+  float lift_n = 10;
+  float side_n = 11;
+  // Watts needed to push through the fluid at the case's speed.
+  float power_w = 12;
+  // Kilowatt hours the drag costs over 100 km at that speed.
+  float energy_kwh_per_100km = 13;
+  float reference_area_m2 = 14;
+  // How far the figure may be off, as a fraction of drag (0.08 = ±8%). 0 means not stated.
+  float uncertainty = 15;
+}
+
+// One named part's share of the forces ("mirror, left", "rear wheel", "trailer back").
+message PartForces {
+  string part = 1;
+  float drag_n = 2;
+  float lift_n = 3;
+  float side_n = 4;
+  // This part's share of the whole drag, 0..1 (a part that pushes forward is negative).
+  float drag_share = 5;
+}
+
+// Files a run wrote, all through FilesService.
+message Fields {
+  // The surface as a GLB: vertex colours are the pressure coefficient through the server's colour
+  // scale, and _CP / _SHEAR vertex attributes carry the numbers.
+  string surface_glb_file_id = 1;
+  // Streamlines as JSON: { "lines": [ { "points": [x,y,z,…], "speed": [v,…] } ] }, metres, model frame.
+  string streamlines_file_id = 2;
+  // The whole result for ParaView and other tools (VTK, zipped).
+  string vtk_file_id = 3;
+  // The range the colours span: pressure coefficient at the cold and the warm end.
+  float cp_min = 4;
+  float cp_max = 5;
+  // A picture of the result for lists and cards.
+  string poster_file_id = 6;
+  // Free stream speed the streamline speeds are measured against, metres per second.
+  float speed_mps = 7;
+}
+
+// Where a figure came from, so it can be reproduced and trusted to the right degree.
+message Provenance {
+  RunKind kind = 1;
+  // "openfoam" or the fast model's name.
+  string engine = 2;
+  string engine_version = 3;
+  // The scenario template and turbulence model ("ground-vehicle/kOmegaSST").
+  string method = 4;
+  int64 cells = 5;
+  // 0..1 from the mesher's own checks.
+  float mesh_quality = 6;
+  // True when the forces had stopped changing before the solver stopped.
+  bool converged = 7;
+  int32 iterations = 8;
+  // What was done to the shape before it could be used ("Holes closed: 14").
+  repeated string notes = 9;
+}
+
+message FlowRun {
+  string id = 1;
+  string workspace_id = 2;
+  string channel_id = 3;
+  string created_by = 4;
+  // A name for lists: the model's name and the speed.
+  string title = 5;
+  FlowCase case = 6;
+  RunKind kind = 7;
+  Fidelity fidelity = 8;
+  RunState state = 9;
+  // 0..1 while it runs, and one line saying what is happening.
+  float progress = 10;
+  string status = 11;
+  // Set when failed, in words a person can act on.
+  string error = 12;
+  Quote quote = 13;
+  // The weighted average over the case's directions, then each direction.
+  Forces forces = 14;
+  repeated Forces by_yaw = 15;
+  repeated PartForces parts = 16;
+  Fields fields = 17;
+  Provenance provenance = 18;
+  // What was charged, US cents and metered units.
+  int64 cost_cents = 19;
+  double units = 20;
+  google.protobuf.Timestamp created_at = 21;
+  google.protobuf.Timestamp finished_at = 22;
+  // The builder's own customer this run was for (API use); echoed in usage.
+  string end_user = 23;
+  // The run this one is compared with by default (an earlier variant of the same shape).
+  string baseline_id = 24;
+}
+
+message QuoteFlowRequest {
+  string workspace_id = 1;
+  FlowCase case = 2;
+  RunKind kind = 3;
+  Fidelity fidelity = 4;
+}
+message QuoteFlowResponse {
+  Quote quote = 1;
+  // Frontal area and size the server measured, so the person can see the shape was read right.
+  float frontal_area_m2 = 2;
+  repeated float size_m = 3;
+}
+
+message StartFlowRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  FlowCase case = 3;
+  RunKind kind = 4;
+  Fidelity fidelity = 5;
+  // The most this run may cost, US cents; a quote above it is refused. 0 means the account's rule.
+  int64 max_cost_cents = 6;
+  string end_user = 7;
+  string baseline_id = 8;
+  // Makes a retry safe: the same key returns the first run.
+  string idempotency_key = 9;
+}
+message StartFlowResponse {
+  FlowRun run = 1;
+}
+
+message GetFlowRequest {
+  string id = 1;
+}
+message GetFlowResponse {
+  FlowRun run = 1;
+}
+
+message WatchFlowRequest {
+  string id = 1;
+}
+message WatchFlowResponse {
+  FlowRun run = 1;
+}
+
+message ListFlowsRequest {
+  string workspace_id = 1;
+  // Only runs about this reconstruction, file or board object, when set.
+  string reconstruction_id = 2;
+  string file_id = 3;
+  string object_id = 4;
+  int32 limit = 5;
+  string cursor = 6;
+}
+message ListFlowsResponse {
+  repeated FlowRun runs = 1;
+  string next_cursor = 2;
+}
+
+message CancelFlowRequest {
+  string id = 1;
+}
+message CancelFlowResponse {
+  FlowRun run = 1;
+}
+
+// An admin's yes to a run waiting in NEEDS_APPROVAL.
+message ApproveFlowRequest {
+  string id = 1;
+}
+message ApproveFlowResponse {
+  FlowRun run = 1;
+}
+
+service FlowService {
+  // What a run would cost and take; reads the shape, starts nothing, charges nothing.
+  rpc QuoteFlow(QuoteFlowRequest) returns (QuoteFlowResponse);
+  rpc StartFlow(StartFlowRequest) returns (StartFlowResponse);
+  rpc GetFlow(GetFlowRequest) returns (GetFlowResponse);
+  // The run each time it changes, until it ends.
+  rpc WatchFlow(WatchFlowRequest) returns (stream WatchFlowResponse);
+  rpc ListFlows(ListFlowsRequest) returns (ListFlowsResponse);
+  rpc CancelFlow(CancelFlowRequest) returns (CancelFlowResponse);
+  rpc ApproveFlow(ApproveFlowRequest) returns (ApproveFlowResponse);
+}
