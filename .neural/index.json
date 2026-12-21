@@ -1,15 +1,15 @@
 {
   "generated_by": "TANK Neural Knowledge",
-  "commit": "1d7062f86db4891e8f77b2c6e6ce84a3364e30b7",
-  "refreshed_at": "2026-12-14T00:40:21.315Z",
+  "commit": "c0d879f275becb68bb115344589cb847fc57461b",
+  "refreshed_at": "2026-12-21T00:24:00.228Z",
   "areas": {
     ".": {
       "neurons": ".neural/neurons/root.md",
       "hot": [
         "AGENTS.md",
+        "README.md",
         "CLAUDE.md",
         "Makefile",
-        "README.md",
         "buf.gen.yaml",
         "buf.yaml"
       ],
@@ -28,10 +28,10 @@
       "neurons": ".neural/neurons/proto.md",
       "hot": [
         "proto/tank/agentctl/v1/agentctl.proto",
-        "proto/tank/platform/v1/platform.proto",
-        "proto/tank/thinktank/v1/thinktank.proto",
         "proto/tank/agent/v1/agent.proto",
-        "proto/tank/calendar/v1/calendar.proto",
+        "proto/tank/ai/v1/ai.proto",
+        "proto/tank/workspace/v1/workspace.proto",
+        "proto/tank/board/v1/board.proto",
         "proto/tank/events/v1/events.proto"
       ],
       "files": [
@@ -42,6 +42,12 @@
         "proto/tank/agentops/v1/agentops.proto",
         "proto/tank/ai/v1/ai.proto",
         "proto/tank/apps/v1/apps.proto",
+        "proto/tank/assets/v1/assets.proto",
+        "proto/tank/assets/v1/neural_camera.proto",
+        "proto/tank/assets/v1/neural_edit.proto",
+        "proto/tank/assets/v1/neural_studio.proto",
+        "proto/tank/assets/v1/people.proto",
+        "proto/tank/assets/v1/screen_studio.proto",
         "proto/tank/auth/v1/auth.proto",
         "proto/tank/billing/v1/billing.proto",
         "proto/tank/blocks/v1/blocks.proto",
@@ -50,8 +56,11 @@
         "proto/tank/browse/v1/browse.proto",
         "proto/tank/calendar/v1/calendar.proto",
         "proto/tank/canvas/v1/canvas.proto",
+        "proto/tank/capture/v1/capture.proto",
         "proto/tank/catalog/v1/catalog.proto",
+        "proto/tank/channel/v1/breakout.proto",
         "proto/tank/channel/v1/channel.proto",
+        "proto/tank/channel/v1/connections.proto",
         "proto/tank/command/v1/command.proto",
         "proto/tank/crew/v1/crew.proto",
         "proto/tank/devices/v1/devices.proto",
@@ -59,6 +68,7 @@
         "proto/tank/envvars/v1/envvars.proto",
         "proto/tank/events/v1/events.proto",
         "proto/tank/files/v1/files.proto",
+        "proto/tank/files/v1/media.proto",
         "proto/tank/gallery/v1/gallery.proto",
         "proto/tank/guardrails/v1/guardrails.proto",
         "proto/tank/guide/v1/guide.proto",
@@ -73,6 +83,9 @@
         "proto/tank/presence/v1/presence.proto",
         "proto/tank/realtime/v1/realtime.proto",
         "proto/tank/remediation/v1/remediation.proto",
+        "proto/tank/review/v1/collab.proto",
+        "proto/tank/review/v1/neural.proto",
+        "proto/tank/review/v1/review.proto",
         "proto/tank/richtext/v1/richtext.proto",
         "proto/tank/search/v1/search.proto",
         "proto/tank/security/v1/security.proto",
@@ -81,22 +94,38 @@
         "proto/tank/task/v1/task.proto",
         "proto/tank/thinktank/v1/thinktank.proto",
         "proto/tank/topo/v1/topo.proto",
-        "proto/tank/workspace/v1/workspace.proto"
+        "proto/tank/vision/v1/vision.proto"
       ]
     },
     "wire": {
       "neurons": ".neural/neurons/wire.md",
       "hot": [
-        "wire/sidebar_test.go",
-        "wire/taskstage_test.go",
-        "wire/theme_test.go",
-        "wire/thinktank_live_test.go"
+        "wire/thinktank_shared_asset_test.go",
+        "wire/capture_test.go",
+        "wire/guidescreen_test.go",
+        "wire/library_agent_test.go",
+        "wire/library_neural_test.go",
+        "wire/live_photo_test.go"
       ],
       "files": [
+        "wire/capture_test.go",
+        "wire/guidescreen_test.go",
+        "wire/library_agent_test.go",
+        "wire/library_neural_test.go",
+        "wire/live_photo_test.go",
+        "wire/neural_embed_test.go",
+        "wire/neural_studio_test.go",
+        "wire/neural_video_test.go",
+        "wire/reconstruct_run_test.go",
         "wire/sidebar_test.go",
+        "wire/speech_dictation_test.go",
+        "wire/speech_words_test.go",
         "wire/taskstage_test.go",
         "wire/theme_test.go",
-        "wire/thinktank_live_test.go"
+        "wire/thinktank_effects_test.go",
+        "wire/thinktank_in_call_test.go",
+        "wire/thinktank_live_test.go",
+        "wire/thinktank_shared_asset_test.go"
       ]
     }
   }

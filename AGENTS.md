@@ -1,25 +1,25 @@
-# Neural Knowledge by TANK · refreshed 2026-12-14 · 54f5f6a47657
+# Neural Knowledge by TANK · refreshed 2026-12-21 · c0d879f275be
 
 This repository is the single source of truth for every wire contract between TANK's services. Hand-written Protocol Buffer definitions live under `proto/tank/<domain>/v1/`; generated Go, TypeScript and Python bindings are committed under `gen/` so consumers never fetch at build time. A change to a `.proto` file lands in the same PR as the regenerated output for all three languages, and TANK's checks reject a PR whose `gen/` is stale.
 
 ## Commands
 
 ```
-make tools                                                       # install pinned generators into .tools/ (needs network; make may be absent)
-npx --yes @bufbuild/buf lint                                     # lint proto/ (verified)
-npx --yes @bufbuild/buf breaking --against '.git#branch=main'    # wire compatibility against a local main
-npx --yes @bufbuild/buf generate                                 # regenerate gen/ (run make tools first)
-make gen                                                         # make tools, then buf generate
-make check                                                       # lint, gen, build and the stale-gen gate
-go build ./...                                                   # build Go bindings (verified)
-go test ./wire/                                                  # round-trip tests through gen/go (verified)
+make tools                                                     # install pinned generators into .tools/ (needs network)
+npx --yes @bufbuild/buf lint                                   # lint proto/ (verified)
+npx --yes @bufbuild/buf breaking --against '.git#branch=main'  # wire compatibility against a local main
+npx --yes @bufbuild/buf generate                               # regenerate gen/ (run make tools first)
+make gen                                                       # make tools, then buf generate
+make check                                                     # lint, gen, build and the stale-gen gate
+go build ./...                                                 # build Go bindings (verified)
+go test ./wire/                                                # round-trip tests through gen/go (verified)
 ```
 
 ## Areas
 
-- `.` — repo root: Makefile, buf.yaml, buf.gen.yaml, go.mod, CLAUDE.md; read `.neural/neurons/root.md`
-- `proto` — 47 `.proto` files, one package per domain under `proto/tank/<domain>/v1/`; read `.neural/neurons/proto.md`
-- `wire` — Go round-trip tests over the generated bindings in `gen/go`; read `.neural/neurons/wire.md`
+- `.` — repo root: Makefile, buf.yaml, buf.gen.yaml, go.mod, CLAUDE.md, .tank/checks.yaml; read `.neural/neurons/root.md`
+- `proto` — 61 `.proto` files, one package per domain under `proto/tank/<domain>/v1/`; read `.neural/neurons/proto.md`
+- `wire` — 18 Go round-trip test files over the generated bindings in `gen/go`; read `.neural/neurons/wire.md`
 
 ## Rules
 
@@ -40,7 +40,7 @@ From `buf.yaml`: lint is `STANDARD` except `PACKAGE_VERSION_SUFFIX`; breaking is
 - Edit the `.proto` under `proto/tank/<domain>/v1/`, then run `make tools` and `npx --yes @bufbuild/buf generate` so `gen/go`, `gen/ts/src` and `gen/python` are regenerated in the same change.
 - Run `npx --yes @bufbuild/buf lint` and `npx --yes @bufbuild/buf breaking --against '.git#branch=main'` (needs a local `main`).
 - Run `go build ./...` and `go test ./wire/`; `make check` is the full gate and includes the stale-gen diff.
-- Never change `gen/` by hand, and never change a plugin pin in `buf.gen.yaml` without regenerating everything in the same PR.
+- Never change `gen/` by hand, and never change a plugin pin in `Makefile` or `buf.gen.yaml` without regenerating everything in the same PR.
 - Work ships by pull request on a branch; TANK's checks run on every push and merge after a person approves.
 
 ## Neural Knowledge
