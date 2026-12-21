@@ -51,6 +51,18 @@ const (
 	// ReconstructServicePlaceOnBoardProcedure is the fully-qualified name of the ReconstructService's
 	// PlaceOnBoard RPC.
 	ReconstructServicePlaceOnBoardProcedure = "/tank.vision.v1.ReconstructService/PlaceOnBoard"
+	// ReconstructServiceSetModelScaleProcedure is the fully-qualified name of the ReconstructService's
+	// SetModelScale RPC.
+	ReconstructServiceSetModelScaleProcedure = "/tank.vision.v1.ReconstructService/SetModelScale"
+	// ReconstructServiceListModelFormatsProcedure is the fully-qualified name of the
+	// ReconstructService's ListModelFormats RPC.
+	ReconstructServiceListModelFormatsProcedure = "/tank.vision.v1.ReconstructService/ListModelFormats"
+	// ReconstructServiceExportModelProcedure is the fully-qualified name of the ReconstructService's
+	// ExportModel RPC.
+	ReconstructServiceExportModelProcedure = "/tank.vision.v1.ReconstructService/ExportModel"
+	// ReconstructServiceGetModelExportProcedure is the fully-qualified name of the ReconstructService's
+	// GetModelExport RPC.
+	ReconstructServiceGetModelExportProcedure = "/tank.vision.v1.ReconstructService/GetModelExport"
 )
 
 // ReconstructServiceClient is a client for the tank.vision.v1.ReconstructService service.
@@ -63,6 +75,11 @@ type ReconstructServiceClient interface {
 	WatchReconstruction(context.Context, *connect.Request[v1.WatchReconstructionRequest]) (*connect.ServerStreamForClient[v1.WatchReconstructionResponse], error)
 	ListReconstructions(context.Context, *connect.Request[v1.ListReconstructionsRequest]) (*connect.Response[v1.ListReconstructionsResponse], error)
 	PlaceOnBoard(context.Context, *connect.Request[v1.PlaceOnBoardRequest]) (*connect.Response[v1.PlaceOnBoardResponse], error)
+	SetModelScale(context.Context, *connect.Request[v1.SetModelScaleRequest]) (*connect.Response[v1.SetModelScaleResponse], error)
+	ListModelFormats(context.Context, *connect.Request[v1.ListModelFormatsRequest]) (*connect.Response[v1.ListModelFormatsResponse], error)
+	// Starts writing the model in one format; poll GetModelExport until ready or failed.
+	ExportModel(context.Context, *connect.Request[v1.ExportModelRequest]) (*connect.Response[v1.ExportModelResponse], error)
+	GetModelExport(context.Context, *connect.Request[v1.GetModelExportRequest]) (*connect.Response[v1.GetModelExportResponse], error)
 }
 
 // NewReconstructServiceClient constructs a client for the tank.vision.v1.ReconstructService
@@ -112,6 +129,30 @@ func NewReconstructServiceClient(httpClient connect.HTTPClient, baseURL string, 
 			connect.WithSchema(reconstructServiceMethods.ByName("PlaceOnBoard")),
 			connect.WithClientOptions(opts...),
 		),
+		setModelScale: connect.NewClient[v1.SetModelScaleRequest, v1.SetModelScaleResponse](
+			httpClient,
+			baseURL+ReconstructServiceSetModelScaleProcedure,
+			connect.WithSchema(reconstructServiceMethods.ByName("SetModelScale")),
+			connect.WithClientOptions(opts...),
+		),
+		listModelFormats: connect.NewClient[v1.ListModelFormatsRequest, v1.ListModelFormatsResponse](
+			httpClient,
+			baseURL+ReconstructServiceListModelFormatsProcedure,
+			connect.WithSchema(reconstructServiceMethods.ByName("ListModelFormats")),
+			connect.WithClientOptions(opts...),
+		),
+		exportModel: connect.NewClient[v1.ExportModelRequest, v1.ExportModelResponse](
+			httpClient,
+			baseURL+ReconstructServiceExportModelProcedure,
+			connect.WithSchema(reconstructServiceMethods.ByName("ExportModel")),
+			connect.WithClientOptions(opts...),
+		),
+		getModelExport: connect.NewClient[v1.GetModelExportRequest, v1.GetModelExportResponse](
+			httpClient,
+			baseURL+ReconstructServiceGetModelExportProcedure,
+			connect.WithSchema(reconstructServiceMethods.ByName("GetModelExport")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -123,6 +164,10 @@ type reconstructServiceClient struct {
 	watchReconstruction *connect.Client[v1.WatchReconstructionRequest, v1.WatchReconstructionResponse]
 	listReconstructions *connect.Client[v1.ListReconstructionsRequest, v1.ListReconstructionsResponse]
 	placeOnBoard        *connect.Client[v1.PlaceOnBoardRequest, v1.PlaceOnBoardResponse]
+	setModelScale       *connect.Client[v1.SetModelScaleRequest, v1.SetModelScaleResponse]
+	listModelFormats    *connect.Client[v1.ListModelFormatsRequest, v1.ListModelFormatsResponse]
+	exportModel         *connect.Client[v1.ExportModelRequest, v1.ExportModelResponse]
+	getModelExport      *connect.Client[v1.GetModelExportRequest, v1.GetModelExportResponse]
 }
 
 // ReadFrame calls tank.vision.v1.ReconstructService.ReadFrame.
@@ -155,6 +200,26 @@ func (c *reconstructServiceClient) PlaceOnBoard(ctx context.Context, req *connec
 	return c.placeOnBoard.CallUnary(ctx, req)
 }
 
+// SetModelScale calls tank.vision.v1.ReconstructService.SetModelScale.
+func (c *reconstructServiceClient) SetModelScale(ctx context.Context, req *connect.Request[v1.SetModelScaleRequest]) (*connect.Response[v1.SetModelScaleResponse], error) {
+	return c.setModelScale.CallUnary(ctx, req)
+}
+
+// ListModelFormats calls tank.vision.v1.ReconstructService.ListModelFormats.
+func (c *reconstructServiceClient) ListModelFormats(ctx context.Context, req *connect.Request[v1.ListModelFormatsRequest]) (*connect.Response[v1.ListModelFormatsResponse], error) {
+	return c.listModelFormats.CallUnary(ctx, req)
+}
+
+// ExportModel calls tank.vision.v1.ReconstructService.ExportModel.
+func (c *reconstructServiceClient) ExportModel(ctx context.Context, req *connect.Request[v1.ExportModelRequest]) (*connect.Response[v1.ExportModelResponse], error) {
+	return c.exportModel.CallUnary(ctx, req)
+}
+
+// GetModelExport calls tank.vision.v1.ReconstructService.GetModelExport.
+func (c *reconstructServiceClient) GetModelExport(ctx context.Context, req *connect.Request[v1.GetModelExportRequest]) (*connect.Response[v1.GetModelExportResponse], error) {
+	return c.getModelExport.CallUnary(ctx, req)
+}
+
 // ReconstructServiceHandler is an implementation of the tank.vision.v1.ReconstructService service.
 type ReconstructServiceHandler interface {
 	// Neural's look at one frame, for the live camera's coaching line. Fast; no GPU job.
@@ -165,6 +230,11 @@ type ReconstructServiceHandler interface {
 	WatchReconstruction(context.Context, *connect.Request[v1.WatchReconstructionRequest], *connect.ServerStream[v1.WatchReconstructionResponse]) error
 	ListReconstructions(context.Context, *connect.Request[v1.ListReconstructionsRequest]) (*connect.Response[v1.ListReconstructionsResponse], error)
 	PlaceOnBoard(context.Context, *connect.Request[v1.PlaceOnBoardRequest]) (*connect.Response[v1.PlaceOnBoardResponse], error)
+	SetModelScale(context.Context, *connect.Request[v1.SetModelScaleRequest]) (*connect.Response[v1.SetModelScaleResponse], error)
+	ListModelFormats(context.Context, *connect.Request[v1.ListModelFormatsRequest]) (*connect.Response[v1.ListModelFormatsResponse], error)
+	// Starts writing the model in one format; poll GetModelExport until ready or failed.
+	ExportModel(context.Context, *connect.Request[v1.ExportModelRequest]) (*connect.Response[v1.ExportModelResponse], error)
+	GetModelExport(context.Context, *connect.Request[v1.GetModelExportRequest]) (*connect.Response[v1.GetModelExportResponse], error)
 }
 
 // NewReconstructServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -210,6 +280,30 @@ func NewReconstructServiceHandler(svc ReconstructServiceHandler, opts ...connect
 		connect.WithSchema(reconstructServiceMethods.ByName("PlaceOnBoard")),
 		connect.WithHandlerOptions(opts...),
 	)
+	reconstructServiceSetModelScaleHandler := connect.NewUnaryHandler(
+		ReconstructServiceSetModelScaleProcedure,
+		svc.SetModelScale,
+		connect.WithSchema(reconstructServiceMethods.ByName("SetModelScale")),
+		connect.WithHandlerOptions(opts...),
+	)
+	reconstructServiceListModelFormatsHandler := connect.NewUnaryHandler(
+		ReconstructServiceListModelFormatsProcedure,
+		svc.ListModelFormats,
+		connect.WithSchema(reconstructServiceMethods.ByName("ListModelFormats")),
+		connect.WithHandlerOptions(opts...),
+	)
+	reconstructServiceExportModelHandler := connect.NewUnaryHandler(
+		ReconstructServiceExportModelProcedure,
+		svc.ExportModel,
+		connect.WithSchema(reconstructServiceMethods.ByName("ExportModel")),
+		connect.WithHandlerOptions(opts...),
+	)
+	reconstructServiceGetModelExportHandler := connect.NewUnaryHandler(
+		ReconstructServiceGetModelExportProcedure,
+		svc.GetModelExport,
+		connect.WithSchema(reconstructServiceMethods.ByName("GetModelExport")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.vision.v1.ReconstructService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case ReconstructServiceReadFrameProcedure:
@@ -224,6 +318,14 @@ func NewReconstructServiceHandler(svc ReconstructServiceHandler, opts ...connect
 			reconstructServiceListReconstructionsHandler.ServeHTTP(w, r)
 		case ReconstructServicePlaceOnBoardProcedure:
 			reconstructServicePlaceOnBoardHandler.ServeHTTP(w, r)
+		case ReconstructServiceSetModelScaleProcedure:
+			reconstructServiceSetModelScaleHandler.ServeHTTP(w, r)
+		case ReconstructServiceListModelFormatsProcedure:
+			reconstructServiceListModelFormatsHandler.ServeHTTP(w, r)
+		case ReconstructServiceExportModelProcedure:
+			reconstructServiceExportModelHandler.ServeHTTP(w, r)
+		case ReconstructServiceGetModelExportProcedure:
+			reconstructServiceGetModelExportHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -255,4 +357,20 @@ func (UnimplementedReconstructServiceHandler) ListReconstructions(context.Contex
 
 func (UnimplementedReconstructServiceHandler) PlaceOnBoard(context.Context, *connect.Request[v1.PlaceOnBoardRequest]) (*connect.Response[v1.PlaceOnBoardResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.vision.v1.ReconstructService.PlaceOnBoard is not implemented"))
+}
+
+func (UnimplementedReconstructServiceHandler) SetModelScale(context.Context, *connect.Request[v1.SetModelScaleRequest]) (*connect.Response[v1.SetModelScaleResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.vision.v1.ReconstructService.SetModelScale is not implemented"))
+}
+
+func (UnimplementedReconstructServiceHandler) ListModelFormats(context.Context, *connect.Request[v1.ListModelFormatsRequest]) (*connect.Response[v1.ListModelFormatsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.vision.v1.ReconstructService.ListModelFormats is not implemented"))
+}
+
+func (UnimplementedReconstructServiceHandler) ExportModel(context.Context, *connect.Request[v1.ExportModelRequest]) (*connect.Response[v1.ExportModelResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.vision.v1.ReconstructService.ExportModel is not implemented"))
+}
+
+func (UnimplementedReconstructServiceHandler) GetModelExport(context.Context, *connect.Request[v1.GetModelExportRequest]) (*connect.Response[v1.GetModelExportResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.vision.v1.ReconstructService.GetModelExport is not implemented"))
 }

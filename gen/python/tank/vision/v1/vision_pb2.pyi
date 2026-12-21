@@ -24,6 +24,42 @@ class ReconstructState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     RECONSTRUCT_STATE_FINISHING: _ClassVar[ReconstructState]
     RECONSTRUCT_STATE_DONE: _ClassVar[ReconstructState]
     RECONSTRUCT_STATE_FAILED: _ClassVar[ReconstructState]
+
+class ModelFormat(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    MODEL_FORMAT_UNSPECIFIED: _ClassVar[ModelFormat]
+    MODEL_FORMAT_STL: _ClassVar[ModelFormat]
+    MODEL_FORMAT_STL_ASCII: _ClassVar[ModelFormat]
+    MODEL_FORMAT_STL_WATERTIGHT: _ClassVar[ModelFormat]
+    MODEL_FORMAT_OBJ: _ClassVar[ModelFormat]
+    MODEL_FORMAT_PLY: _ClassVar[ModelFormat]
+    MODEL_FORMAT_GLB: _ClassVar[ModelFormat]
+    MODEL_FORMAT_GLTF: _ClassVar[ModelFormat]
+    MODEL_FORMAT_FBX: _ClassVar[ModelFormat]
+    MODEL_FORMAT_THREE_MF: _ClassVar[ModelFormat]
+    MODEL_FORMAT_DXF: _ClassVar[ModelFormat]
+    MODEL_FORMAT_USDZ: _ClassVar[ModelFormat]
+    MODEL_FORMAT_VTK: _ClassVar[ModelFormat]
+    MODEL_FORMAT_STEP: _ClassVar[ModelFormat]
+    MODEL_FORMAT_IGES: _ClassVar[ModelFormat]
+    MODEL_FORMAT_OFF: _ClassVar[ModelFormat]
+    MODEL_FORMAT_DAE: _ClassVar[ModelFormat]
+
+class LengthUnit(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    LENGTH_UNIT_UNSPECIFIED: _ClassVar[LengthUnit]
+    LENGTH_UNIT_M: _ClassVar[LengthUnit]
+    LENGTH_UNIT_CM: _ClassVar[LengthUnit]
+    LENGTH_UNIT_MM: _ClassVar[LengthUnit]
+    LENGTH_UNIT_IN: _ClassVar[LengthUnit]
+    LENGTH_UNIT_FT: _ClassVar[LengthUnit]
+
+class ModelExportState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    MODEL_EXPORT_STATE_UNSPECIFIED: _ClassVar[ModelExportState]
+    MODEL_EXPORT_STATE_WORKING: _ClassVar[ModelExportState]
+    MODEL_EXPORT_STATE_READY: _ClassVar[ModelExportState]
+    MODEL_EXPORT_STATE_FAILED: _ClassVar[ModelExportState]
 RECONSTRUCT_MODE_UNSPECIFIED: ReconstructMode
 RECONSTRUCT_MODE_SINGLE: ReconstructMode
 RECONSTRUCT_MODE_MULTI: ReconstructMode
@@ -37,6 +73,33 @@ RECONSTRUCT_STATE_BUILDING: ReconstructState
 RECONSTRUCT_STATE_FINISHING: ReconstructState
 RECONSTRUCT_STATE_DONE: ReconstructState
 RECONSTRUCT_STATE_FAILED: ReconstructState
+MODEL_FORMAT_UNSPECIFIED: ModelFormat
+MODEL_FORMAT_STL: ModelFormat
+MODEL_FORMAT_STL_ASCII: ModelFormat
+MODEL_FORMAT_STL_WATERTIGHT: ModelFormat
+MODEL_FORMAT_OBJ: ModelFormat
+MODEL_FORMAT_PLY: ModelFormat
+MODEL_FORMAT_GLB: ModelFormat
+MODEL_FORMAT_GLTF: ModelFormat
+MODEL_FORMAT_FBX: ModelFormat
+MODEL_FORMAT_THREE_MF: ModelFormat
+MODEL_FORMAT_DXF: ModelFormat
+MODEL_FORMAT_USDZ: ModelFormat
+MODEL_FORMAT_VTK: ModelFormat
+MODEL_FORMAT_STEP: ModelFormat
+MODEL_FORMAT_IGES: ModelFormat
+MODEL_FORMAT_OFF: ModelFormat
+MODEL_FORMAT_DAE: ModelFormat
+LENGTH_UNIT_UNSPECIFIED: LengthUnit
+LENGTH_UNIT_M: LengthUnit
+LENGTH_UNIT_CM: LengthUnit
+LENGTH_UNIT_MM: LengthUnit
+LENGTH_UNIT_IN: LengthUnit
+LENGTH_UNIT_FT: LengthUnit
+MODEL_EXPORT_STATE_UNSPECIFIED: ModelExportState
+MODEL_EXPORT_STATE_WORKING: ModelExportState
+MODEL_EXPORT_STATE_READY: ModelExportState
+MODEL_EXPORT_STATE_FAILED: ModelExportState
 
 class SubjectPart(_message.Message):
     __slots__ = ("name", "box")
@@ -119,7 +182,7 @@ class StartReconstructionResponse(_message.Message):
     def __init__(self, reconstruction: _Optional[_Union[Reconstruction, _Mapping]] = ...) -> None: ...
 
 class Reconstruction(_message.Message):
-    __slots__ = ("id", "workspace_id", "mode", "state", "progress", "params", "model_file_id", "splat_file_id", "preview_file_id", "size_m", "triangles", "error", "created_at", "finished_at", "board_id", "object_id")
+    __slots__ = ("id", "workspace_id", "mode", "state", "progress", "params", "model_file_id", "splat_file_id", "preview_file_id", "size_m", "triangles", "error", "created_at", "finished_at", "board_id", "object_id", "scale_source", "asset_id", "surface_m2", "volume_m3", "watertight")
     ID_FIELD_NUMBER: _ClassVar[int]
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     MODE_FIELD_NUMBER: _ClassVar[int]
@@ -136,6 +199,11 @@ class Reconstruction(_message.Message):
     FINISHED_AT_FIELD_NUMBER: _ClassVar[int]
     BOARD_ID_FIELD_NUMBER: _ClassVar[int]
     OBJECT_ID_FIELD_NUMBER: _ClassVar[int]
+    SCALE_SOURCE_FIELD_NUMBER: _ClassVar[int]
+    ASSET_ID_FIELD_NUMBER: _ClassVar[int]
+    SURFACE_M2_FIELD_NUMBER: _ClassVar[int]
+    VOLUME_M3_FIELD_NUMBER: _ClassVar[int]
+    WATERTIGHT_FIELD_NUMBER: _ClassVar[int]
     id: str
     workspace_id: str
     mode: ReconstructMode
@@ -152,7 +220,12 @@ class Reconstruction(_message.Message):
     finished_at: str
     board_id: str
     object_id: str
-    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., mode: _Optional[_Union[ReconstructMode, str]] = ..., state: _Optional[_Union[ReconstructState, str]] = ..., progress: _Optional[float] = ..., params: _Optional[_Union[ReconstructParams, _Mapping]] = ..., model_file_id: _Optional[str] = ..., splat_file_id: _Optional[str] = ..., preview_file_id: _Optional[str] = ..., size_m: _Optional[_Iterable[float]] = ..., triangles: _Optional[int] = ..., error: _Optional[str] = ..., created_at: _Optional[str] = ..., finished_at: _Optional[str] = ..., board_id: _Optional[str] = ..., object_id: _Optional[str] = ...) -> None: ...
+    scale_source: str
+    asset_id: str
+    surface_m2: float
+    volume_m3: float
+    watertight: bool
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., mode: _Optional[_Union[ReconstructMode, str]] = ..., state: _Optional[_Union[ReconstructState, str]] = ..., progress: _Optional[float] = ..., params: _Optional[_Union[ReconstructParams, _Mapping]] = ..., model_file_id: _Optional[str] = ..., splat_file_id: _Optional[str] = ..., preview_file_id: _Optional[str] = ..., size_m: _Optional[_Iterable[float]] = ..., triangles: _Optional[int] = ..., error: _Optional[str] = ..., created_at: _Optional[str] = ..., finished_at: _Optional[str] = ..., board_id: _Optional[str] = ..., object_id: _Optional[str] = ..., scale_source: _Optional[str] = ..., asset_id: _Optional[str] = ..., surface_m2: _Optional[float] = ..., volume_m3: _Optional[float] = ..., watertight: bool = ...) -> None: ...
 
 class GetReconstructionRequest(_message.Message):
     __slots__ = ("id",)
@@ -213,3 +286,97 @@ class PlaceOnBoardResponse(_message.Message):
     frame_id: str
     object_id: str
     def __init__(self, board_id: _Optional[str] = ..., frame_id: _Optional[str] = ..., object_id: _Optional[str] = ...) -> None: ...
+
+class SetModelScaleRequest(_message.Message):
+    __slots__ = ("id", "axis", "meters")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    AXIS_FIELD_NUMBER: _ClassVar[int]
+    METERS_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    axis: str
+    meters: float
+    def __init__(self, id: _Optional[str] = ..., axis: _Optional[str] = ..., meters: _Optional[float] = ...) -> None: ...
+
+class SetModelScaleResponse(_message.Message):
+    __slots__ = ("reconstruction",)
+    RECONSTRUCTION_FIELD_NUMBER: _ClassVar[int]
+    reconstruction: Reconstruction
+    def __init__(self, reconstruction: _Optional[_Union[Reconstruction, _Mapping]] = ...) -> None: ...
+
+class ModelFormatInfo(_message.Message):
+    __slots__ = ("format", "label", "extension", "group", "note", "default_unit")
+    FORMAT_FIELD_NUMBER: _ClassVar[int]
+    LABEL_FIELD_NUMBER: _ClassVar[int]
+    EXTENSION_FIELD_NUMBER: _ClassVar[int]
+    GROUP_FIELD_NUMBER: _ClassVar[int]
+    NOTE_FIELD_NUMBER: _ClassVar[int]
+    DEFAULT_UNIT_FIELD_NUMBER: _ClassVar[int]
+    format: ModelFormat
+    label: str
+    extension: str
+    group: str
+    note: str
+    default_unit: LengthUnit
+    def __init__(self, format: _Optional[_Union[ModelFormat, str]] = ..., label: _Optional[str] = ..., extension: _Optional[str] = ..., group: _Optional[str] = ..., note: _Optional[str] = ..., default_unit: _Optional[_Union[LengthUnit, str]] = ...) -> None: ...
+
+class ListModelFormatsRequest(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class ListModelFormatsResponse(_message.Message):
+    __slots__ = ("formats",)
+    FORMATS_FIELD_NUMBER: _ClassVar[int]
+    formats: _containers.RepeatedCompositeFieldContainer[ModelFormatInfo]
+    def __init__(self, formats: _Optional[_Iterable[_Union[ModelFormatInfo, _Mapping]]] = ...) -> None: ...
+
+class ModelExport(_message.Message):
+    __slots__ = ("id", "reconstruction_id", "format", "unit", "state", "file_id", "file_name", "bytes", "notes", "error")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    RECONSTRUCTION_ID_FIELD_NUMBER: _ClassVar[int]
+    FORMAT_FIELD_NUMBER: _ClassVar[int]
+    UNIT_FIELD_NUMBER: _ClassVar[int]
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    FILE_ID_FIELD_NUMBER: _ClassVar[int]
+    FILE_NAME_FIELD_NUMBER: _ClassVar[int]
+    BYTES_FIELD_NUMBER: _ClassVar[int]
+    NOTES_FIELD_NUMBER: _ClassVar[int]
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    reconstruction_id: str
+    format: ModelFormat
+    unit: LengthUnit
+    state: ModelExportState
+    file_id: str
+    file_name: str
+    bytes: int
+    notes: _containers.RepeatedScalarFieldContainer[str]
+    error: str
+    def __init__(self, id: _Optional[str] = ..., reconstruction_id: _Optional[str] = ..., format: _Optional[_Union[ModelFormat, str]] = ..., unit: _Optional[_Union[LengthUnit, str]] = ..., state: _Optional[_Union[ModelExportState, str]] = ..., file_id: _Optional[str] = ..., file_name: _Optional[str] = ..., bytes: _Optional[int] = ..., notes: _Optional[_Iterable[str]] = ..., error: _Optional[str] = ...) -> None: ...
+
+class ExportModelRequest(_message.Message):
+    __slots__ = ("id", "format", "unit")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    FORMAT_FIELD_NUMBER: _ClassVar[int]
+    UNIT_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    format: ModelFormat
+    unit: LengthUnit
+    def __init__(self, id: _Optional[str] = ..., format: _Optional[_Union[ModelFormat, str]] = ..., unit: _Optional[_Union[LengthUnit, str]] = ...) -> None: ...
+
+class ExportModelResponse(_message.Message):
+    __slots__ = ("export",)
+    EXPORT_FIELD_NUMBER: _ClassVar[int]
+    export: ModelExport
+    def __init__(self, export: _Optional[_Union[ModelExport, _Mapping]] = ...) -> None: ...
+
+class GetModelExportRequest(_message.Message):
+    __slots__ = ("id",)
+    ID_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    def __init__(self, id: _Optional[str] = ...) -> None: ...
+
+class GetModelExportResponse(_message.Message):
+    __slots__ = ("export",)
+    EXPORT_FIELD_NUMBER: _ClassVar[int]
+    export: ModelExport
+    def __init__(self, export: _Optional[_Union[ModelExport, _Mapping]] = ...) -> None: ...

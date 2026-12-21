@@ -122,6 +122,16 @@ message Reconstruction {
   // Where PlaceOnBoard put it, once it has.
   string board_id = 15;
   string object_id = 16;
+  // How size_m was set: "estimated" (Neural's guess from the picture) or "calibrated" (a person
+  // gave one real dimension and the model was rescaled to it).
+  string scale_source = 17;
+  // The model's Keyframe item; every finished reconstruction is filed in Keyframe.
+  string asset_id = 18;
+  // Measured on the mesh at its current scale, in SI units. Zero when not measured yet.
+  double surface_m2 = 19;
+  // The enclosed volume; zero when the mesh is not closed (watertight false).
+  double volume_m3 = 20;
+  bool watertight = 21;
 }
 
 message GetReconstructionRequest {
@@ -162,6 +172,103 @@ message PlaceOnBoardResponse {
   string object_id = 3;
 }
 
+// Rescales the model so one of its dimensions is a real length a person knows. The model file,
+// size_m, surface and volume change; every later export uses the new scale.
+message SetModelScaleRequest {
+  string id = 1;
+  // "width" (x), "height" (y) or "depth" (z).
+  string axis = 2;
+  double meters = 3;
+}
+message SetModelScaleResponse {
+  Reconstruction reconstruction = 1;
+}
+
+enum ModelFormat {
+  MODEL_FORMAT_UNSPECIFIED = 0;
+  MODEL_FORMAT_STL = 1;            // binary STL
+  MODEL_FORMAT_STL_ASCII = 2;
+  MODEL_FORMAT_STL_WATERTIGHT = 3; // repaired, closed, outward normals: for CFD meshers
+  MODEL_FORMAT_OBJ = 4;            // with its MTL and texture, zipped
+  MODEL_FORMAT_PLY = 5;
+  MODEL_FORMAT_GLB = 6;
+  MODEL_FORMAT_GLTF = 7;           // .gltf with its buffers and textures, zipped
+  MODEL_FORMAT_FBX = 8;
+  MODEL_FORMAT_THREE_MF = 9;
+  MODEL_FORMAT_DXF = 10;           // 3D faces
+  MODEL_FORMAT_USDZ = 11;
+  MODEL_FORMAT_VTK = 12;           // legacy VTK polydata
+  MODEL_FORMAT_STEP = 13;          // faceted solid, not parametric
+  MODEL_FORMAT_IGES = 14;          // faceted surfaces, not parametric
+  MODEL_FORMAT_OFF = 15;
+  MODEL_FORMAT_DAE = 16;           // COLLADA
+}
+
+enum LengthUnit {
+  LENGTH_UNIT_UNSPECIFIED = 0; // the format's convention: millimetres for CAD, metres otherwise
+  LENGTH_UNIT_M = 1;
+  LENGTH_UNIT_CM = 2;
+  LENGTH_UNIT_MM = 3;
+  LENGTH_UNIT_IN = 4;
+  LENGTH_UNIT_FT = 5;
+}
+
+// One format the server can write, with the words both apps show for it.
+message ModelFormatInfo {
+  ModelFormat format = 1;
+  // "STEP", "Watertight STL" …
+  string label = 2;
+  // ".step", ".zip" …
+  string extension = 3;
+  // "CAD", "CFD and simulation", "3D and AR".
+  string group = 4;
+  // One sentence: what opens it and what to know, under 140 characters.
+  string note = 5;
+  LengthUnit default_unit = 6;
+}
+message ListModelFormatsRequest {}
+message ListModelFormatsResponse {
+  repeated ModelFormatInfo formats = 1;
+}
+
+enum ModelExportState {
+  MODEL_EXPORT_STATE_UNSPECIFIED = 0;
+  MODEL_EXPORT_STATE_WORKING = 1;
+  MODEL_EXPORT_STATE_READY = 2;
+  MODEL_EXPORT_STATE_FAILED = 3;
+}
+
+message ModelExport {
+  string id = 1;
+  string reconstruction_id = 2;
+  ModelFormat format = 3;
+  LengthUnit unit = 4;
+  ModelExportState state = 5;
+  // The written file in FilesService, once ready; download it with GetDownloadUrl.
+  string file_id = 6;
+  string file_name = 7;
+  int64 bytes = 8;
+  // What changed on the way, in plain words ("Holes closed: 14", "Simplified to 40,000 triangles
+  // for STEP"), for the person to read.
+  repeated string notes = 9;
+  // Copy for the person when it failed, under 140 characters.
+  string error = 10;
+}
+message ExportModelRequest {
+  string id = 1;
+  ModelFormat format = 2;
+  LengthUnit unit = 3;
+}
+message ExportModelResponse {
+  ModelExport export = 1;
+}
+message GetModelExportRequest {
+  string id = 1;
+}
+message GetModelExportResponse {
+  ModelExport export = 1;
+}
+
 service ReconstructService {
   // Neural's look at one frame, for the live camera's coaching line. Fast; no GPU job.
   rpc ReadFrame(ReadFrameRequest) returns (ReadFrameResponse);
@@ -171,4 +278,9 @@ service ReconstructService {
   rpc WatchReconstruction(WatchReconstructionRequest) returns (stream WatchReconstructionResponse);
   rpc ListReconstructions(ListReconstructionsRequest) returns (ListReconstructionsResponse);
   rpc PlaceOnBoard(PlaceOnBoardRequest) returns (PlaceOnBoardResponse);
+  rpc SetModelScale(SetModelScaleRequest) returns (SetModelScaleResponse);
+  rpc ListModelFormats(ListModelFormatsRequest) returns (ListModelFormatsResponse);
+  // Starts writing the model in one format; poll GetModelExport until ready or failed.
+  rpc ExportModel(ExportModelRequest) returns (ExportModelResponse);
+  rpc GetModelExport(GetModelExportRequest) returns (GetModelExportResponse);
 }
