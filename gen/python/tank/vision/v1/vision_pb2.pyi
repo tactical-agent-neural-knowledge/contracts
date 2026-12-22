@@ -102,12 +102,14 @@ MODEL_EXPORT_STATE_READY: ModelExportState
 MODEL_EXPORT_STATE_FAILED: ModelExportState
 
 class SubjectPart(_message.Message):
-    __slots__ = ("name", "box")
+    __slots__ = ("name", "box", "solid")
     NAME_FIELD_NUMBER: _ClassVar[int]
     BOX_FIELD_NUMBER: _ClassVar[int]
+    SOLID_FIELD_NUMBER: _ClassVar[int]
     name: str
     box: _containers.RepeatedScalarFieldContainer[float]
-    def __init__(self, name: _Optional[str] = ..., box: _Optional[_Iterable[float]] = ...) -> None: ...
+    solid: bool
+    def __init__(self, name: _Optional[str] = ..., box: _Optional[_Iterable[float]] = ..., solid: bool = ...) -> None: ...
 
 class ReconstructParams(_message.Message):
     __slots__ = ("subject", "category", "parts", "box", "visible_side", "size_min_m", "size_max_m", "size_axis", "colours", "materials", "confidence", "guessed", "coach")
