@@ -1,0 +1,209 @@
+syntax = "proto3";
+
+package tank.results.v1;
+
+import "google/protobuf/timestamp.proto";
+import "tank/flow/v1/flow.proto";
+import "tank/vision/v1/vision.proto";
+
+// The results catalog (2026-12-22): every finished 3D Maker build, with the Flow runs made on
+// it, kept as one entry under a vertical (cyclist, then runner, then the next ones) so 3D Maker
+// and Flow can be improved one vertical at a time and the results shown in a web app later.
+// An entry is filed by the server when a reconstruction finishes; its vertical comes from
+// Neural's reading of the frame. The defect checks are the vertical's own (a cyclist's: wheels
+// whole, hubs clean, legs distinct): Neural scores them first and a person's score wins.
+// PublicResultCatalogService reads published entries with no sign-in.
+
+enum VerticalState {
+  VERTICAL_STATE_UNSPECIFIED = 0;
+  // The vertical being worked on now; one at a time.
+  VERTICAL_STATE_ACTIVE = 1;
+  // The one after it.
+  VERTICAL_STATE_NEXT = 2;
+  VERTICAL_STATE_PLANNED = 3;
+  // Passed its checks; its entries are kept.
+  VERTICAL_STATE_DONE = 4;
+}
+
+// One check a vertical's results are scored on ("wheels_whole").
+message DefectCheck {
+  string key = 1;
+  // What a person reads ("Wheels whole, no holes").
+  string label = 2;
+}
+
+message Vertical {
+  // "cyclist", "runner"; a planned slot without a name yet is "slot-3".
+  string key = 1;
+  string name = 2;
+  // Its place in the order, from 1.
+  int32 position = 3;
+  VerticalState state = 4;
+  repeated DefectCheck checks = 5;
+  // The share of scored entries that must pass every check before the next vertical starts.
+  float pass_mark = 6;
+  // Entries filed, scored and passing every check.
+  int32 entries = 7;
+  int32 scored = 8;
+  int32 passing = 9;
+}
+
+enum ReviewState {
+  REVIEW_STATE_UNSPECIFIED = 0;
+  REVIEW_STATE_UNSCORED = 1;
+  // Neural scored the checks; no person has yet.
+  REVIEW_STATE_AUTO = 2;
+  // A person scored them.
+  REVIEW_STATE_REVIEWED = 3;
+}
+
+// One check's verdict on one entry.
+message DefectScore {
+  string key = 1;
+  bool pass = 2;
+  // What was seen ("a hole in the rear wheel"), at most 200 characters.
+  string note = 3;
+}
+
+// The Flow numbers of an entry: its latest finished run's, weighted over its directions.
+message FlowSummary {
+  string run_id = 1;
+  tank.flow.v1.Fidelity fidelity = 2;
+  float speed_mps = 3;
+  float cda_m2 = 4;
+  float cd = 5;
+  float drag_n = 6;
+  float lift_n = 7;
+  float side_n = 8;
+  float uncertainty = 9;
+  // A still of the pressure on the shape.
+  string poster_file_id = 10;
+  string surface_glb_file_id = 11;
+  google.protobuf.Timestamp finished_at = 12;
+  // Finished runs on this model in all.
+  int32 runs = 13;
+}
+
+message CatalogEntry {
+  string id = 1;
+  string workspace_id = 2;
+  // Empty when Neural's reading did not match a vertical.
+  string vertical = 3;
+  string reconstruction_id = 4;
+  // The subject's label ("Cyclist on a road bike").
+  string title = 5;
+  tank.vision.v1.ReconstructMode mode = 6;
+  // What Neural read from the frame (subject, parts, visible side, size).
+  tank.vision.v1.ReconstructParams params = 7;
+  // The pictures the model was built from.
+  repeated string photo_file_ids = 8;
+  string model_file_id = 9;
+  string splat_file_id = 10;
+  string preview_file_id = 11;
+  repeated float size_m = 12;
+  int32 triangles = 13;
+  bool watertight = 14;
+  // Unset until a Flow run on the model has finished.
+  FlowSummary flow = 15;
+  ReviewState review = 16;
+  repeated DefectScore scores = 17;
+  // Every check scored and passed.
+  bool passing = 18;
+  bool published = 19;
+  google.protobuf.Timestamp created_at = 20;
+  google.protobuf.Timestamp updated_at = 21;
+  // Signed links to the files above, set only by PublicResultCatalogService.
+  map<string, string> file_urls = 22;
+}
+
+message ListVerticalsRequest {
+  string workspace_id = 1;
+}
+message ListVerticalsResponse {
+  repeated Vertical verticals = 1;
+}
+
+message ListEntriesRequest {
+  string workspace_id = 1;
+  // Empty lists every vertical; "-" lists the entries no vertical matched.
+  string vertical = 2;
+  // Only entries with a finished Flow run.
+  bool with_flow = 3;
+  ReviewState review = 4;
+  bool published_only = 5;
+  int32 limit = 6;
+  // From the last response; empty starts at the newest.
+  string page_token = 7;
+}
+message ListEntriesResponse {
+  repeated CatalogEntry entries = 1;
+  string next_page_token = 2;
+}
+
+message GetEntryRequest {
+  string id = 1;
+}
+message GetEntryResponse {
+  CatalogEntry entry = 1;
+}
+
+message ScoreEntryRequest {
+  string id = 1;
+  // Every check of the entry's vertical; a key it does not have is refused.
+  repeated DefectScore scores = 2;
+}
+message ScoreEntryResponse {
+  CatalogEntry entry = 1;
+}
+
+message SetEntryVerticalRequest {
+  string id = 1;
+  // A vertical's key, or empty to take the entry out of every vertical.
+  string vertical = 2;
+}
+message SetEntryVerticalResponse {
+  CatalogEntry entry = 1;
+}
+
+message PublishEntryRequest {
+  string id = 1;
+  bool published = 2;
+}
+message PublishEntryResponse {
+  CatalogEntry entry = 1;
+}
+
+service ResultCatalogService {
+  rpc ListVerticals(ListVerticalsRequest) returns (ListVerticalsResponse);
+  // A person's own entries and every published one in the workspace, newest first.
+  rpc ListEntries(ListEntriesRequest) returns (ListEntriesResponse);
+  rpc GetEntry(GetEntryRequest) returns (GetEntryResponse);
+  rpc ScoreEntry(ScoreEntryRequest) returns (ScoreEntryResponse);
+  rpc SetEntryVertical(SetEntryVerticalRequest) returns (SetEntryVerticalResponse);
+  rpc PublishEntry(PublishEntryRequest) returns (PublishEntryResponse);
+}
+
+message ListPublishedEntriesRequest {
+  string vertical = 1;
+  int32 limit = 2;
+  string page_token = 3;
+}
+message ListPublishedEntriesResponse {
+  repeated CatalogEntry entries = 1;
+  string next_page_token = 2;
+}
+
+message GetPublishedEntryRequest {
+  string id = 1;
+}
+message GetPublishedEntryResponse {
+  CatalogEntry entry = 1;
+}
+
+// Published entries for anybody, with no sign-in: the web app that shows the catalog reads
+// these. Who made an entry, its workspace and its photos are left out; its files come as
+// signed links that stop working after an hour.
+service PublicResultCatalogService {
+  rpc ListPublishedEntries(ListPublishedEntriesRequest) returns (ListPublishedEntriesResponse);
+  rpc GetPublishedEntry(GetPublishedEntryRequest) returns (GetPublishedEntryResponse);
+}
