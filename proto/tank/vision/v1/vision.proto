@@ -16,6 +16,9 @@ message SubjectPart {
   string name = 1;
   // The part's box in the frame, 0..1 of the width and height: x, y, w, h.
   repeated float box = 2;
+  // Build the part closed: fill what shows through it in the cut-out (a disc wheel, a spoked
+  // wheel, a mesh chair back), because a model built from one view cannot keep thin gaps.
+  bool solid = 3;
 }
 
 // What Neural read from a frame, checked by code before anything uses it.
