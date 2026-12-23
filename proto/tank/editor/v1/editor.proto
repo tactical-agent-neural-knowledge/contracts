@@ -28,6 +28,17 @@ service EditorService {
   rpc Blame(BlameRequest) returns (BlameResponse);
   // Opens (or finds the open) pull request from a branch into the default branch.
   rpc OpenPullRequest(OpenPullRequestRequest) returns (OpenPullRequestResponse);
+  // The thread's sandbox: the repository at a branch with its dependencies installed, a
+  // terminal into it and the branch's dev server as a live preview. One per thread and
+  // person; opening it again finds the one already running. It stops itself when idle.
+  rpc OpenSandbox(OpenSandboxRequest) returns (OpenSandboxResponse);
+  rpc GetSandbox(GetSandboxRequest) returns (GetSandboxResponse);
+  rpc StopSandbox(StopSandboxRequest) returns (StopSandboxResponse);
+  // A shell in the sandbox, its output as it comes. The first message names the terminal;
+  // opening with that name again re-attaches and replays what it printed recently.
+  rpc OpenTerminal(OpenTerminalRequest) returns (stream OpenTerminalResponse);
+  // Keys typed into a terminal, or its new size.
+  rpc WriteTerminal(WriteTerminalRequest) returns (WriteTerminalResponse);
 }
 
 // Status says how a read went without making a refusal an error, so the editor can say
@@ -201,3 +212,68 @@ message OpenPullRequestResponse {
   string url = 2;
   bool existed = 3; // the branch already had an open pull request
 }
+
+message Sandbox {
+  string id = 1;
+  string repo = 2;
+  string branch = 3;
+  // "starting" | "installing" | "ready" | "stopped" | "failed"
+  string state = 4;
+  string reason = 5;
+  // The branch's dev server, once it answers; empty when the repository has none.
+  string preview_url = 6;
+  // What the sandbox ran to get ready, for the status line: "pnpm install", "go mod download".
+  string setup = 7;
+  google.protobuf.Timestamp started_at = 8;
+}
+
+message OpenSandboxRequest {
+  string channel_id = 1;
+  string thread_root_id = 2;
+  string repo = 3;
+  string branch = 4; // empty = the default branch
+}
+message OpenSandboxResponse {
+  Sandbox sandbox = 1;
+  string status = 2; // "ok" | "denied" | "busy" (the workspace's sandbox cap is reached)
+  string reason = 3;
+}
+
+message GetSandboxRequest {
+  string channel_id = 1;
+  string sandbox_id = 2;
+}
+message GetSandboxResponse {
+  Sandbox sandbox = 1;
+}
+
+message StopSandboxRequest {
+  string channel_id = 1;
+  string sandbox_id = 2;
+}
+message StopSandboxResponse {}
+
+message OpenTerminalRequest {
+  string channel_id = 1;
+  string sandbox_id = 2;
+  uint32 cols = 3;
+  uint32 rows = 4;
+  string terminal_id = 5; // set to re-attach to a terminal opened before
+}
+message OpenTerminalResponse {
+  string terminal_id = 1;
+  bytes data = 2;
+  bool exited = 3;
+  int32 exit_code = 4;
+}
+
+message WriteTerminalRequest {
+  string channel_id = 1;
+  string sandbox_id = 2;
+  string terminal_id = 3;
+  bytes data = 4;
+  // Set together to resize; zero leaves the size alone.
+  uint32 cols = 5;
+  uint32 rows = 6;
+}
+message WriteTerminalResponse {}

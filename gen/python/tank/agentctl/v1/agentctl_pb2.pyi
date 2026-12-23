@@ -4026,6 +4026,146 @@ class BlameRepoFileResponse(_message.Message):
     reason: str
     def __init__(self, ranges: _Optional[_Iterable[_Union[RepoBlameRange, _Mapping]]] = ..., status: _Optional[str] = ..., reason: _Optional[str] = ...) -> None: ...
 
+class EditorSandbox(_message.Message):
+    __slots__ = ("id", "workspace_id", "channel_id", "thread_root_id", "person_id", "repo", "branch", "state", "reason", "preview_url", "setup", "started_at", "last_used_at")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    THREAD_ROOT_ID_FIELD_NUMBER: _ClassVar[int]
+    PERSON_ID_FIELD_NUMBER: _ClassVar[int]
+    REPO_FIELD_NUMBER: _ClassVar[int]
+    BRANCH_FIELD_NUMBER: _ClassVar[int]
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    PREVIEW_URL_FIELD_NUMBER: _ClassVar[int]
+    SETUP_FIELD_NUMBER: _ClassVar[int]
+    STARTED_AT_FIELD_NUMBER: _ClassVar[int]
+    LAST_USED_AT_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    workspace_id: str
+    channel_id: str
+    thread_root_id: str
+    person_id: str
+    repo: str
+    branch: str
+    state: str
+    reason: str
+    preview_url: str
+    setup: str
+    started_at: _timestamp_pb2.Timestamp
+    last_used_at: _timestamp_pb2.Timestamp
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., thread_root_id: _Optional[str] = ..., person_id: _Optional[str] = ..., repo: _Optional[str] = ..., branch: _Optional[str] = ..., state: _Optional[str] = ..., reason: _Optional[str] = ..., preview_url: _Optional[str] = ..., setup: _Optional[str] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., last_used_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class StartEditorSandboxRequest(_message.Message):
+    __slots__ = ("workspace_id", "channel_id", "thread_root_id", "person_id", "repo", "branch")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    THREAD_ROOT_ID_FIELD_NUMBER: _ClassVar[int]
+    PERSON_ID_FIELD_NUMBER: _ClassVar[int]
+    REPO_FIELD_NUMBER: _ClassVar[int]
+    BRANCH_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    channel_id: str
+    thread_root_id: str
+    person_id: str
+    repo: str
+    branch: str
+    def __init__(self, workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., thread_root_id: _Optional[str] = ..., person_id: _Optional[str] = ..., repo: _Optional[str] = ..., branch: _Optional[str] = ...) -> None: ...
+
+class StartEditorSandboxResponse(_message.Message):
+    __slots__ = ("sandbox", "status", "reason")
+    SANDBOX_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    sandbox: EditorSandbox
+    status: str
+    reason: str
+    def __init__(self, sandbox: _Optional[_Union[EditorSandbox, _Mapping]] = ..., status: _Optional[str] = ..., reason: _Optional[str] = ...) -> None: ...
+
+class GetEditorSandboxRequest(_message.Message):
+    __slots__ = ("workspace_id", "sandbox_id", "person_id")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    SANDBOX_ID_FIELD_NUMBER: _ClassVar[int]
+    PERSON_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    sandbox_id: str
+    person_id: str
+    def __init__(self, workspace_id: _Optional[str] = ..., sandbox_id: _Optional[str] = ..., person_id: _Optional[str] = ...) -> None: ...
+
+class GetEditorSandboxResponse(_message.Message):
+    __slots__ = ("sandbox", "status", "reason")
+    SANDBOX_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    sandbox: EditorSandbox
+    status: str
+    reason: str
+    def __init__(self, sandbox: _Optional[_Union[EditorSandbox, _Mapping]] = ..., status: _Optional[str] = ..., reason: _Optional[str] = ...) -> None: ...
+
+class StopEditorSandboxRequest(_message.Message):
+    __slots__ = ("workspace_id", "sandbox_id", "person_id")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    SANDBOX_ID_FIELD_NUMBER: _ClassVar[int]
+    PERSON_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    sandbox_id: str
+    person_id: str
+    def __init__(self, workspace_id: _Optional[str] = ..., sandbox_id: _Optional[str] = ..., person_id: _Optional[str] = ...) -> None: ...
+
+class StopEditorSandboxResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class OpenEditorTerminalRequest(_message.Message):
+    __slots__ = ("workspace_id", "sandbox_id", "person_id", "cols", "rows", "terminal_id")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    SANDBOX_ID_FIELD_NUMBER: _ClassVar[int]
+    PERSON_ID_FIELD_NUMBER: _ClassVar[int]
+    COLS_FIELD_NUMBER: _ClassVar[int]
+    ROWS_FIELD_NUMBER: _ClassVar[int]
+    TERMINAL_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    sandbox_id: str
+    person_id: str
+    cols: int
+    rows: int
+    terminal_id: str
+    def __init__(self, workspace_id: _Optional[str] = ..., sandbox_id: _Optional[str] = ..., person_id: _Optional[str] = ..., cols: _Optional[int] = ..., rows: _Optional[int] = ..., terminal_id: _Optional[str] = ...) -> None: ...
+
+class OpenEditorTerminalResponse(_message.Message):
+    __slots__ = ("terminal_id", "data", "exited", "exit_code")
+    TERMINAL_ID_FIELD_NUMBER: _ClassVar[int]
+    DATA_FIELD_NUMBER: _ClassVar[int]
+    EXITED_FIELD_NUMBER: _ClassVar[int]
+    EXIT_CODE_FIELD_NUMBER: _ClassVar[int]
+    terminal_id: str
+    data: bytes
+    exited: bool
+    exit_code: int
+    def __init__(self, terminal_id: _Optional[str] = ..., data: _Optional[bytes] = ..., exited: bool = ..., exit_code: _Optional[int] = ...) -> None: ...
+
+class WriteEditorTerminalRequest(_message.Message):
+    __slots__ = ("workspace_id", "sandbox_id", "person_id", "terminal_id", "data", "cols", "rows")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    SANDBOX_ID_FIELD_NUMBER: _ClassVar[int]
+    PERSON_ID_FIELD_NUMBER: _ClassVar[int]
+    TERMINAL_ID_FIELD_NUMBER: _ClassVar[int]
+    DATA_FIELD_NUMBER: _ClassVar[int]
+    COLS_FIELD_NUMBER: _ClassVar[int]
+    ROWS_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    sandbox_id: str
+    person_id: str
+    terminal_id: str
+    data: bytes
+    cols: int
+    rows: int
+    def __init__(self, workspace_id: _Optional[str] = ..., sandbox_id: _Optional[str] = ..., person_id: _Optional[str] = ..., terminal_id: _Optional[str] = ..., data: _Optional[bytes] = ..., cols: _Optional[int] = ..., rows: _Optional[int] = ...) -> None: ...
+
+class WriteEditorTerminalResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
 class OpenRepoPullRequestRequest(_message.Message):
     __slots__ = ("workspace_id", "repo", "branch", "title", "body")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]

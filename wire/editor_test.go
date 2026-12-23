@@ -31,3 +31,23 @@ func TestEditorBlameSurvivesTheWire(t *testing.T) {
 		t.Fatalf("control blame lost on the wire: %v", ctl)
 	}
 }
+
+// The Code tab's sandbox and terminal: raw terminal bytes (escape codes, invalid UTF-8) and the
+// sandbox's state survive the wire on both sides.
+func TestEditorTerminalSurvivesTheWire(t *testing.T) {
+	if editorv1connect.EditorServiceOpenTerminalProcedure == "" || agentctlv1connect.ControlServiceOpenEditorTerminalProcedure == "" {
+		t.Fatal("terminal rpcs are missing")
+	}
+	raw := []byte{0x1b, '[', '3', '2', 'm', 0xff, 'o', 'k', '\r', '\n'}
+	got := roundTrip(t, &editorv1.OpenTerminalResponse{TerminalId: "t1", Data: raw}, &editorv1.OpenTerminalResponse{})
+	if got.GetTerminalId() != "t1" || string(got.GetData()) != string(raw) {
+		t.Fatalf("terminal output lost on the wire: %v", got)
+	}
+	sb := roundTrip(t, &agentctlv1.StartEditorSandboxResponse{
+		Status:  "ok",
+		Sandbox: &agentctlv1.EditorSandbox{Id: "s1", Repo: "acme/web", Branch: "main", State: "installing", Setup: "pnpm install"},
+	}, &agentctlv1.StartEditorSandboxResponse{})
+	if sb.GetSandbox().GetState() != "installing" || sb.GetSandbox().GetSetup() != "pnpm install" {
+		t.Fatalf("sandbox lost on the wire: %v", sb)
+	}
+}

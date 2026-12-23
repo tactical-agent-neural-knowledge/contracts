@@ -57,6 +57,21 @@ const (
 	// EditorServiceOpenPullRequestProcedure is the fully-qualified name of the EditorService's
 	// OpenPullRequest RPC.
 	EditorServiceOpenPullRequestProcedure = "/tank.editor.v1.EditorService/OpenPullRequest"
+	// EditorServiceOpenSandboxProcedure is the fully-qualified name of the EditorService's OpenSandbox
+	// RPC.
+	EditorServiceOpenSandboxProcedure = "/tank.editor.v1.EditorService/OpenSandbox"
+	// EditorServiceGetSandboxProcedure is the fully-qualified name of the EditorService's GetSandbox
+	// RPC.
+	EditorServiceGetSandboxProcedure = "/tank.editor.v1.EditorService/GetSandbox"
+	// EditorServiceStopSandboxProcedure is the fully-qualified name of the EditorService's StopSandbox
+	// RPC.
+	EditorServiceStopSandboxProcedure = "/tank.editor.v1.EditorService/StopSandbox"
+	// EditorServiceOpenTerminalProcedure is the fully-qualified name of the EditorService's
+	// OpenTerminal RPC.
+	EditorServiceOpenTerminalProcedure = "/tank.editor.v1.EditorService/OpenTerminal"
+	// EditorServiceWriteTerminalProcedure is the fully-qualified name of the EditorService's
+	// WriteTerminal RPC.
+	EditorServiceWriteTerminalProcedure = "/tank.editor.v1.EditorService/WriteTerminal"
 )
 
 // EditorServiceClient is a client for the tank.editor.v1.EditorService service.
@@ -81,6 +96,17 @@ type EditorServiceClient interface {
 	Blame(context.Context, *connect.Request[v1.BlameRequest]) (*connect.Response[v1.BlameResponse], error)
 	// Opens (or finds the open) pull request from a branch into the default branch.
 	OpenPullRequest(context.Context, *connect.Request[v1.OpenPullRequestRequest]) (*connect.Response[v1.OpenPullRequestResponse], error)
+	// The thread's sandbox: the repository at a branch with its dependencies installed, a
+	// terminal into it and the branch's dev server as a live preview. One per thread and
+	// person; opening it again finds the one already running. It stops itself when idle.
+	OpenSandbox(context.Context, *connect.Request[v1.OpenSandboxRequest]) (*connect.Response[v1.OpenSandboxResponse], error)
+	GetSandbox(context.Context, *connect.Request[v1.GetSandboxRequest]) (*connect.Response[v1.GetSandboxResponse], error)
+	StopSandbox(context.Context, *connect.Request[v1.StopSandboxRequest]) (*connect.Response[v1.StopSandboxResponse], error)
+	// A shell in the sandbox, its output as it comes. The first message names the terminal;
+	// opening with that name again re-attaches and replays what it printed recently.
+	OpenTerminal(context.Context, *connect.Request[v1.OpenTerminalRequest]) (*connect.ServerStreamForClient[v1.OpenTerminalResponse], error)
+	// Keys typed into a terminal, or its new size.
+	WriteTerminal(context.Context, *connect.Request[v1.WriteTerminalRequest]) (*connect.Response[v1.WriteTerminalResponse], error)
 }
 
 // NewEditorServiceClient constructs a client for the tank.editor.v1.EditorService service. By
@@ -154,6 +180,36 @@ func NewEditorServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(editorServiceMethods.ByName("OpenPullRequest")),
 			connect.WithClientOptions(opts...),
 		),
+		openSandbox: connect.NewClient[v1.OpenSandboxRequest, v1.OpenSandboxResponse](
+			httpClient,
+			baseURL+EditorServiceOpenSandboxProcedure,
+			connect.WithSchema(editorServiceMethods.ByName("OpenSandbox")),
+			connect.WithClientOptions(opts...),
+		),
+		getSandbox: connect.NewClient[v1.GetSandboxRequest, v1.GetSandboxResponse](
+			httpClient,
+			baseURL+EditorServiceGetSandboxProcedure,
+			connect.WithSchema(editorServiceMethods.ByName("GetSandbox")),
+			connect.WithClientOptions(opts...),
+		),
+		stopSandbox: connect.NewClient[v1.StopSandboxRequest, v1.StopSandboxResponse](
+			httpClient,
+			baseURL+EditorServiceStopSandboxProcedure,
+			connect.WithSchema(editorServiceMethods.ByName("StopSandbox")),
+			connect.WithClientOptions(opts...),
+		),
+		openTerminal: connect.NewClient[v1.OpenTerminalRequest, v1.OpenTerminalResponse](
+			httpClient,
+			baseURL+EditorServiceOpenTerminalProcedure,
+			connect.WithSchema(editorServiceMethods.ByName("OpenTerminal")),
+			connect.WithClientOptions(opts...),
+		),
+		writeTerminal: connect.NewClient[v1.WriteTerminalRequest, v1.WriteTerminalResponse](
+			httpClient,
+			baseURL+EditorServiceWriteTerminalProcedure,
+			connect.WithSchema(editorServiceMethods.ByName("WriteTerminal")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -169,6 +225,11 @@ type editorServiceClient struct {
 	listCommits     *connect.Client[v1.ListCommitsRequest, v1.ListCommitsResponse]
 	blame           *connect.Client[v1.BlameRequest, v1.BlameResponse]
 	openPullRequest *connect.Client[v1.OpenPullRequestRequest, v1.OpenPullRequestResponse]
+	openSandbox     *connect.Client[v1.OpenSandboxRequest, v1.OpenSandboxResponse]
+	getSandbox      *connect.Client[v1.GetSandboxRequest, v1.GetSandboxResponse]
+	stopSandbox     *connect.Client[v1.StopSandboxRequest, v1.StopSandboxResponse]
+	openTerminal    *connect.Client[v1.OpenTerminalRequest, v1.OpenTerminalResponse]
+	writeTerminal   *connect.Client[v1.WriteTerminalRequest, v1.WriteTerminalResponse]
 }
 
 // ListRepos calls tank.editor.v1.EditorService.ListRepos.
@@ -221,6 +282,31 @@ func (c *editorServiceClient) OpenPullRequest(ctx context.Context, req *connect.
 	return c.openPullRequest.CallUnary(ctx, req)
 }
 
+// OpenSandbox calls tank.editor.v1.EditorService.OpenSandbox.
+func (c *editorServiceClient) OpenSandbox(ctx context.Context, req *connect.Request[v1.OpenSandboxRequest]) (*connect.Response[v1.OpenSandboxResponse], error) {
+	return c.openSandbox.CallUnary(ctx, req)
+}
+
+// GetSandbox calls tank.editor.v1.EditorService.GetSandbox.
+func (c *editorServiceClient) GetSandbox(ctx context.Context, req *connect.Request[v1.GetSandboxRequest]) (*connect.Response[v1.GetSandboxResponse], error) {
+	return c.getSandbox.CallUnary(ctx, req)
+}
+
+// StopSandbox calls tank.editor.v1.EditorService.StopSandbox.
+func (c *editorServiceClient) StopSandbox(ctx context.Context, req *connect.Request[v1.StopSandboxRequest]) (*connect.Response[v1.StopSandboxResponse], error) {
+	return c.stopSandbox.CallUnary(ctx, req)
+}
+
+// OpenTerminal calls tank.editor.v1.EditorService.OpenTerminal.
+func (c *editorServiceClient) OpenTerminal(ctx context.Context, req *connect.Request[v1.OpenTerminalRequest]) (*connect.ServerStreamForClient[v1.OpenTerminalResponse], error) {
+	return c.openTerminal.CallServerStream(ctx, req)
+}
+
+// WriteTerminal calls tank.editor.v1.EditorService.WriteTerminal.
+func (c *editorServiceClient) WriteTerminal(ctx context.Context, req *connect.Request[v1.WriteTerminalRequest]) (*connect.Response[v1.WriteTerminalResponse], error) {
+	return c.writeTerminal.CallUnary(ctx, req)
+}
+
 // EditorServiceHandler is an implementation of the tank.editor.v1.EditorService service.
 type EditorServiceHandler interface {
 	// The repositories this Channel may open in the editor, its bound one first.
@@ -243,6 +329,17 @@ type EditorServiceHandler interface {
 	Blame(context.Context, *connect.Request[v1.BlameRequest]) (*connect.Response[v1.BlameResponse], error)
 	// Opens (or finds the open) pull request from a branch into the default branch.
 	OpenPullRequest(context.Context, *connect.Request[v1.OpenPullRequestRequest]) (*connect.Response[v1.OpenPullRequestResponse], error)
+	// The thread's sandbox: the repository at a branch with its dependencies installed, a
+	// terminal into it and the branch's dev server as a live preview. One per thread and
+	// person; opening it again finds the one already running. It stops itself when idle.
+	OpenSandbox(context.Context, *connect.Request[v1.OpenSandboxRequest]) (*connect.Response[v1.OpenSandboxResponse], error)
+	GetSandbox(context.Context, *connect.Request[v1.GetSandboxRequest]) (*connect.Response[v1.GetSandboxResponse], error)
+	StopSandbox(context.Context, *connect.Request[v1.StopSandboxRequest]) (*connect.Response[v1.StopSandboxResponse], error)
+	// A shell in the sandbox, its output as it comes. The first message names the terminal;
+	// opening with that name again re-attaches and replays what it printed recently.
+	OpenTerminal(context.Context, *connect.Request[v1.OpenTerminalRequest], *connect.ServerStream[v1.OpenTerminalResponse]) error
+	// Keys typed into a terminal, or its new size.
+	WriteTerminal(context.Context, *connect.Request[v1.WriteTerminalRequest]) (*connect.Response[v1.WriteTerminalResponse], error)
 }
 
 // NewEditorServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -312,6 +409,36 @@ func NewEditorServiceHandler(svc EditorServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(editorServiceMethods.ByName("OpenPullRequest")),
 		connect.WithHandlerOptions(opts...),
 	)
+	editorServiceOpenSandboxHandler := connect.NewUnaryHandler(
+		EditorServiceOpenSandboxProcedure,
+		svc.OpenSandbox,
+		connect.WithSchema(editorServiceMethods.ByName("OpenSandbox")),
+		connect.WithHandlerOptions(opts...),
+	)
+	editorServiceGetSandboxHandler := connect.NewUnaryHandler(
+		EditorServiceGetSandboxProcedure,
+		svc.GetSandbox,
+		connect.WithSchema(editorServiceMethods.ByName("GetSandbox")),
+		connect.WithHandlerOptions(opts...),
+	)
+	editorServiceStopSandboxHandler := connect.NewUnaryHandler(
+		EditorServiceStopSandboxProcedure,
+		svc.StopSandbox,
+		connect.WithSchema(editorServiceMethods.ByName("StopSandbox")),
+		connect.WithHandlerOptions(opts...),
+	)
+	editorServiceOpenTerminalHandler := connect.NewServerStreamHandler(
+		EditorServiceOpenTerminalProcedure,
+		svc.OpenTerminal,
+		connect.WithSchema(editorServiceMethods.ByName("OpenTerminal")),
+		connect.WithHandlerOptions(opts...),
+	)
+	editorServiceWriteTerminalHandler := connect.NewUnaryHandler(
+		EditorServiceWriteTerminalProcedure,
+		svc.WriteTerminal,
+		connect.WithSchema(editorServiceMethods.ByName("WriteTerminal")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.editor.v1.EditorService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case EditorServiceListReposProcedure:
@@ -334,6 +461,16 @@ func NewEditorServiceHandler(svc EditorServiceHandler, opts ...connect.HandlerOp
 			editorServiceBlameHandler.ServeHTTP(w, r)
 		case EditorServiceOpenPullRequestProcedure:
 			editorServiceOpenPullRequestHandler.ServeHTTP(w, r)
+		case EditorServiceOpenSandboxProcedure:
+			editorServiceOpenSandboxHandler.ServeHTTP(w, r)
+		case EditorServiceGetSandboxProcedure:
+			editorServiceGetSandboxHandler.ServeHTTP(w, r)
+		case EditorServiceStopSandboxProcedure:
+			editorServiceStopSandboxHandler.ServeHTTP(w, r)
+		case EditorServiceOpenTerminalProcedure:
+			editorServiceOpenTerminalHandler.ServeHTTP(w, r)
+		case EditorServiceWriteTerminalProcedure:
+			editorServiceWriteTerminalHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -381,4 +518,24 @@ func (UnimplementedEditorServiceHandler) Blame(context.Context, *connect.Request
 
 func (UnimplementedEditorServiceHandler) OpenPullRequest(context.Context, *connect.Request[v1.OpenPullRequestRequest]) (*connect.Response[v1.OpenPullRequestResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.editor.v1.EditorService.OpenPullRequest is not implemented"))
+}
+
+func (UnimplementedEditorServiceHandler) OpenSandbox(context.Context, *connect.Request[v1.OpenSandboxRequest]) (*connect.Response[v1.OpenSandboxResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.editor.v1.EditorService.OpenSandbox is not implemented"))
+}
+
+func (UnimplementedEditorServiceHandler) GetSandbox(context.Context, *connect.Request[v1.GetSandboxRequest]) (*connect.Response[v1.GetSandboxResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.editor.v1.EditorService.GetSandbox is not implemented"))
+}
+
+func (UnimplementedEditorServiceHandler) StopSandbox(context.Context, *connect.Request[v1.StopSandboxRequest]) (*connect.Response[v1.StopSandboxResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.editor.v1.EditorService.StopSandbox is not implemented"))
+}
+
+func (UnimplementedEditorServiceHandler) OpenTerminal(context.Context, *connect.Request[v1.OpenTerminalRequest], *connect.ServerStream[v1.OpenTerminalResponse]) error {
+	return connect.NewError(connect.CodeUnimplemented, errors.New("tank.editor.v1.EditorService.OpenTerminal is not implemented"))
+}
+
+func (UnimplementedEditorServiceHandler) WriteTerminal(context.Context, *connect.Request[v1.WriteTerminalRequest]) (*connect.Response[v1.WriteTerminalResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.editor.v1.EditorService.WriteTerminal is not implemented"))
 }

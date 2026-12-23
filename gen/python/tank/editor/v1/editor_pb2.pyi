@@ -309,3 +309,117 @@ class OpenPullRequestResponse(_message.Message):
     url: str
     existed: bool
     def __init__(self, number: _Optional[int] = ..., url: _Optional[str] = ..., existed: bool = ...) -> None: ...
+
+class Sandbox(_message.Message):
+    __slots__ = ("id", "repo", "branch", "state", "reason", "preview_url", "setup", "started_at")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    REPO_FIELD_NUMBER: _ClassVar[int]
+    BRANCH_FIELD_NUMBER: _ClassVar[int]
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    PREVIEW_URL_FIELD_NUMBER: _ClassVar[int]
+    SETUP_FIELD_NUMBER: _ClassVar[int]
+    STARTED_AT_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    repo: str
+    branch: str
+    state: str
+    reason: str
+    preview_url: str
+    setup: str
+    started_at: _timestamp_pb2.Timestamp
+    def __init__(self, id: _Optional[str] = ..., repo: _Optional[str] = ..., branch: _Optional[str] = ..., state: _Optional[str] = ..., reason: _Optional[str] = ..., preview_url: _Optional[str] = ..., setup: _Optional[str] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class OpenSandboxRequest(_message.Message):
+    __slots__ = ("channel_id", "thread_root_id", "repo", "branch")
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    THREAD_ROOT_ID_FIELD_NUMBER: _ClassVar[int]
+    REPO_FIELD_NUMBER: _ClassVar[int]
+    BRANCH_FIELD_NUMBER: _ClassVar[int]
+    channel_id: str
+    thread_root_id: str
+    repo: str
+    branch: str
+    def __init__(self, channel_id: _Optional[str] = ..., thread_root_id: _Optional[str] = ..., repo: _Optional[str] = ..., branch: _Optional[str] = ...) -> None: ...
+
+class OpenSandboxResponse(_message.Message):
+    __slots__ = ("sandbox", "status", "reason")
+    SANDBOX_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    sandbox: Sandbox
+    status: str
+    reason: str
+    def __init__(self, sandbox: _Optional[_Union[Sandbox, _Mapping]] = ..., status: _Optional[str] = ..., reason: _Optional[str] = ...) -> None: ...
+
+class GetSandboxRequest(_message.Message):
+    __slots__ = ("channel_id", "sandbox_id")
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    SANDBOX_ID_FIELD_NUMBER: _ClassVar[int]
+    channel_id: str
+    sandbox_id: str
+    def __init__(self, channel_id: _Optional[str] = ..., sandbox_id: _Optional[str] = ...) -> None: ...
+
+class GetSandboxResponse(_message.Message):
+    __slots__ = ("sandbox",)
+    SANDBOX_FIELD_NUMBER: _ClassVar[int]
+    sandbox: Sandbox
+    def __init__(self, sandbox: _Optional[_Union[Sandbox, _Mapping]] = ...) -> None: ...
+
+class StopSandboxRequest(_message.Message):
+    __slots__ = ("channel_id", "sandbox_id")
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    SANDBOX_ID_FIELD_NUMBER: _ClassVar[int]
+    channel_id: str
+    sandbox_id: str
+    def __init__(self, channel_id: _Optional[str] = ..., sandbox_id: _Optional[str] = ...) -> None: ...
+
+class StopSandboxResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class OpenTerminalRequest(_message.Message):
+    __slots__ = ("channel_id", "sandbox_id", "cols", "rows", "terminal_id")
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    SANDBOX_ID_FIELD_NUMBER: _ClassVar[int]
+    COLS_FIELD_NUMBER: _ClassVar[int]
+    ROWS_FIELD_NUMBER: _ClassVar[int]
+    TERMINAL_ID_FIELD_NUMBER: _ClassVar[int]
+    channel_id: str
+    sandbox_id: str
+    cols: int
+    rows: int
+    terminal_id: str
+    def __init__(self, channel_id: _Optional[str] = ..., sandbox_id: _Optional[str] = ..., cols: _Optional[int] = ..., rows: _Optional[int] = ..., terminal_id: _Optional[str] = ...) -> None: ...
+
+class OpenTerminalResponse(_message.Message):
+    __slots__ = ("terminal_id", "data", "exited", "exit_code")
+    TERMINAL_ID_FIELD_NUMBER: _ClassVar[int]
+    DATA_FIELD_NUMBER: _ClassVar[int]
+    EXITED_FIELD_NUMBER: _ClassVar[int]
+    EXIT_CODE_FIELD_NUMBER: _ClassVar[int]
+    terminal_id: str
+    data: bytes
+    exited: bool
+    exit_code: int
+    def __init__(self, terminal_id: _Optional[str] = ..., data: _Optional[bytes] = ..., exited: bool = ..., exit_code: _Optional[int] = ...) -> None: ...
+
+class WriteTerminalRequest(_message.Message):
+    __slots__ = ("channel_id", "sandbox_id", "terminal_id", "data", "cols", "rows")
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    SANDBOX_ID_FIELD_NUMBER: _ClassVar[int]
+    TERMINAL_ID_FIELD_NUMBER: _ClassVar[int]
+    DATA_FIELD_NUMBER: _ClassVar[int]
+    COLS_FIELD_NUMBER: _ClassVar[int]
+    ROWS_FIELD_NUMBER: _ClassVar[int]
+    channel_id: str
+    sandbox_id: str
+    terminal_id: str
+    data: bytes
+    cols: int
+    rows: int
+    def __init__(self, channel_id: _Optional[str] = ..., sandbox_id: _Optional[str] = ..., terminal_id: _Optional[str] = ..., data: _Optional[bytes] = ..., cols: _Optional[int] = ..., rows: _Optional[int] = ...) -> None: ...
+
+class WriteTerminalResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
