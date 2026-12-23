@@ -252,6 +252,40 @@ class ListCommitsResponse(_message.Message):
     reason: str
     def __init__(self, commits: _Optional[_Iterable[_Union[Commit, _Mapping]]] = ..., status: _Optional[str] = ..., reason: _Optional[str] = ...) -> None: ...
 
+class BlameRequest(_message.Message):
+    __slots__ = ("channel_id", "repo", "ref", "path")
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    REPO_FIELD_NUMBER: _ClassVar[int]
+    REF_FIELD_NUMBER: _ClassVar[int]
+    PATH_FIELD_NUMBER: _ClassVar[int]
+    channel_id: str
+    repo: str
+    ref: str
+    path: str
+    def __init__(self, channel_id: _Optional[str] = ..., repo: _Optional[str] = ..., ref: _Optional[str] = ..., path: _Optional[str] = ...) -> None: ...
+
+class BlameRange(_message.Message):
+    __slots__ = ("start_line", "end_line", "commit", "age")
+    START_LINE_FIELD_NUMBER: _ClassVar[int]
+    END_LINE_FIELD_NUMBER: _ClassVar[int]
+    COMMIT_FIELD_NUMBER: _ClassVar[int]
+    AGE_FIELD_NUMBER: _ClassVar[int]
+    start_line: int
+    end_line: int
+    commit: Commit
+    age: int
+    def __init__(self, start_line: _Optional[int] = ..., end_line: _Optional[int] = ..., commit: _Optional[_Union[Commit, _Mapping]] = ..., age: _Optional[int] = ...) -> None: ...
+
+class BlameResponse(_message.Message):
+    __slots__ = ("ranges", "status", "reason")
+    RANGES_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    ranges: _containers.RepeatedCompositeFieldContainer[BlameRange]
+    status: str
+    reason: str
+    def __init__(self, ranges: _Optional[_Iterable[_Union[BlameRange, _Mapping]]] = ..., status: _Optional[str] = ..., reason: _Optional[str] = ...) -> None: ...
+
 class OpenPullRequestRequest(_message.Message):
     __slots__ = ("channel_id", "repo", "branch", "title", "body")
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]

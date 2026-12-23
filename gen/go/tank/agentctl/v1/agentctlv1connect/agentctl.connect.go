@@ -558,6 +558,9 @@ const (
 	// ControlServiceOpenRepoPullRequestProcedure is the fully-qualified name of the ControlService's
 	// OpenRepoPullRequest RPC.
 	ControlServiceOpenRepoPullRequestProcedure = "/tank.agentctl.v1.ControlService/OpenRepoPullRequest"
+	// ControlServiceBlameRepoFileProcedure is the fully-qualified name of the ControlService's
+	// BlameRepoFile RPC.
+	ControlServiceBlameRepoFileProcedure = "/tank.agentctl.v1.ControlService/BlameRepoFile"
 	// ControlServiceBuildPreviewProcedure is the fully-qualified name of the ControlService's
 	// BuildPreview RPC.
 	ControlServiceBuildPreviewProcedure = "/tank.agentctl.v1.ControlService/BuildPreview"
@@ -3620,6 +3623,8 @@ type ControlServiceClient interface {
 	CompareRepo(context.Context, *connect.Request[v1.CompareRepoRequest]) (*connect.Response[v1.CompareRepoResponse], error)
 	ListRepoCommits(context.Context, *connect.Request[v1.ListRepoCommitsRequest]) (*connect.Response[v1.ListRepoCommitsResponse], error)
 	OpenRepoPullRequest(context.Context, *connect.Request[v1.OpenRepoPullRequestRequest]) (*connect.Response[v1.OpenRepoPullRequestResponse], error)
+	// Who last changed each line of one file at a ref: ranges of lines with their commit.
+	BlameRepoFile(context.Context, *connect.Request[v1.BlameRepoFileRequest]) (*connect.Response[v1.BlameRepoFileResponse], error)
 	// Builds a branch of a repository the workspace's own installation reaches into a
 	// static site served at https://<build_id>.preview.<domain>, for board frames. Queues
 	// once per commit; answers with the newest build's state for that commit. Refused for
@@ -4110,6 +4115,12 @@ func NewControlServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			connect.WithSchema(controlServiceMethods.ByName("OpenRepoPullRequest")),
 			connect.WithClientOptions(opts...),
 		),
+		blameRepoFile: connect.NewClient[v1.BlameRepoFileRequest, v1.BlameRepoFileResponse](
+			httpClient,
+			baseURL+ControlServiceBlameRepoFileProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("BlameRepoFile")),
+			connect.WithClientOptions(opts...),
+		),
 		buildPreview: connect.NewClient[v1.BuildPreviewRequest, v1.BuildPreviewResponse](
 			httpClient,
 			baseURL+ControlServiceBuildPreviewProcedure,
@@ -4291,6 +4302,7 @@ type controlServiceClient struct {
 	compareRepo                   *connect.Client[v1.CompareRepoRequest, v1.CompareRepoResponse]
 	listRepoCommits               *connect.Client[v1.ListRepoCommitsRequest, v1.ListRepoCommitsResponse]
 	openRepoPullRequest           *connect.Client[v1.OpenRepoPullRequestRequest, v1.OpenRepoPullRequestResponse]
+	blameRepoFile                 *connect.Client[v1.BlameRepoFileRequest, v1.BlameRepoFileResponse]
 	buildPreview                  *connect.Client[v1.BuildPreviewRequest, v1.BuildPreviewResponse]
 	openSetupPullRequest          *connect.Client[v1.OpenSetupPullRequestRequest, v1.OpenSetupPullRequestResponse]
 	readElementAt                 *connect.Client[v1.ReadElementAtRequest, v1.ReadElementAtResponse]
@@ -4680,6 +4692,11 @@ func (c *controlServiceClient) OpenRepoPullRequest(ctx context.Context, req *con
 	return c.openRepoPullRequest.CallUnary(ctx, req)
 }
 
+// BlameRepoFile calls tank.agentctl.v1.ControlService.BlameRepoFile.
+func (c *controlServiceClient) BlameRepoFile(ctx context.Context, req *connect.Request[v1.BlameRepoFileRequest]) (*connect.Response[v1.BlameRepoFileResponse], error) {
+	return c.blameRepoFile.CallUnary(ctx, req)
+}
+
 // BuildPreview calls tank.agentctl.v1.ControlService.BuildPreview.
 func (c *controlServiceClient) BuildPreview(ctx context.Context, req *connect.Request[v1.BuildPreviewRequest]) (*connect.Response[v1.BuildPreviewResponse], error) {
 	return c.buildPreview.CallUnary(ctx, req)
@@ -4904,6 +4921,8 @@ type ControlServiceHandler interface {
 	CompareRepo(context.Context, *connect.Request[v1.CompareRepoRequest]) (*connect.Response[v1.CompareRepoResponse], error)
 	ListRepoCommits(context.Context, *connect.Request[v1.ListRepoCommitsRequest]) (*connect.Response[v1.ListRepoCommitsResponse], error)
 	OpenRepoPullRequest(context.Context, *connect.Request[v1.OpenRepoPullRequestRequest]) (*connect.Response[v1.OpenRepoPullRequestResponse], error)
+	// Who last changed each line of one file at a ref: ranges of lines with their commit.
+	BlameRepoFile(context.Context, *connect.Request[v1.BlameRepoFileRequest]) (*connect.Response[v1.BlameRepoFileResponse], error)
 	// Builds a branch of a repository the workspace's own installation reaches into a
 	// static site served at https://<build_id>.preview.<domain>, for board frames. Queues
 	// once per commit; answers with the newest build's state for that commit. Refused for
@@ -5390,6 +5409,12 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 		connect.WithSchema(controlServiceMethods.ByName("OpenRepoPullRequest")),
 		connect.WithHandlerOptions(opts...),
 	)
+	controlServiceBlameRepoFileHandler := connect.NewUnaryHandler(
+		ControlServiceBlameRepoFileProcedure,
+		svc.BlameRepoFile,
+		connect.WithSchema(controlServiceMethods.ByName("BlameRepoFile")),
+		connect.WithHandlerOptions(opts...),
+	)
 	controlServiceBuildPreviewHandler := connect.NewUnaryHandler(
 		ControlServiceBuildPreviewProcedure,
 		svc.BuildPreview,
@@ -5642,6 +5667,8 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 			controlServiceListRepoCommitsHandler.ServeHTTP(w, r)
 		case ControlServiceOpenRepoPullRequestProcedure:
 			controlServiceOpenRepoPullRequestHandler.ServeHTTP(w, r)
+		case ControlServiceBlameRepoFileProcedure:
+			controlServiceBlameRepoFileHandler.ServeHTTP(w, r)
 		case ControlServiceBuildPreviewProcedure:
 			controlServiceBuildPreviewHandler.ServeHTTP(w, r)
 		case ControlServiceOpenSetupPullRequestProcedure:
@@ -5979,6 +6006,10 @@ func (UnimplementedControlServiceHandler) ListRepoCommits(context.Context, *conn
 
 func (UnimplementedControlServiceHandler) OpenRepoPullRequest(context.Context, *connect.Request[v1.OpenRepoPullRequestRequest]) (*connect.Response[v1.OpenRepoPullRequestResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.OpenRepoPullRequest is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) BlameRepoFile(context.Context, *connect.Request[v1.BlameRepoFileRequest]) (*connect.Response[v1.BlameRepoFileResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.BlameRepoFile is not implemented"))
 }
 
 func (UnimplementedControlServiceHandler) BuildPreview(context.Context, *connect.Request[v1.BuildPreviewRequest]) (*connect.Response[v1.BuildPreviewResponse], error) {

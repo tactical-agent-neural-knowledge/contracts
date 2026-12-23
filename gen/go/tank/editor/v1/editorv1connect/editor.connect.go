@@ -52,6 +52,8 @@ const (
 	// EditorServiceListCommitsProcedure is the fully-qualified name of the EditorService's ListCommits
 	// RPC.
 	EditorServiceListCommitsProcedure = "/tank.editor.v1.EditorService/ListCommits"
+	// EditorServiceBlameProcedure is the fully-qualified name of the EditorService's Blame RPC.
+	EditorServiceBlameProcedure = "/tank.editor.v1.EditorService/Blame"
 	// EditorServiceOpenPullRequestProcedure is the fully-qualified name of the EditorService's
 	// OpenPullRequest RPC.
 	EditorServiceOpenPullRequestProcedure = "/tank.editor.v1.EditorService/OpenPullRequest"
@@ -75,6 +77,8 @@ type EditorServiceClient interface {
 	Compare(context.Context, *connect.Request[v1.CompareRequest]) (*connect.Response[v1.CompareResponse], error)
 	// A branch's history, or one file's.
 	ListCommits(context.Context, *connect.Request[v1.ListCommitsRequest]) (*connect.Response[v1.ListCommitsResponse], error)
+	// Who last changed each line of one file: the gutter's blame.
+	Blame(context.Context, *connect.Request[v1.BlameRequest]) (*connect.Response[v1.BlameResponse], error)
 	// Opens (or finds the open) pull request from a branch into the default branch.
 	OpenPullRequest(context.Context, *connect.Request[v1.OpenPullRequestRequest]) (*connect.Response[v1.OpenPullRequestResponse], error)
 }
@@ -138,6 +142,12 @@ func NewEditorServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(editorServiceMethods.ByName("ListCommits")),
 			connect.WithClientOptions(opts...),
 		),
+		blame: connect.NewClient[v1.BlameRequest, v1.BlameResponse](
+			httpClient,
+			baseURL+EditorServiceBlameProcedure,
+			connect.WithSchema(editorServiceMethods.ByName("Blame")),
+			connect.WithClientOptions(opts...),
+		),
 		openPullRequest: connect.NewClient[v1.OpenPullRequestRequest, v1.OpenPullRequestResponse](
 			httpClient,
 			baseURL+EditorServiceOpenPullRequestProcedure,
@@ -157,6 +167,7 @@ type editorServiceClient struct {
 	saveFiles       *connect.Client[v1.SaveFilesRequest, v1.SaveFilesResponse]
 	compare         *connect.Client[v1.CompareRequest, v1.CompareResponse]
 	listCommits     *connect.Client[v1.ListCommitsRequest, v1.ListCommitsResponse]
+	blame           *connect.Client[v1.BlameRequest, v1.BlameResponse]
 	openPullRequest *connect.Client[v1.OpenPullRequestRequest, v1.OpenPullRequestResponse]
 }
 
@@ -200,6 +211,11 @@ func (c *editorServiceClient) ListCommits(ctx context.Context, req *connect.Requ
 	return c.listCommits.CallUnary(ctx, req)
 }
 
+// Blame calls tank.editor.v1.EditorService.Blame.
+func (c *editorServiceClient) Blame(ctx context.Context, req *connect.Request[v1.BlameRequest]) (*connect.Response[v1.BlameResponse], error) {
+	return c.blame.CallUnary(ctx, req)
+}
+
 // OpenPullRequest calls tank.editor.v1.EditorService.OpenPullRequest.
 func (c *editorServiceClient) OpenPullRequest(ctx context.Context, req *connect.Request[v1.OpenPullRequestRequest]) (*connect.Response[v1.OpenPullRequestResponse], error) {
 	return c.openPullRequest.CallUnary(ctx, req)
@@ -223,6 +239,8 @@ type EditorServiceHandler interface {
 	Compare(context.Context, *connect.Request[v1.CompareRequest]) (*connect.Response[v1.CompareResponse], error)
 	// A branch's history, or one file's.
 	ListCommits(context.Context, *connect.Request[v1.ListCommitsRequest]) (*connect.Response[v1.ListCommitsResponse], error)
+	// Who last changed each line of one file: the gutter's blame.
+	Blame(context.Context, *connect.Request[v1.BlameRequest]) (*connect.Response[v1.BlameResponse], error)
 	// Opens (or finds the open) pull request from a branch into the default branch.
 	OpenPullRequest(context.Context, *connect.Request[v1.OpenPullRequestRequest]) (*connect.Response[v1.OpenPullRequestResponse], error)
 }
@@ -282,6 +300,12 @@ func NewEditorServiceHandler(svc EditorServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(editorServiceMethods.ByName("ListCommits")),
 		connect.WithHandlerOptions(opts...),
 	)
+	editorServiceBlameHandler := connect.NewUnaryHandler(
+		EditorServiceBlameProcedure,
+		svc.Blame,
+		connect.WithSchema(editorServiceMethods.ByName("Blame")),
+		connect.WithHandlerOptions(opts...),
+	)
 	editorServiceOpenPullRequestHandler := connect.NewUnaryHandler(
 		EditorServiceOpenPullRequestProcedure,
 		svc.OpenPullRequest,
@@ -306,6 +330,8 @@ func NewEditorServiceHandler(svc EditorServiceHandler, opts ...connect.HandlerOp
 			editorServiceCompareHandler.ServeHTTP(w, r)
 		case EditorServiceListCommitsProcedure:
 			editorServiceListCommitsHandler.ServeHTTP(w, r)
+		case EditorServiceBlameProcedure:
+			editorServiceBlameHandler.ServeHTTP(w, r)
 		case EditorServiceOpenPullRequestProcedure:
 			editorServiceOpenPullRequestHandler.ServeHTTP(w, r)
 		default:
@@ -347,6 +373,10 @@ func (UnimplementedEditorServiceHandler) Compare(context.Context, *connect.Reque
 
 func (UnimplementedEditorServiceHandler) ListCommits(context.Context, *connect.Request[v1.ListCommitsRequest]) (*connect.Response[v1.ListCommitsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.editor.v1.EditorService.ListCommits is not implemented"))
+}
+
+func (UnimplementedEditorServiceHandler) Blame(context.Context, *connect.Request[v1.BlameRequest]) (*connect.Response[v1.BlameResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.editor.v1.EditorService.Blame is not implemented"))
 }
 
 func (UnimplementedEditorServiceHandler) OpenPullRequest(context.Context, *connect.Request[v1.OpenPullRequestRequest]) (*connect.Response[v1.OpenPullRequestResponse], error) {

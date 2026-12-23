@@ -3992,6 +3992,40 @@ class ListRepoCommitsResponse(_message.Message):
     reason: str
     def __init__(self, commits: _Optional[_Iterable[_Union[RepoCommit, _Mapping]]] = ..., status: _Optional[str] = ..., reason: _Optional[str] = ...) -> None: ...
 
+class BlameRepoFileRequest(_message.Message):
+    __slots__ = ("workspace_id", "repo", "ref", "path")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    REPO_FIELD_NUMBER: _ClassVar[int]
+    REF_FIELD_NUMBER: _ClassVar[int]
+    PATH_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    repo: str
+    ref: str
+    path: str
+    def __init__(self, workspace_id: _Optional[str] = ..., repo: _Optional[str] = ..., ref: _Optional[str] = ..., path: _Optional[str] = ...) -> None: ...
+
+class RepoBlameRange(_message.Message):
+    __slots__ = ("start_line", "end_line", "commit", "age")
+    START_LINE_FIELD_NUMBER: _ClassVar[int]
+    END_LINE_FIELD_NUMBER: _ClassVar[int]
+    COMMIT_FIELD_NUMBER: _ClassVar[int]
+    AGE_FIELD_NUMBER: _ClassVar[int]
+    start_line: int
+    end_line: int
+    commit: RepoCommit
+    age: int
+    def __init__(self, start_line: _Optional[int] = ..., end_line: _Optional[int] = ..., commit: _Optional[_Union[RepoCommit, _Mapping]] = ..., age: _Optional[int] = ...) -> None: ...
+
+class BlameRepoFileResponse(_message.Message):
+    __slots__ = ("ranges", "status", "reason")
+    RANGES_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    ranges: _containers.RepeatedCompositeFieldContainer[RepoBlameRange]
+    status: str
+    reason: str
+    def __init__(self, ranges: _Optional[_Iterable[_Union[RepoBlameRange, _Mapping]]] = ..., status: _Optional[str] = ..., reason: _Optional[str] = ...) -> None: ...
+
 class OpenRepoPullRequestRequest(_message.Message):
     __slots__ = ("workspace_id", "repo", "branch", "title", "body")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]

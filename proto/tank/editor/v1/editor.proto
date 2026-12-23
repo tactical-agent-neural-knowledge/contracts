@@ -24,6 +24,8 @@ service EditorService {
   rpc Compare(CompareRequest) returns (CompareResponse);
   // A branch's history, or one file's.
   rpc ListCommits(ListCommitsRequest) returns (ListCommitsResponse);
+  // Who last changed each line of one file: the gutter's blame.
+  rpc Blame(BlameRequest) returns (BlameResponse);
   // Opens (or finds the open) pull request from a branch into the default branch.
   rpc OpenPullRequest(OpenPullRequestRequest) returns (OpenPullRequestResponse);
 }
@@ -165,6 +167,24 @@ message ListCommitsRequest {
 }
 message ListCommitsResponse {
   repeated Commit commits = 1;
+  string status = 2;
+  string reason = 3;
+}
+
+message BlameRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3; // empty = the default branch
+  string path = 4;
+}
+message BlameRange {
+  int32 start_line = 1; // 1-based, inclusive
+  int32 end_line = 2;
+  Commit commit = 3;
+  int32 age = 4; // 1 newest .. 10 oldest
+}
+message BlameResponse {
+  repeated BlameRange ranges = 1;
   string status = 2;
   string reason = 3;
 }

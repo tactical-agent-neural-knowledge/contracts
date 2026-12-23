@@ -2182,6 +2182,8 @@ service ControlService {
   rpc CompareRepo(CompareRepoRequest) returns (CompareRepoResponse);
   rpc ListRepoCommits(ListRepoCommitsRequest) returns (ListRepoCommitsResponse);
   rpc OpenRepoPullRequest(OpenRepoPullRequestRequest) returns (OpenRepoPullRequestResponse);
+  // Who last changed each line of one file at a ref: ranges of lines with their commit.
+  rpc BlameRepoFile(BlameRepoFileRequest) returns (BlameRepoFileResponse);
   // Builds a branch of a repository the workspace's own installation reaches into a
   // static site served at https://<build_id>.preview.<domain>, for board frames. Queues
   // once per commit; answers with the newest build's state for that commit. Refused for
@@ -2812,6 +2814,24 @@ message RepoCommit {
 message ListRepoCommitsResponse {
   repeated RepoCommit commits = 1;
   string status = 2;
+  string reason = 3;
+}
+
+message BlameRepoFileRequest {
+  string workspace_id = 1;
+  string repo = 2;
+  string ref = 3; // empty = the default branch
+  string path = 4;
+}
+message RepoBlameRange {
+  int32 start_line = 1; // 1-based, inclusive
+  int32 end_line = 2;
+  RepoCommit commit = 3;
+  int32 age = 4; // 1 newest .. 10 oldest, as the host ranks it
+}
+message BlameRepoFileResponse {
+  repeated RepoBlameRange ranges = 1;
+  string status = 2; // "ok" | "missing" | "denied"
   string reason = 3;
 }
 
