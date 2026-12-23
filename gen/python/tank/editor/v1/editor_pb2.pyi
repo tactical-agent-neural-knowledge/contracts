@@ -423,3 +423,75 @@ class WriteTerminalRequest(_message.Message):
 class WriteTerminalResponse(_message.Message):
     __slots__ = ()
     def __init__(self) -> None: ...
+
+class SandboxTool(_message.Message):
+    __slots__ = ("protocol", "language", "command", "languages")
+    PROTOCOL_FIELD_NUMBER: _ClassVar[int]
+    LANGUAGE_FIELD_NUMBER: _ClassVar[int]
+    COMMAND_FIELD_NUMBER: _ClassVar[int]
+    LANGUAGES_FIELD_NUMBER: _ClassVar[int]
+    protocol: str
+    language: str
+    command: str
+    languages: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, protocol: _Optional[str] = ..., language: _Optional[str] = ..., command: _Optional[str] = ..., languages: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class ListSandboxToolsRequest(_message.Message):
+    __slots__ = ("channel_id", "sandbox_id")
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    SANDBOX_ID_FIELD_NUMBER: _ClassVar[int]
+    channel_id: str
+    sandbox_id: str
+    def __init__(self, channel_id: _Optional[str] = ..., sandbox_id: _Optional[str] = ...) -> None: ...
+
+class ListSandboxToolsResponse(_message.Message):
+    __slots__ = ("tools", "root_uri")
+    TOOLS_FIELD_NUMBER: _ClassVar[int]
+    ROOT_URI_FIELD_NUMBER: _ClassVar[int]
+    tools: _containers.RepeatedCompositeFieldContainer[SandboxTool]
+    root_uri: str
+    def __init__(self, tools: _Optional[_Iterable[_Union[SandboxTool, _Mapping]]] = ..., root_uri: _Optional[str] = ...) -> None: ...
+
+class OpenToolSessionRequest(_message.Message):
+    __slots__ = ("channel_id", "sandbox_id", "protocol", "language", "session_id")
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    SANDBOX_ID_FIELD_NUMBER: _ClassVar[int]
+    PROTOCOL_FIELD_NUMBER: _ClassVar[int]
+    LANGUAGE_FIELD_NUMBER: _ClassVar[int]
+    SESSION_ID_FIELD_NUMBER: _ClassVar[int]
+    channel_id: str
+    sandbox_id: str
+    protocol: str
+    language: str
+    session_id: str
+    def __init__(self, channel_id: _Optional[str] = ..., sandbox_id: _Optional[str] = ..., protocol: _Optional[str] = ..., language: _Optional[str] = ..., session_id: _Optional[str] = ...) -> None: ...
+
+class OpenToolSessionResponse(_message.Message):
+    __slots__ = ("session_id", "message", "status", "reason", "root_uri")
+    SESSION_ID_FIELD_NUMBER: _ClassVar[int]
+    MESSAGE_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    ROOT_URI_FIELD_NUMBER: _ClassVar[int]
+    session_id: str
+    message: str
+    status: str
+    reason: str
+    root_uri: str
+    def __init__(self, session_id: _Optional[str] = ..., message: _Optional[str] = ..., status: _Optional[str] = ..., reason: _Optional[str] = ..., root_uri: _Optional[str] = ...) -> None: ...
+
+class SendToolMessageRequest(_message.Message):
+    __slots__ = ("channel_id", "sandbox_id", "session_id", "message")
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    SANDBOX_ID_FIELD_NUMBER: _ClassVar[int]
+    SESSION_ID_FIELD_NUMBER: _ClassVar[int]
+    MESSAGE_FIELD_NUMBER: _ClassVar[int]
+    channel_id: str
+    sandbox_id: str
+    session_id: str
+    message: str
+    def __init__(self, channel_id: _Optional[str] = ..., sandbox_id: _Optional[str] = ..., session_id: _Optional[str] = ..., message: _Optional[str] = ...) -> None: ...
+
+class SendToolMessageResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...

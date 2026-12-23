@@ -576,6 +576,15 @@ const (
 	// ControlServiceWriteEditorTerminalProcedure is the fully-qualified name of the ControlService's
 	// WriteEditorTerminal RPC.
 	ControlServiceWriteEditorTerminalProcedure = "/tank.agentctl.v1.ControlService/WriteEditorTerminal"
+	// ControlServiceListEditorSandboxToolsProcedure is the fully-qualified name of the ControlService's
+	// ListEditorSandboxTools RPC.
+	ControlServiceListEditorSandboxToolsProcedure = "/tank.agentctl.v1.ControlService/ListEditorSandboxTools"
+	// ControlServiceOpenEditorToolSessionProcedure is the fully-qualified name of the ControlService's
+	// OpenEditorToolSession RPC.
+	ControlServiceOpenEditorToolSessionProcedure = "/tank.agentctl.v1.ControlService/OpenEditorToolSession"
+	// ControlServiceSendEditorToolMessageProcedure is the fully-qualified name of the ControlService's
+	// SendEditorToolMessage RPC.
+	ControlServiceSendEditorToolMessageProcedure = "/tank.agentctl.v1.ControlService/SendEditorToolMessage"
 	// ControlServiceBuildPreviewProcedure is the fully-qualified name of the ControlService's
 	// BuildPreview RPC.
 	ControlServiceBuildPreviewProcedure = "/tank.agentctl.v1.ControlService/BuildPreview"
@@ -3649,6 +3658,10 @@ type ControlServiceClient interface {
 	StopEditorSandbox(context.Context, *connect.Request[v1.StopEditorSandboxRequest]) (*connect.Response[v1.StopEditorSandboxResponse], error)
 	OpenEditorTerminal(context.Context, *connect.Request[v1.OpenEditorTerminalRequest]) (*connect.ServerStreamForClient[v1.OpenEditorTerminalResponse], error)
 	WriteEditorTerminal(context.Context, *connect.Request[v1.WriteEditorTerminalRequest]) (*connect.Response[v1.WriteEditorTerminalResponse], error)
+	// The sandbox's language servers and debug adapters, and JSON-RPC sessions with them.
+	ListEditorSandboxTools(context.Context, *connect.Request[v1.ListEditorSandboxToolsRequest]) (*connect.Response[v1.ListEditorSandboxToolsResponse], error)
+	OpenEditorToolSession(context.Context, *connect.Request[v1.OpenEditorToolSessionRequest]) (*connect.ServerStreamForClient[v1.OpenEditorToolSessionResponse], error)
+	SendEditorToolMessage(context.Context, *connect.Request[v1.SendEditorToolMessageRequest]) (*connect.Response[v1.SendEditorToolMessageResponse], error)
 	// Builds a branch of a repository the workspace's own installation reaches into a
 	// static site served at https://<build_id>.preview.<domain>, for board frames. Queues
 	// once per commit; answers with the newest build's state for that commit. Refused for
@@ -4175,6 +4188,24 @@ func NewControlServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			connect.WithSchema(controlServiceMethods.ByName("WriteEditorTerminal")),
 			connect.WithClientOptions(opts...),
 		),
+		listEditorSandboxTools: connect.NewClient[v1.ListEditorSandboxToolsRequest, v1.ListEditorSandboxToolsResponse](
+			httpClient,
+			baseURL+ControlServiceListEditorSandboxToolsProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("ListEditorSandboxTools")),
+			connect.WithClientOptions(opts...),
+		),
+		openEditorToolSession: connect.NewClient[v1.OpenEditorToolSessionRequest, v1.OpenEditorToolSessionResponse](
+			httpClient,
+			baseURL+ControlServiceOpenEditorToolSessionProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("OpenEditorToolSession")),
+			connect.WithClientOptions(opts...),
+		),
+		sendEditorToolMessage: connect.NewClient[v1.SendEditorToolMessageRequest, v1.SendEditorToolMessageResponse](
+			httpClient,
+			baseURL+ControlServiceSendEditorToolMessageProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("SendEditorToolMessage")),
+			connect.WithClientOptions(opts...),
+		),
 		buildPreview: connect.NewClient[v1.BuildPreviewRequest, v1.BuildPreviewResponse](
 			httpClient,
 			baseURL+ControlServiceBuildPreviewProcedure,
@@ -4362,6 +4393,9 @@ type controlServiceClient struct {
 	stopEditorSandbox             *connect.Client[v1.StopEditorSandboxRequest, v1.StopEditorSandboxResponse]
 	openEditorTerminal            *connect.Client[v1.OpenEditorTerminalRequest, v1.OpenEditorTerminalResponse]
 	writeEditorTerminal           *connect.Client[v1.WriteEditorTerminalRequest, v1.WriteEditorTerminalResponse]
+	listEditorSandboxTools        *connect.Client[v1.ListEditorSandboxToolsRequest, v1.ListEditorSandboxToolsResponse]
+	openEditorToolSession         *connect.Client[v1.OpenEditorToolSessionRequest, v1.OpenEditorToolSessionResponse]
+	sendEditorToolMessage         *connect.Client[v1.SendEditorToolMessageRequest, v1.SendEditorToolMessageResponse]
 	buildPreview                  *connect.Client[v1.BuildPreviewRequest, v1.BuildPreviewResponse]
 	openSetupPullRequest          *connect.Client[v1.OpenSetupPullRequestRequest, v1.OpenSetupPullRequestResponse]
 	readElementAt                 *connect.Client[v1.ReadElementAtRequest, v1.ReadElementAtResponse]
@@ -4781,6 +4815,21 @@ func (c *controlServiceClient) WriteEditorTerminal(ctx context.Context, req *con
 	return c.writeEditorTerminal.CallUnary(ctx, req)
 }
 
+// ListEditorSandboxTools calls tank.agentctl.v1.ControlService.ListEditorSandboxTools.
+func (c *controlServiceClient) ListEditorSandboxTools(ctx context.Context, req *connect.Request[v1.ListEditorSandboxToolsRequest]) (*connect.Response[v1.ListEditorSandboxToolsResponse], error) {
+	return c.listEditorSandboxTools.CallUnary(ctx, req)
+}
+
+// OpenEditorToolSession calls tank.agentctl.v1.ControlService.OpenEditorToolSession.
+func (c *controlServiceClient) OpenEditorToolSession(ctx context.Context, req *connect.Request[v1.OpenEditorToolSessionRequest]) (*connect.ServerStreamForClient[v1.OpenEditorToolSessionResponse], error) {
+	return c.openEditorToolSession.CallServerStream(ctx, req)
+}
+
+// SendEditorToolMessage calls tank.agentctl.v1.ControlService.SendEditorToolMessage.
+func (c *controlServiceClient) SendEditorToolMessage(ctx context.Context, req *connect.Request[v1.SendEditorToolMessageRequest]) (*connect.Response[v1.SendEditorToolMessageResponse], error) {
+	return c.sendEditorToolMessage.CallUnary(ctx, req)
+}
+
 // BuildPreview calls tank.agentctl.v1.ControlService.BuildPreview.
 func (c *controlServiceClient) BuildPreview(ctx context.Context, req *connect.Request[v1.BuildPreviewRequest]) (*connect.Response[v1.BuildPreviewResponse], error) {
 	return c.buildPreview.CallUnary(ctx, req)
@@ -5016,6 +5065,10 @@ type ControlServiceHandler interface {
 	StopEditorSandbox(context.Context, *connect.Request[v1.StopEditorSandboxRequest]) (*connect.Response[v1.StopEditorSandboxResponse], error)
 	OpenEditorTerminal(context.Context, *connect.Request[v1.OpenEditorTerminalRequest], *connect.ServerStream[v1.OpenEditorTerminalResponse]) error
 	WriteEditorTerminal(context.Context, *connect.Request[v1.WriteEditorTerminalRequest]) (*connect.Response[v1.WriteEditorTerminalResponse], error)
+	// The sandbox's language servers and debug adapters, and JSON-RPC sessions with them.
+	ListEditorSandboxTools(context.Context, *connect.Request[v1.ListEditorSandboxToolsRequest]) (*connect.Response[v1.ListEditorSandboxToolsResponse], error)
+	OpenEditorToolSession(context.Context, *connect.Request[v1.OpenEditorToolSessionRequest], *connect.ServerStream[v1.OpenEditorToolSessionResponse]) error
+	SendEditorToolMessage(context.Context, *connect.Request[v1.SendEditorToolMessageRequest]) (*connect.Response[v1.SendEditorToolMessageResponse], error)
 	// Builds a branch of a repository the workspace's own installation reaches into a
 	// static site served at https://<build_id>.preview.<domain>, for board frames. Queues
 	// once per commit; answers with the newest build's state for that commit. Refused for
@@ -5538,6 +5591,24 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 		connect.WithSchema(controlServiceMethods.ByName("WriteEditorTerminal")),
 		connect.WithHandlerOptions(opts...),
 	)
+	controlServiceListEditorSandboxToolsHandler := connect.NewUnaryHandler(
+		ControlServiceListEditorSandboxToolsProcedure,
+		svc.ListEditorSandboxTools,
+		connect.WithSchema(controlServiceMethods.ByName("ListEditorSandboxTools")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceOpenEditorToolSessionHandler := connect.NewServerStreamHandler(
+		ControlServiceOpenEditorToolSessionProcedure,
+		svc.OpenEditorToolSession,
+		connect.WithSchema(controlServiceMethods.ByName("OpenEditorToolSession")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceSendEditorToolMessageHandler := connect.NewUnaryHandler(
+		ControlServiceSendEditorToolMessageProcedure,
+		svc.SendEditorToolMessage,
+		connect.WithSchema(controlServiceMethods.ByName("SendEditorToolMessage")),
+		connect.WithHandlerOptions(opts...),
+	)
 	controlServiceBuildPreviewHandler := connect.NewUnaryHandler(
 		ControlServiceBuildPreviewProcedure,
 		svc.BuildPreview,
@@ -5802,6 +5873,12 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 			controlServiceOpenEditorTerminalHandler.ServeHTTP(w, r)
 		case ControlServiceWriteEditorTerminalProcedure:
 			controlServiceWriteEditorTerminalHandler.ServeHTTP(w, r)
+		case ControlServiceListEditorSandboxToolsProcedure:
+			controlServiceListEditorSandboxToolsHandler.ServeHTTP(w, r)
+		case ControlServiceOpenEditorToolSessionProcedure:
+			controlServiceOpenEditorToolSessionHandler.ServeHTTP(w, r)
+		case ControlServiceSendEditorToolMessageProcedure:
+			controlServiceSendEditorToolMessageHandler.ServeHTTP(w, r)
 		case ControlServiceBuildPreviewProcedure:
 			controlServiceBuildPreviewHandler.ServeHTTP(w, r)
 		case ControlServiceOpenSetupPullRequestProcedure:
@@ -6163,6 +6240,18 @@ func (UnimplementedControlServiceHandler) OpenEditorTerminal(context.Context, *c
 
 func (UnimplementedControlServiceHandler) WriteEditorTerminal(context.Context, *connect.Request[v1.WriteEditorTerminalRequest]) (*connect.Response[v1.WriteEditorTerminalResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.WriteEditorTerminal is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) ListEditorSandboxTools(context.Context, *connect.Request[v1.ListEditorSandboxToolsRequest]) (*connect.Response[v1.ListEditorSandboxToolsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.ListEditorSandboxTools is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) OpenEditorToolSession(context.Context, *connect.Request[v1.OpenEditorToolSessionRequest], *connect.ServerStream[v1.OpenEditorToolSessionResponse]) error {
+	return connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.OpenEditorToolSession is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) SendEditorToolMessage(context.Context, *connect.Request[v1.SendEditorToolMessageRequest]) (*connect.Response[v1.SendEditorToolMessageResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.SendEditorToolMessage is not implemented"))
 }
 
 func (UnimplementedControlServiceHandler) BuildPreview(context.Context, *connect.Request[v1.BuildPreviewRequest]) (*connect.Response[v1.BuildPreviewResponse], error) {

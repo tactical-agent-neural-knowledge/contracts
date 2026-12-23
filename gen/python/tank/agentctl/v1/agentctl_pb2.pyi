@@ -4166,6 +4166,84 @@ class WriteEditorTerminalResponse(_message.Message):
     __slots__ = ()
     def __init__(self) -> None: ...
 
+class EditorSandboxTool(_message.Message):
+    __slots__ = ("protocol", "language", "command", "languages")
+    PROTOCOL_FIELD_NUMBER: _ClassVar[int]
+    LANGUAGE_FIELD_NUMBER: _ClassVar[int]
+    COMMAND_FIELD_NUMBER: _ClassVar[int]
+    LANGUAGES_FIELD_NUMBER: _ClassVar[int]
+    protocol: str
+    language: str
+    command: str
+    languages: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, protocol: _Optional[str] = ..., language: _Optional[str] = ..., command: _Optional[str] = ..., languages: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class ListEditorSandboxToolsRequest(_message.Message):
+    __slots__ = ("workspace_id", "sandbox_id", "person_id")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    SANDBOX_ID_FIELD_NUMBER: _ClassVar[int]
+    PERSON_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    sandbox_id: str
+    person_id: str
+    def __init__(self, workspace_id: _Optional[str] = ..., sandbox_id: _Optional[str] = ..., person_id: _Optional[str] = ...) -> None: ...
+
+class ListEditorSandboxToolsResponse(_message.Message):
+    __slots__ = ("tools", "root_uri")
+    TOOLS_FIELD_NUMBER: _ClassVar[int]
+    ROOT_URI_FIELD_NUMBER: _ClassVar[int]
+    tools: _containers.RepeatedCompositeFieldContainer[EditorSandboxTool]
+    root_uri: str
+    def __init__(self, tools: _Optional[_Iterable[_Union[EditorSandboxTool, _Mapping]]] = ..., root_uri: _Optional[str] = ...) -> None: ...
+
+class OpenEditorToolSessionRequest(_message.Message):
+    __slots__ = ("workspace_id", "sandbox_id", "person_id", "protocol", "language", "session_id")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    SANDBOX_ID_FIELD_NUMBER: _ClassVar[int]
+    PERSON_ID_FIELD_NUMBER: _ClassVar[int]
+    PROTOCOL_FIELD_NUMBER: _ClassVar[int]
+    LANGUAGE_FIELD_NUMBER: _ClassVar[int]
+    SESSION_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    sandbox_id: str
+    person_id: str
+    protocol: str
+    language: str
+    session_id: str
+    def __init__(self, workspace_id: _Optional[str] = ..., sandbox_id: _Optional[str] = ..., person_id: _Optional[str] = ..., protocol: _Optional[str] = ..., language: _Optional[str] = ..., session_id: _Optional[str] = ...) -> None: ...
+
+class OpenEditorToolSessionResponse(_message.Message):
+    __slots__ = ("session_id", "message", "status", "reason", "root_uri")
+    SESSION_ID_FIELD_NUMBER: _ClassVar[int]
+    MESSAGE_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    ROOT_URI_FIELD_NUMBER: _ClassVar[int]
+    session_id: str
+    message: str
+    status: str
+    reason: str
+    root_uri: str
+    def __init__(self, session_id: _Optional[str] = ..., message: _Optional[str] = ..., status: _Optional[str] = ..., reason: _Optional[str] = ..., root_uri: _Optional[str] = ...) -> None: ...
+
+class SendEditorToolMessageRequest(_message.Message):
+    __slots__ = ("workspace_id", "sandbox_id", "person_id", "session_id", "message")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    SANDBOX_ID_FIELD_NUMBER: _ClassVar[int]
+    PERSON_ID_FIELD_NUMBER: _ClassVar[int]
+    SESSION_ID_FIELD_NUMBER: _ClassVar[int]
+    MESSAGE_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    sandbox_id: str
+    person_id: str
+    session_id: str
+    message: str
+    def __init__(self, workspace_id: _Optional[str] = ..., sandbox_id: _Optional[str] = ..., person_id: _Optional[str] = ..., session_id: _Optional[str] = ..., message: _Optional[str] = ...) -> None: ...
+
+class SendEditorToolMessageResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
 class OpenRepoPullRequestRequest(_message.Message):
     __slots__ = ("workspace_id", "repo", "branch", "title", "body")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]

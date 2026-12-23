@@ -39,6 +39,14 @@ service EditorService {
   rpc OpenTerminal(OpenTerminalRequest) returns (stream OpenTerminalResponse);
   // Keys typed into a terminal, or its new size.
   rpc WriteTerminal(WriteTerminalRequest) returns (WriteTerminalResponse);
+  // The language servers and debug adapters the sandbox can run for its repository.
+  rpc ListSandboxTools(ListSandboxToolsRequest) returns (ListSandboxToolsResponse);
+  // A language server (LSP) or debug adapter (DAP) in the sandbox: its JSON-RPC messages as
+  // they come, one per response. The first names the session and says whether it started;
+  // opening with that name again re-attaches to it.
+  rpc OpenToolSession(OpenToolSessionRequest) returns (stream OpenToolSessionResponse);
+  // One JSON-RPC message to a tool session.
+  rpc SendToolMessage(SendToolMessageRequest) returns (SendToolMessageResponse);
 }
 
 // Status says how a read went without making a refusal an error, so the editor can say
@@ -277,3 +285,48 @@ message WriteTerminalRequest {
   uint32 rows = 6;
 }
 message WriteTerminalResponse {}
+
+message SandboxTool {
+  string protocol = 1; // "lsp" | "dap"
+  // The editor's language id: "typescript", "go", "python".
+  string language = 2;
+  // What runs, for the status line: "typescript-language-server", "gopls", "dlv dap".
+  string command = 3;
+  // The editor languages one session serves: a TypeScript server answers JavaScript too.
+  repeated string languages = 4;
+}
+
+message ListSandboxToolsRequest {
+  string channel_id = 1;
+  string sandbox_id = 2;
+}
+message ListSandboxToolsResponse {
+  repeated SandboxTool tools = 1;
+  // Where the repository sits in the sandbox, as a file URI: the root of every document URI.
+  string root_uri = 2;
+}
+
+message OpenToolSessionRequest {
+  string channel_id = 1;
+  string sandbox_id = 2;
+  string protocol = 3; // "lsp" | "dap"
+  string language = 4;
+  string session_id = 5; // set to re-attach to a session opened before
+}
+message OpenToolSessionResponse {
+  string session_id = 1;
+  // One JSON-RPC message, without its Content-Length header.
+  string message = 2;
+  // On the first response: "ok" | "unavailable" (no such tool here). Last: "exited".
+  string status = 3;
+  string reason = 4;
+  string root_uri = 5;
+}
+
+message SendToolMessageRequest {
+  string channel_id = 1;
+  string sandbox_id = 2;
+  string session_id = 3;
+  string message = 4;
+}
+message SendToolMessageResponse {}
