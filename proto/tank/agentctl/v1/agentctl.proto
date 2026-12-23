@@ -2212,6 +2212,11 @@ service ControlService {
   // through it (stopped, stackTrace, scopes, variables). Kept 30 days, across every session in
   // the Channel, for the time-travel slider. Empty with a reason when nothing was recorded.
   rpc ListEditorExecutions(ListEditorExecutionsRequest) returns (ListEditorExecutionsResponse);
+  // TANK git tells the control plane a branch moved, once the push is accepted and the ref is
+  // updated, so the repository's checks start on TANK's runners straight away instead of waiting
+  // for the read-only mirror's webhook. Queued once per commit, so the mirror's later webhook for
+  // the same head is nothing. A tag, a deleted branch or a repository with no checks is not queued.
+  rpc NotifyGitPush(NotifyGitPushRequest) returns (NotifyGitPushResponse);
   // Builds a branch of a repository the workspace's own installation reaches into a
   // static site served at https://<build_id>.preview.<domain>, for board frames. Queues
   // once per commit; answers with the newest build's state for that commit. Refused for
@@ -3007,6 +3012,20 @@ message ListEditorExecutionsResponse {
   repeated EditorExecution executions = 1;
   string status = 2; // "ok" | "empty" | "denied"
   string reason = 3;
+}
+
+message NotifyGitPushRequest {
+  string workspace_id = 1;
+  string repository = 2; // owner/name, as the workspace names it
+  string ref = 3; // refs/heads/...
+  string before = 4; // the branch's head before the push; all zeros for a new branch
+  string after = 5;
+  string pusher = 6; // the person or agent the push is attributed to
+  string run_id = 7; // the agent run that pushed, when one did
+}
+message NotifyGitPushResponse {
+  bool queued = 1;
+  string reason = 2; // why nothing was queued
 }
 
 message OpenRepoPullRequestRequest {

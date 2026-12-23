@@ -24,3 +24,16 @@ func TestEditorExecutionsSurviveTheWire(t *testing.T) {
 		t.Fatalf("execution lost on the wire: %v", got)
 	}
 }
+
+// A push TANK git accepted reaches the control plane with the branch's old and new heads, so its
+// checks start from the push itself.
+func TestNotifyGitPushSurvivesTheWire(t *testing.T) {
+	if agentctlv1connect.ControlServiceNotifyGitPushProcedure == "" {
+		t.Fatal("NotifyGitPush is missing")
+	}
+	got := roundTrip(t, &agentctlv1.NotifyGitPushRequest{WorkspaceId: "1", Repository: "acme/web", Ref: "refs/heads/main",
+		Before: "0000000000000000000000000000000000000000", After: "abc", Pusher: "tank", RunId: "9"}, &agentctlv1.NotifyGitPushRequest{})
+	if got.GetRef() != "refs/heads/main" || got.GetAfter() != "abc" || got.GetRunId() != "9" {
+		t.Fatalf("push lost on the wire: %v", got)
+	}
+}

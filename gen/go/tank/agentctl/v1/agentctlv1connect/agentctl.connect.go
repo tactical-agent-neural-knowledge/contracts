@@ -600,6 +600,9 @@ const (
 	// ControlServiceListEditorExecutionsProcedure is the fully-qualified name of the ControlService's
 	// ListEditorExecutions RPC.
 	ControlServiceListEditorExecutionsProcedure = "/tank.agentctl.v1.ControlService/ListEditorExecutions"
+	// ControlServiceNotifyGitPushProcedure is the fully-qualified name of the ControlService's
+	// NotifyGitPush RPC.
+	ControlServiceNotifyGitPushProcedure = "/tank.agentctl.v1.ControlService/NotifyGitPush"
 	// ControlServiceBuildPreviewProcedure is the fully-qualified name of the ControlService's
 	// BuildPreview RPC.
 	ControlServiceBuildPreviewProcedure = "/tank.agentctl.v1.ControlService/BuildPreview"
@@ -3692,6 +3695,11 @@ type ControlServiceClient interface {
 	// through it (stopped, stackTrace, scopes, variables). Kept 30 days, across every session in
 	// the Channel, for the time-travel slider. Empty with a reason when nothing was recorded.
 	ListEditorExecutions(context.Context, *connect.Request[v1.ListEditorExecutionsRequest]) (*connect.Response[v1.ListEditorExecutionsResponse], error)
+	// TANK git tells the control plane a branch moved, once the push is accepted and the ref is
+	// updated, so the repository's checks start on TANK's runners straight away instead of waiting
+	// for the read-only mirror's webhook. Queued once per commit, so the mirror's later webhook for
+	// the same head is nothing. A tag, a deleted branch or a repository with no checks is not queued.
+	NotifyGitPush(context.Context, *connect.Request[v1.NotifyGitPushRequest]) (*connect.Response[v1.NotifyGitPushResponse], error)
 	// Builds a branch of a repository the workspace's own installation reaches into a
 	// static site served at https://<build_id>.preview.<domain>, for board frames. Queues
 	// once per commit; answers with the newest build's state for that commit. Refused for
@@ -4266,6 +4274,12 @@ func NewControlServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			connect.WithSchema(controlServiceMethods.ByName("ListEditorExecutions")),
 			connect.WithClientOptions(opts...),
 		),
+		notifyGitPush: connect.NewClient[v1.NotifyGitPushRequest, v1.NotifyGitPushResponse](
+			httpClient,
+			baseURL+ControlServiceNotifyGitPushProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("NotifyGitPush")),
+			connect.WithClientOptions(opts...),
+		),
 		buildPreview: connect.NewClient[v1.BuildPreviewRequest, v1.BuildPreviewResponse](
 			httpClient,
 			baseURL+ControlServiceBuildPreviewProcedure,
@@ -4461,6 +4475,7 @@ type controlServiceClient struct {
 	openEditorToolSession         *connect.Client[v1.OpenEditorToolSessionRequest, v1.OpenEditorToolSessionResponse]
 	sendEditorToolMessage         *connect.Client[v1.SendEditorToolMessageRequest, v1.SendEditorToolMessageResponse]
 	listEditorExecutions          *connect.Client[v1.ListEditorExecutionsRequest, v1.ListEditorExecutionsResponse]
+	notifyGitPush                 *connect.Client[v1.NotifyGitPushRequest, v1.NotifyGitPushResponse]
 	buildPreview                  *connect.Client[v1.BuildPreviewRequest, v1.BuildPreviewResponse]
 	openSetupPullRequest          *connect.Client[v1.OpenSetupPullRequestRequest, v1.OpenSetupPullRequestResponse]
 	readElementAt                 *connect.Client[v1.ReadElementAtRequest, v1.ReadElementAtResponse]
@@ -4920,6 +4935,11 @@ func (c *controlServiceClient) ListEditorExecutions(ctx context.Context, req *co
 	return c.listEditorExecutions.CallUnary(ctx, req)
 }
 
+// NotifyGitPush calls tank.agentctl.v1.ControlService.NotifyGitPush.
+func (c *controlServiceClient) NotifyGitPush(ctx context.Context, req *connect.Request[v1.NotifyGitPushRequest]) (*connect.Response[v1.NotifyGitPushResponse], error) {
+	return c.notifyGitPush.CallUnary(ctx, req)
+}
+
 // BuildPreview calls tank.agentctl.v1.ControlService.BuildPreview.
 func (c *controlServiceClient) BuildPreview(ctx context.Context, req *connect.Request[v1.BuildPreviewRequest]) (*connect.Response[v1.BuildPreviewResponse], error) {
 	return c.buildPreview.CallUnary(ctx, req)
@@ -5174,6 +5194,11 @@ type ControlServiceHandler interface {
 	// through it (stopped, stackTrace, scopes, variables). Kept 30 days, across every session in
 	// the Channel, for the time-travel slider. Empty with a reason when nothing was recorded.
 	ListEditorExecutions(context.Context, *connect.Request[v1.ListEditorExecutionsRequest]) (*connect.Response[v1.ListEditorExecutionsResponse], error)
+	// TANK git tells the control plane a branch moved, once the push is accepted and the ref is
+	// updated, so the repository's checks start on TANK's runners straight away instead of waiting
+	// for the read-only mirror's webhook. Queued once per commit, so the mirror's later webhook for
+	// the same head is nothing. A tag, a deleted branch or a repository with no checks is not queued.
+	NotifyGitPush(context.Context, *connect.Request[v1.NotifyGitPushRequest]) (*connect.Response[v1.NotifyGitPushResponse], error)
 	// Builds a branch of a repository the workspace's own installation reaches into a
 	// static site served at https://<build_id>.preview.<domain>, for board frames. Queues
 	// once per commit; answers with the newest build's state for that commit. Refused for
@@ -5744,6 +5769,12 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 		connect.WithSchema(controlServiceMethods.ByName("ListEditorExecutions")),
 		connect.WithHandlerOptions(opts...),
 	)
+	controlServiceNotifyGitPushHandler := connect.NewUnaryHandler(
+		ControlServiceNotifyGitPushProcedure,
+		svc.NotifyGitPush,
+		connect.WithSchema(controlServiceMethods.ByName("NotifyGitPush")),
+		connect.WithHandlerOptions(opts...),
+	)
 	controlServiceBuildPreviewHandler := connect.NewUnaryHandler(
 		ControlServiceBuildPreviewProcedure,
 		svc.BuildPreview,
@@ -6024,6 +6055,8 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 			controlServiceSendEditorToolMessageHandler.ServeHTTP(w, r)
 		case ControlServiceListEditorExecutionsProcedure:
 			controlServiceListEditorExecutionsHandler.ServeHTTP(w, r)
+		case ControlServiceNotifyGitPushProcedure:
+			controlServiceNotifyGitPushHandler.ServeHTTP(w, r)
 		case ControlServiceBuildPreviewProcedure:
 			controlServiceBuildPreviewHandler.ServeHTTP(w, r)
 		case ControlServiceOpenSetupPullRequestProcedure:
@@ -6417,6 +6450,10 @@ func (UnimplementedControlServiceHandler) SendEditorToolMessage(context.Context,
 
 func (UnimplementedControlServiceHandler) ListEditorExecutions(context.Context, *connect.Request[v1.ListEditorExecutionsRequest]) (*connect.Response[v1.ListEditorExecutionsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.ListEditorExecutions is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) NotifyGitPush(context.Context, *connect.Request[v1.NotifyGitPushRequest]) (*connect.Response[v1.NotifyGitPushResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.NotifyGitPush is not implemented"))
 }
 
 func (UnimplementedControlServiceHandler) BuildPreview(context.Context, *connect.Request[v1.BuildPreviewRequest]) (*connect.Response[v1.BuildPreviewResponse], error) {

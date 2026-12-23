@@ -4303,6 +4303,32 @@ class ListEditorExecutionsResponse(_message.Message):
     reason: str
     def __init__(self, executions: _Optional[_Iterable[_Union[EditorExecution, _Mapping]]] = ..., status: _Optional[str] = ..., reason: _Optional[str] = ...) -> None: ...
 
+class NotifyGitPushRequest(_message.Message):
+    __slots__ = ("workspace_id", "repository", "ref", "before", "after", "pusher", "run_id")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    REPOSITORY_FIELD_NUMBER: _ClassVar[int]
+    REF_FIELD_NUMBER: _ClassVar[int]
+    BEFORE_FIELD_NUMBER: _ClassVar[int]
+    AFTER_FIELD_NUMBER: _ClassVar[int]
+    PUSHER_FIELD_NUMBER: _ClassVar[int]
+    RUN_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    repository: str
+    ref: str
+    before: str
+    after: str
+    pusher: str
+    run_id: str
+    def __init__(self, workspace_id: _Optional[str] = ..., repository: _Optional[str] = ..., ref: _Optional[str] = ..., before: _Optional[str] = ..., after: _Optional[str] = ..., pusher: _Optional[str] = ..., run_id: _Optional[str] = ...) -> None: ...
+
+class NotifyGitPushResponse(_message.Message):
+    __slots__ = ("queued", "reason")
+    QUEUED_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    queued: bool
+    reason: str
+    def __init__(self, queued: bool = ..., reason: _Optional[str] = ...) -> None: ...
+
 class OpenRepoPullRequestRequest(_message.Message):
     __slots__ = ("workspace_id", "repo", "branch", "title", "body")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
