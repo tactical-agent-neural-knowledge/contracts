@@ -51,3 +51,21 @@ func TestEditorTerminalSurvivesTheWire(t *testing.T) {
 		t.Fatalf("sandbox lost on the wire: %v", sb)
 	}
 }
+
+func TestEditorToolSessionSurvivesTheWire(t *testing.T) {
+	if editorv1connect.EditorServiceOpenToolSessionProcedure == "" || agentctlv1connect.ControlServiceOpenEditorToolSessionProcedure == "" {
+		t.Fatal("tool session rpcs are missing")
+	}
+	msg := `{"jsonrpc":"2.0","id":1,"result":{"contents":{"kind":"markdown","value":"func Ünïcode()"}}}`
+	got := roundTrip(t, &editorv1.OpenToolSessionResponse{SessionId: "lsp-go", Message: msg, Status: "ok", RootUri: "file:///workspace/repo"}, &editorv1.OpenToolSessionResponse{})
+	if got.GetMessage() != msg || got.GetRootUri() != "file:///workspace/repo" {
+		t.Fatalf("tool message lost on the wire: %v", got)
+	}
+	tools := roundTrip(t, &agentctlv1.ListEditorSandboxToolsResponse{Tools: []*agentctlv1.EditorSandboxTool{
+		{Protocol: "lsp", Language: "typescript", Command: "typescript-language-server", Languages: []string{"typescript", "javascript"}},
+		{Protocol: "dap", Language: "go", Command: "dlv dap"},
+	}}, &agentctlv1.ListEditorSandboxToolsResponse{})
+	if len(tools.GetTools()) != 2 || tools.GetTools()[0].GetLanguages()[1] != "javascript" {
+		t.Fatalf("tools lost on the wire: %v", tools)
+	}
+}

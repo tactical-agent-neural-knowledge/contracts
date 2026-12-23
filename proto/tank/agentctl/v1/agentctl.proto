@@ -2193,6 +2193,10 @@ service ControlService {
   rpc StopEditorSandbox(StopEditorSandboxRequest) returns (StopEditorSandboxResponse);
   rpc OpenEditorTerminal(OpenEditorTerminalRequest) returns (stream OpenEditorTerminalResponse);
   rpc WriteEditorTerminal(WriteEditorTerminalRequest) returns (WriteEditorTerminalResponse);
+  // The sandbox's language servers and debug adapters, and JSON-RPC sessions with them.
+  rpc ListEditorSandboxTools(ListEditorSandboxToolsRequest) returns (ListEditorSandboxToolsResponse);
+  rpc OpenEditorToolSession(OpenEditorToolSessionRequest) returns (stream OpenEditorToolSessionResponse);
+  rpc SendEditorToolMessage(SendEditorToolMessageRequest) returns (SendEditorToolMessageResponse);
   // Builds a branch of a repository the workspace's own installation reaches into a
   // static site served at https://<build_id>.preview.<domain>, for board frames. Queues
   // once per commit; answers with the newest build's state for that commit. Refused for
@@ -2918,6 +2922,48 @@ message WriteEditorTerminalRequest {
   uint32 rows = 7;
 }
 message WriteEditorTerminalResponse {}
+
+message EditorSandboxTool {
+  string protocol = 1; // "lsp" | "dap"
+  string language = 2;
+  string command = 3;
+  repeated string languages = 4;
+}
+
+message ListEditorSandboxToolsRequest {
+  string workspace_id = 1;
+  string sandbox_id = 2;
+  string person_id = 3;
+}
+message ListEditorSandboxToolsResponse {
+  repeated EditorSandboxTool tools = 1;
+  string root_uri = 2;
+}
+
+message OpenEditorToolSessionRequest {
+  string workspace_id = 1;
+  string sandbox_id = 2;
+  string person_id = 3;
+  string protocol = 4;
+  string language = 5;
+  string session_id = 6;
+}
+message OpenEditorToolSessionResponse {
+  string session_id = 1;
+  string message = 2;
+  string status = 3; // "ok" | "unavailable" | "exited"
+  string reason = 4;
+  string root_uri = 5;
+}
+
+message SendEditorToolMessageRequest {
+  string workspace_id = 1;
+  string sandbox_id = 2;
+  string person_id = 3;
+  string session_id = 4;
+  string message = 5;
+}
+message SendEditorToolMessageResponse {}
 
 message OpenRepoPullRequestRequest {
   string workspace_id = 1;
