@@ -216,6 +216,9 @@ message SubmitReviewRequest {
   int32 pull_request = 3;
   ReviewVerdict verdict = 4;
   string body = 5;
+  // The head the person reviewed, from ListReviewHunksResponse; the review is refused
+  // when the pull request has moved past it.
+  string head_sha = 6;
 }
 message SubmitReviewResponse {
   string url = 1; // the review on the code host

@@ -295,18 +295,20 @@ class AddReviewCommentResponse(_message.Message):
     def __init__(self, comment: _Optional[_Union[ReviewComment, _Mapping]] = ...) -> None: ...
 
 class SubmitReviewRequest(_message.Message):
-    __slots__ = ("channel_id", "repo", "pull_request", "verdict", "body")
+    __slots__ = ("channel_id", "repo", "pull_request", "verdict", "body", "head_sha")
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
     REPO_FIELD_NUMBER: _ClassVar[int]
     PULL_REQUEST_FIELD_NUMBER: _ClassVar[int]
     VERDICT_FIELD_NUMBER: _ClassVar[int]
     BODY_FIELD_NUMBER: _ClassVar[int]
+    HEAD_SHA_FIELD_NUMBER: _ClassVar[int]
     channel_id: str
     repo: str
     pull_request: int
     verdict: ReviewVerdict
     body: str
-    def __init__(self, channel_id: _Optional[str] = ..., repo: _Optional[str] = ..., pull_request: _Optional[int] = ..., verdict: _Optional[_Union[ReviewVerdict, str]] = ..., body: _Optional[str] = ...) -> None: ...
+    head_sha: str
+    def __init__(self, channel_id: _Optional[str] = ..., repo: _Optional[str] = ..., pull_request: _Optional[int] = ..., verdict: _Optional[_Union[ReviewVerdict, str]] = ..., body: _Optional[str] = ..., head_sha: _Optional[str] = ...) -> None: ...
 
 class SubmitReviewResponse(_message.Message):
     __slots__ = ("url", "comments_posted")
