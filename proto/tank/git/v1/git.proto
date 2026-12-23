@@ -1,0 +1,492 @@
+syntax = "proto3";
+
+package tank.git.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// TANK-hosted git. A repository lives on one of two backends behind the same calls: GitHub (a
+// customer's own organization, as today) or TANK's in-cluster git server, where each workspace's
+// repositories are encrypted under that workspace's own KMS key and backed up to S3. Pushes are
+// inspected inside the server, branch rules are enforced there, every commit records which
+// person or agent made it, checks run on TANK's machines and sandboxes copy repositories from
+// inside the cluster.
+service GitHostService {
+  rpc CreateRepository(CreateRepositoryRequest) returns (CreateRepositoryResponse);
+  rpc GetRepository(GetRepositoryRequest) returns (GetRepositoryResponse);
+  rpc ListRepositories(ListRepositoriesRequest) returns (ListRepositoriesResponse);
+
+  // Branch rules, enforced by the git server on every push (and mirrored to GitHub's
+  // protection for a GitHub-backed repository).
+  rpc ListBranchRules(ListBranchRulesRequest) returns (ListBranchRulesResponse);
+  rpc SetBranchRule(SetBranchRuleRequest) returns (SetBranchRuleResponse);
+  rpc DeleteBranchRule(DeleteBranchRuleRequest) returns (DeleteBranchRuleResponse);
+
+  // What the server decided about each push: accepted or refused, and by which inspection.
+  rpc ListPushes(ListPushesRequest) returns (ListPushesResponse);
+  // Who made a commit: the person or the agent run, as the server recorded it at push time.
+  rpc GetCommitAttribution(GetCommitAttributionRequest) returns (GetCommitAttributionResponse);
+
+  // Pull requests on TANK git: opened, reviewed, checked on TANK's runners and merged here.
+  rpc CreatePullRequest(CreatePullRequestRequest) returns (CreatePullRequestResponse);
+  rpc GetPullRequest(GetPullRequestRequest) returns (GetPullRequestResponse);
+  rpc ListPullRequests(ListPullRequestsRequest) returns (ListPullRequestsResponse);
+  rpc ReviewPullRequest(ReviewPullRequestRequest) returns (ReviewPullRequestResponse);
+  // Merges once the branch rules hold (checks green, reviews in); refused with
+  // FailedPrecondition and the rule that does not hold otherwise.
+  rpc MergePullRequest(MergePullRequestRequest) returns (MergePullRequestResponse);
+
+  // Check runs on TANK's machines, with their full logs.
+  rpc ListCheckRuns(ListCheckRunsRequest) returns (ListCheckRunsResponse);
+  rpc GetCheckLog(GetCheckLogRequest) returns (GetCheckLogResponse);
+
+  // Backups to S3 and the restore drill that proves them.
+  rpc ListBackups(ListBackupsRequest) returns (ListBackupsResponse);
+  rpc StartRestoreDrill(StartRestoreDrillRequest) returns (StartRestoreDrillResponse);
+  rpc GetRestoreDrill(GetRestoreDrillRequest) returns (GetRestoreDrillResponse);
+
+  // Moves a GitHub repository onto TANK git, keeping a read-only mirror on GitHub until the
+  // trust period ends. Repositories in a customer's own GitHub organization are refused.
+  rpc MigrateRepository(MigrateRepositoryRequest) returns (MigrateRepositoryResponse);
+  rpc GetMigration(GetMigrationRequest) returns (GetMigrationResponse);
+  rpc EndMirror(EndMirrorRequest) returns (EndMirrorResponse);
+}
+
+// The git server's side for TANK's own services: sandboxes and the check runners copy and push
+// through it from inside the cluster, with a short-lived grant instead of a token.
+service GitInternalService {
+  // An in-cluster address and a grant to clone one repository at one ref, for a sandbox.
+  rpc GrantSandboxCopy(GrantSandboxCopyRequest) returns (GrantSandboxCopyResponse);
+  // The server's pre-receive hook asks this before accepting a push: the inspection, the branch
+  // rules and the attribution all run here.
+  rpc InspectPush(InspectPushRequest) returns (InspectPushResponse);
+  // A check runner reports a check run's progress and result.
+  rpc ReportCheckRun(ReportCheckRunRequest) returns (ReportCheckRunResponse);
+}
+
+enum RepoBackend {
+  REPO_BACKEND_UNSPECIFIED = 0;
+  REPO_BACKEND_GITHUB = 1;
+  REPO_BACKEND_TANK = 2;
+}
+
+enum MirrorState {
+  MIRROR_STATE_UNSPECIFIED = 0;
+  MIRROR_STATE_NONE = 1;
+  MIRROR_STATE_ACTIVE = 2; // GitHub holds a read-only copy, updated on every push
+  MIRROR_STATE_LAGGING = 3; // the last mirror push failed; reason says why
+  MIRROR_STATE_ENDED = 4;
+}
+
+message Repository {
+  string id = 1;
+  string workspace_id = 2;
+  string name = 3; // owner/name
+  RepoBackend backend = 4;
+  string default_branch = 5;
+  // For TANK git: the KMS key the repository is encrypted under (the workspace's own).
+  string kms_key_arn = 6;
+  // How sandboxes and runners clone it inside the cluster.
+  string internal_url = 7;
+  // How a person clones it (TANK git), or its GitHub address.
+  string clone_url = 8;
+  MirrorState mirror = 9;
+  string mirror_url = 10;
+  google.protobuf.Timestamp mirror_synced_at = 11;
+  google.protobuf.Timestamp last_backup_at = 12;
+  google.protobuf.Timestamp created_at = 13;
+  bool private = 14;
+}
+
+message CreateRepositoryRequest {
+  string workspace_id = 1;
+  string name = 2;
+  RepoBackend backend = 3; // TANK unless the workspace keeps its own GitHub
+  bool private = 4;
+  string default_branch = 5; // "main" when empty
+}
+message CreateRepositoryResponse {
+  Repository repository = 1;
+}
+
+message GetRepositoryRequest {
+  string workspace_id = 1;
+  string name = 2;
+}
+message GetRepositoryResponse {
+  Repository repository = 1;
+}
+
+message ListRepositoriesRequest {
+  string workspace_id = 1;
+  RepoBackend backend = 2; // unspecified for both
+}
+message ListRepositoriesResponse {
+  repeated Repository repositories = 1;
+}
+
+message BranchRule {
+  string id = 1;
+  string pattern = 2; // "main", "release/*"
+  bool require_pull_request = 3;
+  int32 required_reviews = 4;
+  repeated string required_checks = 5;
+  bool block_force_push = 6;
+  bool block_deletion = 7;
+  // Agents may push here only through a pull request.
+  bool agents_pull_request_only = 8;
+  // Paths no push may change on this branch (".github/", "kit/").
+  repeated string protected_paths = 9;
+}
+
+message ListBranchRulesRequest {
+  string workspace_id = 1;
+  string repository = 2;
+}
+message ListBranchRulesResponse {
+  repeated BranchRule rules = 1;
+}
+
+message SetBranchRuleRequest {
+  string workspace_id = 1;
+  string repository = 2;
+  BranchRule rule = 3; // an empty id adds one
+}
+message SetBranchRuleResponse {
+  BranchRule rule = 1;
+}
+
+message DeleteBranchRuleRequest {
+  string workspace_id = 1;
+  string repository = 2;
+  string id = 3;
+}
+message DeleteBranchRuleResponse {}
+
+// Who pushed or committed: a person, or an agent run on a person's behalf.
+message Actor {
+  string user_id = 1;
+  string name = 2;
+  bool agent = 3;
+  string run_id = 4; // the agent run, for an agent
+  string on_behalf_of = 5; // the person the run works for
+}
+
+message Finding {
+  string inspection = 1; // "secrets" | "branch_rule" | "protected_path" | "guardrail" | "size"
+  string path = 2;
+  int32 line = 3;
+  string message = 4;
+  string rule_id = 5;
+}
+
+message Push {
+  string id = 1;
+  string repository = 2;
+  string ref = 3;
+  string old_sha = 4;
+  string new_sha = 5;
+  Actor actor = 6;
+  bool accepted = 7;
+  repeated Finding findings = 8; // why it was refused, or warnings on an accepted one
+  google.protobuf.Timestamp at = 9;
+}
+
+message ListPushesRequest {
+  string workspace_id = 1;
+  string repository = 2;
+  string ref = 3;
+  int32 limit = 4;
+}
+message ListPushesResponse {
+  repeated Push pushes = 1;
+}
+
+message GetCommitAttributionRequest {
+  string workspace_id = 1;
+  string repository = 2;
+  string sha = 3;
+}
+message GetCommitAttributionResponse {
+  Actor actor = 1;
+  string push_id = 2;
+  bool signed = 3; // signed by the server at push time
+}
+
+enum PullRequestState {
+  PULL_REQUEST_STATE_UNSPECIFIED = 0;
+  PULL_REQUEST_STATE_DRAFT = 1;
+  PULL_REQUEST_STATE_OPEN = 2;
+  PULL_REQUEST_STATE_MERGED = 3;
+  PULL_REQUEST_STATE_CLOSED = 4;
+}
+
+enum CheckConclusion {
+  CHECK_CONCLUSION_UNSPECIFIED = 0;
+  CHECK_CONCLUSION_PENDING = 1;
+  CHECK_CONCLUSION_RUNNING = 2;
+  CHECK_CONCLUSION_SUCCESS = 3;
+  CHECK_CONCLUSION_FAILURE = 4;
+  CHECK_CONCLUSION_CANCELLED = 5;
+}
+
+enum ReviewDecision {
+  REVIEW_DECISION_UNSPECIFIED = 0;
+  REVIEW_DECISION_APPROVE = 1;
+  REVIEW_DECISION_REQUEST_CHANGES = 2;
+  REVIEW_DECISION_COMMENT = 3;
+}
+
+message ReviewLineComment {
+  string path = 1;
+  int32 line = 2;
+  bool old = 3;
+  string body = 4;
+}
+
+message Review {
+  string id = 1;
+  Actor reviewer = 2;
+  ReviewDecision decision = 3;
+  string body = 4;
+  repeated ReviewLineComment comments = 5;
+  string sha = 6; // the head it reviewed
+  google.protobuf.Timestamp at = 7;
+}
+
+message CheckRun {
+  string id = 1;
+  string name = 2;
+  string sha = 3;
+  CheckConclusion conclusion = 4;
+  string summary = 5; // one line
+  string runner = 6; // the TANK machine it ran on
+  google.protobuf.Timestamp started_at = 7;
+  google.protobuf.Timestamp finished_at = 8;
+}
+
+message PullRequest {
+  string id = 1;
+  string repository = 2;
+  int32 number = 3;
+  string title = 4;
+  string body = 5;
+  string head = 6;
+  string base = 7;
+  string head_sha = 8;
+  PullRequestState state = 9;
+  Actor author = 10;
+  repeated Review reviews = 11;
+  repeated CheckRun checks = 12;
+  bool mergeable = 13;
+  // The branch rule that holds the merge back, empty when it may merge.
+  string blocked_by = 14;
+  string merge_sha = 15;
+  google.protobuf.Timestamp created_at = 16;
+  google.protobuf.Timestamp merged_at = 17;
+}
+
+message CreatePullRequestRequest {
+  string workspace_id = 1;
+  string repository = 2;
+  string head = 3;
+  string base = 4;
+  string title = 5;
+  string body = 6;
+  bool draft = 7;
+}
+message CreatePullRequestResponse {
+  PullRequest pull_request = 1;
+}
+
+message GetPullRequestRequest {
+  string workspace_id = 1;
+  string repository = 2;
+  int32 number = 3;
+}
+message GetPullRequestResponse {
+  PullRequest pull_request = 1;
+}
+
+message ListPullRequestsRequest {
+  string workspace_id = 1;
+  string repository = 2;
+  PullRequestState state = 3; // unspecified for open and draft
+  int32 limit = 4;
+}
+message ListPullRequestsResponse {
+  repeated PullRequest pull_requests = 1;
+}
+
+message ReviewPullRequestRequest {
+  string workspace_id = 1;
+  string repository = 2;
+  int32 number = 3;
+  ReviewDecision decision = 4;
+  string body = 5;
+  repeated ReviewLineComment comments = 6;
+}
+message ReviewPullRequestResponse {
+  Review review = 1;
+}
+
+message MergePullRequestRequest {
+  string workspace_id = 1;
+  string repository = 2;
+  int32 number = 3;
+  string expected_head_sha = 4; // refused when the head moved
+  string method = 5; // "squash" (default) | "merge" | "rebase"
+}
+message MergePullRequestResponse {
+  PullRequest pull_request = 1;
+}
+
+message ListCheckRunsRequest {
+  string workspace_id = 1;
+  string repository = 2;
+  string sha = 3;
+}
+message ListCheckRunsResponse {
+  repeated CheckRun checks = 1;
+}
+
+message GetCheckLogRequest {
+  string workspace_id = 1;
+  string repository = 2;
+  string check_run_id = 3;
+  int64 offset = 4; // bytes already read, to follow a running check
+}
+message GetCheckLogResponse {
+  bytes log = 1;
+  int64 next_offset = 2;
+  bool done = 3;
+}
+
+message Backup {
+  string id = 1;
+  string repository = 2;
+  string s3_uri = 3;
+  int64 bytes = 4;
+  string head_sha = 5; // the default branch's head when it was taken
+  string kms_key_arn = 6;
+  google.protobuf.Timestamp at = 7;
+}
+
+message ListBackupsRequest {
+  string workspace_id = 1;
+  string repository = 2;
+  int32 limit = 3;
+}
+message ListBackupsResponse {
+  repeated Backup backups = 1;
+}
+
+message RestoreDrill {
+  string id = 1;
+  string repository = 2;
+  string backup_id = 3;
+  string state = 4; // "running" | "passed" | "failed"
+  // What the drill checked: every ref restored at its sha, fsck clean, the restore's time.
+  int32 refs_checked = 5;
+  int32 refs_matched = 6;
+  bool fsck_clean = 7;
+  int32 seconds = 8;
+  string reason = 9;
+  google.protobuf.Timestamp started_at = 10;
+  google.protobuf.Timestamp finished_at = 11;
+}
+
+message StartRestoreDrillRequest {
+  string workspace_id = 1;
+  string repository = 2;
+  string backup_id = 3; // empty for the newest
+}
+message StartRestoreDrillResponse {
+  RestoreDrill drill = 1;
+}
+
+message GetRestoreDrillRequest {
+  string workspace_id = 1;
+  string id = 2;
+}
+message GetRestoreDrillResponse {
+  RestoreDrill drill = 1;
+}
+
+message Migration {
+  string id = 1;
+  string source = 2; // the GitHub owner/name
+  string repository = 3; // the TANK git owner/name
+  // "copying" | "verifying" | "switching" (deploy pipelines and sandboxes move over) | "done" | "failed"
+  string state = 4;
+  int32 refs_copied = 5;
+  int32 pull_requests_copied = 6;
+  bool pipelines_moved = 7;
+  MirrorState mirror = 8;
+  string reason = 9;
+  google.protobuf.Timestamp started_at = 10;
+  google.protobuf.Timestamp finished_at = 11;
+}
+
+message MigrateRepositoryRequest {
+  string workspace_id = 1;
+  string source = 2;
+  bool keep_mirror = 3; // a read-only GitHub mirror during the trust period
+  int32 mirror_days = 4;
+}
+message MigrateRepositoryResponse {
+  Migration migration = 1;
+}
+
+message GetMigrationRequest {
+  string workspace_id = 1;
+  string id = 2;
+}
+message GetMigrationResponse {
+  Migration migration = 1;
+}
+
+message EndMirrorRequest {
+  string workspace_id = 1;
+  string repository = 2;
+}
+message EndMirrorResponse {
+  Repository repository = 1;
+}
+
+message GrantSandboxCopyRequest {
+  string workspace_id = 1;
+  string repository = 2;
+  string ref = 3;
+  string run_id = 4; // the run or editor sandbox that will clone
+  bool push = 5; // also allow pushing back to agent/* branches
+}
+message GrantSandboxCopyResponse {
+  string url = 1; // in-cluster
+  string grant = 2; // short-lived, scoped to this repository and run
+  google.protobuf.Timestamp expires_at = 3;
+}
+
+message RefUpdate {
+  string ref = 1;
+  string old_sha = 2;
+  string new_sha = 3;
+}
+
+message InspectPushRequest {
+  string repository = 1;
+  repeated RefUpdate updates = 2;
+  string grant = 3; // who is pushing, from the grant or the person's session
+}
+message InspectPushResponse {
+  bool accepted = 1;
+  repeated Finding findings = 2;
+  Actor actor = 3;
+  string push_id = 4;
+}
+
+message ReportCheckRunRequest {
+  string repository = 1;
+  CheckRun check = 2;
+  bytes log_chunk = 3; // appended to the check's log
+}
+message ReportCheckRunResponse {}

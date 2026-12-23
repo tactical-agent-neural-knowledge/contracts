@@ -1,0 +1,810 @@
+syntax = "proto3";
+
+package tank.editor.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// Neural in the Code tab: what TANK's own model adds to the editor beyond VS Code. Every call is
+// scoped like EditorService (channel_id, repo, ref, path) and reads only what the Channel may
+// reach; cross-workspace signals are anonymized before they leave the workspace they came from.
+// Answers carry their sources so the editor can show where a claim came from.
+service EditorNeuralService {
+  // --- On the code ---
+
+  // Everything Neural has to say about a file's lines, for the gutter and the inline hints:
+  // neurons, "broke prod last time", regret score, live error rate and cost, Books, Shield and
+  // Spend flags, the forgetting curve and the considered-and-declined log. kinds filters; empty
+  // is every kind.
+  rpc GetLineInsights(GetLineInsightsRequest) returns (GetLineInsightsResponse);
+  // The hover card for a symbol: what earlier runs recorded about it, who changed it last and
+  // why, and the pull request it came from.
+  rpc HoverKnowledge(HoverKnowledgeRequest) returns (HoverKnowledgeResponse);
+  // A file's biography: who touched it, why, and what broke each time, from commits, incident
+  // write-ups and threads, newest first.
+  rpc GetFileBiography(GetFileBiographyRequest) returns (GetFileBiographyResponse);
+  // The workspace's guardrails checked against unsaved content, as the person types, so a push
+  // is never the first place a refusal shows up.
+  rpc LintGuardrails(LintGuardrailsRequest) returns (LintGuardrailsResponse);
+  // Live production signals for one handler or query (logs, error rate, cost), read-only from
+  // the Channel's infrastructure connections.
+  rpc GetInfraLens(GetInfraLensRequest) returns (GetInfraLensResponse);
+  // Records that a person or agent considered changing these lines and decided not to, with why:
+  // the collaborative blame log.
+  rpc RecordConsideredChange(RecordConsideredChangeRequest) returns (RecordConsideredChangeResponse);
+
+  // --- With the agent ---
+
+  // Joins the file's co-editing session: the agent's cursor and selections, the hunks it
+  // proposes, and the running commentary of who is changing what, until the client goes away.
+  rpc WatchCoEdit(WatchCoEditRequest) returns (stream WatchCoEditResponse);
+  // Moves the person's own cursor in the session, so the agent works around them.
+  rpc UpdateCoEditCursor(UpdateCoEditCursorRequest) returns (UpdateCoEditCursorResponse);
+  // Accepts or rejects one hunk an agent proposed; an accepted hunk is applied to the working
+  // copy, a rejected one is withdrawn with the reason given to the agent.
+  rpc DecideAgentHunk(DecideAgentHunkRequest) returns (DecideAgentHunkResponse);
+  // How a file changed over an agent run, edit by edit, each with the reasoning behind it.
+  rpc GetRunTimeline(GetRunTimelineRequest) returns (GetRunTimelineResponse);
+  // Asks about a selection: the question is posted to the thread, and the answer (from a person
+  // or an agent) comes back inline and is kept as a neuron on the code.
+  rpc AskAboutCode(AskAboutCodeRequest) returns (AskAboutCodeResponse);
+  // A plain-English command from the palette ("rename this across the repo and update the
+  // tests") turned into a plan card in the thread for a person to approve.
+  rpc PaletteToPlan(PaletteToPlanRequest) returns (PaletteToPlanResponse);
+  // An Atlas decision or a Blueprint frame turned into a scoped branch, with the files to open.
+  rpc BranchFromSource(BranchFromSourceRequest) returns (BranchFromSourceResponse);
+  // A spoken refactor: the transcript so far in, the diff as it stands back. Called again as the
+  // person keeps talking, with the same session_id, so the diff builds as they speak.
+  rpc VoiceRefactor(VoiceRefactorRequest) returns (VoiceRefactorResponse);
+
+  // --- On the change ---
+
+  // Reviews a change before it is saved or pushed: against the repo's history and prior
+  // incidents, its blast radius, Books, Shield and Spend, and the reviewers asked for
+  // (dream-team, devil's advocate, ghost pairer of a named contributor).
+  rpc ReviewChange(ReviewChangeRequest) returns (ReviewChangeResponse);
+  // Every workspace, channel and deployed product a change would touch, before it is saved.
+  rpc GetBlastRadius(GetBlastRadiusRequest) returns (GetBlastRadiusResponse);
+  // Writes what goes with a change: the commit message from the session's activity, the two
+  // pull request descriptions (for the reviewer, for future-you), one aimed at a named reviewer
+  // from Atlas and thread context, the rollback plan and the on-call runbook entry.
+  rpc DraftChangeDocs(DraftChangeDocsRequest) returns (DraftChangeDocsResponse);
+  // Explains a selection for the reader it is for: a newcomer's walkthrough, or a senior's
+  // tradeoffs and the history that shaped it.
+  rpc ExplainCode(ExplainCodeRequest) returns (ExplainCodeResponse);
+  // Rewrites a review comment to keep its technical content and drop anything personal, before
+  // it is posted. Also reads a commit message's tone and flags a change pushed in a rush.
+  rpc ToneCheck(ToneCheckRequest) returns (ToneCheckResponse);
+  // Neural's standing bets on which pull requests will be reverted, and its track record.
+  rpc GetRevertBets(GetRevertBetsRequest) returns (GetRevertBetsResponse);
+
+  // --- In the sandbox ---
+
+  // Plain-language narration of what the thread's sandbox is doing, beside the terminal, until
+  // the client goes away.
+  rpc NarrateSandbox(NarrateSandboxRequest) returns (stream NarrateSandboxResponse);
+  // A stack trace explained by walking the commits that touched each frame's lines.
+  rpc ExplainStackTrace(ExplainStackTraceRequest) returns (ExplainStackTraceResponse);
+  // Test cases proposed for a function, from how its callers use it or from the shape of its
+  // production traffic.
+  rpc ProposeTests(ProposeTestsRequest) returns (ProposeTestsResponse);
+  // A function's execution across past runs, for the time-travel debugger's slider.
+  rpc GetExecutionHistory(GetExecutionHistoryRequest) returns (GetExecutionHistoryResponse);
+  // A parallel sandbox beside the thread's: a second opinion (another approach to the same
+  // function, run side by side), a load ghost (the code against tomorrow's expected load) or a
+  // what-if (a sketch of the alternate design's diff).
+  rpc StartVariantSandbox(StartVariantSandboxRequest) returns (StartVariantSandboxResponse);
+  rpc GetVariantSandbox(GetVariantSandboxRequest) returns (GetVariantSandboxResponse);
+  // Merge conflicts resolved from both authors' intent (their messages about the change), not
+  // their text, and conflicts predicted before either branch is pushed.
+  rpc ResolveConflicts(ResolveConflictsRequest) returns (ResolveConflictsResponse);
+  rpc PredictConflicts(PredictConflictsRequest) returns (PredictConflictsResponse);
+  // Logic in this change that someone already wrote in another repository the Channel reaches,
+  // and failure patterns seen across workspaces (anonymized) that this code repeats.
+  rpc FindSimilarCode(FindSimilarCodeRequest) returns (FindSimilarCodeResponse);
+  // The forecast for the repository's dependencies: which are about to break the build, from
+  // their own open issues and release candidates.
+  rpc GetDependencyWeather(GetDependencyWeatherRequest) returns (GetDependencyWeatherResponse);
+  // The living architecture diagram, redrawn from the working copy as it is now.
+  rpc GetArchitecture(GetArchitectureRequest) returns (GetArchitectureResponse);
+  // Org-level undo: every downstream effect of a change (a deployed config, a page that
+  // describes the old behaviour, a Books entry tied to it), planned, then undone on approval.
+  rpc PlanOrgUndo(PlanOrgUndoRequest) returns (PlanOrgUndoResponse);
+  rpc ApplyOrgUndo(ApplyOrgUndoRequest) returns (ApplyOrgUndoResponse);
+}
+
+// Where something Neural says came from, for the editor to link.
+message InsightSource {
+  string kind = 1; // "neuron" | "commit" | "pull_request" | "incident" | "thread" | "page" | "infra" | "books" | "shield" | "spend" | "guardrail" | "run"
+  string ref = 2; // its id: a sha, a pull request number, a page id, a run id
+  string title = 3;
+  string url = 4;
+}
+
+enum InsightKind {
+  INSIGHT_KIND_UNSPECIFIED = 0;
+  INSIGHT_KIND_KNOWLEDGE = 1; // a neuron on these lines
+  INSIGHT_KIND_BROKE_PROD = 2; // these lines took production down before
+  INSIGHT_KIND_REGRET = 3; // how often code like this was reverted, across workspaces
+  INSIGHT_KIND_PROD_ERRORS = 4; // live error rate of the lines, from production
+  INSIGHT_KIND_COST = 5; // live production cost of the function
+  INSIGHT_KIND_BOOKS = 6; // a billing path with past invoice bugs
+  INSIGHT_KIND_SHIELD = 7; // a security control these lines hold up
+  INSIGHT_KIND_SPEND = 8; // what the agent run writing this is costing
+  INSIGHT_KIND_FORGETTING = 9; // the reader has not touched this in a long while
+  INSIGHT_KIND_CONSIDERED = 10; // someone considered changing this and decided not to
+  INSIGHT_KIND_GUARDRAIL = 11; // a guardrail would refuse this
+  INSIGHT_KIND_FAILURE_PATTERN = 12; // a failure seen across workspaces, anonymized
+  INSIGHT_KIND_DEPENDENCY = 13; // a dependency about to break the build
+}
+
+enum InsightSeverity {
+  INSIGHT_SEVERITY_UNSPECIFIED = 0;
+  INSIGHT_SEVERITY_INFO = 1;
+  INSIGHT_SEVERITY_WARNING = 2;
+  INSIGHT_SEVERITY_ERROR = 3;
+}
+
+// One thing Neural says about a range of lines.
+message LineInsight {
+  InsightKind kind = 1;
+  InsightSeverity severity = 2;
+  int32 start_line = 3; // 1-based, inclusive
+  int32 end_line = 4;
+  string title = 5; // one line, for the gutter's hover
+  string body = 6; // markdown
+  // 0..1 for the heat maps (regret, prod errors, forgetting); 0 when the kind has none.
+  double score = 7;
+  // The measured value behind the score, in the unit named ("errors/min", "usd/day", "days").
+  double value = 8;
+  string unit = 9;
+  repeated InsightSource sources = 10;
+}
+
+message GetLineInsightsRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string path = 4;
+  repeated InsightKind kinds = 5;
+  // Unsaved content to read instead of the ref's, so hints follow the person's edits.
+  bytes content = 6;
+}
+message GetLineInsightsResponse {
+  repeated LineInsight insights = 1;
+  string sha = 2; // the commit read
+  string status = 3; // "ok" | "partial" (a source could not be read; reason says which)
+  string reason = 4;
+}
+
+message HoverKnowledgeRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string path = 4;
+  int32 line = 5;
+  int32 column = 6;
+  string symbol = 7; // the word under the cursor, as the editor sees it
+}
+message HoverKnowledgeResponse {
+  string markdown = 1; // empty when Neural knows nothing worth saying
+  string last_changed_by = 2;
+  string last_change_sha = 3;
+  string last_change_why = 4;
+  int32 pull_request = 5;
+  repeated InsightSource sources = 6;
+}
+
+message BiographyEntry {
+  google.protobuf.Timestamp at = 1;
+  string who = 2; // a person's name or an agent's
+  bool agent = 3;
+  string what = 4; // one line: what changed
+  string why = 5;
+  string broke = 6; // what broke after it, if anything
+  repeated InsightSource sources = 7;
+}
+
+message GetFileBiographyRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string path = 4;
+  int32 limit = 5;
+}
+message GetFileBiographyResponse {
+  string summary = 1; // the file's story in a paragraph
+  repeated BiographyEntry entries = 2;
+}
+
+message GuardrailFinding {
+  string guardrail_id = 1;
+  string rule = 2; // the guardrail as written
+  int32 start_line = 3;
+  int32 end_line = 4;
+  int32 start_column = 5;
+  int32 end_column = 6;
+  string message = 7;
+  InsightSeverity severity = 8;
+}
+
+message LintGuardrailsRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string path = 3;
+  bytes content = 4;
+}
+message LintGuardrailsResponse {
+  repeated GuardrailFinding findings = 1;
+}
+
+message InfraLogLine {
+  google.protobuf.Timestamp at = 1;
+  string level = 2;
+  string text = 3;
+}
+
+message GetInfraLensRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string path = 4;
+  string symbol = 5; // the handler, query or function
+  int32 line = 6;
+}
+message GetInfraLensResponse {
+  string connection = 1; // the infrastructure connection read
+  string resource = 2; // what the symbol maps to there (a route, a log group, a query)
+  double requests_per_minute = 3;
+  double error_rate = 4; // 0..1 over the last hour
+  double cost_usd_per_day = 5;
+  repeated InfraLogLine logs = 6; // the newest, at most 50
+  string status = 7; // "ok" | "unmapped" | "no_connection"
+  string reason = 8;
+}
+
+message RecordConsideredChangeRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string path = 3;
+  int32 start_line = 4;
+  int32 end_line = 5;
+  string why = 6; // why it was left as it is
+  string run_id = 7; // set when an agent considered it
+}
+message RecordConsideredChangeResponse {
+  string id = 1;
+}
+
+// One cursor in a co-editing session.
+message CoEditCursor {
+  string who = 1;
+  bool agent = 2;
+  string run_id = 3;
+  int32 line = 4;
+  int32 column = 5;
+  int32 selection_end_line = 6;
+  int32 selection_end_column = 7;
+}
+
+// A hunk an agent proposes in a file a person has open.
+message AgentHunk {
+  string id = 1;
+  string run_id = 2;
+  string path = 3;
+  int32 start_line = 4; // in the person's working copy
+  int32 end_line = 5;
+  string patch = 6; // unified diff
+  string why = 7;
+  string state = 8; // "proposed" | "accepted" | "rejected" | "superseded"
+}
+
+message WatchCoEditRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string path = 4;
+}
+message WatchCoEditResponse {
+  oneof event {
+    CoEditCursor cursor = 1;
+    AgentHunk hunk = 2;
+    // One line of the running commentary: who is changing what, so neither clobbers the other.
+    string commentary = 3;
+    // The cursor of who left.
+    string left = 4;
+  }
+}
+
+message UpdateCoEditCursorRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string path = 4;
+  CoEditCursor cursor = 5;
+}
+message UpdateCoEditCursorResponse {}
+
+message DecideAgentHunkRequest {
+  string channel_id = 1;
+  string hunk_id = 2;
+  bool accept = 3;
+  string reason = 4; // for a rejection, told to the agent
+}
+message DecideAgentHunkResponse {
+  AgentHunk hunk = 1;
+}
+
+message TimelineEdit {
+  google.protobuf.Timestamp at = 1;
+  int32 seq = 2;
+  string patch = 3; // the edit, as unified diff against the step before
+  string reasoning = 4; // what the agent was thinking when it made it
+  string tool = 5; // the tool call that made it
+}
+
+message GetRunTimelineRequest {
+  string channel_id = 1;
+  string run_id = 2;
+  string path = 3; // empty for every file the run changed
+}
+message GetRunTimelineResponse {
+  repeated TimelineEdit edits = 1;
+  repeated string paths = 2;
+}
+
+message AskAboutCodeRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string path = 4;
+  int32 start_line = 5;
+  int32 end_line = 6;
+  string question = 7;
+}
+message AskAboutCodeResponse {
+  string message_id = 1; // the question, posted in the thread
+  string thread_id = 2;
+}
+
+message PaletteToPlanRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string command = 4;
+  repeated string open_paths = 5; // what the person has open, as context
+}
+message PaletteToPlanResponse {
+  string run_id = 1; // the run that writes the plan card
+  string thread_id = 2;
+}
+
+enum BranchSource {
+  BRANCH_SOURCE_UNSPECIFIED = 0;
+  BRANCH_SOURCE_ATLAS_DECISION = 1;
+  BRANCH_SOURCE_BLUEPRINT_FRAME = 2;
+}
+
+message BranchFromSourceRequest {
+  string channel_id = 1;
+  string repo = 2;
+  BranchSource source = 3;
+  string source_id = 4; // the page block or the board frame
+  string board_id = 5; // for a frame
+}
+message BranchFromSourceResponse {
+  string branch = 1;
+  repeated string open_paths = 2;
+  string sha = 3; // the scaffold commit, empty when nothing was written
+}
+
+message VoiceRefactorRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string path = 4;
+  string session_id = 5; // empty starts one
+  string transcript = 6; // everything said so far
+  bytes content = 7; // the file as it is in the editor
+}
+message VoiceRefactorResponse {
+  string session_id = 1;
+  string patch = 2; // the whole diff as it stands now
+  string summary = 3;
+}
+
+enum ReviewerKind {
+  REVIEWER_KIND_UNSPECIFIED = 0;
+  REVIEWER_KIND_HISTORY = 1; // against the repo's history and prior incidents
+  REVIEWER_KIND_DREAM_TEAM = 2; // a synthetic reviewer from whoever best catches this class of bug
+  REVIEWER_KIND_DEVILS_ADVOCATE = 3; // argues the other side of the design on purpose
+  REVIEWER_KIND_GHOST_PAIRER = 4; // reviews as a named contributor would, from their history
+  REVIEWER_KIND_BOOKS = 5;
+  REVIEWER_KIND_SHIELD = 6;
+  REVIEWER_KIND_SPEND = 7;
+}
+
+message ReviewFinding {
+  ReviewerKind reviewer = 1;
+  InsightSeverity severity = 2;
+  string path = 3;
+  int32 start_line = 4;
+  int32 end_line = 5;
+  string title = 6;
+  string body = 7; // markdown
+  string suggestion = 8; // a replacement patch, when there is one
+  repeated InsightSource sources = 9;
+}
+
+message ReviewChangeRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string base = 3;
+  string head = 4; // a ref, or empty with patch set for unsaved work
+  string patch = 5;
+  repeated ReviewerKind reviewers = 6; // empty is every reviewer
+  string contributor = 7; // for the ghost pairer: whose eyes
+}
+message ReviewChangeResponse {
+  repeated ReviewFinding findings = 1;
+  string summary = 2;
+}
+
+message BlastTarget {
+  string kind = 1; // "workspace" | "channel" | "product" | "repo" | "page" | "books"
+  string id = 2;
+  string name = 3;
+  string why = 4; // the path from the change to it
+}
+
+message GetBlastRadiusRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string patch = 4;
+}
+message GetBlastRadiusResponse {
+  repeated BlastTarget targets = 1;
+}
+
+enum ChangeDocKind {
+  CHANGE_DOC_KIND_UNSPECIFIED = 0;
+  CHANGE_DOC_KIND_COMMIT_MESSAGE = 1; // from the session's activity, not the final diff
+  CHANGE_DOC_KIND_PR_FOR_REVIEWER = 2;
+  CHANGE_DOC_KIND_PR_FOR_FUTURE = 3;
+  CHANGE_DOC_KIND_PR_FOR_NAMED_REVIEWER = 4; // from Atlas and thread context, for one reviewer
+  CHANGE_DOC_KIND_ROLLBACK_PLAN = 5;
+  CHANGE_DOC_KIND_RUNBOOK_ENTRY = 6;
+}
+
+message ChangeDoc {
+  ChangeDocKind kind = 1;
+  string title = 2;
+  string body = 3; // markdown
+  repeated InsightSource sources = 4;
+}
+
+// What the person did in the session, for a commit message written from intent.
+message SessionActivity {
+  repeated string opened_paths = 1;
+  repeated string searches = 2;
+  repeated string commands = 3; // palette and terminal commands
+  int32 keystrokes = 4;
+  int32 seconds = 5;
+}
+
+message DraftChangeDocsRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string base = 3;
+  string head = 4;
+  string patch = 5;
+  repeated ChangeDocKind kinds = 6;
+  SessionActivity activity = 7;
+  string reviewer = 8; // for CHANGE_DOC_KIND_PR_FOR_NAMED_REVIEWER
+}
+message DraftChangeDocsResponse {
+  repeated ChangeDoc docs = 1;
+}
+
+enum Audience {
+  AUDIENCE_UNSPECIFIED = 0; // read from the person's history with this code
+  AUDIENCE_NEWCOMER = 1;
+  AUDIENCE_SENIOR = 2;
+}
+
+message ExplainCodeRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string path = 4;
+  int32 start_line = 5;
+  int32 end_line = 6;
+  Audience audience = 7;
+}
+message ExplainCodeResponse {
+  string markdown = 1;
+  Audience audience = 2; // the one written for
+  repeated InsightSource sources = 3;
+}
+
+message ToneCheckRequest {
+  string channel_id = 1;
+  string text = 2;
+  string kind = 3; // "review_comment" | "commit_message"
+}
+message ToneCheckResponse {
+  string rewritten = 1; // a review comment, kept technical; empty when nothing needed changing
+  bool rushed = 2; // a commit message that reads as pushed in frustration or a hurry
+  string note = 3;
+}
+
+message RevertBet {
+  string repo = 1;
+  int32 pull_request = 2;
+  double probability = 3; // that it is reverted within 30 days
+  google.protobuf.Timestamp placed_at = 4;
+  string outcome = 5; // "open" | "reverted" | "kept"
+  string why = 6;
+}
+
+message GetRevertBetsRequest {
+  string channel_id = 1;
+  string repo = 2; // empty for every repo the Channel reaches
+  int32 limit = 3;
+}
+message GetRevertBetsResponse {
+  repeated RevertBet bets = 1;
+  int32 settled = 2;
+  // Brier score of the settled bets, 0 (perfect) .. 1.
+  double brier = 3;
+}
+
+message NarrateSandboxRequest {
+  string channel_id = 1;
+}
+message NarrateSandboxResponse {
+  google.protobuf.Timestamp at = 1;
+  string line = 2; // what the sandbox is doing, in a sentence
+  string terminal_id = 3; // the terminal it is about, if one
+}
+
+message StackFrameStory {
+  string path = 1;
+  int32 line = 2;
+  string function = 3;
+  string commit_sha = 4; // the commit that last changed the line
+  string commit_why = 5;
+  string explanation = 6;
+}
+
+message ExplainStackTraceRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string trace = 4;
+}
+message ExplainStackTraceResponse {
+  string summary = 1;
+  repeated StackFrameStory frames = 2;
+  string likely_cause_sha = 3;
+}
+
+enum TestSource {
+  TEST_SOURCE_UNSPECIFIED = 0;
+  TEST_SOURCE_CALLERS = 1; // from how the function's callers use it
+  TEST_SOURCE_TRAFFIC = 2; // from the shape of its production traffic
+}
+
+message ProposedTest {
+  string path = 1; // the test file it belongs in
+  string name = 2;
+  string code = 3;
+  string why = 4; // the caller or the traffic it came from
+  TestSource source = 5;
+}
+
+message ProposeTestsRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string path = 4;
+  string symbol = 5;
+  repeated TestSource sources = 6;
+}
+message ProposeTestsResponse {
+  repeated ProposedTest tests = 1;
+}
+
+message ExecutionSample {
+  string run_id = 1;
+  google.protobuf.Timestamp at = 2;
+  string args_json = 3;
+  string result_json = 4;
+  string error = 5;
+  int32 duration_ms = 6;
+  // Values of locals at each line, for scrubbing: line -> JSON.
+  map<int32, string> locals = 7;
+}
+
+message GetExecutionHistoryRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string path = 3;
+  string symbol = 4;
+  int32 limit = 5;
+}
+message GetExecutionHistoryResponse {
+  repeated ExecutionSample samples = 1;
+}
+
+enum VariantKind {
+  VARIANT_KIND_UNSPECIFIED = 0;
+  VARIANT_KIND_SECOND_OPINION = 1;
+  VARIANT_KIND_LOAD_GHOST = 2;
+  VARIANT_KIND_WHAT_IF = 3;
+}
+
+message VariantSandbox {
+  string id = 1;
+  VariantKind kind = 2;
+  string state = 3; // "starting" | "running" | "done" | "failed"
+  string prompt = 4; // the approach or the what-if asked for
+  string patch = 5; // the alternate code
+  string report = 6; // markdown: how it behaved beside the original
+  string preview_url = 7;
+  string reason = 8;
+}
+
+message StartVariantSandboxRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  VariantKind kind = 4;
+  string path = 5;
+  string symbol = 6;
+  string prompt = 7; // "a queue instead of a lock"; for a load ghost, the load to expect
+}
+message StartVariantSandboxResponse {
+  VariantSandbox variant = 1;
+}
+
+message GetVariantSandboxRequest {
+  string channel_id = 1;
+  string id = 2;
+}
+message GetVariantSandboxResponse {
+  VariantSandbox variant = 1;
+}
+
+message ConflictResolution {
+  string path = 1;
+  string merged = 2; // the file as resolved
+  string reasoning = 3; // whose intent won where, and from which message
+  repeated InsightSource sources = 4;
+}
+
+message ResolveConflictsRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string base = 3;
+  string ours = 4;
+  string theirs = 5;
+}
+message ResolveConflictsResponse {
+  repeated ConflictResolution resolutions = 1;
+  repeated string unresolved = 2; // paths left for a person
+}
+
+message PredictedConflict {
+  string path = 1;
+  int32 start_line = 2;
+  int32 end_line = 3;
+  string other_who = 4;
+  string other_branch = 5;
+  string why = 6;
+}
+
+message PredictConflictsRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string patch = 4; // unpushed work
+}
+message PredictConflictsResponse {
+  repeated PredictedConflict conflicts = 1;
+}
+
+message SimilarCode {
+  string repo = 1; // empty for a cross-workspace pattern, which never names its source
+  string path = 2;
+  int32 start_line = 3;
+  int32 end_line = 4;
+  double similarity = 5; // 0..1
+  string note = 6;
+  bool failure_pattern = 7; // a pattern that failed elsewhere, anonymized
+}
+
+message FindSimilarCodeRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string path = 4;
+  bytes content = 5;
+  bool include_failure_patterns = 6;
+}
+message FindSimilarCodeResponse {
+  repeated SimilarCode matches = 1;
+}
+
+message DependencyForecast {
+  string name = 1;
+  string current = 2;
+  string next = 3; // the release candidate or the next version
+  double break_probability = 4;
+  string why = 5; // the open issues or changes behind it
+  repeated InsightSource sources = 6;
+}
+
+message GetDependencyWeatherRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+}
+message GetDependencyWeatherResponse {
+  repeated DependencyForecast forecasts = 1;
+  google.protobuf.Timestamp read_at = 2;
+}
+
+message ArchitectureNode {
+  string id = 1;
+  string label = 2;
+  string kind = 3; // "service" | "module" | "database" | "queue" | "external"
+  repeated string paths = 4;
+  bool changed = 5; // touched by the working copy's changes
+}
+
+message ArchitectureEdge {
+  string from = 1;
+  string to = 2;
+  string label = 3;
+}
+
+message GetArchitectureRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string patch = 4; // the unsaved changes to draw over the ref
+}
+message GetArchitectureResponse {
+  repeated ArchitectureNode nodes = 1;
+  repeated ArchitectureEdge edges = 2;
+  string sha = 3;
+}
+
+message UndoStep {
+  string kind = 1; // "revert_commit" | "redeploy" | "restore_config" | "edit_page" | "reverse_books_entry"
+  string target = 2;
+  string description = 3;
+  string state = 4; // "planned" | "done" | "failed" | "skipped"
+  string reason = 5;
+}
+
+message PlanOrgUndoRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string sha = 3; // the change to undo, merged or not
+}
+message PlanOrgUndoResponse {
+  string plan_id = 1;
+  repeated UndoStep steps = 2;
+}
+
+message ApplyOrgUndoRequest {
+  string channel_id = 1;
+  string plan_id = 2;
+}
+message ApplyOrgUndoResponse {
+  repeated UndoStep steps = 1;
+  // Steps a person must approve (a deploy, a Books entry) go to the thread as approvals.
+  string thread_id = 2;
+}

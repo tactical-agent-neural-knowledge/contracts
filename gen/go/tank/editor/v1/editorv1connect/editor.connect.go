@@ -72,6 +72,15 @@ const (
 	// EditorServiceWriteTerminalProcedure is the fully-qualified name of the EditorService's
 	// WriteTerminal RPC.
 	EditorServiceWriteTerminalProcedure = "/tank.editor.v1.EditorService/WriteTerminal"
+	// EditorServiceListSandboxToolsProcedure is the fully-qualified name of the EditorService's
+	// ListSandboxTools RPC.
+	EditorServiceListSandboxToolsProcedure = "/tank.editor.v1.EditorService/ListSandboxTools"
+	// EditorServiceOpenToolSessionProcedure is the fully-qualified name of the EditorService's
+	// OpenToolSession RPC.
+	EditorServiceOpenToolSessionProcedure = "/tank.editor.v1.EditorService/OpenToolSession"
+	// EditorServiceSendToolMessageProcedure is the fully-qualified name of the EditorService's
+	// SendToolMessage RPC.
+	EditorServiceSendToolMessageProcedure = "/tank.editor.v1.EditorService/SendToolMessage"
 )
 
 // EditorServiceClient is a client for the tank.editor.v1.EditorService service.
@@ -107,6 +116,14 @@ type EditorServiceClient interface {
 	OpenTerminal(context.Context, *connect.Request[v1.OpenTerminalRequest]) (*connect.ServerStreamForClient[v1.OpenTerminalResponse], error)
 	// Keys typed into a terminal, or its new size.
 	WriteTerminal(context.Context, *connect.Request[v1.WriteTerminalRequest]) (*connect.Response[v1.WriteTerminalResponse], error)
+	// The language servers and debug adapters the sandbox can run for its repository.
+	ListSandboxTools(context.Context, *connect.Request[v1.ListSandboxToolsRequest]) (*connect.Response[v1.ListSandboxToolsResponse], error)
+	// A language server (LSP) or debug adapter (DAP) in the sandbox: its JSON-RPC messages as
+	// they come, one per response. The first names the session and says whether it started;
+	// opening with that name again re-attaches to it.
+	OpenToolSession(context.Context, *connect.Request[v1.OpenToolSessionRequest]) (*connect.ServerStreamForClient[v1.OpenToolSessionResponse], error)
+	// One JSON-RPC message to a tool session.
+	SendToolMessage(context.Context, *connect.Request[v1.SendToolMessageRequest]) (*connect.Response[v1.SendToolMessageResponse], error)
 }
 
 // NewEditorServiceClient constructs a client for the tank.editor.v1.EditorService service. By
@@ -210,26 +227,47 @@ func NewEditorServiceClient(httpClient connect.HTTPClient, baseURL string, opts 
 			connect.WithSchema(editorServiceMethods.ByName("WriteTerminal")),
 			connect.WithClientOptions(opts...),
 		),
+		listSandboxTools: connect.NewClient[v1.ListSandboxToolsRequest, v1.ListSandboxToolsResponse](
+			httpClient,
+			baseURL+EditorServiceListSandboxToolsProcedure,
+			connect.WithSchema(editorServiceMethods.ByName("ListSandboxTools")),
+			connect.WithClientOptions(opts...),
+		),
+		openToolSession: connect.NewClient[v1.OpenToolSessionRequest, v1.OpenToolSessionResponse](
+			httpClient,
+			baseURL+EditorServiceOpenToolSessionProcedure,
+			connect.WithSchema(editorServiceMethods.ByName("OpenToolSession")),
+			connect.WithClientOptions(opts...),
+		),
+		sendToolMessage: connect.NewClient[v1.SendToolMessageRequest, v1.SendToolMessageResponse](
+			httpClient,
+			baseURL+EditorServiceSendToolMessageProcedure,
+			connect.WithSchema(editorServiceMethods.ByName("SendToolMessage")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // editorServiceClient implements EditorServiceClient.
 type editorServiceClient struct {
-	listRepos       *connect.Client[v1.ListReposRequest, v1.ListReposResponse]
-	listBranches    *connect.Client[v1.ListBranchesRequest, v1.ListBranchesResponse]
-	listFiles       *connect.Client[v1.ListFilesRequest, v1.ListFilesResponse]
-	readFile        *connect.Client[v1.ReadFileRequest, v1.ReadFileResponse]
-	searchCode      *connect.Client[v1.SearchCodeRequest, v1.SearchCodeResponse]
-	saveFiles       *connect.Client[v1.SaveFilesRequest, v1.SaveFilesResponse]
-	compare         *connect.Client[v1.CompareRequest, v1.CompareResponse]
-	listCommits     *connect.Client[v1.ListCommitsRequest, v1.ListCommitsResponse]
-	blame           *connect.Client[v1.BlameRequest, v1.BlameResponse]
-	openPullRequest *connect.Client[v1.OpenPullRequestRequest, v1.OpenPullRequestResponse]
-	openSandbox     *connect.Client[v1.OpenSandboxRequest, v1.OpenSandboxResponse]
-	getSandbox      *connect.Client[v1.GetSandboxRequest, v1.GetSandboxResponse]
-	stopSandbox     *connect.Client[v1.StopSandboxRequest, v1.StopSandboxResponse]
-	openTerminal    *connect.Client[v1.OpenTerminalRequest, v1.OpenTerminalResponse]
-	writeTerminal   *connect.Client[v1.WriteTerminalRequest, v1.WriteTerminalResponse]
+	listRepos        *connect.Client[v1.ListReposRequest, v1.ListReposResponse]
+	listBranches     *connect.Client[v1.ListBranchesRequest, v1.ListBranchesResponse]
+	listFiles        *connect.Client[v1.ListFilesRequest, v1.ListFilesResponse]
+	readFile         *connect.Client[v1.ReadFileRequest, v1.ReadFileResponse]
+	searchCode       *connect.Client[v1.SearchCodeRequest, v1.SearchCodeResponse]
+	saveFiles        *connect.Client[v1.SaveFilesRequest, v1.SaveFilesResponse]
+	compare          *connect.Client[v1.CompareRequest, v1.CompareResponse]
+	listCommits      *connect.Client[v1.ListCommitsRequest, v1.ListCommitsResponse]
+	blame            *connect.Client[v1.BlameRequest, v1.BlameResponse]
+	openPullRequest  *connect.Client[v1.OpenPullRequestRequest, v1.OpenPullRequestResponse]
+	openSandbox      *connect.Client[v1.OpenSandboxRequest, v1.OpenSandboxResponse]
+	getSandbox       *connect.Client[v1.GetSandboxRequest, v1.GetSandboxResponse]
+	stopSandbox      *connect.Client[v1.StopSandboxRequest, v1.StopSandboxResponse]
+	openTerminal     *connect.Client[v1.OpenTerminalRequest, v1.OpenTerminalResponse]
+	writeTerminal    *connect.Client[v1.WriteTerminalRequest, v1.WriteTerminalResponse]
+	listSandboxTools *connect.Client[v1.ListSandboxToolsRequest, v1.ListSandboxToolsResponse]
+	openToolSession  *connect.Client[v1.OpenToolSessionRequest, v1.OpenToolSessionResponse]
+	sendToolMessage  *connect.Client[v1.SendToolMessageRequest, v1.SendToolMessageResponse]
 }
 
 // ListRepos calls tank.editor.v1.EditorService.ListRepos.
@@ -307,6 +345,21 @@ func (c *editorServiceClient) WriteTerminal(ctx context.Context, req *connect.Re
 	return c.writeTerminal.CallUnary(ctx, req)
 }
 
+// ListSandboxTools calls tank.editor.v1.EditorService.ListSandboxTools.
+func (c *editorServiceClient) ListSandboxTools(ctx context.Context, req *connect.Request[v1.ListSandboxToolsRequest]) (*connect.Response[v1.ListSandboxToolsResponse], error) {
+	return c.listSandboxTools.CallUnary(ctx, req)
+}
+
+// OpenToolSession calls tank.editor.v1.EditorService.OpenToolSession.
+func (c *editorServiceClient) OpenToolSession(ctx context.Context, req *connect.Request[v1.OpenToolSessionRequest]) (*connect.ServerStreamForClient[v1.OpenToolSessionResponse], error) {
+	return c.openToolSession.CallServerStream(ctx, req)
+}
+
+// SendToolMessage calls tank.editor.v1.EditorService.SendToolMessage.
+func (c *editorServiceClient) SendToolMessage(ctx context.Context, req *connect.Request[v1.SendToolMessageRequest]) (*connect.Response[v1.SendToolMessageResponse], error) {
+	return c.sendToolMessage.CallUnary(ctx, req)
+}
+
 // EditorServiceHandler is an implementation of the tank.editor.v1.EditorService service.
 type EditorServiceHandler interface {
 	// The repositories this Channel may open in the editor, its bound one first.
@@ -340,6 +393,14 @@ type EditorServiceHandler interface {
 	OpenTerminal(context.Context, *connect.Request[v1.OpenTerminalRequest], *connect.ServerStream[v1.OpenTerminalResponse]) error
 	// Keys typed into a terminal, or its new size.
 	WriteTerminal(context.Context, *connect.Request[v1.WriteTerminalRequest]) (*connect.Response[v1.WriteTerminalResponse], error)
+	// The language servers and debug adapters the sandbox can run for its repository.
+	ListSandboxTools(context.Context, *connect.Request[v1.ListSandboxToolsRequest]) (*connect.Response[v1.ListSandboxToolsResponse], error)
+	// A language server (LSP) or debug adapter (DAP) in the sandbox: its JSON-RPC messages as
+	// they come, one per response. The first names the session and says whether it started;
+	// opening with that name again re-attaches to it.
+	OpenToolSession(context.Context, *connect.Request[v1.OpenToolSessionRequest], *connect.ServerStream[v1.OpenToolSessionResponse]) error
+	// One JSON-RPC message to a tool session.
+	SendToolMessage(context.Context, *connect.Request[v1.SendToolMessageRequest]) (*connect.Response[v1.SendToolMessageResponse], error)
 }
 
 // NewEditorServiceHandler builds an HTTP handler from the service implementation. It returns the
@@ -439,6 +500,24 @@ func NewEditorServiceHandler(svc EditorServiceHandler, opts ...connect.HandlerOp
 		connect.WithSchema(editorServiceMethods.ByName("WriteTerminal")),
 		connect.WithHandlerOptions(opts...),
 	)
+	editorServiceListSandboxToolsHandler := connect.NewUnaryHandler(
+		EditorServiceListSandboxToolsProcedure,
+		svc.ListSandboxTools,
+		connect.WithSchema(editorServiceMethods.ByName("ListSandboxTools")),
+		connect.WithHandlerOptions(opts...),
+	)
+	editorServiceOpenToolSessionHandler := connect.NewServerStreamHandler(
+		EditorServiceOpenToolSessionProcedure,
+		svc.OpenToolSession,
+		connect.WithSchema(editorServiceMethods.ByName("OpenToolSession")),
+		connect.WithHandlerOptions(opts...),
+	)
+	editorServiceSendToolMessageHandler := connect.NewUnaryHandler(
+		EditorServiceSendToolMessageProcedure,
+		svc.SendToolMessage,
+		connect.WithSchema(editorServiceMethods.ByName("SendToolMessage")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.editor.v1.EditorService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case EditorServiceListReposProcedure:
@@ -471,6 +550,12 @@ func NewEditorServiceHandler(svc EditorServiceHandler, opts ...connect.HandlerOp
 			editorServiceOpenTerminalHandler.ServeHTTP(w, r)
 		case EditorServiceWriteTerminalProcedure:
 			editorServiceWriteTerminalHandler.ServeHTTP(w, r)
+		case EditorServiceListSandboxToolsProcedure:
+			editorServiceListSandboxToolsHandler.ServeHTTP(w, r)
+		case EditorServiceOpenToolSessionProcedure:
+			editorServiceOpenToolSessionHandler.ServeHTTP(w, r)
+		case EditorServiceSendToolMessageProcedure:
+			editorServiceSendToolMessageHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -538,4 +623,16 @@ func (UnimplementedEditorServiceHandler) OpenTerminal(context.Context, *connect.
 
 func (UnimplementedEditorServiceHandler) WriteTerminal(context.Context, *connect.Request[v1.WriteTerminalRequest]) (*connect.Response[v1.WriteTerminalResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.editor.v1.EditorService.WriteTerminal is not implemented"))
+}
+
+func (UnimplementedEditorServiceHandler) ListSandboxTools(context.Context, *connect.Request[v1.ListSandboxToolsRequest]) (*connect.Response[v1.ListSandboxToolsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.editor.v1.EditorService.ListSandboxTools is not implemented"))
+}
+
+func (UnimplementedEditorServiceHandler) OpenToolSession(context.Context, *connect.Request[v1.OpenToolSessionRequest], *connect.ServerStream[v1.OpenToolSessionResponse]) error {
+	return connect.NewError(connect.CodeUnimplemented, errors.New("tank.editor.v1.EditorService.OpenToolSession is not implemented"))
+}
+
+func (UnimplementedEditorServiceHandler) SendToolMessage(context.Context, *connect.Request[v1.SendToolMessageRequest]) (*connect.Response[v1.SendToolMessageResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.editor.v1.EditorService.SendToolMessage is not implemented"))
 }
