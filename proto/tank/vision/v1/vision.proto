@@ -95,7 +95,7 @@ enum ReconstructState {
   RECONSTRUCT_STATE_READING = 2;    // Neural is reading the frame
   RECONSTRUCT_STATE_WAKING = 3;     // the GPU was asleep
   RECONSTRUCT_STATE_SEGMENTING = 4; // cutting the subject out
-  RECONSTRUCT_STATE_BUILDING = 5;   // the shape and its texture
+  RECONSTRUCT_STATE_BUILDING = 5;   // the shape and its texture (draft_model_file_id once the shape is made)
   RECONSTRUCT_STATE_FINISHING = 6;  // scale, ground, size, turntable
   RECONSTRUCT_STATE_DONE = 7;
   RECONSTRUCT_STATE_FAILED = 8;
@@ -135,6 +135,10 @@ message Reconstruction {
   // The enclosed volume; zero when the mesh is not closed (watertight false).
   double volume_m3 = 20;
   bool watertight = 21;
+  // A quick model, the same shape with a lighter texture, ready seconds after the shape is
+  // made and shown while the full model is still baking. Empty before then, and once the job
+  // is done (model_file_id replaces it) or when the builder made none.
+  string draft_model_file_id = 22;
 }
 
 message GetReconstructionRequest {
