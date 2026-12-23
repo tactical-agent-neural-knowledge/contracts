@@ -2207,6 +2207,11 @@ service ControlService {
   rpc ListEditorSandboxTools(ListEditorSandboxToolsRequest) returns (ListEditorSandboxToolsResponse);
   rpc OpenEditorToolSession(OpenEditorToolSessionRequest) returns (stream OpenEditorToolSessionResponse);
   rpc SendEditorToolMessage(SendEditorToolMessageRequest) returns (SendEditorToolMessageResponse);
+  // What the Code tab's debugger saw stop in one file: each stop's top frame with the values of
+  // its arguments and locals, recorded by the control plane as a debug session's messages pass
+  // through it (stopped, stackTrace, scopes, variables). Kept 30 days, across every session in
+  // the Channel, for the time-travel slider. Empty with a reason when nothing was recorded.
+  rpc ListEditorExecutions(ListEditorExecutionsRequest) returns (ListEditorExecutionsResponse);
   // Builds a branch of a repository the workspace's own installation reaches into a
   // static site served at https://<build_id>.preview.<domain>, for board frames. Queues
   // once per commit; answers with the newest build's state for that commit. Refused for
@@ -2974,6 +2979,35 @@ message SendEditorToolMessageRequest {
   string message = 5;
 }
 message SendEditorToolMessageResponse {}
+
+message ListEditorExecutionsRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  string repo = 3;
+  string path = 4;   // repository-relative
+  string symbol = 5; // the frame's function name; empty = every stop in the file
+  int32 limit = 6;   // newest first; 0 = 50
+}
+message EditorExecution {
+  string session_id = 1; // the debug session the stop was seen in
+  string sandbox_id = 2;
+  string person_id = 3;
+  string branch = 4;
+  string commit_sha = 5;
+  google.protobuf.Timestamp at = 6;
+  string symbol = 7;
+  int32 line = 8;
+  // The frame's arguments scope as a JSON object, when the adapter names one.
+  string args_json = 9;
+  // Values of locals at each line the session stopped on in this frame: line -> JSON object.
+  map<int32, string> locals = 10;
+  string error = 11; // the exception text when the stop was an exception
+}
+message ListEditorExecutionsResponse {
+  repeated EditorExecution executions = 1;
+  string status = 2; // "ok" | "empty" | "denied"
+  string reason = 3;
+}
 
 message OpenRepoPullRequestRequest {
   string workspace_id = 1;

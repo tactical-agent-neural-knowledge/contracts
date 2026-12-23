@@ -597,6 +597,9 @@ const (
 	// ControlServiceSendEditorToolMessageProcedure is the fully-qualified name of the ControlService's
 	// SendEditorToolMessage RPC.
 	ControlServiceSendEditorToolMessageProcedure = "/tank.agentctl.v1.ControlService/SendEditorToolMessage"
+	// ControlServiceListEditorExecutionsProcedure is the fully-qualified name of the ControlService's
+	// ListEditorExecutions RPC.
+	ControlServiceListEditorExecutionsProcedure = "/tank.agentctl.v1.ControlService/ListEditorExecutions"
 	// ControlServiceBuildPreviewProcedure is the fully-qualified name of the ControlService's
 	// BuildPreview RPC.
 	ControlServiceBuildPreviewProcedure = "/tank.agentctl.v1.ControlService/BuildPreview"
@@ -3684,6 +3687,11 @@ type ControlServiceClient interface {
 	ListEditorSandboxTools(context.Context, *connect.Request[v1.ListEditorSandboxToolsRequest]) (*connect.Response[v1.ListEditorSandboxToolsResponse], error)
 	OpenEditorToolSession(context.Context, *connect.Request[v1.OpenEditorToolSessionRequest]) (*connect.ServerStreamForClient[v1.OpenEditorToolSessionResponse], error)
 	SendEditorToolMessage(context.Context, *connect.Request[v1.SendEditorToolMessageRequest]) (*connect.Response[v1.SendEditorToolMessageResponse], error)
+	// What the Code tab's debugger saw stop in one file: each stop's top frame with the values of
+	// its arguments and locals, recorded by the control plane as a debug session's messages pass
+	// through it (stopped, stackTrace, scopes, variables). Kept 30 days, across every session in
+	// the Channel, for the time-travel slider. Empty with a reason when nothing was recorded.
+	ListEditorExecutions(context.Context, *connect.Request[v1.ListEditorExecutionsRequest]) (*connect.Response[v1.ListEditorExecutionsResponse], error)
 	// Builds a branch of a repository the workspace's own installation reaches into a
 	// static site served at https://<build_id>.preview.<domain>, for board frames. Queues
 	// once per commit; answers with the newest build's state for that commit. Refused for
@@ -4252,6 +4260,12 @@ func NewControlServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			connect.WithSchema(controlServiceMethods.ByName("SendEditorToolMessage")),
 			connect.WithClientOptions(opts...),
 		),
+		listEditorExecutions: connect.NewClient[v1.ListEditorExecutionsRequest, v1.ListEditorExecutionsResponse](
+			httpClient,
+			baseURL+ControlServiceListEditorExecutionsProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("ListEditorExecutions")),
+			connect.WithClientOptions(opts...),
+		),
 		buildPreview: connect.NewClient[v1.BuildPreviewRequest, v1.BuildPreviewResponse](
 			httpClient,
 			baseURL+ControlServiceBuildPreviewProcedure,
@@ -4446,6 +4460,7 @@ type controlServiceClient struct {
 	listEditorSandboxTools        *connect.Client[v1.ListEditorSandboxToolsRequest, v1.ListEditorSandboxToolsResponse]
 	openEditorToolSession         *connect.Client[v1.OpenEditorToolSessionRequest, v1.OpenEditorToolSessionResponse]
 	sendEditorToolMessage         *connect.Client[v1.SendEditorToolMessageRequest, v1.SendEditorToolMessageResponse]
+	listEditorExecutions          *connect.Client[v1.ListEditorExecutionsRequest, v1.ListEditorExecutionsResponse]
 	buildPreview                  *connect.Client[v1.BuildPreviewRequest, v1.BuildPreviewResponse]
 	openSetupPullRequest          *connect.Client[v1.OpenSetupPullRequestRequest, v1.OpenSetupPullRequestResponse]
 	readElementAt                 *connect.Client[v1.ReadElementAtRequest, v1.ReadElementAtResponse]
@@ -4900,6 +4915,11 @@ func (c *controlServiceClient) SendEditorToolMessage(ctx context.Context, req *c
 	return c.sendEditorToolMessage.CallUnary(ctx, req)
 }
 
+// ListEditorExecutions calls tank.agentctl.v1.ControlService.ListEditorExecutions.
+func (c *controlServiceClient) ListEditorExecutions(ctx context.Context, req *connect.Request[v1.ListEditorExecutionsRequest]) (*connect.Response[v1.ListEditorExecutionsResponse], error) {
+	return c.listEditorExecutions.CallUnary(ctx, req)
+}
+
 // BuildPreview calls tank.agentctl.v1.ControlService.BuildPreview.
 func (c *controlServiceClient) BuildPreview(ctx context.Context, req *connect.Request[v1.BuildPreviewRequest]) (*connect.Response[v1.BuildPreviewResponse], error) {
 	return c.buildPreview.CallUnary(ctx, req)
@@ -5149,6 +5169,11 @@ type ControlServiceHandler interface {
 	ListEditorSandboxTools(context.Context, *connect.Request[v1.ListEditorSandboxToolsRequest]) (*connect.Response[v1.ListEditorSandboxToolsResponse], error)
 	OpenEditorToolSession(context.Context, *connect.Request[v1.OpenEditorToolSessionRequest], *connect.ServerStream[v1.OpenEditorToolSessionResponse]) error
 	SendEditorToolMessage(context.Context, *connect.Request[v1.SendEditorToolMessageRequest]) (*connect.Response[v1.SendEditorToolMessageResponse], error)
+	// What the Code tab's debugger saw stop in one file: each stop's top frame with the values of
+	// its arguments and locals, recorded by the control plane as a debug session's messages pass
+	// through it (stopped, stackTrace, scopes, variables). Kept 30 days, across every session in
+	// the Channel, for the time-travel slider. Empty with a reason when nothing was recorded.
+	ListEditorExecutions(context.Context, *connect.Request[v1.ListEditorExecutionsRequest]) (*connect.Response[v1.ListEditorExecutionsResponse], error)
 	// Builds a branch of a repository the workspace's own installation reaches into a
 	// static site served at https://<build_id>.preview.<domain>, for board frames. Queues
 	// once per commit; answers with the newest build's state for that commit. Refused for
@@ -5713,6 +5738,12 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 		connect.WithSchema(controlServiceMethods.ByName("SendEditorToolMessage")),
 		connect.WithHandlerOptions(opts...),
 	)
+	controlServiceListEditorExecutionsHandler := connect.NewUnaryHandler(
+		ControlServiceListEditorExecutionsProcedure,
+		svc.ListEditorExecutions,
+		connect.WithSchema(controlServiceMethods.ByName("ListEditorExecutions")),
+		connect.WithHandlerOptions(opts...),
+	)
 	controlServiceBuildPreviewHandler := connect.NewUnaryHandler(
 		ControlServiceBuildPreviewProcedure,
 		svc.BuildPreview,
@@ -5991,6 +6022,8 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 			controlServiceOpenEditorToolSessionHandler.ServeHTTP(w, r)
 		case ControlServiceSendEditorToolMessageProcedure:
 			controlServiceSendEditorToolMessageHandler.ServeHTTP(w, r)
+		case ControlServiceListEditorExecutionsProcedure:
+			controlServiceListEditorExecutionsHandler.ServeHTTP(w, r)
 		case ControlServiceBuildPreviewProcedure:
 			controlServiceBuildPreviewHandler.ServeHTTP(w, r)
 		case ControlServiceOpenSetupPullRequestProcedure:
@@ -6380,6 +6413,10 @@ func (UnimplementedControlServiceHandler) OpenEditorToolSession(context.Context,
 
 func (UnimplementedControlServiceHandler) SendEditorToolMessage(context.Context, *connect.Request[v1.SendEditorToolMessageRequest]) (*connect.Response[v1.SendEditorToolMessageResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.SendEditorToolMessage is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) ListEditorExecutions(context.Context, *connect.Request[v1.ListEditorExecutionsRequest]) (*connect.Response[v1.ListEditorExecutionsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.ListEditorExecutions is not implemented"))
 }
 
 func (UnimplementedControlServiceHandler) BuildPreview(context.Context, *connect.Request[v1.BuildPreviewRequest]) (*connect.Response[v1.BuildPreviewResponse], error) {

@@ -4244,6 +4244,65 @@ class SendEditorToolMessageResponse(_message.Message):
     __slots__ = ()
     def __init__(self) -> None: ...
 
+class ListEditorExecutionsRequest(_message.Message):
+    __slots__ = ("workspace_id", "channel_id", "repo", "path", "symbol", "limit")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    REPO_FIELD_NUMBER: _ClassVar[int]
+    PATH_FIELD_NUMBER: _ClassVar[int]
+    SYMBOL_FIELD_NUMBER: _ClassVar[int]
+    LIMIT_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    channel_id: str
+    repo: str
+    path: str
+    symbol: str
+    limit: int
+    def __init__(self, workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., repo: _Optional[str] = ..., path: _Optional[str] = ..., symbol: _Optional[str] = ..., limit: _Optional[int] = ...) -> None: ...
+
+class EditorExecution(_message.Message):
+    __slots__ = ("session_id", "sandbox_id", "person_id", "branch", "commit_sha", "at", "symbol", "line", "args_json", "locals", "error")
+    class LocalsEntry(_message.Message):
+        __slots__ = ("key", "value")
+        KEY_FIELD_NUMBER: _ClassVar[int]
+        VALUE_FIELD_NUMBER: _ClassVar[int]
+        key: int
+        value: str
+        def __init__(self, key: _Optional[int] = ..., value: _Optional[str] = ...) -> None: ...
+    SESSION_ID_FIELD_NUMBER: _ClassVar[int]
+    SANDBOX_ID_FIELD_NUMBER: _ClassVar[int]
+    PERSON_ID_FIELD_NUMBER: _ClassVar[int]
+    BRANCH_FIELD_NUMBER: _ClassVar[int]
+    COMMIT_SHA_FIELD_NUMBER: _ClassVar[int]
+    AT_FIELD_NUMBER: _ClassVar[int]
+    SYMBOL_FIELD_NUMBER: _ClassVar[int]
+    LINE_FIELD_NUMBER: _ClassVar[int]
+    ARGS_JSON_FIELD_NUMBER: _ClassVar[int]
+    LOCALS_FIELD_NUMBER: _ClassVar[int]
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    session_id: str
+    sandbox_id: str
+    person_id: str
+    branch: str
+    commit_sha: str
+    at: _timestamp_pb2.Timestamp
+    symbol: str
+    line: int
+    args_json: str
+    locals: _containers.ScalarMap[int, str]
+    error: str
+    def __init__(self, session_id: _Optional[str] = ..., sandbox_id: _Optional[str] = ..., person_id: _Optional[str] = ..., branch: _Optional[str] = ..., commit_sha: _Optional[str] = ..., at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., symbol: _Optional[str] = ..., line: _Optional[int] = ..., args_json: _Optional[str] = ..., locals: _Optional[_Mapping[int, str]] = ..., error: _Optional[str] = ...) -> None: ...
+
+class ListEditorExecutionsResponse(_message.Message):
+    __slots__ = ("executions", "status", "reason")
+    EXECUTIONS_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    executions: _containers.RepeatedCompositeFieldContainer[EditorExecution]
+    status: str
+    reason: str
+    def __init__(self, executions: _Optional[_Iterable[_Union[EditorExecution, _Mapping]]] = ..., status: _Optional[str] = ..., reason: _Optional[str] = ...) -> None: ...
+
 class OpenRepoPullRequestRequest(_message.Message):
     __slots__ = ("workspace_id", "repo", "branch", "title", "body")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
