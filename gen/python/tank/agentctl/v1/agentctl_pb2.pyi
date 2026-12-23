@@ -4272,6 +4272,76 @@ class OpenRepoPullRequestResponse(_message.Message):
     reason: str
     def __init__(self, number: _Optional[int] = ..., url: _Optional[str] = ..., existed: bool = ..., status: _Optional[str] = ..., reason: _Optional[str] = ...) -> None: ...
 
+class GetRepoPullRequestRequest(_message.Message):
+    __slots__ = ("workspace_id", "repo", "number")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    REPO_FIELD_NUMBER: _ClassVar[int]
+    NUMBER_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    repo: str
+    number: int
+    def __init__(self, workspace_id: _Optional[str] = ..., repo: _Optional[str] = ..., number: _Optional[int] = ...) -> None: ...
+
+class GetRepoPullRequestResponse(_message.Message):
+    __slots__ = ("title", "base", "head", "head_sha", "state", "url", "status", "reason")
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    BASE_FIELD_NUMBER: _ClassVar[int]
+    HEAD_FIELD_NUMBER: _ClassVar[int]
+    HEAD_SHA_FIELD_NUMBER: _ClassVar[int]
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    URL_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    title: str
+    base: str
+    head: str
+    head_sha: str
+    state: str
+    url: str
+    status: str
+    reason: str
+    def __init__(self, title: _Optional[str] = ..., base: _Optional[str] = ..., head: _Optional[str] = ..., head_sha: _Optional[str] = ..., state: _Optional[str] = ..., url: _Optional[str] = ..., status: _Optional[str] = ..., reason: _Optional[str] = ...) -> None: ...
+
+class RepoReviewLine(_message.Message):
+    __slots__ = ("path", "line", "old", "body")
+    PATH_FIELD_NUMBER: _ClassVar[int]
+    LINE_FIELD_NUMBER: _ClassVar[int]
+    OLD_FIELD_NUMBER: _ClassVar[int]
+    BODY_FIELD_NUMBER: _ClassVar[int]
+    path: str
+    line: int
+    old: bool
+    body: str
+    def __init__(self, path: _Optional[str] = ..., line: _Optional[int] = ..., old: bool = ..., body: _Optional[str] = ...) -> None: ...
+
+class SubmitRepoPullRequestReviewRequest(_message.Message):
+    __slots__ = ("workspace_id", "repo", "number", "event", "body", "comments", "commit_sha")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    REPO_FIELD_NUMBER: _ClassVar[int]
+    NUMBER_FIELD_NUMBER: _ClassVar[int]
+    EVENT_FIELD_NUMBER: _ClassVar[int]
+    BODY_FIELD_NUMBER: _ClassVar[int]
+    COMMENTS_FIELD_NUMBER: _ClassVar[int]
+    COMMIT_SHA_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    repo: str
+    number: int
+    event: str
+    body: str
+    comments: _containers.RepeatedCompositeFieldContainer[RepoReviewLine]
+    commit_sha: str
+    def __init__(self, workspace_id: _Optional[str] = ..., repo: _Optional[str] = ..., number: _Optional[int] = ..., event: _Optional[str] = ..., body: _Optional[str] = ..., comments: _Optional[_Iterable[_Union[RepoReviewLine, _Mapping]]] = ..., commit_sha: _Optional[str] = ...) -> None: ...
+
+class SubmitRepoPullRequestReviewResponse(_message.Message):
+    __slots__ = ("url", "status", "reason")
+    URL_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    url: str
+    status: str
+    reason: str
+    def __init__(self, url: _Optional[str] = ..., status: _Optional[str] = ..., reason: _Optional[str] = ...) -> None: ...
+
 class BuildPreviewRequest(_message.Message):
     __slots__ = ("workspace_id", "repo", "ref")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]

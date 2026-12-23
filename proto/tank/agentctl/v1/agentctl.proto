@@ -2182,6 +2182,10 @@ service ControlService {
   rpc CompareRepo(CompareRepoRequest) returns (CompareRepoResponse);
   rpc ListRepoCommits(ListRepoCommitsRequest) returns (ListRepoCommitsResponse);
   rpc OpenRepoPullRequest(OpenRepoPullRequestRequest) returns (OpenRepoPullRequestResponse);
+  // A pull request's title, branches and head, and a review posted on it with line comments,
+  // for the Code tab's review mode, through the workspace's own installation.
+  rpc GetRepoPullRequest(GetRepoPullRequestRequest) returns (GetRepoPullRequestResponse);
+  rpc SubmitRepoPullRequestReview(SubmitRepoPullRequestReviewRequest) returns (SubmitRepoPullRequestReviewResponse);
   // Who last changed each line of one file at a ref: ranges of lines with their commit.
   rpc BlameRepoFile(BlameRepoFileRequest) returns (BlameRepoFileResponse);
   // The code editor's sandbox for a thread: a pod holding the repository at a branch, its
@@ -2978,6 +2982,43 @@ message OpenRepoPullRequestResponse {
   bool existed = 3;
   string status = 4;            // "ok" | "denied"
   string reason = 5;
+}
+
+message GetRepoPullRequestRequest {
+  string workspace_id = 1;
+  string repo = 2;              // owner/name
+  int32 number = 3;
+}
+message GetRepoPullRequestResponse {
+  string title = 1;
+  string base = 2;              // base branch
+  string head = 3;              // head branch
+  string head_sha = 4;
+  string state = 5;             // "open" | "closed" | "merged"
+  string url = 6;
+  string status = 7;            // "ok" | "denied" | "not_found"
+  string reason = 8;
+}
+
+message RepoReviewLine {
+  string path = 1;
+  int32 line = 2;
+  bool old = 3;                 // the line is on the base side of the diff
+  string body = 4;
+}
+message SubmitRepoPullRequestReviewRequest {
+  string workspace_id = 1;
+  string repo = 2;
+  int32 number = 3;
+  string event = 4;             // "COMMENT" | "APPROVE" | "REQUEST_CHANGES"
+  string body = 5;
+  repeated RepoReviewLine comments = 6;
+  string commit_sha = 7;        // the head the person reviewed; refused when it moved
+}
+message SubmitRepoPullRequestReviewResponse {
+  string url = 1;
+  string status = 2;            // "ok" | "denied" | "stale"
+  string reason = 3;
 }
 
 message BuildPreviewRequest {

@@ -558,6 +558,12 @@ const (
 	// ControlServiceOpenRepoPullRequestProcedure is the fully-qualified name of the ControlService's
 	// OpenRepoPullRequest RPC.
 	ControlServiceOpenRepoPullRequestProcedure = "/tank.agentctl.v1.ControlService/OpenRepoPullRequest"
+	// ControlServiceGetRepoPullRequestProcedure is the fully-qualified name of the ControlService's
+	// GetRepoPullRequest RPC.
+	ControlServiceGetRepoPullRequestProcedure = "/tank.agentctl.v1.ControlService/GetRepoPullRequest"
+	// ControlServiceSubmitRepoPullRequestReviewProcedure is the fully-qualified name of the
+	// ControlService's SubmitRepoPullRequestReview RPC.
+	ControlServiceSubmitRepoPullRequestReviewProcedure = "/tank.agentctl.v1.ControlService/SubmitRepoPullRequestReview"
 	// ControlServiceBlameRepoFileProcedure is the fully-qualified name of the ControlService's
 	// BlameRepoFile RPC.
 	ControlServiceBlameRepoFileProcedure = "/tank.agentctl.v1.ControlService/BlameRepoFile"
@@ -3647,6 +3653,10 @@ type ControlServiceClient interface {
 	CompareRepo(context.Context, *connect.Request[v1.CompareRepoRequest]) (*connect.Response[v1.CompareRepoResponse], error)
 	ListRepoCommits(context.Context, *connect.Request[v1.ListRepoCommitsRequest]) (*connect.Response[v1.ListRepoCommitsResponse], error)
 	OpenRepoPullRequest(context.Context, *connect.Request[v1.OpenRepoPullRequestRequest]) (*connect.Response[v1.OpenRepoPullRequestResponse], error)
+	// A pull request's title, branches and head, and a review posted on it with line comments,
+	// for the Code tab's review mode, through the workspace's own installation.
+	GetRepoPullRequest(context.Context, *connect.Request[v1.GetRepoPullRequestRequest]) (*connect.Response[v1.GetRepoPullRequestResponse], error)
+	SubmitRepoPullRequestReview(context.Context, *connect.Request[v1.SubmitRepoPullRequestReviewRequest]) (*connect.Response[v1.SubmitRepoPullRequestReviewResponse], error)
 	// Who last changed each line of one file at a ref: ranges of lines with their commit.
 	BlameRepoFile(context.Context, *connect.Request[v1.BlameRepoFileRequest]) (*connect.Response[v1.BlameRepoFileResponse], error)
 	// The code editor's sandbox for a thread: a pod holding the repository at a branch, its
@@ -4152,6 +4162,18 @@ func NewControlServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			connect.WithSchema(controlServiceMethods.ByName("OpenRepoPullRequest")),
 			connect.WithClientOptions(opts...),
 		),
+		getRepoPullRequest: connect.NewClient[v1.GetRepoPullRequestRequest, v1.GetRepoPullRequestResponse](
+			httpClient,
+			baseURL+ControlServiceGetRepoPullRequestProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("GetRepoPullRequest")),
+			connect.WithClientOptions(opts...),
+		),
+		submitRepoPullRequestReview: connect.NewClient[v1.SubmitRepoPullRequestReviewRequest, v1.SubmitRepoPullRequestReviewResponse](
+			httpClient,
+			baseURL+ControlServiceSubmitRepoPullRequestReviewProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("SubmitRepoPullRequestReview")),
+			connect.WithClientOptions(opts...),
+		),
 		blameRepoFile: connect.NewClient[v1.BlameRepoFileRequest, v1.BlameRepoFileResponse](
 			httpClient,
 			baseURL+ControlServiceBlameRepoFileProcedure,
@@ -4387,6 +4409,8 @@ type controlServiceClient struct {
 	compareRepo                   *connect.Client[v1.CompareRepoRequest, v1.CompareRepoResponse]
 	listRepoCommits               *connect.Client[v1.ListRepoCommitsRequest, v1.ListRepoCommitsResponse]
 	openRepoPullRequest           *connect.Client[v1.OpenRepoPullRequestRequest, v1.OpenRepoPullRequestResponse]
+	getRepoPullRequest            *connect.Client[v1.GetRepoPullRequestRequest, v1.GetRepoPullRequestResponse]
+	submitRepoPullRequestReview   *connect.Client[v1.SubmitRepoPullRequestReviewRequest, v1.SubmitRepoPullRequestReviewResponse]
 	blameRepoFile                 *connect.Client[v1.BlameRepoFileRequest, v1.BlameRepoFileResponse]
 	startEditorSandbox            *connect.Client[v1.StartEditorSandboxRequest, v1.StartEditorSandboxResponse]
 	getEditorSandbox              *connect.Client[v1.GetEditorSandboxRequest, v1.GetEditorSandboxResponse]
@@ -4785,6 +4809,16 @@ func (c *controlServiceClient) OpenRepoPullRequest(ctx context.Context, req *con
 	return c.openRepoPullRequest.CallUnary(ctx, req)
 }
 
+// GetRepoPullRequest calls tank.agentctl.v1.ControlService.GetRepoPullRequest.
+func (c *controlServiceClient) GetRepoPullRequest(ctx context.Context, req *connect.Request[v1.GetRepoPullRequestRequest]) (*connect.Response[v1.GetRepoPullRequestResponse], error) {
+	return c.getRepoPullRequest.CallUnary(ctx, req)
+}
+
+// SubmitRepoPullRequestReview calls tank.agentctl.v1.ControlService.SubmitRepoPullRequestReview.
+func (c *controlServiceClient) SubmitRepoPullRequestReview(ctx context.Context, req *connect.Request[v1.SubmitRepoPullRequestReviewRequest]) (*connect.Response[v1.SubmitRepoPullRequestReviewResponse], error) {
+	return c.submitRepoPullRequestReview.CallUnary(ctx, req)
+}
+
 // BlameRepoFile calls tank.agentctl.v1.ControlService.BlameRepoFile.
 func (c *controlServiceClient) BlameRepoFile(ctx context.Context, req *connect.Request[v1.BlameRepoFileRequest]) (*connect.Response[v1.BlameRepoFileResponse], error) {
 	return c.blameRepoFile.CallUnary(ctx, req)
@@ -5054,6 +5088,10 @@ type ControlServiceHandler interface {
 	CompareRepo(context.Context, *connect.Request[v1.CompareRepoRequest]) (*connect.Response[v1.CompareRepoResponse], error)
 	ListRepoCommits(context.Context, *connect.Request[v1.ListRepoCommitsRequest]) (*connect.Response[v1.ListRepoCommitsResponse], error)
 	OpenRepoPullRequest(context.Context, *connect.Request[v1.OpenRepoPullRequestRequest]) (*connect.Response[v1.OpenRepoPullRequestResponse], error)
+	// A pull request's title, branches and head, and a review posted on it with line comments,
+	// for the Code tab's review mode, through the workspace's own installation.
+	GetRepoPullRequest(context.Context, *connect.Request[v1.GetRepoPullRequestRequest]) (*connect.Response[v1.GetRepoPullRequestResponse], error)
+	SubmitRepoPullRequestReview(context.Context, *connect.Request[v1.SubmitRepoPullRequestReviewRequest]) (*connect.Response[v1.SubmitRepoPullRequestReviewResponse], error)
 	// Who last changed each line of one file at a ref: ranges of lines with their commit.
 	BlameRepoFile(context.Context, *connect.Request[v1.BlameRepoFileRequest]) (*connect.Response[v1.BlameRepoFileResponse], error)
 	// The code editor's sandbox for a thread: a pod holding the repository at a branch, its
@@ -5555,6 +5593,18 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 		connect.WithSchema(controlServiceMethods.ByName("OpenRepoPullRequest")),
 		connect.WithHandlerOptions(opts...),
 	)
+	controlServiceGetRepoPullRequestHandler := connect.NewUnaryHandler(
+		ControlServiceGetRepoPullRequestProcedure,
+		svc.GetRepoPullRequest,
+		connect.WithSchema(controlServiceMethods.ByName("GetRepoPullRequest")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceSubmitRepoPullRequestReviewHandler := connect.NewUnaryHandler(
+		ControlServiceSubmitRepoPullRequestReviewProcedure,
+		svc.SubmitRepoPullRequestReview,
+		connect.WithSchema(controlServiceMethods.ByName("SubmitRepoPullRequestReview")),
+		connect.WithHandlerOptions(opts...),
+	)
 	controlServiceBlameRepoFileHandler := connect.NewUnaryHandler(
 		ControlServiceBlameRepoFileProcedure,
 		svc.BlameRepoFile,
@@ -5861,6 +5911,10 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 			controlServiceListRepoCommitsHandler.ServeHTTP(w, r)
 		case ControlServiceOpenRepoPullRequestProcedure:
 			controlServiceOpenRepoPullRequestHandler.ServeHTTP(w, r)
+		case ControlServiceGetRepoPullRequestProcedure:
+			controlServiceGetRepoPullRequestHandler.ServeHTTP(w, r)
+		case ControlServiceSubmitRepoPullRequestReviewProcedure:
+			controlServiceSubmitRepoPullRequestReviewHandler.ServeHTTP(w, r)
 		case ControlServiceBlameRepoFileProcedure:
 			controlServiceBlameRepoFileHandler.ServeHTTP(w, r)
 		case ControlServiceStartEditorSandboxProcedure:
@@ -6216,6 +6270,14 @@ func (UnimplementedControlServiceHandler) ListRepoCommits(context.Context, *conn
 
 func (UnimplementedControlServiceHandler) OpenRepoPullRequest(context.Context, *connect.Request[v1.OpenRepoPullRequestRequest]) (*connect.Response[v1.OpenRepoPullRequestResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.OpenRepoPullRequest is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) GetRepoPullRequest(context.Context, *connect.Request[v1.GetRepoPullRequestRequest]) (*connect.Response[v1.GetRepoPullRequestResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.GetRepoPullRequest is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) SubmitRepoPullRequestReview(context.Context, *connect.Request[v1.SubmitRepoPullRequestReviewRequest]) (*connect.Response[v1.SubmitRepoPullRequestReviewResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.SubmitRepoPullRequestReview is not implemented"))
 }
 
 func (UnimplementedControlServiceHandler) BlameRepoFile(context.Context, *connect.Request[v1.BlameRepoFileRequest]) (*connect.Response[v1.BlameRepoFileResponse], error) {
