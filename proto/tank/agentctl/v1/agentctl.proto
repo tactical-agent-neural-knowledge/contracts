@@ -2078,6 +2078,12 @@ service ControlService {
   rpc ListNeuralAppAccounts(ListNeuralAppAccountsRequest) returns (ListNeuralAppAccountsResponse);
   rpc SignOutOfNeuralApp(SignOutOfNeuralAppRequest) returns (SignOutOfNeuralAppResponse);
   rpc ListInfraConnections(ListInfraConnectionsRequest) returns (ListInfraConnectionsResponse);
+  // The Code tab's infra lens and heat map: requests, error rate, cost and the newest log lines
+  // of one resource (a log group, a route, a service) on one of the Channel's connections, read
+  // with the control plane's own credentials. Read only; the api decides who may ask.
+  rpc ReadInfraSignals(ReadInfraSignalsRequest) returns (ReadInfraSignalsResponse);
+  // The products TANK hosts whose code is this repository, for a change's blast radius.
+  rpc ListRepoProducts(ListRepoProductsRequest) returns (ListRepoProductsResponse);
   rpc GetInfraConnection(GetInfraConnectionRequest) returns (GetInfraConnectionResponse);
   rpc CreateInfraConnection(CreateInfraConnectionRequest) returns (CreateInfraConnectionResponse);
   rpc UpdateInfraConnection(UpdateInfraConnectionRequest) returns (UpdateInfraConnectionResponse);
@@ -3295,6 +3301,51 @@ message SignOutOfNeuralAppRequest {
 message SignOutOfNeuralAppResponse {}
 
 message ListInfraConnectionsRequest { tank.infra.v1.ListConnectionsRequest request = 1; }
+
+message ReadInfraSignalsRequest {
+  string workspace_id = 1;
+  string channel_id = 2;
+  string connection = 3; // its name (or id); one the Channel reads
+  // What the code maps to there: a log group, a route, a Kubernetes workload ("ns/deploy").
+  string resource = 4;
+  int32 since_minutes = 5; // 0 = 60, at most 1440
+  int32 log_lines = 6;     // 0 = 20, at most 50
+}
+message InfraSignalLog {
+  string time = 1; // RFC 3339
+  string level = 2;
+  string text = 3;
+}
+message ReadInfraSignalsResponse {
+  string connection = 1;
+  string resource = 2;
+  double requests_per_minute = 3;
+  double error_rate = 4;       // 0..1 over the window
+  double cost_usd_per_day = 5; // the resource's service, from the connection's billing
+  repeated InfraSignalLog logs = 6;
+  // "ok" | "partial" (some figures could not be read; reason says which) | "unmapped" |
+  // "refused" (not this Channel's connection, or not a read).
+  string status = 7;
+  string reason = 8;
+  // Which figures were read; a figure not listed is unknown, never zero.
+  bool has_requests = 9;
+  bool has_errors = 10;
+  bool has_cost = 11;
+}
+
+message ListRepoProductsRequest {
+  string workspace_id = 1;
+  string repo = 2; // owner/name
+}
+message RepoProduct {
+  string slug = 1;
+  string url = 2;        // where it is served
+  string state = 3;      // running | asleep | crashing | ""
+  string deployed_sha = 4;
+}
+message ListRepoProductsResponse {
+  repeated RepoProduct products = 1;
+}
 message ListInfraConnectionsResponse { tank.infra.v1.ListConnectionsResponse response = 1; }
 message GetInfraConnectionRequest { tank.infra.v1.GetConnectionRequest request = 1; }
 message GetInfraConnectionResponse { tank.infra.v1.GetConnectionResponse response = 1; }
