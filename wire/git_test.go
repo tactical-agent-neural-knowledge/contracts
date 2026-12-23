@@ -63,3 +63,16 @@ func TestRunPullRequestCallsSurviveTheWire(t *testing.T) {
 		t.Fatalf("merge lost on the wire: %v", merge)
 	}
 }
+
+// A run's pull request read from TANK git keeps its head and state, which the control plane's
+// merge path reads in place of GitHub's for a repository that has moved.
+func TestRunGetPullRequestSurvivesTheWire(t *testing.T) {
+	if gitv1connect.GitInternalServiceRunGetPullRequestProcedure == "" {
+		t.Fatal("RunGetPullRequest is missing")
+	}
+	got := roundTrip(t, &gitv1.RunGetPullRequestResponse{PullRequest: &gitv1.PullRequest{Number: 4, Head: "agent/fix", HeadSha: "abc",
+		State: gitv1.PullRequestState_PULL_REQUEST_STATE_MERGED, Mergeable: true}}, &gitv1.RunGetPullRequestResponse{})
+	if p := got.GetPullRequest(); p.GetHeadSha() != "abc" || p.GetState() != gitv1.PullRequestState_PULL_REQUEST_STATE_MERGED || !p.GetMergeable() {
+		t.Fatalf("pull request lost on the wire: %v", got)
+	}
+}
