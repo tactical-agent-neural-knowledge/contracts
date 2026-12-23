@@ -540,6 +540,42 @@ const (
 	ControlServiceSetUpPreviewWorkflowProcedure = "/tank.agentctl.v1.ControlService/SetUpPreviewWorkflow"
 	// ControlServiceReadRepoProcedure is the fully-qualified name of the ControlService's ReadRepo RPC.
 	ControlServiceReadRepoProcedure = "/tank.agentctl.v1.ControlService/ReadRepo"
+	// ControlServiceListRepoBranchesProcedure is the fully-qualified name of the ControlService's
+	// ListRepoBranches RPC.
+	ControlServiceListRepoBranchesProcedure = "/tank.agentctl.v1.ControlService/ListRepoBranches"
+	// ControlServiceSearchRepoCodeProcedure is the fully-qualified name of the ControlService's
+	// SearchRepoCode RPC.
+	ControlServiceSearchRepoCodeProcedure = "/tank.agentctl.v1.ControlService/SearchRepoCode"
+	// ControlServiceWriteRepoFilesProcedure is the fully-qualified name of the ControlService's
+	// WriteRepoFiles RPC.
+	ControlServiceWriteRepoFilesProcedure = "/tank.agentctl.v1.ControlService/WriteRepoFiles"
+	// ControlServiceCompareRepoProcedure is the fully-qualified name of the ControlService's
+	// CompareRepo RPC.
+	ControlServiceCompareRepoProcedure = "/tank.agentctl.v1.ControlService/CompareRepo"
+	// ControlServiceListRepoCommitsProcedure is the fully-qualified name of the ControlService's
+	// ListRepoCommits RPC.
+	ControlServiceListRepoCommitsProcedure = "/tank.agentctl.v1.ControlService/ListRepoCommits"
+	// ControlServiceOpenRepoPullRequestProcedure is the fully-qualified name of the ControlService's
+	// OpenRepoPullRequest RPC.
+	ControlServiceOpenRepoPullRequestProcedure = "/tank.agentctl.v1.ControlService/OpenRepoPullRequest"
+	// ControlServiceBlameRepoFileProcedure is the fully-qualified name of the ControlService's
+	// BlameRepoFile RPC.
+	ControlServiceBlameRepoFileProcedure = "/tank.agentctl.v1.ControlService/BlameRepoFile"
+	// ControlServiceStartEditorSandboxProcedure is the fully-qualified name of the ControlService's
+	// StartEditorSandbox RPC.
+	ControlServiceStartEditorSandboxProcedure = "/tank.agentctl.v1.ControlService/StartEditorSandbox"
+	// ControlServiceGetEditorSandboxProcedure is the fully-qualified name of the ControlService's
+	// GetEditorSandbox RPC.
+	ControlServiceGetEditorSandboxProcedure = "/tank.agentctl.v1.ControlService/GetEditorSandbox"
+	// ControlServiceStopEditorSandboxProcedure is the fully-qualified name of the ControlService's
+	// StopEditorSandbox RPC.
+	ControlServiceStopEditorSandboxProcedure = "/tank.agentctl.v1.ControlService/StopEditorSandbox"
+	// ControlServiceOpenEditorTerminalProcedure is the fully-qualified name of the ControlService's
+	// OpenEditorTerminal RPC.
+	ControlServiceOpenEditorTerminalProcedure = "/tank.agentctl.v1.ControlService/OpenEditorTerminal"
+	// ControlServiceWriteEditorTerminalProcedure is the fully-qualified name of the ControlService's
+	// WriteEditorTerminal RPC.
+	ControlServiceWriteEditorTerminalProcedure = "/tank.agentctl.v1.ControlService/WriteEditorTerminal"
 	// ControlServiceBuildPreviewProcedure is the fully-qualified name of the ControlService's
 	// BuildPreview RPC.
 	ControlServiceBuildPreviewProcedure = "/tank.agentctl.v1.ControlService/BuildPreview"
@@ -3594,6 +3630,25 @@ type ControlServiceClient interface {
 	// asks only after its own grant check; this refuses a repository the installation
 	// does not reach, so a workspace can never read through TANK's own installation.
 	ReadRepo(context.Context, *connect.Request[v1.ReadRepoRequest]) (*connect.Response[v1.ReadRepoResponse], error)
+	// The code editor's reads and writes, made for a person through the workspace's own
+	// installation after api's grant check. A write never lands on the default branch.
+	ListRepoBranches(context.Context, *connect.Request[v1.ListRepoBranchesRequest]) (*connect.Response[v1.ListRepoBranchesResponse], error)
+	SearchRepoCode(context.Context, *connect.Request[v1.SearchRepoCodeRequest]) (*connect.Response[v1.SearchRepoCodeResponse], error)
+	WriteRepoFiles(context.Context, *connect.Request[v1.WriteRepoFilesRequest]) (*connect.Response[v1.WriteRepoFilesResponse], error)
+	CompareRepo(context.Context, *connect.Request[v1.CompareRepoRequest]) (*connect.Response[v1.CompareRepoResponse], error)
+	ListRepoCommits(context.Context, *connect.Request[v1.ListRepoCommitsRequest]) (*connect.Response[v1.ListRepoCommitsResponse], error)
+	OpenRepoPullRequest(context.Context, *connect.Request[v1.OpenRepoPullRequestRequest]) (*connect.Response[v1.OpenRepoPullRequestResponse], error)
+	// Who last changed each line of one file at a ref: ranges of lines with their commit.
+	BlameRepoFile(context.Context, *connect.Request[v1.BlameRepoFileRequest]) (*connect.Response[v1.BlameRepoFileResponse], error)
+	// The code editor's sandbox for a thread: a pod holding the repository at a branch, its
+	// dependencies installed, a shell and the branch's dev server. Started for a person after
+	// api's grant check, one per thread and person, stopped when idle. It reads through the
+	// read-only git proxy and holds no credential that writes.
+	StartEditorSandbox(context.Context, *connect.Request[v1.StartEditorSandboxRequest]) (*connect.Response[v1.StartEditorSandboxResponse], error)
+	GetEditorSandbox(context.Context, *connect.Request[v1.GetEditorSandboxRequest]) (*connect.Response[v1.GetEditorSandboxResponse], error)
+	StopEditorSandbox(context.Context, *connect.Request[v1.StopEditorSandboxRequest]) (*connect.Response[v1.StopEditorSandboxResponse], error)
+	OpenEditorTerminal(context.Context, *connect.Request[v1.OpenEditorTerminalRequest]) (*connect.ServerStreamForClient[v1.OpenEditorTerminalResponse], error)
+	WriteEditorTerminal(context.Context, *connect.Request[v1.WriteEditorTerminalRequest]) (*connect.Response[v1.WriteEditorTerminalResponse], error)
 	// Builds a branch of a repository the workspace's own installation reaches into a
 	// static site served at https://<build_id>.preview.<domain>, for board frames. Queues
 	// once per commit; answers with the newest build's state for that commit. Refused for
@@ -4048,6 +4103,78 @@ func NewControlServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			connect.WithSchema(controlServiceMethods.ByName("ReadRepo")),
 			connect.WithClientOptions(opts...),
 		),
+		listRepoBranches: connect.NewClient[v1.ListRepoBranchesRequest, v1.ListRepoBranchesResponse](
+			httpClient,
+			baseURL+ControlServiceListRepoBranchesProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("ListRepoBranches")),
+			connect.WithClientOptions(opts...),
+		),
+		searchRepoCode: connect.NewClient[v1.SearchRepoCodeRequest, v1.SearchRepoCodeResponse](
+			httpClient,
+			baseURL+ControlServiceSearchRepoCodeProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("SearchRepoCode")),
+			connect.WithClientOptions(opts...),
+		),
+		writeRepoFiles: connect.NewClient[v1.WriteRepoFilesRequest, v1.WriteRepoFilesResponse](
+			httpClient,
+			baseURL+ControlServiceWriteRepoFilesProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("WriteRepoFiles")),
+			connect.WithClientOptions(opts...),
+		),
+		compareRepo: connect.NewClient[v1.CompareRepoRequest, v1.CompareRepoResponse](
+			httpClient,
+			baseURL+ControlServiceCompareRepoProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("CompareRepo")),
+			connect.WithClientOptions(opts...),
+		),
+		listRepoCommits: connect.NewClient[v1.ListRepoCommitsRequest, v1.ListRepoCommitsResponse](
+			httpClient,
+			baseURL+ControlServiceListRepoCommitsProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("ListRepoCommits")),
+			connect.WithClientOptions(opts...),
+		),
+		openRepoPullRequest: connect.NewClient[v1.OpenRepoPullRequestRequest, v1.OpenRepoPullRequestResponse](
+			httpClient,
+			baseURL+ControlServiceOpenRepoPullRequestProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("OpenRepoPullRequest")),
+			connect.WithClientOptions(opts...),
+		),
+		blameRepoFile: connect.NewClient[v1.BlameRepoFileRequest, v1.BlameRepoFileResponse](
+			httpClient,
+			baseURL+ControlServiceBlameRepoFileProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("BlameRepoFile")),
+			connect.WithClientOptions(opts...),
+		),
+		startEditorSandbox: connect.NewClient[v1.StartEditorSandboxRequest, v1.StartEditorSandboxResponse](
+			httpClient,
+			baseURL+ControlServiceStartEditorSandboxProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("StartEditorSandbox")),
+			connect.WithClientOptions(opts...),
+		),
+		getEditorSandbox: connect.NewClient[v1.GetEditorSandboxRequest, v1.GetEditorSandboxResponse](
+			httpClient,
+			baseURL+ControlServiceGetEditorSandboxProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("GetEditorSandbox")),
+			connect.WithClientOptions(opts...),
+		),
+		stopEditorSandbox: connect.NewClient[v1.StopEditorSandboxRequest, v1.StopEditorSandboxResponse](
+			httpClient,
+			baseURL+ControlServiceStopEditorSandboxProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("StopEditorSandbox")),
+			connect.WithClientOptions(opts...),
+		),
+		openEditorTerminal: connect.NewClient[v1.OpenEditorTerminalRequest, v1.OpenEditorTerminalResponse](
+			httpClient,
+			baseURL+ControlServiceOpenEditorTerminalProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("OpenEditorTerminal")),
+			connect.WithClientOptions(opts...),
+		),
+		writeEditorTerminal: connect.NewClient[v1.WriteEditorTerminalRequest, v1.WriteEditorTerminalResponse](
+			httpClient,
+			baseURL+ControlServiceWriteEditorTerminalProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("WriteEditorTerminal")),
+			connect.WithClientOptions(opts...),
+		),
 		buildPreview: connect.NewClient[v1.BuildPreviewRequest, v1.BuildPreviewResponse](
 			httpClient,
 			baseURL+ControlServiceBuildPreviewProcedure,
@@ -4223,6 +4350,18 @@ type controlServiceClient struct {
 	setProductSecret              *connect.Client[v1.SetProductSecretRequest, v1.SetProductSecretResponse]
 	setUpPreviewWorkflow          *connect.Client[v1.SetUpPreviewWorkflowRequest, v1.SetUpPreviewWorkflowResponse]
 	readRepo                      *connect.Client[v1.ReadRepoRequest, v1.ReadRepoResponse]
+	listRepoBranches              *connect.Client[v1.ListRepoBranchesRequest, v1.ListRepoBranchesResponse]
+	searchRepoCode                *connect.Client[v1.SearchRepoCodeRequest, v1.SearchRepoCodeResponse]
+	writeRepoFiles                *connect.Client[v1.WriteRepoFilesRequest, v1.WriteRepoFilesResponse]
+	compareRepo                   *connect.Client[v1.CompareRepoRequest, v1.CompareRepoResponse]
+	listRepoCommits               *connect.Client[v1.ListRepoCommitsRequest, v1.ListRepoCommitsResponse]
+	openRepoPullRequest           *connect.Client[v1.OpenRepoPullRequestRequest, v1.OpenRepoPullRequestResponse]
+	blameRepoFile                 *connect.Client[v1.BlameRepoFileRequest, v1.BlameRepoFileResponse]
+	startEditorSandbox            *connect.Client[v1.StartEditorSandboxRequest, v1.StartEditorSandboxResponse]
+	getEditorSandbox              *connect.Client[v1.GetEditorSandboxRequest, v1.GetEditorSandboxResponse]
+	stopEditorSandbox             *connect.Client[v1.StopEditorSandboxRequest, v1.StopEditorSandboxResponse]
+	openEditorTerminal            *connect.Client[v1.OpenEditorTerminalRequest, v1.OpenEditorTerminalResponse]
+	writeEditorTerminal           *connect.Client[v1.WriteEditorTerminalRequest, v1.WriteEditorTerminalResponse]
 	buildPreview                  *connect.Client[v1.BuildPreviewRequest, v1.BuildPreviewResponse]
 	openSetupPullRequest          *connect.Client[v1.OpenSetupPullRequestRequest, v1.OpenSetupPullRequestResponse]
 	readElementAt                 *connect.Client[v1.ReadElementAtRequest, v1.ReadElementAtResponse]
@@ -4582,6 +4721,66 @@ func (c *controlServiceClient) ReadRepo(ctx context.Context, req *connect.Reques
 	return c.readRepo.CallUnary(ctx, req)
 }
 
+// ListRepoBranches calls tank.agentctl.v1.ControlService.ListRepoBranches.
+func (c *controlServiceClient) ListRepoBranches(ctx context.Context, req *connect.Request[v1.ListRepoBranchesRequest]) (*connect.Response[v1.ListRepoBranchesResponse], error) {
+	return c.listRepoBranches.CallUnary(ctx, req)
+}
+
+// SearchRepoCode calls tank.agentctl.v1.ControlService.SearchRepoCode.
+func (c *controlServiceClient) SearchRepoCode(ctx context.Context, req *connect.Request[v1.SearchRepoCodeRequest]) (*connect.Response[v1.SearchRepoCodeResponse], error) {
+	return c.searchRepoCode.CallUnary(ctx, req)
+}
+
+// WriteRepoFiles calls tank.agentctl.v1.ControlService.WriteRepoFiles.
+func (c *controlServiceClient) WriteRepoFiles(ctx context.Context, req *connect.Request[v1.WriteRepoFilesRequest]) (*connect.Response[v1.WriteRepoFilesResponse], error) {
+	return c.writeRepoFiles.CallUnary(ctx, req)
+}
+
+// CompareRepo calls tank.agentctl.v1.ControlService.CompareRepo.
+func (c *controlServiceClient) CompareRepo(ctx context.Context, req *connect.Request[v1.CompareRepoRequest]) (*connect.Response[v1.CompareRepoResponse], error) {
+	return c.compareRepo.CallUnary(ctx, req)
+}
+
+// ListRepoCommits calls tank.agentctl.v1.ControlService.ListRepoCommits.
+func (c *controlServiceClient) ListRepoCommits(ctx context.Context, req *connect.Request[v1.ListRepoCommitsRequest]) (*connect.Response[v1.ListRepoCommitsResponse], error) {
+	return c.listRepoCommits.CallUnary(ctx, req)
+}
+
+// OpenRepoPullRequest calls tank.agentctl.v1.ControlService.OpenRepoPullRequest.
+func (c *controlServiceClient) OpenRepoPullRequest(ctx context.Context, req *connect.Request[v1.OpenRepoPullRequestRequest]) (*connect.Response[v1.OpenRepoPullRequestResponse], error) {
+	return c.openRepoPullRequest.CallUnary(ctx, req)
+}
+
+// BlameRepoFile calls tank.agentctl.v1.ControlService.BlameRepoFile.
+func (c *controlServiceClient) BlameRepoFile(ctx context.Context, req *connect.Request[v1.BlameRepoFileRequest]) (*connect.Response[v1.BlameRepoFileResponse], error) {
+	return c.blameRepoFile.CallUnary(ctx, req)
+}
+
+// StartEditorSandbox calls tank.agentctl.v1.ControlService.StartEditorSandbox.
+func (c *controlServiceClient) StartEditorSandbox(ctx context.Context, req *connect.Request[v1.StartEditorSandboxRequest]) (*connect.Response[v1.StartEditorSandboxResponse], error) {
+	return c.startEditorSandbox.CallUnary(ctx, req)
+}
+
+// GetEditorSandbox calls tank.agentctl.v1.ControlService.GetEditorSandbox.
+func (c *controlServiceClient) GetEditorSandbox(ctx context.Context, req *connect.Request[v1.GetEditorSandboxRequest]) (*connect.Response[v1.GetEditorSandboxResponse], error) {
+	return c.getEditorSandbox.CallUnary(ctx, req)
+}
+
+// StopEditorSandbox calls tank.agentctl.v1.ControlService.StopEditorSandbox.
+func (c *controlServiceClient) StopEditorSandbox(ctx context.Context, req *connect.Request[v1.StopEditorSandboxRequest]) (*connect.Response[v1.StopEditorSandboxResponse], error) {
+	return c.stopEditorSandbox.CallUnary(ctx, req)
+}
+
+// OpenEditorTerminal calls tank.agentctl.v1.ControlService.OpenEditorTerminal.
+func (c *controlServiceClient) OpenEditorTerminal(ctx context.Context, req *connect.Request[v1.OpenEditorTerminalRequest]) (*connect.ServerStreamForClient[v1.OpenEditorTerminalResponse], error) {
+	return c.openEditorTerminal.CallServerStream(ctx, req)
+}
+
+// WriteEditorTerminal calls tank.agentctl.v1.ControlService.WriteEditorTerminal.
+func (c *controlServiceClient) WriteEditorTerminal(ctx context.Context, req *connect.Request[v1.WriteEditorTerminalRequest]) (*connect.Response[v1.WriteEditorTerminalResponse], error) {
+	return c.writeEditorTerminal.CallUnary(ctx, req)
+}
+
 // BuildPreview calls tank.agentctl.v1.ControlService.BuildPreview.
 func (c *controlServiceClient) BuildPreview(ctx context.Context, req *connect.Request[v1.BuildPreviewRequest]) (*connect.Response[v1.BuildPreviewResponse], error) {
 	return c.buildPreview.CallUnary(ctx, req)
@@ -4798,6 +4997,25 @@ type ControlServiceHandler interface {
 	// asks only after its own grant check; this refuses a repository the installation
 	// does not reach, so a workspace can never read through TANK's own installation.
 	ReadRepo(context.Context, *connect.Request[v1.ReadRepoRequest]) (*connect.Response[v1.ReadRepoResponse], error)
+	// The code editor's reads and writes, made for a person through the workspace's own
+	// installation after api's grant check. A write never lands on the default branch.
+	ListRepoBranches(context.Context, *connect.Request[v1.ListRepoBranchesRequest]) (*connect.Response[v1.ListRepoBranchesResponse], error)
+	SearchRepoCode(context.Context, *connect.Request[v1.SearchRepoCodeRequest]) (*connect.Response[v1.SearchRepoCodeResponse], error)
+	WriteRepoFiles(context.Context, *connect.Request[v1.WriteRepoFilesRequest]) (*connect.Response[v1.WriteRepoFilesResponse], error)
+	CompareRepo(context.Context, *connect.Request[v1.CompareRepoRequest]) (*connect.Response[v1.CompareRepoResponse], error)
+	ListRepoCommits(context.Context, *connect.Request[v1.ListRepoCommitsRequest]) (*connect.Response[v1.ListRepoCommitsResponse], error)
+	OpenRepoPullRequest(context.Context, *connect.Request[v1.OpenRepoPullRequestRequest]) (*connect.Response[v1.OpenRepoPullRequestResponse], error)
+	// Who last changed each line of one file at a ref: ranges of lines with their commit.
+	BlameRepoFile(context.Context, *connect.Request[v1.BlameRepoFileRequest]) (*connect.Response[v1.BlameRepoFileResponse], error)
+	// The code editor's sandbox for a thread: a pod holding the repository at a branch, its
+	// dependencies installed, a shell and the branch's dev server. Started for a person after
+	// api's grant check, one per thread and person, stopped when idle. It reads through the
+	// read-only git proxy and holds no credential that writes.
+	StartEditorSandbox(context.Context, *connect.Request[v1.StartEditorSandboxRequest]) (*connect.Response[v1.StartEditorSandboxResponse], error)
+	GetEditorSandbox(context.Context, *connect.Request[v1.GetEditorSandboxRequest]) (*connect.Response[v1.GetEditorSandboxResponse], error)
+	StopEditorSandbox(context.Context, *connect.Request[v1.StopEditorSandboxRequest]) (*connect.Response[v1.StopEditorSandboxResponse], error)
+	OpenEditorTerminal(context.Context, *connect.Request[v1.OpenEditorTerminalRequest], *connect.ServerStream[v1.OpenEditorTerminalResponse]) error
+	WriteEditorTerminal(context.Context, *connect.Request[v1.WriteEditorTerminalRequest]) (*connect.Response[v1.WriteEditorTerminalResponse], error)
 	// Builds a branch of a repository the workspace's own installation reaches into a
 	// static site served at https://<build_id>.preview.<domain>, for board frames. Queues
 	// once per commit; answers with the newest build's state for that commit. Refused for
@@ -5248,6 +5466,78 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 		connect.WithSchema(controlServiceMethods.ByName("ReadRepo")),
 		connect.WithHandlerOptions(opts...),
 	)
+	controlServiceListRepoBranchesHandler := connect.NewUnaryHandler(
+		ControlServiceListRepoBranchesProcedure,
+		svc.ListRepoBranches,
+		connect.WithSchema(controlServiceMethods.ByName("ListRepoBranches")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceSearchRepoCodeHandler := connect.NewUnaryHandler(
+		ControlServiceSearchRepoCodeProcedure,
+		svc.SearchRepoCode,
+		connect.WithSchema(controlServiceMethods.ByName("SearchRepoCode")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceWriteRepoFilesHandler := connect.NewUnaryHandler(
+		ControlServiceWriteRepoFilesProcedure,
+		svc.WriteRepoFiles,
+		connect.WithSchema(controlServiceMethods.ByName("WriteRepoFiles")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceCompareRepoHandler := connect.NewUnaryHandler(
+		ControlServiceCompareRepoProcedure,
+		svc.CompareRepo,
+		connect.WithSchema(controlServiceMethods.ByName("CompareRepo")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceListRepoCommitsHandler := connect.NewUnaryHandler(
+		ControlServiceListRepoCommitsProcedure,
+		svc.ListRepoCommits,
+		connect.WithSchema(controlServiceMethods.ByName("ListRepoCommits")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceOpenRepoPullRequestHandler := connect.NewUnaryHandler(
+		ControlServiceOpenRepoPullRequestProcedure,
+		svc.OpenRepoPullRequest,
+		connect.WithSchema(controlServiceMethods.ByName("OpenRepoPullRequest")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceBlameRepoFileHandler := connect.NewUnaryHandler(
+		ControlServiceBlameRepoFileProcedure,
+		svc.BlameRepoFile,
+		connect.WithSchema(controlServiceMethods.ByName("BlameRepoFile")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceStartEditorSandboxHandler := connect.NewUnaryHandler(
+		ControlServiceStartEditorSandboxProcedure,
+		svc.StartEditorSandbox,
+		connect.WithSchema(controlServiceMethods.ByName("StartEditorSandbox")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceGetEditorSandboxHandler := connect.NewUnaryHandler(
+		ControlServiceGetEditorSandboxProcedure,
+		svc.GetEditorSandbox,
+		connect.WithSchema(controlServiceMethods.ByName("GetEditorSandbox")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceStopEditorSandboxHandler := connect.NewUnaryHandler(
+		ControlServiceStopEditorSandboxProcedure,
+		svc.StopEditorSandbox,
+		connect.WithSchema(controlServiceMethods.ByName("StopEditorSandbox")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceOpenEditorTerminalHandler := connect.NewServerStreamHandler(
+		ControlServiceOpenEditorTerminalProcedure,
+		svc.OpenEditorTerminal,
+		connect.WithSchema(controlServiceMethods.ByName("OpenEditorTerminal")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceWriteEditorTerminalHandler := connect.NewUnaryHandler(
+		ControlServiceWriteEditorTerminalProcedure,
+		svc.WriteEditorTerminal,
+		connect.WithSchema(controlServiceMethods.ByName("WriteEditorTerminal")),
+		connect.WithHandlerOptions(opts...),
+	)
 	controlServiceBuildPreviewHandler := connect.NewUnaryHandler(
 		ControlServiceBuildPreviewProcedure,
 		svc.BuildPreview,
@@ -5488,6 +5778,30 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 			controlServiceSetUpPreviewWorkflowHandler.ServeHTTP(w, r)
 		case ControlServiceReadRepoProcedure:
 			controlServiceReadRepoHandler.ServeHTTP(w, r)
+		case ControlServiceListRepoBranchesProcedure:
+			controlServiceListRepoBranchesHandler.ServeHTTP(w, r)
+		case ControlServiceSearchRepoCodeProcedure:
+			controlServiceSearchRepoCodeHandler.ServeHTTP(w, r)
+		case ControlServiceWriteRepoFilesProcedure:
+			controlServiceWriteRepoFilesHandler.ServeHTTP(w, r)
+		case ControlServiceCompareRepoProcedure:
+			controlServiceCompareRepoHandler.ServeHTTP(w, r)
+		case ControlServiceListRepoCommitsProcedure:
+			controlServiceListRepoCommitsHandler.ServeHTTP(w, r)
+		case ControlServiceOpenRepoPullRequestProcedure:
+			controlServiceOpenRepoPullRequestHandler.ServeHTTP(w, r)
+		case ControlServiceBlameRepoFileProcedure:
+			controlServiceBlameRepoFileHandler.ServeHTTP(w, r)
+		case ControlServiceStartEditorSandboxProcedure:
+			controlServiceStartEditorSandboxHandler.ServeHTTP(w, r)
+		case ControlServiceGetEditorSandboxProcedure:
+			controlServiceGetEditorSandboxHandler.ServeHTTP(w, r)
+		case ControlServiceStopEditorSandboxProcedure:
+			controlServiceStopEditorSandboxHandler.ServeHTTP(w, r)
+		case ControlServiceOpenEditorTerminalProcedure:
+			controlServiceOpenEditorTerminalHandler.ServeHTTP(w, r)
+		case ControlServiceWriteEditorTerminalProcedure:
+			controlServiceWriteEditorTerminalHandler.ServeHTTP(w, r)
 		case ControlServiceBuildPreviewProcedure:
 			controlServiceBuildPreviewHandler.ServeHTTP(w, r)
 		case ControlServiceOpenSetupPullRequestProcedure:
@@ -5801,6 +6115,54 @@ func (UnimplementedControlServiceHandler) SetUpPreviewWorkflow(context.Context, 
 
 func (UnimplementedControlServiceHandler) ReadRepo(context.Context, *connect.Request[v1.ReadRepoRequest]) (*connect.Response[v1.ReadRepoResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.ReadRepo is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) ListRepoBranches(context.Context, *connect.Request[v1.ListRepoBranchesRequest]) (*connect.Response[v1.ListRepoBranchesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.ListRepoBranches is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) SearchRepoCode(context.Context, *connect.Request[v1.SearchRepoCodeRequest]) (*connect.Response[v1.SearchRepoCodeResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.SearchRepoCode is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) WriteRepoFiles(context.Context, *connect.Request[v1.WriteRepoFilesRequest]) (*connect.Response[v1.WriteRepoFilesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.WriteRepoFiles is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) CompareRepo(context.Context, *connect.Request[v1.CompareRepoRequest]) (*connect.Response[v1.CompareRepoResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.CompareRepo is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) ListRepoCommits(context.Context, *connect.Request[v1.ListRepoCommitsRequest]) (*connect.Response[v1.ListRepoCommitsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.ListRepoCommits is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) OpenRepoPullRequest(context.Context, *connect.Request[v1.OpenRepoPullRequestRequest]) (*connect.Response[v1.OpenRepoPullRequestResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.OpenRepoPullRequest is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) BlameRepoFile(context.Context, *connect.Request[v1.BlameRepoFileRequest]) (*connect.Response[v1.BlameRepoFileResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.BlameRepoFile is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) StartEditorSandbox(context.Context, *connect.Request[v1.StartEditorSandboxRequest]) (*connect.Response[v1.StartEditorSandboxResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.StartEditorSandbox is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) GetEditorSandbox(context.Context, *connect.Request[v1.GetEditorSandboxRequest]) (*connect.Response[v1.GetEditorSandboxResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.GetEditorSandbox is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) StopEditorSandbox(context.Context, *connect.Request[v1.StopEditorSandboxRequest]) (*connect.Response[v1.StopEditorSandboxResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.StopEditorSandbox is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) OpenEditorTerminal(context.Context, *connect.Request[v1.OpenEditorTerminalRequest], *connect.ServerStream[v1.OpenEditorTerminalResponse]) error {
+	return connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.OpenEditorTerminal is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) WriteEditorTerminal(context.Context, *connect.Request[v1.WriteEditorTerminalRequest]) (*connect.Response[v1.WriteEditorTerminalResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.WriteEditorTerminal is not implemented"))
 }
 
 func (UnimplementedControlServiceHandler) BuildPreview(context.Context, *connect.Request[v1.BuildPreviewRequest]) (*connect.Response[v1.BuildPreviewResponse], error) {
