@@ -1,0 +1,223 @@
+syntax = "proto3";
+
+package tank.editor.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// What a person carries from one editor to the next: their settings, their keybindings and the
+// extensions they installed. Held per person (not per workspace or device), so the Code tab on
+// the web, the phone and the desktop app opens the same way everywhere they sign in.
+service EditorPrefsService {
+  rpc GetEditorSettings(GetEditorSettingsRequest) returns (GetEditorSettingsResponse);
+  // Replaces the person's settings and keybindings. Refused with FailedPrecondition when
+  // expected_version is set and another device saved since, so two editors never silently
+  // overwrite each other; the editor reads again and merges.
+  rpc SaveEditorSettings(SaveEditorSettingsRequest) returns (SaveEditorSettingsResponse);
+  // Searches the Open VSX registry. Only extensions the web editor can run are offered: those
+  // that contribute themes, grammars, snippets or language configuration, never code.
+  rpc SearchExtensions(SearchExtensionsRequest) returns (SearchExtensionsResponse);
+  rpc ListInstalledExtensions(ListInstalledExtensionsRequest) returns (ListInstalledExtensionsResponse);
+  // Installs (or moves to another version of) an extension for this person. TANK fetches the
+  // package from Open VSX, checks its signature and keeps only its declarative contributions.
+  rpc InstallExtension(InstallExtensionRequest) returns (InstallExtensionResponse);
+  rpc UninstallExtension(UninstallExtensionRequest) returns (UninstallExtensionResponse);
+  // The contributed files of an installed extension (a theme's JSON, a TextMate grammar, a
+  // snippets file), as the editor loads them.
+  rpc GetExtensionContributions(GetExtensionContributionsRequest) returns (GetExtensionContributionsResponse);
+}
+
+// A pull request reviewed from the Code tab, built for a phone: one hunk at a time, swiped
+// through, with a typed or spoken comment on any line.
+service CodeReviewService {
+  // The pull request's change cut into hunks, in reading order, each with what the person has
+  // already said about it.
+  rpc ListReviewHunks(ListReviewHunksRequest) returns (ListReviewHunksResponse);
+  // Marks a hunk looked at (swiped right) or wanting changes (swiped left).
+  rpc MarkHunk(MarkHunkRequest) returns (MarkHunkResponse);
+  // A comment on a line of a hunk. A spoken comment names its recording; TANK transcribes it
+  // and keeps the recording beside the text.
+  rpc AddReviewComment(AddReviewCommentRequest) returns (AddReviewCommentResponse);
+  // Posts the person's review (approve, request changes or comment) with every comment they
+  // left, on the pull request on the code host.
+  rpc SubmitReview(SubmitReviewRequest) returns (SubmitReviewResponse);
+}
+
+message EditorSettings {
+  // The settings as the editor writes them (VS Code's settings.json shape), JSON.
+  string settings_json = 1;
+  // The keybindings (VS Code's keybindings.json shape), JSON.
+  string keybindings_json = 2;
+  // Bumped by every save; a save names the version it was made on.
+  int64 version = 3;
+  google.protobuf.Timestamp updated_at = 4;
+  // Which device saved last, as the client named itself ("web", "ios", "desktop").
+  string updated_by_device = 5;
+}
+
+message GetEditorSettingsRequest {}
+message GetEditorSettingsResponse {
+  EditorSettings settings = 1; // empty JSON and version 0 for a person who never saved
+}
+
+message SaveEditorSettingsRequest {
+  string settings_json = 1;
+  string keybindings_json = 2;
+  int64 expected_version = 3; // 0 = do not check
+  string device = 4;
+}
+message SaveEditorSettingsResponse {
+  EditorSettings settings = 1;
+}
+
+// The kinds of contribution the editor runs: "theme" | "grammar" | "snippets" | "language" |
+// "icon_theme".
+
+message Extension {
+  string id = 1; // namespace.name, as Open VSX names it
+  string display_name = 2;
+  string description = 3;
+  string version = 4;
+  string publisher = 5;
+  string icon_url = 6;
+  int64 downloads = 7;
+  repeated string contributes = 8; // the contribution kinds it carries
+  bool verified = 9; // its publisher is verified on Open VSX
+}
+
+message InstalledExtension {
+  Extension extension = 1;
+  google.protobuf.Timestamp installed_at = 2;
+  bool enabled = 3;
+}
+
+message SearchExtensionsRequest {
+  string query = 1;
+  string contributes = 2; // one kind to narrow to; empty = any the editor runs
+  int32 limit = 3;
+}
+message SearchExtensionsResponse {
+  repeated Extension extensions = 1;
+  int32 total = 2;
+  string status = 3; // "ok" | "unavailable" when the registry did not answer
+  string reason = 4;
+}
+
+message ListInstalledExtensionsRequest {}
+message ListInstalledExtensionsResponse {
+  repeated InstalledExtension extensions = 1;
+}
+
+message InstallExtensionRequest {
+  string id = 1;
+  string version = 2; // empty = the latest
+  bool enabled = 3;
+}
+message InstallExtensionResponse {
+  InstalledExtension extension = 1;
+  // Parts of the package the editor will not run (an extension's code), left out, as the
+  // person is told.
+  repeated string skipped = 2;
+}
+
+message UninstallExtensionRequest {
+  string id = 1;
+}
+message UninstallExtensionResponse {}
+
+message ExtensionContribution {
+  string kind = 1;
+  string label = 2; // the theme's name, the grammar's language
+  string language_id = 3; // grammars, snippets and language configuration
+  string scope_name = 4; // a grammar's root scope, e.g. source.rust
+  string ui_theme = 5; // themes: "vs" | "vs-dark" | "hc-black" | "hc-light"
+  bytes content = 6; // the contributed file as packaged
+  string path = 7; // where it sits in the package
+}
+
+message GetExtensionContributionsRequest {
+  string id = 1;
+}
+message GetExtensionContributionsResponse {
+  repeated ExtensionContribution contributions = 1;
+  string version = 2;
+}
+
+// A hunk's mark: "" (not looked at) | "seen" | "changes".
+
+message ReviewComment {
+  string id = 1;
+  string path = 2;
+  int32 line = 3; // in the new file; on a removed line, its line in the old one with old = true
+  bool old = 4;
+  string body = 5;
+  string audio_file_id = 6; // a spoken comment's recording
+  string author = 7;
+  google.protobuf.Timestamp created_at = 8;
+  bool posted = 9; // already on the code host with a submitted review
+}
+
+message ReviewHunk {
+  string id = 1; // stable for the pull request's head
+  string path = 2;
+  string header = 3; // the @@ line
+  string patch = 4; // the hunk's lines, as unified diff
+  int32 old_start = 5;
+  int32 new_start = 6;
+  string mark = 7;
+  repeated ReviewComment comments = 8;
+}
+
+message ListReviewHunksRequest {
+  string channel_id = 1;
+  string repo = 2;
+  int32 pull_request = 3;
+}
+message ListReviewHunksResponse {
+  repeated ReviewHunk hunks = 1;
+  string head_sha = 2;
+  string title = 3;
+  string status = 4;
+  string reason = 5;
+}
+
+message MarkHunkRequest {
+  string channel_id = 1;
+  string repo = 2;
+  int32 pull_request = 3;
+  string hunk_id = 4;
+  string mark = 5;
+}
+message MarkHunkResponse {}
+
+message AddReviewCommentRequest {
+  string channel_id = 1;
+  string repo = 2;
+  int32 pull_request = 3;
+  string hunk_id = 4;
+  int32 line = 5;
+  bool old = 6;
+  string body = 7; // may be empty for a spoken comment
+  string audio_file_id = 8;
+}
+message AddReviewCommentResponse {
+  ReviewComment comment = 1; // body is the transcript for a spoken comment
+}
+
+enum ReviewVerdict {
+  REVIEW_VERDICT_UNSPECIFIED = 0;
+  REVIEW_VERDICT_COMMENT = 1;
+  REVIEW_VERDICT_APPROVE = 2;
+  REVIEW_VERDICT_REQUEST_CHANGES = 3;
+}
+
+message SubmitReviewRequest {
+  string channel_id = 1;
+  string repo = 2;
+  int32 pull_request = 3;
+  ReviewVerdict verdict = 4;
+  string body = 5;
+}
+message SubmitReviewResponse {
+  string url = 1; // the review on the code host
+  int32 comments_posted = 2;
+}
