@@ -42,8 +42,8 @@ func TestCodeReviewSurvivesTheWire(t *testing.T) {
 	if h.GetMark() != "changes" || h.GetComments()[0].GetAudioFileId() != "f1" || !h.GetComments()[0].GetOld() {
 		t.Fatalf("hunk lost on the wire: %v", got)
 	}
-	v := roundTrip(t, &editorv1.SubmitReviewRequest{PullRequest: 590, Verdict: editorv1.ReviewVerdict_REVIEW_VERDICT_REQUEST_CHANGES}, &editorv1.SubmitReviewRequest{})
-	if v.GetVerdict() != editorv1.ReviewVerdict_REVIEW_VERDICT_REQUEST_CHANGES || v.GetPullRequest() != 590 {
+	v := roundTrip(t, &editorv1.SubmitReviewRequest{PullRequest: 590, Verdict: editorv1.ReviewVerdict_REVIEW_VERDICT_REQUEST_CHANGES, HeadSha: "ff1e761"}, &editorv1.SubmitReviewRequest{})
+	if v.GetVerdict() != editorv1.ReviewVerdict_REVIEW_VERDICT_REQUEST_CHANGES || v.GetPullRequest() != 590 || v.GetHeadSha() != "ff1e761" {
 		t.Fatalf("verdict lost on the wire: %v", v)
 	}
 }
