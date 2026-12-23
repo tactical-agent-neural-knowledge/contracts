@@ -2174,6 +2174,14 @@ service ControlService {
   // asks only after its own grant check; this refuses a repository the installation
   // does not reach, so a workspace can never read through TANK's own installation.
   rpc ReadRepo(ReadRepoRequest) returns (ReadRepoResponse);
+  // The code editor's reads and writes, made for a person through the workspace's own
+  // installation after api's grant check. A write never lands on the default branch.
+  rpc ListRepoBranches(ListRepoBranchesRequest) returns (ListRepoBranchesResponse);
+  rpc SearchRepoCode(SearchRepoCodeRequest) returns (SearchRepoCodeResponse);
+  rpc WriteRepoFiles(WriteRepoFilesRequest) returns (WriteRepoFilesResponse);
+  rpc CompareRepo(CompareRepoRequest) returns (CompareRepoResponse);
+  rpc ListRepoCommits(ListRepoCommitsRequest) returns (ListRepoCommitsResponse);
+  rpc OpenRepoPullRequest(OpenRepoPullRequestRequest) returns (OpenRepoPullRequestResponse);
   // Builds a branch of a repository the workspace's own installation reaches into a
   // static site served at https://<build_id>.preview.<domain>, for board frames. Queues
   // once per commit; answers with the newest build's state for that commit. Refused for
@@ -2710,6 +2718,116 @@ message ReadRepoResponse {
   string status = 4;            // "ok" | "missing" | "denied" | "too_large"
   string reason = 5;
   bool truncated = 6;
+}
+
+message ListRepoBranchesRequest {
+  string workspace_id = 1;
+  string repo = 2;
+}
+message RepoBranch {
+  string name = 1;
+  string sha = 2;
+  bool is_default = 3;
+}
+message ListRepoBranchesResponse {
+  repeated RepoBranch branches = 1;
+  string default_branch = 2;
+  string status = 3;            // "ok" | "missing" | "denied"
+  string reason = 4;
+}
+
+message SearchRepoCodeRequest {
+  string workspace_id = 1;
+  string repo = 2;
+  string query = 3;
+}
+message RepoSearchHit {
+  string path = 1;
+  repeated string fragments = 2;
+}
+message SearchRepoCodeResponse {
+  repeated RepoSearchHit hits = 1;
+  int32 total = 2;
+  string status = 3;
+  string reason = 4;
+}
+
+message RepoFileChange {
+  string path = 1;
+  bytes content = 2;
+  bool delete = 3;
+}
+message WriteRepoFilesRequest {
+  string workspace_id = 1;
+  string repo = 2;
+  string branch = 3;
+  string message = 4;
+  repeated RepoFileChange files = 5;
+  string expected_sha = 6;      // refused when the branch head is not this; empty = no check
+  string author_name = 7;       // the person who made the edit, recorded on the commit
+  string author_id = 8;
+}
+message WriteRepoFilesResponse {
+  string sha = 1;
+  string base_branch = 2;
+  string status = 3;            // "ok" | "denied" | "moved"
+  string reason = 4;
+}
+
+message CompareRepoRequest {
+  string workspace_id = 1;
+  string repo = 2;
+  string base = 3;              // empty = the default branch
+  string head = 4;
+}
+message RepoChangedFile {
+  string path = 1;
+  string status = 2;
+  int32 additions = 3;
+  int32 deletions = 4;
+  string patch = 5;
+  string previous_path = 6;
+}
+message CompareRepoResponse {
+  repeated RepoChangedFile files = 1;
+  int32 ahead_by = 2;
+  int32 behind_by = 3;
+  string status = 4;
+  string reason = 5;
+}
+
+message ListRepoCommitsRequest {
+  string workspace_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string path = 4;
+  int32 limit = 5;
+}
+message RepoCommit {
+  string sha = 1;
+  string message = 2;
+  string author = 3;
+  google.protobuf.Timestamp at = 4;
+}
+message ListRepoCommitsResponse {
+  repeated RepoCommit commits = 1;
+  string status = 2;
+  string reason = 3;
+}
+
+message OpenRepoPullRequestRequest {
+  string workspace_id = 1;
+  string repo = 2;
+  string branch = 3;
+  string title = 4;
+  string body = 5;
+}
+message OpenRepoPullRequestResponse {
+  int32 number = 1;
+  string url = 2;
+  bool existed = 3;
+  string status = 4;            // "ok" | "denied"
+  string reason = 5;
 }
 
 message BuildPreviewRequest {

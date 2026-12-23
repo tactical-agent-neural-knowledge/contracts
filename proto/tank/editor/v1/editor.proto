@@ -1,0 +1,183 @@
+syntax = "proto3";
+
+package tank.editor.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// The code editor that sits beside a thread's Workbench. A person reads and writes the
+// repositories their Channel may reach, through TANK: no token of theirs is ever involved,
+// the default branch is never written, and every write names who made it.
+service EditorService {
+  // The repositories this Channel may open in the editor, its bound one first.
+  rpc ListRepos(ListReposRequest) returns (ListReposResponse);
+  rpc ListBranches(ListBranchesRequest) returns (ListBranchesResponse);
+  // Every file path of a repository at a ref.
+  rpc ListFiles(ListFilesRequest) returns (ListFilesResponse);
+  rpc ReadFile(ReadFileRequest) returns (ReadFileResponse);
+  // Text search across a repository's default branch.
+  rpc SearchCode(SearchCodeRequest) returns (SearchCodeResponse);
+  // Writes (and deletes) files on a branch in one commit, creating the branch from the
+  // default branch when it does not exist. Refused for the default branch, and refused
+  // with FailedPrecondition when the branch moved past expected_sha.
+  rpc SaveFiles(SaveFilesRequest) returns (SaveFilesResponse);
+  // What a branch changes against its base: files and their patches.
+  rpc Compare(CompareRequest) returns (CompareResponse);
+  // A branch's history, or one file's.
+  rpc ListCommits(ListCommitsRequest) returns (ListCommitsResponse);
+  // Opens (or finds the open) pull request from a branch into the default branch.
+  rpc OpenPullRequest(OpenPullRequestRequest) returns (OpenPullRequestResponse);
+}
+
+// Status says how a read went without making a refusal an error, so the editor can say
+// it in place: "ok" | "missing" | "denied" | "too_large".
+
+message Repo {
+  string name = 1; // owner/name
+  string default_branch = 2;
+  bool bound = 3; // the Channel's own repository
+}
+
+message ListReposRequest {
+  string channel_id = 1;
+}
+message ListReposResponse {
+  repeated Repo repos = 1;
+  bool connected = 2; // false when the workspace has no code host connected
+}
+
+message Branch {
+  string name = 1;
+  string sha = 2;
+  bool is_default = 3;
+}
+
+message ListBranchesRequest {
+  string channel_id = 1;
+  string repo = 2;
+}
+message ListBranchesResponse {
+  repeated Branch branches = 1;
+  string status = 2;
+  string reason = 3;
+}
+
+message ListFilesRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3; // branch or commit; empty = the default branch
+}
+message ListFilesResponse {
+  string sha = 1;
+  repeated string paths = 2;
+  bool truncated = 3;
+  string status = 4;
+  string reason = 5;
+}
+
+message ReadFileRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string path = 4;
+}
+message ReadFileResponse {
+  string sha = 1; // the commit read
+  bytes content = 2;
+  bool truncated = 3;
+  string status = 4;
+  string reason = 5;
+}
+
+message SearchCodeRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string query = 3;
+}
+message SearchHit {
+  string path = 1;
+  repeated string fragments = 2; // the matching lines, as the host returned them
+}
+message SearchCodeResponse {
+  repeated SearchHit hits = 1;
+  int32 total = 2;
+  string status = 3;
+  string reason = 4;
+}
+
+message FileChange {
+  string path = 1;
+  bytes content = 2;
+  bool delete = 3;
+}
+
+message SaveFilesRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string branch = 3;
+  string message = 4;
+  repeated FileChange files = 5;
+  // The branch head the edit was made on; empty = do not check. A branch that has moved
+  // (an agent pushed meanwhile) is refused rather than overwritten.
+  string expected_sha = 6;
+}
+message SaveFilesResponse {
+  string sha = 1; // the new commit
+  string branch = 2;
+  string base_branch = 3;
+}
+
+message ChangedFile {
+  string path = 1;
+  string status = 2; // "added" | "modified" | "removed" | "renamed"
+  int32 additions = 3;
+  int32 deletions = 4;
+  string patch = 5; // unified diff hunk text, empty when the host leaves it out
+  string previous_path = 6;
+}
+
+message CompareRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string head = 3;
+  string base = 4; // empty = the default branch
+}
+message CompareResponse {
+  repeated ChangedFile files = 1;
+  int32 ahead_by = 2;
+  int32 behind_by = 3;
+  string status = 4;
+  string reason = 5;
+}
+
+message Commit {
+  string sha = 1;
+  string message = 2;
+  string author = 3;
+  google.protobuf.Timestamp at = 4;
+}
+
+message ListCommitsRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string ref = 3;
+  string path = 4; // empty = the whole branch
+  int32 limit = 5; // 0 = 30
+}
+message ListCommitsResponse {
+  repeated Commit commits = 1;
+  string status = 2;
+  string reason = 3;
+}
+
+message OpenPullRequestRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string branch = 3;
+  string title = 4;
+  string body = 5;
+}
+message OpenPullRequestResponse {
+  int32 number = 1;
+  string url = 2;
+  bool existed = 3; // the branch already had an open pull request
+}
