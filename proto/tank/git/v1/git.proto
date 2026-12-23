@@ -61,6 +61,12 @@ service GitInternalService {
   rpc InspectPush(InspectPushRequest) returns (InspectPushResponse);
   // A check runner reports a check run's progress and result.
   rpc ReportCheckRun(ReportCheckRunRequest) returns (ReportCheckRunResponse);
+  // The control plane, for an agent run: read a repository to learn whether it lives on TANK
+  // git, open a run's pull request and merge it once its checks pass. The person behind the run
+  // is named for attribution; there is no signed-in member on these calls.
+  rpc RunGetRepository(RunGetRepositoryRequest) returns (RunGetRepositoryResponse);
+  rpc RunCreatePullRequest(RunCreatePullRequestRequest) returns (RunCreatePullRequestResponse);
+  rpc RunMergePullRequest(RunMergePullRequestRequest) returns (RunMergePullRequestResponse);
 }
 
 enum RepoBackend {
@@ -451,6 +457,43 @@ message EndMirrorRequest {
 }
 message EndMirrorResponse {
   Repository repository = 1;
+}
+
+message RunGetRepositoryRequest {
+  string workspace_id = 1;
+  string name = 2;
+}
+message RunGetRepositoryResponse {
+  Repository repository = 1;
+}
+
+message RunCreatePullRequestRequest {
+  string workspace_id = 1;
+  string repository = 2;
+  string head = 3;
+  string base = 4;
+  string title = 5;
+  string body = 6;
+  bool draft = 7;
+  string run_id = 8;
+  string author_name = 9; // shown as the pull request's author, e.g. "tank"
+}
+message RunCreatePullRequestResponse {
+  PullRequest pull_request = 1;
+}
+
+message RunMergePullRequestRequest {
+  string workspace_id = 1;
+  string repository = 2;
+  int32 number = 3;
+  string expected_head_sha = 4; // refused when the head moved
+  string method = 5; // "squash" (default) | "merge"
+  string run_id = 6;
+  string merged_by_name = 7;
+  string merged_by_email = 8;
+}
+message RunMergePullRequestResponse {
+  PullRequest pull_request = 1;
 }
 
 message GrantSandboxCopyRequest {
