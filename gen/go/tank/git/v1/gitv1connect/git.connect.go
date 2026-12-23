@@ -107,6 +107,15 @@ const (
 	// GitInternalServiceReportCheckRunProcedure is the fully-qualified name of the GitInternalService's
 	// ReportCheckRun RPC.
 	GitInternalServiceReportCheckRunProcedure = "/tank.git.v1.GitInternalService/ReportCheckRun"
+	// GitInternalServiceRunGetRepositoryProcedure is the fully-qualified name of the
+	// GitInternalService's RunGetRepository RPC.
+	GitInternalServiceRunGetRepositoryProcedure = "/tank.git.v1.GitInternalService/RunGetRepository"
+	// GitInternalServiceRunCreatePullRequestProcedure is the fully-qualified name of the
+	// GitInternalService's RunCreatePullRequest RPC.
+	GitInternalServiceRunCreatePullRequestProcedure = "/tank.git.v1.GitInternalService/RunCreatePullRequest"
+	// GitInternalServiceRunMergePullRequestProcedure is the fully-qualified name of the
+	// GitInternalService's RunMergePullRequest RPC.
+	GitInternalServiceRunMergePullRequestProcedure = "/tank.git.v1.GitInternalService/RunMergePullRequest"
 )
 
 // GitHostServiceClient is a client for the tank.git.v1.GitHostService service.
@@ -730,6 +739,12 @@ type GitInternalServiceClient interface {
 	InspectPush(context.Context, *connect.Request[v1.InspectPushRequest]) (*connect.Response[v1.InspectPushResponse], error)
 	// A check runner reports a check run's progress and result.
 	ReportCheckRun(context.Context, *connect.Request[v1.ReportCheckRunRequest]) (*connect.Response[v1.ReportCheckRunResponse], error)
+	// The control plane, for an agent run: read a repository to learn whether it lives on TANK
+	// git, open a run's pull request and merge it once its checks pass. The person behind the run
+	// is named for attribution; there is no signed-in member on these calls.
+	RunGetRepository(context.Context, *connect.Request[v1.RunGetRepositoryRequest]) (*connect.Response[v1.RunGetRepositoryResponse], error)
+	RunCreatePullRequest(context.Context, *connect.Request[v1.RunCreatePullRequestRequest]) (*connect.Response[v1.RunCreatePullRequestResponse], error)
+	RunMergePullRequest(context.Context, *connect.Request[v1.RunMergePullRequestRequest]) (*connect.Response[v1.RunMergePullRequestResponse], error)
 }
 
 // NewGitInternalServiceClient constructs a client for the tank.git.v1.GitInternalService service.
@@ -761,14 +776,35 @@ func NewGitInternalServiceClient(httpClient connect.HTTPClient, baseURL string, 
 			connect.WithSchema(gitInternalServiceMethods.ByName("ReportCheckRun")),
 			connect.WithClientOptions(opts...),
 		),
+		runGetRepository: connect.NewClient[v1.RunGetRepositoryRequest, v1.RunGetRepositoryResponse](
+			httpClient,
+			baseURL+GitInternalServiceRunGetRepositoryProcedure,
+			connect.WithSchema(gitInternalServiceMethods.ByName("RunGetRepository")),
+			connect.WithClientOptions(opts...),
+		),
+		runCreatePullRequest: connect.NewClient[v1.RunCreatePullRequestRequest, v1.RunCreatePullRequestResponse](
+			httpClient,
+			baseURL+GitInternalServiceRunCreatePullRequestProcedure,
+			connect.WithSchema(gitInternalServiceMethods.ByName("RunCreatePullRequest")),
+			connect.WithClientOptions(opts...),
+		),
+		runMergePullRequest: connect.NewClient[v1.RunMergePullRequestRequest, v1.RunMergePullRequestResponse](
+			httpClient,
+			baseURL+GitInternalServiceRunMergePullRequestProcedure,
+			connect.WithSchema(gitInternalServiceMethods.ByName("RunMergePullRequest")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // gitInternalServiceClient implements GitInternalServiceClient.
 type gitInternalServiceClient struct {
-	grantSandboxCopy *connect.Client[v1.GrantSandboxCopyRequest, v1.GrantSandboxCopyResponse]
-	inspectPush      *connect.Client[v1.InspectPushRequest, v1.InspectPushResponse]
-	reportCheckRun   *connect.Client[v1.ReportCheckRunRequest, v1.ReportCheckRunResponse]
+	grantSandboxCopy     *connect.Client[v1.GrantSandboxCopyRequest, v1.GrantSandboxCopyResponse]
+	inspectPush          *connect.Client[v1.InspectPushRequest, v1.InspectPushResponse]
+	reportCheckRun       *connect.Client[v1.ReportCheckRunRequest, v1.ReportCheckRunResponse]
+	runGetRepository     *connect.Client[v1.RunGetRepositoryRequest, v1.RunGetRepositoryResponse]
+	runCreatePullRequest *connect.Client[v1.RunCreatePullRequestRequest, v1.RunCreatePullRequestResponse]
+	runMergePullRequest  *connect.Client[v1.RunMergePullRequestRequest, v1.RunMergePullRequestResponse]
 }
 
 // GrantSandboxCopy calls tank.git.v1.GitInternalService.GrantSandboxCopy.
@@ -786,6 +822,21 @@ func (c *gitInternalServiceClient) ReportCheckRun(ctx context.Context, req *conn
 	return c.reportCheckRun.CallUnary(ctx, req)
 }
 
+// RunGetRepository calls tank.git.v1.GitInternalService.RunGetRepository.
+func (c *gitInternalServiceClient) RunGetRepository(ctx context.Context, req *connect.Request[v1.RunGetRepositoryRequest]) (*connect.Response[v1.RunGetRepositoryResponse], error) {
+	return c.runGetRepository.CallUnary(ctx, req)
+}
+
+// RunCreatePullRequest calls tank.git.v1.GitInternalService.RunCreatePullRequest.
+func (c *gitInternalServiceClient) RunCreatePullRequest(ctx context.Context, req *connect.Request[v1.RunCreatePullRequestRequest]) (*connect.Response[v1.RunCreatePullRequestResponse], error) {
+	return c.runCreatePullRequest.CallUnary(ctx, req)
+}
+
+// RunMergePullRequest calls tank.git.v1.GitInternalService.RunMergePullRequest.
+func (c *gitInternalServiceClient) RunMergePullRequest(ctx context.Context, req *connect.Request[v1.RunMergePullRequestRequest]) (*connect.Response[v1.RunMergePullRequestResponse], error) {
+	return c.runMergePullRequest.CallUnary(ctx, req)
+}
+
 // GitInternalServiceHandler is an implementation of the tank.git.v1.GitInternalService service.
 type GitInternalServiceHandler interface {
 	// An in-cluster address and a grant to clone one repository at one ref, for a sandbox.
@@ -795,6 +846,12 @@ type GitInternalServiceHandler interface {
 	InspectPush(context.Context, *connect.Request[v1.InspectPushRequest]) (*connect.Response[v1.InspectPushResponse], error)
 	// A check runner reports a check run's progress and result.
 	ReportCheckRun(context.Context, *connect.Request[v1.ReportCheckRunRequest]) (*connect.Response[v1.ReportCheckRunResponse], error)
+	// The control plane, for an agent run: read a repository to learn whether it lives on TANK
+	// git, open a run's pull request and merge it once its checks pass. The person behind the run
+	// is named for attribution; there is no signed-in member on these calls.
+	RunGetRepository(context.Context, *connect.Request[v1.RunGetRepositoryRequest]) (*connect.Response[v1.RunGetRepositoryResponse], error)
+	RunCreatePullRequest(context.Context, *connect.Request[v1.RunCreatePullRequestRequest]) (*connect.Response[v1.RunCreatePullRequestResponse], error)
+	RunMergePullRequest(context.Context, *connect.Request[v1.RunMergePullRequestRequest]) (*connect.Response[v1.RunMergePullRequestResponse], error)
 }
 
 // NewGitInternalServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -822,6 +879,24 @@ func NewGitInternalServiceHandler(svc GitInternalServiceHandler, opts ...connect
 		connect.WithSchema(gitInternalServiceMethods.ByName("ReportCheckRun")),
 		connect.WithHandlerOptions(opts...),
 	)
+	gitInternalServiceRunGetRepositoryHandler := connect.NewUnaryHandler(
+		GitInternalServiceRunGetRepositoryProcedure,
+		svc.RunGetRepository,
+		connect.WithSchema(gitInternalServiceMethods.ByName("RunGetRepository")),
+		connect.WithHandlerOptions(opts...),
+	)
+	gitInternalServiceRunCreatePullRequestHandler := connect.NewUnaryHandler(
+		GitInternalServiceRunCreatePullRequestProcedure,
+		svc.RunCreatePullRequest,
+		connect.WithSchema(gitInternalServiceMethods.ByName("RunCreatePullRequest")),
+		connect.WithHandlerOptions(opts...),
+	)
+	gitInternalServiceRunMergePullRequestHandler := connect.NewUnaryHandler(
+		GitInternalServiceRunMergePullRequestProcedure,
+		svc.RunMergePullRequest,
+		connect.WithSchema(gitInternalServiceMethods.ByName("RunMergePullRequest")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.git.v1.GitInternalService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case GitInternalServiceGrantSandboxCopyProcedure:
@@ -830,6 +905,12 @@ func NewGitInternalServiceHandler(svc GitInternalServiceHandler, opts ...connect
 			gitInternalServiceInspectPushHandler.ServeHTTP(w, r)
 		case GitInternalServiceReportCheckRunProcedure:
 			gitInternalServiceReportCheckRunHandler.ServeHTTP(w, r)
+		case GitInternalServiceRunGetRepositoryProcedure:
+			gitInternalServiceRunGetRepositoryHandler.ServeHTTP(w, r)
+		case GitInternalServiceRunCreatePullRequestProcedure:
+			gitInternalServiceRunCreatePullRequestHandler.ServeHTTP(w, r)
+		case GitInternalServiceRunMergePullRequestProcedure:
+			gitInternalServiceRunMergePullRequestHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -849,4 +930,16 @@ func (UnimplementedGitInternalServiceHandler) InspectPush(context.Context, *conn
 
 func (UnimplementedGitInternalServiceHandler) ReportCheckRun(context.Context, *connect.Request[v1.ReportCheckRunRequest]) (*connect.Response[v1.ReportCheckRunResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.git.v1.GitInternalService.ReportCheckRun is not implemented"))
+}
+
+func (UnimplementedGitInternalServiceHandler) RunGetRepository(context.Context, *connect.Request[v1.RunGetRepositoryRequest]) (*connect.Response[v1.RunGetRepositoryResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.git.v1.GitInternalService.RunGetRepository is not implemented"))
+}
+
+func (UnimplementedGitInternalServiceHandler) RunCreatePullRequest(context.Context, *connect.Request[v1.RunCreatePullRequestRequest]) (*connect.Response[v1.RunCreatePullRequestResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.git.v1.GitInternalService.RunCreatePullRequest is not implemented"))
+}
+
+func (UnimplementedGitInternalServiceHandler) RunMergePullRequest(context.Context, *connect.Request[v1.RunMergePullRequestRequest]) (*connect.Response[v1.RunMergePullRequestResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.git.v1.GitInternalService.RunMergePullRequest is not implemented"))
 }

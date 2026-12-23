@@ -45,3 +45,21 @@ func TestGitDrillAndPullRequestSurviveTheWire(t *testing.T) {
 		t.Fatalf("pull request lost on the wire: %v", p)
 	}
 }
+
+// The control plane opens and merges a run's pull request on TANK git, naming who it acts for.
+func TestRunPullRequestCallsSurviveTheWire(t *testing.T) {
+	if gitv1connect.GitInternalServiceRunCreatePullRequestProcedure == "" || gitv1connect.GitInternalServiceRunMergePullRequestProcedure == "" ||
+		gitv1connect.GitInternalServiceRunGetRepositoryProcedure == "" {
+		t.Fatal("run rpcs are missing")
+	}
+	open := roundTrip(t, &gitv1.RunCreatePullRequestRequest{WorkspaceId: "1", Repository: "api", Head: "agent/x", RunId: "r1", AuthorName: "tank", Draft: true},
+		&gitv1.RunCreatePullRequestRequest{})
+	if open.GetRunId() != "r1" || open.GetAuthorName() != "tank" || !open.GetDraft() {
+		t.Fatalf("open lost on the wire: %v", open)
+	}
+	merge := roundTrip(t, &gitv1.RunMergePullRequestRequest{Number: 7, ExpectedHeadSha: "abc", MergedByName: "tank", MergedByEmail: "tank@tank.chat"},
+		&gitv1.RunMergePullRequestRequest{})
+	if merge.GetNumber() != 7 || merge.GetExpectedHeadSha() != "abc" || merge.GetMergedByEmail() == "" {
+		t.Fatalf("merge lost on the wire: %v", merge)
+	}
+}

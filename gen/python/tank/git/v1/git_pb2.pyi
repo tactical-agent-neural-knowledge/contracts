@@ -690,6 +690,74 @@ class EndMirrorResponse(_message.Message):
     repository: Repository
     def __init__(self, repository: _Optional[_Union[Repository, _Mapping]] = ...) -> None: ...
 
+class RunGetRepositoryRequest(_message.Message):
+    __slots__ = ("workspace_id", "name")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    name: str
+    def __init__(self, workspace_id: _Optional[str] = ..., name: _Optional[str] = ...) -> None: ...
+
+class RunGetRepositoryResponse(_message.Message):
+    __slots__ = ("repository",)
+    REPOSITORY_FIELD_NUMBER: _ClassVar[int]
+    repository: Repository
+    def __init__(self, repository: _Optional[_Union[Repository, _Mapping]] = ...) -> None: ...
+
+class RunCreatePullRequestRequest(_message.Message):
+    __slots__ = ("workspace_id", "repository", "head", "base", "title", "body", "draft", "run_id", "author_name")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    REPOSITORY_FIELD_NUMBER: _ClassVar[int]
+    HEAD_FIELD_NUMBER: _ClassVar[int]
+    BASE_FIELD_NUMBER: _ClassVar[int]
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    BODY_FIELD_NUMBER: _ClassVar[int]
+    DRAFT_FIELD_NUMBER: _ClassVar[int]
+    RUN_ID_FIELD_NUMBER: _ClassVar[int]
+    AUTHOR_NAME_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    repository: str
+    head: str
+    base: str
+    title: str
+    body: str
+    draft: bool
+    run_id: str
+    author_name: str
+    def __init__(self, workspace_id: _Optional[str] = ..., repository: _Optional[str] = ..., head: _Optional[str] = ..., base: _Optional[str] = ..., title: _Optional[str] = ..., body: _Optional[str] = ..., draft: bool = ..., run_id: _Optional[str] = ..., author_name: _Optional[str] = ...) -> None: ...
+
+class RunCreatePullRequestResponse(_message.Message):
+    __slots__ = ("pull_request",)
+    PULL_REQUEST_FIELD_NUMBER: _ClassVar[int]
+    pull_request: PullRequest
+    def __init__(self, pull_request: _Optional[_Union[PullRequest, _Mapping]] = ...) -> None: ...
+
+class RunMergePullRequestRequest(_message.Message):
+    __slots__ = ("workspace_id", "repository", "number", "expected_head_sha", "method", "run_id", "merged_by_name", "merged_by_email")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    REPOSITORY_FIELD_NUMBER: _ClassVar[int]
+    NUMBER_FIELD_NUMBER: _ClassVar[int]
+    EXPECTED_HEAD_SHA_FIELD_NUMBER: _ClassVar[int]
+    METHOD_FIELD_NUMBER: _ClassVar[int]
+    RUN_ID_FIELD_NUMBER: _ClassVar[int]
+    MERGED_BY_NAME_FIELD_NUMBER: _ClassVar[int]
+    MERGED_BY_EMAIL_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    repository: str
+    number: int
+    expected_head_sha: str
+    method: str
+    run_id: str
+    merged_by_name: str
+    merged_by_email: str
+    def __init__(self, workspace_id: _Optional[str] = ..., repository: _Optional[str] = ..., number: _Optional[int] = ..., expected_head_sha: _Optional[str] = ..., method: _Optional[str] = ..., run_id: _Optional[str] = ..., merged_by_name: _Optional[str] = ..., merged_by_email: _Optional[str] = ...) -> None: ...
+
+class RunMergePullRequestResponse(_message.Message):
+    __slots__ = ("pull_request",)
+    PULL_REQUEST_FIELD_NUMBER: _ClassVar[int]
+    pull_request: PullRequest
+    def __init__(self, pull_request: _Optional[_Union[PullRequest, _Mapping]] = ...) -> None: ...
+
 class GrantSandboxCopyRequest(_message.Message):
     __slots__ = ("workspace_id", "repository", "ref", "run_id", "push")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
