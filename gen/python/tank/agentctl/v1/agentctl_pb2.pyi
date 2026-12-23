@@ -4820,6 +4820,84 @@ class ListInfraConnectionsRequest(_message.Message):
     request: _infra_pb2.ListConnectionsRequest
     def __init__(self, request: _Optional[_Union[_infra_pb2.ListConnectionsRequest, _Mapping]] = ...) -> None: ...
 
+class ReadInfraSignalsRequest(_message.Message):
+    __slots__ = ("workspace_id", "channel_id", "connection", "resource", "since_minutes", "log_lines")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    CONNECTION_FIELD_NUMBER: _ClassVar[int]
+    RESOURCE_FIELD_NUMBER: _ClassVar[int]
+    SINCE_MINUTES_FIELD_NUMBER: _ClassVar[int]
+    LOG_LINES_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    channel_id: str
+    connection: str
+    resource: str
+    since_minutes: int
+    log_lines: int
+    def __init__(self, workspace_id: _Optional[str] = ..., channel_id: _Optional[str] = ..., connection: _Optional[str] = ..., resource: _Optional[str] = ..., since_minutes: _Optional[int] = ..., log_lines: _Optional[int] = ...) -> None: ...
+
+class InfraSignalLog(_message.Message):
+    __slots__ = ("time", "level", "text")
+    TIME_FIELD_NUMBER: _ClassVar[int]
+    LEVEL_FIELD_NUMBER: _ClassVar[int]
+    TEXT_FIELD_NUMBER: _ClassVar[int]
+    time: str
+    level: str
+    text: str
+    def __init__(self, time: _Optional[str] = ..., level: _Optional[str] = ..., text: _Optional[str] = ...) -> None: ...
+
+class ReadInfraSignalsResponse(_message.Message):
+    __slots__ = ("connection", "resource", "requests_per_minute", "error_rate", "cost_usd_per_day", "logs", "status", "reason", "has_requests", "has_errors", "has_cost")
+    CONNECTION_FIELD_NUMBER: _ClassVar[int]
+    RESOURCE_FIELD_NUMBER: _ClassVar[int]
+    REQUESTS_PER_MINUTE_FIELD_NUMBER: _ClassVar[int]
+    ERROR_RATE_FIELD_NUMBER: _ClassVar[int]
+    COST_USD_PER_DAY_FIELD_NUMBER: _ClassVar[int]
+    LOGS_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    HAS_REQUESTS_FIELD_NUMBER: _ClassVar[int]
+    HAS_ERRORS_FIELD_NUMBER: _ClassVar[int]
+    HAS_COST_FIELD_NUMBER: _ClassVar[int]
+    connection: str
+    resource: str
+    requests_per_minute: float
+    error_rate: float
+    cost_usd_per_day: float
+    logs: _containers.RepeatedCompositeFieldContainer[InfraSignalLog]
+    status: str
+    reason: str
+    has_requests: bool
+    has_errors: bool
+    has_cost: bool
+    def __init__(self, connection: _Optional[str] = ..., resource: _Optional[str] = ..., requests_per_minute: _Optional[float] = ..., error_rate: _Optional[float] = ..., cost_usd_per_day: _Optional[float] = ..., logs: _Optional[_Iterable[_Union[InfraSignalLog, _Mapping]]] = ..., status: _Optional[str] = ..., reason: _Optional[str] = ..., has_requests: bool = ..., has_errors: bool = ..., has_cost: bool = ...) -> None: ...
+
+class ListRepoProductsRequest(_message.Message):
+    __slots__ = ("workspace_id", "repo")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    REPO_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    repo: str
+    def __init__(self, workspace_id: _Optional[str] = ..., repo: _Optional[str] = ...) -> None: ...
+
+class RepoProduct(_message.Message):
+    __slots__ = ("slug", "url", "state", "deployed_sha")
+    SLUG_FIELD_NUMBER: _ClassVar[int]
+    URL_FIELD_NUMBER: _ClassVar[int]
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    DEPLOYED_SHA_FIELD_NUMBER: _ClassVar[int]
+    slug: str
+    url: str
+    state: str
+    deployed_sha: str
+    def __init__(self, slug: _Optional[str] = ..., url: _Optional[str] = ..., state: _Optional[str] = ..., deployed_sha: _Optional[str] = ...) -> None: ...
+
+class ListRepoProductsResponse(_message.Message):
+    __slots__ = ("products",)
+    PRODUCTS_FIELD_NUMBER: _ClassVar[int]
+    products: _containers.RepeatedCompositeFieldContainer[RepoProduct]
+    def __init__(self, products: _Optional[_Iterable[_Union[RepoProduct, _Mapping]]] = ...) -> None: ...
+
 class ListInfraConnectionsResponse(_message.Message):
     __slots__ = ("response",)
     RESPONSE_FIELD_NUMBER: _ClassVar[int]

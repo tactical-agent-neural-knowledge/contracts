@@ -392,6 +392,12 @@ const (
 	// ControlServiceListInfraConnectionsProcedure is the fully-qualified name of the ControlService's
 	// ListInfraConnections RPC.
 	ControlServiceListInfraConnectionsProcedure = "/tank.agentctl.v1.ControlService/ListInfraConnections"
+	// ControlServiceReadInfraSignalsProcedure is the fully-qualified name of the ControlService's
+	// ReadInfraSignals RPC.
+	ControlServiceReadInfraSignalsProcedure = "/tank.agentctl.v1.ControlService/ReadInfraSignals"
+	// ControlServiceListRepoProductsProcedure is the fully-qualified name of the ControlService's
+	// ListRepoProducts RPC.
+	ControlServiceListRepoProductsProcedure = "/tank.agentctl.v1.ControlService/ListRepoProducts"
 	// ControlServiceGetInfraConnectionProcedure is the fully-qualified name of the ControlService's
 	// GetInfraConnection RPC.
 	ControlServiceGetInfraConnectionProcedure = "/tank.agentctl.v1.ControlService/GetInfraConnection"
@@ -3549,6 +3555,12 @@ type ControlServiceClient interface {
 	ListNeuralAppAccounts(context.Context, *connect.Request[v1.ListNeuralAppAccountsRequest]) (*connect.Response[v1.ListNeuralAppAccountsResponse], error)
 	SignOutOfNeuralApp(context.Context, *connect.Request[v1.SignOutOfNeuralAppRequest]) (*connect.Response[v1.SignOutOfNeuralAppResponse], error)
 	ListInfraConnections(context.Context, *connect.Request[v1.ListInfraConnectionsRequest]) (*connect.Response[v1.ListInfraConnectionsResponse], error)
+	// The Code tab's infra lens and heat map: requests, error rate, cost and the newest log lines
+	// of one resource (a log group, a route, a service) on one of the Channel's connections, read
+	// with the control plane's own credentials. Read only; the api decides who may ask.
+	ReadInfraSignals(context.Context, *connect.Request[v1.ReadInfraSignalsRequest]) (*connect.Response[v1.ReadInfraSignalsResponse], error)
+	// The products TANK hosts whose code is this repository, for a change's blast radius.
+	ListRepoProducts(context.Context, *connect.Request[v1.ListRepoProductsRequest]) (*connect.Response[v1.ListRepoProductsResponse], error)
 	GetInfraConnection(context.Context, *connect.Request[v1.GetInfraConnectionRequest]) (*connect.Response[v1.GetInfraConnectionResponse], error)
 	CreateInfraConnection(context.Context, *connect.Request[v1.CreateInfraConnectionRequest]) (*connect.Response[v1.CreateInfraConnectionResponse], error)
 	UpdateInfraConnection(context.Context, *connect.Request[v1.UpdateInfraConnectionRequest]) (*connect.Response[v1.UpdateInfraConnectionResponse], error)
@@ -3818,6 +3830,18 @@ func NewControlServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			httpClient,
 			baseURL+ControlServiceListInfraConnectionsProcedure,
 			connect.WithSchema(controlServiceMethods.ByName("ListInfraConnections")),
+			connect.WithClientOptions(opts...),
+		),
+		readInfraSignals: connect.NewClient[v1.ReadInfraSignalsRequest, v1.ReadInfraSignalsResponse](
+			httpClient,
+			baseURL+ControlServiceReadInfraSignalsProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("ReadInfraSignals")),
+			connect.WithClientOptions(opts...),
+		),
+		listRepoProducts: connect.NewClient[v1.ListRepoProductsRequest, v1.ListRepoProductsResponse](
+			httpClient,
+			baseURL+ControlServiceListRepoProductsProcedure,
+			connect.WithSchema(controlServiceMethods.ByName("ListRepoProducts")),
 			connect.WithClientOptions(opts...),
 		),
 		getInfraConnection: connect.NewClient[v1.GetInfraConnectionRequest, v1.GetInfraConnectionResponse](
@@ -4352,6 +4376,8 @@ type controlServiceClient struct {
 	listNeuralAppAccounts         *connect.Client[v1.ListNeuralAppAccountsRequest, v1.ListNeuralAppAccountsResponse]
 	signOutOfNeuralApp            *connect.Client[v1.SignOutOfNeuralAppRequest, v1.SignOutOfNeuralAppResponse]
 	listInfraConnections          *connect.Client[v1.ListInfraConnectionsRequest, v1.ListInfraConnectionsResponse]
+	readInfraSignals              *connect.Client[v1.ReadInfraSignalsRequest, v1.ReadInfraSignalsResponse]
+	listRepoProducts              *connect.Client[v1.ListRepoProductsRequest, v1.ListRepoProductsResponse]
 	getInfraConnection            *connect.Client[v1.GetInfraConnectionRequest, v1.GetInfraConnectionResponse]
 	createInfraConnection         *connect.Client[v1.CreateInfraConnectionRequest, v1.CreateInfraConnectionResponse]
 	updateInfraConnection         *connect.Client[v1.UpdateInfraConnectionRequest, v1.UpdateInfraConnectionResponse]
@@ -4522,6 +4548,16 @@ func (c *controlServiceClient) SignOutOfNeuralApp(ctx context.Context, req *conn
 // ListInfraConnections calls tank.agentctl.v1.ControlService.ListInfraConnections.
 func (c *controlServiceClient) ListInfraConnections(ctx context.Context, req *connect.Request[v1.ListInfraConnectionsRequest]) (*connect.Response[v1.ListInfraConnectionsResponse], error) {
 	return c.listInfraConnections.CallUnary(ctx, req)
+}
+
+// ReadInfraSignals calls tank.agentctl.v1.ControlService.ReadInfraSignals.
+func (c *controlServiceClient) ReadInfraSignals(ctx context.Context, req *connect.Request[v1.ReadInfraSignalsRequest]) (*connect.Response[v1.ReadInfraSignalsResponse], error) {
+	return c.readInfraSignals.CallUnary(ctx, req)
+}
+
+// ListRepoProducts calls tank.agentctl.v1.ControlService.ListRepoProducts.
+func (c *controlServiceClient) ListRepoProducts(ctx context.Context, req *connect.Request[v1.ListRepoProductsRequest]) (*connect.Response[v1.ListRepoProductsResponse], error) {
+	return c.listRepoProducts.CallUnary(ctx, req)
 }
 
 // GetInfraConnection calls tank.agentctl.v1.ControlService.GetInfraConnection.
@@ -4984,6 +5020,12 @@ type ControlServiceHandler interface {
 	ListNeuralAppAccounts(context.Context, *connect.Request[v1.ListNeuralAppAccountsRequest]) (*connect.Response[v1.ListNeuralAppAccountsResponse], error)
 	SignOutOfNeuralApp(context.Context, *connect.Request[v1.SignOutOfNeuralAppRequest]) (*connect.Response[v1.SignOutOfNeuralAppResponse], error)
 	ListInfraConnections(context.Context, *connect.Request[v1.ListInfraConnectionsRequest]) (*connect.Response[v1.ListInfraConnectionsResponse], error)
+	// The Code tab's infra lens and heat map: requests, error rate, cost and the newest log lines
+	// of one resource (a log group, a route, a service) on one of the Channel's connections, read
+	// with the control plane's own credentials. Read only; the api decides who may ask.
+	ReadInfraSignals(context.Context, *connect.Request[v1.ReadInfraSignalsRequest]) (*connect.Response[v1.ReadInfraSignalsResponse], error)
+	// The products TANK hosts whose code is this repository, for a change's blast radius.
+	ListRepoProducts(context.Context, *connect.Request[v1.ListRepoProductsRequest]) (*connect.Response[v1.ListRepoProductsResponse], error)
 	GetInfraConnection(context.Context, *connect.Request[v1.GetInfraConnectionRequest]) (*connect.Response[v1.GetInfraConnectionResponse], error)
 	CreateInfraConnection(context.Context, *connect.Request[v1.CreateInfraConnectionRequest]) (*connect.Response[v1.CreateInfraConnectionResponse], error)
 	UpdateInfraConnection(context.Context, *connect.Request[v1.UpdateInfraConnectionRequest]) (*connect.Response[v1.UpdateInfraConnectionResponse], error)
@@ -5249,6 +5291,18 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 		ControlServiceListInfraConnectionsProcedure,
 		svc.ListInfraConnections,
 		connect.WithSchema(controlServiceMethods.ByName("ListInfraConnections")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceReadInfraSignalsHandler := connect.NewUnaryHandler(
+		ControlServiceReadInfraSignalsProcedure,
+		svc.ReadInfraSignals,
+		connect.WithSchema(controlServiceMethods.ByName("ReadInfraSignals")),
+		connect.WithHandlerOptions(opts...),
+	)
+	controlServiceListRepoProductsHandler := connect.NewUnaryHandler(
+		ControlServiceListRepoProductsProcedure,
+		svc.ListRepoProducts,
+		connect.WithSchema(controlServiceMethods.ByName("ListRepoProducts")),
 		connect.WithHandlerOptions(opts...),
 	)
 	controlServiceGetInfraConnectionHandler := connect.NewUnaryHandler(
@@ -5797,6 +5851,10 @@ func NewControlServiceHandler(svc ControlServiceHandler, opts ...connect.Handler
 			controlServiceSignOutOfNeuralAppHandler.ServeHTTP(w, r)
 		case ControlServiceListInfraConnectionsProcedure:
 			controlServiceListInfraConnectionsHandler.ServeHTTP(w, r)
+		case ControlServiceReadInfraSignalsProcedure:
+			controlServiceReadInfraSignalsHandler.ServeHTTP(w, r)
+		case ControlServiceListRepoProductsProcedure:
+			controlServiceListRepoProductsHandler.ServeHTTP(w, r)
 		case ControlServiceGetInfraConnectionProcedure:
 			controlServiceGetInfraConnectionHandler.ServeHTTP(w, r)
 		case ControlServiceCreateInfraConnectionProcedure:
@@ -6042,6 +6100,14 @@ func (UnimplementedControlServiceHandler) SignOutOfNeuralApp(context.Context, *c
 
 func (UnimplementedControlServiceHandler) ListInfraConnections(context.Context, *connect.Request[v1.ListInfraConnectionsRequest]) (*connect.Response[v1.ListInfraConnectionsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.ListInfraConnections is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) ReadInfraSignals(context.Context, *connect.Request[v1.ReadInfraSignalsRequest]) (*connect.Response[v1.ReadInfraSignalsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.ReadInfraSignals is not implemented"))
+}
+
+func (UnimplementedControlServiceHandler) ListRepoProducts(context.Context, *connect.Request[v1.ListRepoProductsRequest]) (*connect.Response[v1.ListRepoProductsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentctl.v1.ControlService.ListRepoProducts is not implemented"))
 }
 
 func (UnimplementedControlServiceHandler) GetInfraConnection(context.Context, *connect.Request[v1.GetInfraConnectionRequest]) (*connect.Response[v1.GetInfraConnectionResponse], error) {
