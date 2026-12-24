@@ -116,6 +116,9 @@ const (
 	// GitInternalServiceRunMergePullRequestProcedure is the fully-qualified name of the
 	// GitInternalService's RunMergePullRequest RPC.
 	GitInternalServiceRunMergePullRequestProcedure = "/tank.git.v1.GitInternalService/RunMergePullRequest"
+	// GitInternalServiceRunGetPullRequestProcedure is the fully-qualified name of the
+	// GitInternalService's RunGetPullRequest RPC.
+	GitInternalServiceRunGetPullRequestProcedure = "/tank.git.v1.GitInternalService/RunGetPullRequest"
 )
 
 // GitHostServiceClient is a client for the tank.git.v1.GitHostService service.
@@ -745,6 +748,9 @@ type GitInternalServiceClient interface {
 	RunGetRepository(context.Context, *connect.Request[v1.RunGetRepositoryRequest]) (*connect.Response[v1.RunGetRepositoryResponse], error)
 	RunCreatePullRequest(context.Context, *connect.Request[v1.RunCreatePullRequestRequest]) (*connect.Response[v1.RunCreatePullRequestResponse], error)
 	RunMergePullRequest(context.Context, *connect.Request[v1.RunMergePullRequestRequest]) (*connect.Response[v1.RunMergePullRequestResponse], error)
+	// A run's pull request as TANK git holds it now (its head, state and whether it may merge),
+	// which the control plane reads where it would ask GitHub for a repository that has moved.
+	RunGetPullRequest(context.Context, *connect.Request[v1.RunGetPullRequestRequest]) (*connect.Response[v1.RunGetPullRequestResponse], error)
 }
 
 // NewGitInternalServiceClient constructs a client for the tank.git.v1.GitInternalService service.
@@ -794,6 +800,12 @@ func NewGitInternalServiceClient(httpClient connect.HTTPClient, baseURL string, 
 			connect.WithSchema(gitInternalServiceMethods.ByName("RunMergePullRequest")),
 			connect.WithClientOptions(opts...),
 		),
+		runGetPullRequest: connect.NewClient[v1.RunGetPullRequestRequest, v1.RunGetPullRequestResponse](
+			httpClient,
+			baseURL+GitInternalServiceRunGetPullRequestProcedure,
+			connect.WithSchema(gitInternalServiceMethods.ByName("RunGetPullRequest")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -805,6 +817,7 @@ type gitInternalServiceClient struct {
 	runGetRepository     *connect.Client[v1.RunGetRepositoryRequest, v1.RunGetRepositoryResponse]
 	runCreatePullRequest *connect.Client[v1.RunCreatePullRequestRequest, v1.RunCreatePullRequestResponse]
 	runMergePullRequest  *connect.Client[v1.RunMergePullRequestRequest, v1.RunMergePullRequestResponse]
+	runGetPullRequest    *connect.Client[v1.RunGetPullRequestRequest, v1.RunGetPullRequestResponse]
 }
 
 // GrantSandboxCopy calls tank.git.v1.GitInternalService.GrantSandboxCopy.
@@ -837,6 +850,11 @@ func (c *gitInternalServiceClient) RunMergePullRequest(ctx context.Context, req 
 	return c.runMergePullRequest.CallUnary(ctx, req)
 }
 
+// RunGetPullRequest calls tank.git.v1.GitInternalService.RunGetPullRequest.
+func (c *gitInternalServiceClient) RunGetPullRequest(ctx context.Context, req *connect.Request[v1.RunGetPullRequestRequest]) (*connect.Response[v1.RunGetPullRequestResponse], error) {
+	return c.runGetPullRequest.CallUnary(ctx, req)
+}
+
 // GitInternalServiceHandler is an implementation of the tank.git.v1.GitInternalService service.
 type GitInternalServiceHandler interface {
 	// An in-cluster address and a grant to clone one repository at one ref, for a sandbox.
@@ -852,6 +870,9 @@ type GitInternalServiceHandler interface {
 	RunGetRepository(context.Context, *connect.Request[v1.RunGetRepositoryRequest]) (*connect.Response[v1.RunGetRepositoryResponse], error)
 	RunCreatePullRequest(context.Context, *connect.Request[v1.RunCreatePullRequestRequest]) (*connect.Response[v1.RunCreatePullRequestResponse], error)
 	RunMergePullRequest(context.Context, *connect.Request[v1.RunMergePullRequestRequest]) (*connect.Response[v1.RunMergePullRequestResponse], error)
+	// A run's pull request as TANK git holds it now (its head, state and whether it may merge),
+	// which the control plane reads where it would ask GitHub for a repository that has moved.
+	RunGetPullRequest(context.Context, *connect.Request[v1.RunGetPullRequestRequest]) (*connect.Response[v1.RunGetPullRequestResponse], error)
 }
 
 // NewGitInternalServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -897,6 +918,12 @@ func NewGitInternalServiceHandler(svc GitInternalServiceHandler, opts ...connect
 		connect.WithSchema(gitInternalServiceMethods.ByName("RunMergePullRequest")),
 		connect.WithHandlerOptions(opts...),
 	)
+	gitInternalServiceRunGetPullRequestHandler := connect.NewUnaryHandler(
+		GitInternalServiceRunGetPullRequestProcedure,
+		svc.RunGetPullRequest,
+		connect.WithSchema(gitInternalServiceMethods.ByName("RunGetPullRequest")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.git.v1.GitInternalService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case GitInternalServiceGrantSandboxCopyProcedure:
@@ -911,6 +938,8 @@ func NewGitInternalServiceHandler(svc GitInternalServiceHandler, opts ...connect
 			gitInternalServiceRunCreatePullRequestHandler.ServeHTTP(w, r)
 		case GitInternalServiceRunMergePullRequestProcedure:
 			gitInternalServiceRunMergePullRequestHandler.ServeHTTP(w, r)
+		case GitInternalServiceRunGetPullRequestProcedure:
+			gitInternalServiceRunGetPullRequestHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -942,4 +971,8 @@ func (UnimplementedGitInternalServiceHandler) RunCreatePullRequest(context.Conte
 
 func (UnimplementedGitInternalServiceHandler) RunMergePullRequest(context.Context, *connect.Request[v1.RunMergePullRequestRequest]) (*connect.Response[v1.RunMergePullRequestResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.git.v1.GitInternalService.RunMergePullRequest is not implemented"))
+}
+
+func (UnimplementedGitInternalServiceHandler) RunGetPullRequest(context.Context, *connect.Request[v1.RunGetPullRequestRequest]) (*connect.Response[v1.RunGetPullRequestResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.git.v1.GitInternalService.RunGetPullRequest is not implemented"))
 }

@@ -758,6 +758,24 @@ class RunMergePullRequestResponse(_message.Message):
     pull_request: PullRequest
     def __init__(self, pull_request: _Optional[_Union[PullRequest, _Mapping]] = ...) -> None: ...
 
+class RunGetPullRequestRequest(_message.Message):
+    __slots__ = ("workspace_id", "repository", "number", "run_id")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    REPOSITORY_FIELD_NUMBER: _ClassVar[int]
+    NUMBER_FIELD_NUMBER: _ClassVar[int]
+    RUN_ID_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    repository: str
+    number: int
+    run_id: str
+    def __init__(self, workspace_id: _Optional[str] = ..., repository: _Optional[str] = ..., number: _Optional[int] = ..., run_id: _Optional[str] = ...) -> None: ...
+
+class RunGetPullRequestResponse(_message.Message):
+    __slots__ = ("pull_request",)
+    PULL_REQUEST_FIELD_NUMBER: _ClassVar[int]
+    pull_request: PullRequest
+    def __init__(self, pull_request: _Optional[_Union[PullRequest, _Mapping]] = ...) -> None: ...
+
 class GrantSandboxCopyRequest(_message.Message):
     __slots__ = ("workspace_id", "repository", "ref", "run_id", "push")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
