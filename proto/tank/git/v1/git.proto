@@ -67,6 +67,9 @@ service GitInternalService {
   rpc RunGetRepository(RunGetRepositoryRequest) returns (RunGetRepositoryResponse);
   rpc RunCreatePullRequest(RunCreatePullRequestRequest) returns (RunCreatePullRequestResponse);
   rpc RunMergePullRequest(RunMergePullRequestRequest) returns (RunMergePullRequestResponse);
+  // A run's pull request as TANK git holds it now (its head, state and whether it may merge),
+  // which the control plane reads where it would ask GitHub for a repository that has moved.
+  rpc RunGetPullRequest(RunGetPullRequestRequest) returns (RunGetPullRequestResponse);
 }
 
 enum RepoBackend {
@@ -493,6 +496,16 @@ message RunMergePullRequestRequest {
   string merged_by_email = 8;
 }
 message RunMergePullRequestResponse {
+  PullRequest pull_request = 1;
+}
+
+message RunGetPullRequestRequest {
+  string workspace_id = 1;
+  string repository = 2;
+  int32 number = 3;
+  string run_id = 4;
+}
+message RunGetPullRequestResponse {
   PullRequest pull_request = 1;
 }
 
