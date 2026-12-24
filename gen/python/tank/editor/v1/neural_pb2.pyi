@@ -76,6 +76,14 @@ class VariantKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     VARIANT_KIND_SECOND_OPINION: _ClassVar[VariantKind]
     VARIANT_KIND_LOAD_GHOST: _ClassVar[VariantKind]
     VARIANT_KIND_WHAT_IF: _ClassVar[VariantKind]
+
+class AcceptanceState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    ACCEPTANCE_STATE_UNSPECIFIED: _ClassVar[AcceptanceState]
+    ACCEPTANCE_STATE_RUNNING: _ClassVar[AcceptanceState]
+    ACCEPTANCE_STATE_PASSED: _ClassVar[AcceptanceState]
+    ACCEPTANCE_STATE_FAILED: _ClassVar[AcceptanceState]
+    ACCEPTANCE_STATE_TIMED_OUT: _ClassVar[AcceptanceState]
 INSIGHT_KIND_UNSPECIFIED: InsightKind
 INSIGHT_KIND_KNOWLEDGE: InsightKind
 INSIGHT_KIND_BROKE_PROD: InsightKind
@@ -122,6 +130,11 @@ VARIANT_KIND_UNSPECIFIED: VariantKind
 VARIANT_KIND_SECOND_OPINION: VariantKind
 VARIANT_KIND_LOAD_GHOST: VariantKind
 VARIANT_KIND_WHAT_IF: VariantKind
+ACCEPTANCE_STATE_UNSPECIFIED: AcceptanceState
+ACCEPTANCE_STATE_RUNNING: AcceptanceState
+ACCEPTANCE_STATE_PASSED: AcceptanceState
+ACCEPTANCE_STATE_FAILED: AcceptanceState
+ACCEPTANCE_STATE_TIMED_OUT: AcceptanceState
 
 class InsightSource(_message.Message):
     __slots__ = ("kind", "ref", "title", "url")
@@ -1240,3 +1253,99 @@ class ApplyOrgUndoResponse(_message.Message):
     steps: _containers.RepeatedCompositeFieldContainer[UndoStep]
     thread_id: str
     def __init__(self, steps: _Optional[_Iterable[_Union[UndoStep, _Mapping]]] = ..., thread_id: _Optional[str] = ...) -> None: ...
+
+class AcceptanceCheck(_message.Message):
+    __slots__ = ("id", "name", "command")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    COMMAND_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    name: str
+    command: str
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., command: _Optional[str] = ...) -> None: ...
+
+class AcceptanceResult(_message.Message):
+    __slots__ = ("check_id", "state", "exit_code", "output_tail", "finished_at", "duration_ms", "commit_sha")
+    CHECK_ID_FIELD_NUMBER: _ClassVar[int]
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    EXIT_CODE_FIELD_NUMBER: _ClassVar[int]
+    OUTPUT_TAIL_FIELD_NUMBER: _ClassVar[int]
+    FINISHED_AT_FIELD_NUMBER: _ClassVar[int]
+    DURATION_MS_FIELD_NUMBER: _ClassVar[int]
+    COMMIT_SHA_FIELD_NUMBER: _ClassVar[int]
+    check_id: str
+    state: AcceptanceState
+    exit_code: int
+    output_tail: str
+    finished_at: _timestamp_pb2.Timestamp
+    duration_ms: int
+    commit_sha: str
+    def __init__(self, check_id: _Optional[str] = ..., state: _Optional[_Union[AcceptanceState, str]] = ..., exit_code: _Optional[int] = ..., output_tail: _Optional[str] = ..., finished_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., duration_ms: _Optional[int] = ..., commit_sha: _Optional[str] = ...) -> None: ...
+
+class Acceptance(_message.Message):
+    __slots__ = ("checks", "last", "passed", "total", "updated_at")
+    CHECKS_FIELD_NUMBER: _ClassVar[int]
+    LAST_FIELD_NUMBER: _ClassVar[int]
+    PASSED_FIELD_NUMBER: _ClassVar[int]
+    TOTAL_FIELD_NUMBER: _ClassVar[int]
+    UPDATED_AT_FIELD_NUMBER: _ClassVar[int]
+    checks: _containers.RepeatedCompositeFieldContainer[AcceptanceCheck]
+    last: _containers.RepeatedCompositeFieldContainer[AcceptanceResult]
+    passed: int
+    total: int
+    updated_at: _timestamp_pb2.Timestamp
+    def __init__(self, checks: _Optional[_Iterable[_Union[AcceptanceCheck, _Mapping]]] = ..., last: _Optional[_Iterable[_Union[AcceptanceResult, _Mapping]]] = ..., passed: _Optional[int] = ..., total: _Optional[int] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class SetAcceptanceRequest(_message.Message):
+    __slots__ = ("channel_id", "repo", "branch", "checks")
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    REPO_FIELD_NUMBER: _ClassVar[int]
+    BRANCH_FIELD_NUMBER: _ClassVar[int]
+    CHECKS_FIELD_NUMBER: _ClassVar[int]
+    channel_id: str
+    repo: str
+    branch: str
+    checks: _containers.RepeatedCompositeFieldContainer[AcceptanceCheck]
+    def __init__(self, channel_id: _Optional[str] = ..., repo: _Optional[str] = ..., branch: _Optional[str] = ..., checks: _Optional[_Iterable[_Union[AcceptanceCheck, _Mapping]]] = ...) -> None: ...
+
+class SetAcceptanceResponse(_message.Message):
+    __slots__ = ("acceptance",)
+    ACCEPTANCE_FIELD_NUMBER: _ClassVar[int]
+    acceptance: Acceptance
+    def __init__(self, acceptance: _Optional[_Union[Acceptance, _Mapping]] = ...) -> None: ...
+
+class GetAcceptanceRequest(_message.Message):
+    __slots__ = ("channel_id", "repo", "branch")
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    REPO_FIELD_NUMBER: _ClassVar[int]
+    BRANCH_FIELD_NUMBER: _ClassVar[int]
+    channel_id: str
+    repo: str
+    branch: str
+    def __init__(self, channel_id: _Optional[str] = ..., repo: _Optional[str] = ..., branch: _Optional[str] = ...) -> None: ...
+
+class GetAcceptanceResponse(_message.Message):
+    __slots__ = ("acceptance",)
+    ACCEPTANCE_FIELD_NUMBER: _ClassVar[int]
+    acceptance: Acceptance
+    def __init__(self, acceptance: _Optional[_Union[Acceptance, _Mapping]] = ...) -> None: ...
+
+class RunAcceptanceRequest(_message.Message):
+    __slots__ = ("channel_id", "repo", "branch", "commit_sha")
+    CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    REPO_FIELD_NUMBER: _ClassVar[int]
+    BRANCH_FIELD_NUMBER: _ClassVar[int]
+    COMMIT_SHA_FIELD_NUMBER: _ClassVar[int]
+    channel_id: str
+    repo: str
+    branch: str
+    commit_sha: str
+    def __init__(self, channel_id: _Optional[str] = ..., repo: _Optional[str] = ..., branch: _Optional[str] = ..., commit_sha: _Optional[str] = ...) -> None: ...
+
+class RunAcceptanceResponse(_message.Message):
+    __slots__ = ("result", "acceptance")
+    RESULT_FIELD_NUMBER: _ClassVar[int]
+    ACCEPTANCE_FIELD_NUMBER: _ClassVar[int]
+    result: AcceptanceResult
+    acceptance: Acceptance
+    def __init__(self, result: _Optional[_Union[AcceptanceResult, _Mapping]] = ..., acceptance: _Optional[_Union[Acceptance, _Mapping]] = ...) -> None: ...

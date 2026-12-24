@@ -132,6 +132,15 @@ const (
 	// EditorNeuralServiceApplyOrgUndoProcedure is the fully-qualified name of the EditorNeuralService's
 	// ApplyOrgUndo RPC.
 	EditorNeuralServiceApplyOrgUndoProcedure = "/tank.editor.v1.EditorNeuralService/ApplyOrgUndo"
+	// EditorNeuralServiceSetAcceptanceProcedure is the fully-qualified name of the
+	// EditorNeuralService's SetAcceptance RPC.
+	EditorNeuralServiceSetAcceptanceProcedure = "/tank.editor.v1.EditorNeuralService/SetAcceptance"
+	// EditorNeuralServiceGetAcceptanceProcedure is the fully-qualified name of the
+	// EditorNeuralService's GetAcceptance RPC.
+	EditorNeuralServiceGetAcceptanceProcedure = "/tank.editor.v1.EditorNeuralService/GetAcceptance"
+	// EditorNeuralServiceRunAcceptanceProcedure is the fully-qualified name of the
+	// EditorNeuralService's RunAcceptance RPC.
+	EditorNeuralServiceRunAcceptanceProcedure = "/tank.editor.v1.EditorNeuralService/RunAcceptance"
 )
 
 // EditorNeuralServiceClient is a client for the tank.editor.v1.EditorNeuralService service.
@@ -226,6 +235,12 @@ type EditorNeuralServiceClient interface {
 	// describes the old behaviour, a Books entry tied to it), planned, then undone on approval.
 	PlanOrgUndo(context.Context, *connect.Request[v1.PlanOrgUndoRequest]) (*connect.Response[v1.PlanOrgUndoResponse], error)
 	ApplyOrgUndo(context.Context, *connect.Request[v1.ApplyOrgUndoRequest]) (*connect.Response[v1.ApplyOrgUndoResponse], error)
+	// What "done" means for a branch, written before the code: checks (a command each) the editor
+	// runs in the thread's sandbox on every save, kept as a running scoreboard.
+	SetAcceptance(context.Context, *connect.Request[v1.SetAcceptanceRequest]) (*connect.Response[v1.SetAcceptanceResponse], error)
+	GetAcceptance(context.Context, *connect.Request[v1.GetAcceptanceRequest]) (*connect.Response[v1.GetAcceptanceResponse], error)
+	// Runs every check in the sandbox at the branch's working copy, one result as each finishes.
+	RunAcceptance(context.Context, *connect.Request[v1.RunAcceptanceRequest]) (*connect.ServerStreamForClient[v1.RunAcceptanceResponse], error)
 }
 
 // NewEditorNeuralServiceClient constructs a client for the tank.editor.v1.EditorNeuralService
@@ -437,6 +452,24 @@ func NewEditorNeuralServiceClient(httpClient connect.HTTPClient, baseURL string,
 			connect.WithSchema(editorNeuralServiceMethods.ByName("ApplyOrgUndo")),
 			connect.WithClientOptions(opts...),
 		),
+		setAcceptance: connect.NewClient[v1.SetAcceptanceRequest, v1.SetAcceptanceResponse](
+			httpClient,
+			baseURL+EditorNeuralServiceSetAcceptanceProcedure,
+			connect.WithSchema(editorNeuralServiceMethods.ByName("SetAcceptance")),
+			connect.WithClientOptions(opts...),
+		),
+		getAcceptance: connect.NewClient[v1.GetAcceptanceRequest, v1.GetAcceptanceResponse](
+			httpClient,
+			baseURL+EditorNeuralServiceGetAcceptanceProcedure,
+			connect.WithSchema(editorNeuralServiceMethods.ByName("GetAcceptance")),
+			connect.WithClientOptions(opts...),
+		),
+		runAcceptance: connect.NewClient[v1.RunAcceptanceRequest, v1.RunAcceptanceResponse](
+			httpClient,
+			baseURL+EditorNeuralServiceRunAcceptanceProcedure,
+			connect.WithSchema(editorNeuralServiceMethods.ByName("RunAcceptance")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -475,6 +508,9 @@ type editorNeuralServiceClient struct {
 	getArchitecture        *connect.Client[v1.GetArchitectureRequest, v1.GetArchitectureResponse]
 	planOrgUndo            *connect.Client[v1.PlanOrgUndoRequest, v1.PlanOrgUndoResponse]
 	applyOrgUndo           *connect.Client[v1.ApplyOrgUndoRequest, v1.ApplyOrgUndoResponse]
+	setAcceptance          *connect.Client[v1.SetAcceptanceRequest, v1.SetAcceptanceResponse]
+	getAcceptance          *connect.Client[v1.GetAcceptanceRequest, v1.GetAcceptanceResponse]
+	runAcceptance          *connect.Client[v1.RunAcceptanceRequest, v1.RunAcceptanceResponse]
 }
 
 // GetLineInsights calls tank.editor.v1.EditorNeuralService.GetLineInsights.
@@ -642,6 +678,21 @@ func (c *editorNeuralServiceClient) ApplyOrgUndo(ctx context.Context, req *conne
 	return c.applyOrgUndo.CallUnary(ctx, req)
 }
 
+// SetAcceptance calls tank.editor.v1.EditorNeuralService.SetAcceptance.
+func (c *editorNeuralServiceClient) SetAcceptance(ctx context.Context, req *connect.Request[v1.SetAcceptanceRequest]) (*connect.Response[v1.SetAcceptanceResponse], error) {
+	return c.setAcceptance.CallUnary(ctx, req)
+}
+
+// GetAcceptance calls tank.editor.v1.EditorNeuralService.GetAcceptance.
+func (c *editorNeuralServiceClient) GetAcceptance(ctx context.Context, req *connect.Request[v1.GetAcceptanceRequest]) (*connect.Response[v1.GetAcceptanceResponse], error) {
+	return c.getAcceptance.CallUnary(ctx, req)
+}
+
+// RunAcceptance calls tank.editor.v1.EditorNeuralService.RunAcceptance.
+func (c *editorNeuralServiceClient) RunAcceptance(ctx context.Context, req *connect.Request[v1.RunAcceptanceRequest]) (*connect.ServerStreamForClient[v1.RunAcceptanceResponse], error) {
+	return c.runAcceptance.CallServerStream(ctx, req)
+}
+
 // EditorNeuralServiceHandler is an implementation of the tank.editor.v1.EditorNeuralService
 // service.
 type EditorNeuralServiceHandler interface {
@@ -735,6 +786,12 @@ type EditorNeuralServiceHandler interface {
 	// describes the old behaviour, a Books entry tied to it), planned, then undone on approval.
 	PlanOrgUndo(context.Context, *connect.Request[v1.PlanOrgUndoRequest]) (*connect.Response[v1.PlanOrgUndoResponse], error)
 	ApplyOrgUndo(context.Context, *connect.Request[v1.ApplyOrgUndoRequest]) (*connect.Response[v1.ApplyOrgUndoResponse], error)
+	// What "done" means for a branch, written before the code: checks (a command each) the editor
+	// runs in the thread's sandbox on every save, kept as a running scoreboard.
+	SetAcceptance(context.Context, *connect.Request[v1.SetAcceptanceRequest]) (*connect.Response[v1.SetAcceptanceResponse], error)
+	GetAcceptance(context.Context, *connect.Request[v1.GetAcceptanceRequest]) (*connect.Response[v1.GetAcceptanceResponse], error)
+	// Runs every check in the sandbox at the branch's working copy, one result as each finishes.
+	RunAcceptance(context.Context, *connect.Request[v1.RunAcceptanceRequest], *connect.ServerStream[v1.RunAcceptanceResponse]) error
 }
 
 // NewEditorNeuralServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -942,6 +999,24 @@ func NewEditorNeuralServiceHandler(svc EditorNeuralServiceHandler, opts ...conne
 		connect.WithSchema(editorNeuralServiceMethods.ByName("ApplyOrgUndo")),
 		connect.WithHandlerOptions(opts...),
 	)
+	editorNeuralServiceSetAcceptanceHandler := connect.NewUnaryHandler(
+		EditorNeuralServiceSetAcceptanceProcedure,
+		svc.SetAcceptance,
+		connect.WithSchema(editorNeuralServiceMethods.ByName("SetAcceptance")),
+		connect.WithHandlerOptions(opts...),
+	)
+	editorNeuralServiceGetAcceptanceHandler := connect.NewUnaryHandler(
+		EditorNeuralServiceGetAcceptanceProcedure,
+		svc.GetAcceptance,
+		connect.WithSchema(editorNeuralServiceMethods.ByName("GetAcceptance")),
+		connect.WithHandlerOptions(opts...),
+	)
+	editorNeuralServiceRunAcceptanceHandler := connect.NewServerStreamHandler(
+		EditorNeuralServiceRunAcceptanceProcedure,
+		svc.RunAcceptance,
+		connect.WithSchema(editorNeuralServiceMethods.ByName("RunAcceptance")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.editor.v1.EditorNeuralService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case EditorNeuralServiceGetLineInsightsProcedure:
@@ -1010,6 +1085,12 @@ func NewEditorNeuralServiceHandler(svc EditorNeuralServiceHandler, opts ...conne
 			editorNeuralServicePlanOrgUndoHandler.ServeHTTP(w, r)
 		case EditorNeuralServiceApplyOrgUndoProcedure:
 			editorNeuralServiceApplyOrgUndoHandler.ServeHTTP(w, r)
+		case EditorNeuralServiceSetAcceptanceProcedure:
+			editorNeuralServiceSetAcceptanceHandler.ServeHTTP(w, r)
+		case EditorNeuralServiceGetAcceptanceProcedure:
+			editorNeuralServiceGetAcceptanceHandler.ServeHTTP(w, r)
+		case EditorNeuralServiceRunAcceptanceProcedure:
+			editorNeuralServiceRunAcceptanceHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -1149,4 +1230,16 @@ func (UnimplementedEditorNeuralServiceHandler) PlanOrgUndo(context.Context, *con
 
 func (UnimplementedEditorNeuralServiceHandler) ApplyOrgUndo(context.Context, *connect.Request[v1.ApplyOrgUndoRequest]) (*connect.Response[v1.ApplyOrgUndoResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.editor.v1.EditorNeuralService.ApplyOrgUndo is not implemented"))
+}
+
+func (UnimplementedEditorNeuralServiceHandler) SetAcceptance(context.Context, *connect.Request[v1.SetAcceptanceRequest]) (*connect.Response[v1.SetAcceptanceResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.editor.v1.EditorNeuralService.SetAcceptance is not implemented"))
+}
+
+func (UnimplementedEditorNeuralServiceHandler) GetAcceptance(context.Context, *connect.Request[v1.GetAcceptanceRequest]) (*connect.Response[v1.GetAcceptanceResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.editor.v1.EditorNeuralService.GetAcceptance is not implemented"))
+}
+
+func (UnimplementedEditorNeuralServiceHandler) RunAcceptance(context.Context, *connect.Request[v1.RunAcceptanceRequest], *connect.ServerStream[v1.RunAcceptanceResponse]) error {
+	return connect.NewError(connect.CodeUnimplemented, errors.New("tank.editor.v1.EditorNeuralService.RunAcceptance is not implemented"))
 }

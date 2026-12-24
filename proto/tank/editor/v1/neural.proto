@@ -110,6 +110,15 @@ service EditorNeuralService {
   // describes the old behaviour, a Books entry tied to it), planned, then undone on approval.
   rpc PlanOrgUndo(PlanOrgUndoRequest) returns (PlanOrgUndoResponse);
   rpc ApplyOrgUndo(ApplyOrgUndoRequest) returns (ApplyOrgUndoResponse);
+
+  // --- Acceptance first ---
+
+  // What "done" means for a branch, written before the code: checks (a command each) the editor
+  // runs in the thread's sandbox on every save, kept as a running scoreboard.
+  rpc SetAcceptance(SetAcceptanceRequest) returns (SetAcceptanceResponse);
+  rpc GetAcceptance(GetAcceptanceRequest) returns (GetAcceptanceResponse);
+  // Runs every check in the sandbox at the branch's working copy, one result as each finishes.
+  rpc RunAcceptance(RunAcceptanceRequest) returns (stream RunAcceptanceResponse);
 }
 
 // Where something Neural says came from, for the editor to link.
@@ -807,4 +816,69 @@ message ApplyOrgUndoResponse {
   repeated UndoStep steps = 1;
   // Steps a person must approve (a deploy, a Books entry) go to the thread as approvals.
   string thread_id = 2;
+}
+
+// --- Acceptance first ---
+
+message AcceptanceCheck {
+  string id = 1;
+  string name = 2; // what it proves, in a few words
+  string command = 3; // run from the repository's root; exit 0 is a pass
+}
+
+enum AcceptanceState {
+  ACCEPTANCE_STATE_UNSPECIFIED = 0;
+  ACCEPTANCE_STATE_RUNNING = 1;
+  ACCEPTANCE_STATE_PASSED = 2;
+  ACCEPTANCE_STATE_FAILED = 3;
+  ACCEPTANCE_STATE_TIMED_OUT = 4;
+}
+
+message AcceptanceResult {
+  string check_id = 1;
+  AcceptanceState state = 2;
+  int32 exit_code = 3;
+  string output_tail = 4; // the last lines it printed
+  google.protobuf.Timestamp finished_at = 5;
+  int64 duration_ms = 6;
+  string commit_sha = 7; // the commit it ran against
+}
+
+message Acceptance {
+  repeated AcceptanceCheck checks = 1;
+  repeated AcceptanceResult last = 2; // the last run's results, one per check
+  int32 passed = 3;
+  int32 total = 4;
+  google.protobuf.Timestamp updated_at = 5;
+}
+
+message SetAcceptanceRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string branch = 3;
+  repeated AcceptanceCheck checks = 4;
+}
+message SetAcceptanceResponse {
+  Acceptance acceptance = 1;
+}
+
+message GetAcceptanceRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string branch = 3;
+}
+message GetAcceptanceResponse {
+  Acceptance acceptance = 1;
+}
+
+message RunAcceptanceRequest {
+  string channel_id = 1;
+  string repo = 2;
+  string branch = 3;
+  string commit_sha = 4; // the save that triggered the run, if one
+}
+message RunAcceptanceResponse {
+  AcceptanceResult result = 1;
+  // Set on the last message: the scoreboard after the run.
+  Acceptance acceptance = 2;
 }
