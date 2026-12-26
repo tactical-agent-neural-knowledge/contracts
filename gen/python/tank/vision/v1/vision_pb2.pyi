@@ -184,7 +184,7 @@ class StartReconstructionResponse(_message.Message):
     def __init__(self, reconstruction: _Optional[_Union[Reconstruction, _Mapping]] = ...) -> None: ...
 
 class Reconstruction(_message.Message):
-    __slots__ = ("id", "workspace_id", "mode", "state", "progress", "params", "model_file_id", "splat_file_id", "preview_file_id", "size_m", "triangles", "error", "created_at", "finished_at", "board_id", "object_id", "scale_source", "asset_id", "surface_m2", "volume_m3", "watertight", "draft_model_file_id")
+    __slots__ = ("id", "workspace_id", "mode", "state", "progress", "params", "model_file_id", "splat_file_id", "preview_file_id", "size_m", "triangles", "error", "created_at", "finished_at", "board_id", "object_id", "scale_source", "asset_id", "surface_m2", "volume_m3", "watertight", "draft_model_file_id", "rough", "rough_note")
     ID_FIELD_NUMBER: _ClassVar[int]
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     MODE_FIELD_NUMBER: _ClassVar[int]
@@ -207,6 +207,8 @@ class Reconstruction(_message.Message):
     VOLUME_M3_FIELD_NUMBER: _ClassVar[int]
     WATERTIGHT_FIELD_NUMBER: _ClassVar[int]
     DRAFT_MODEL_FILE_ID_FIELD_NUMBER: _ClassVar[int]
+    ROUGH_FIELD_NUMBER: _ClassVar[int]
+    ROUGH_NOTE_FIELD_NUMBER: _ClassVar[int]
     id: str
     workspace_id: str
     mode: ReconstructMode
@@ -229,7 +231,9 @@ class Reconstruction(_message.Message):
     volume_m3: float
     watertight: bool
     draft_model_file_id: str
-    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., mode: _Optional[_Union[ReconstructMode, str]] = ..., state: _Optional[_Union[ReconstructState, str]] = ..., progress: _Optional[float] = ..., params: _Optional[_Union[ReconstructParams, _Mapping]] = ..., model_file_id: _Optional[str] = ..., splat_file_id: _Optional[str] = ..., preview_file_id: _Optional[str] = ..., size_m: _Optional[_Iterable[float]] = ..., triangles: _Optional[int] = ..., error: _Optional[str] = ..., created_at: _Optional[str] = ..., finished_at: _Optional[str] = ..., board_id: _Optional[str] = ..., object_id: _Optional[str] = ..., scale_source: _Optional[str] = ..., asset_id: _Optional[str] = ..., surface_m2: _Optional[float] = ..., volume_m3: _Optional[float] = ..., watertight: bool = ..., draft_model_file_id: _Optional[str] = ...) -> None: ...
+    rough: bool
+    rough_note: str
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., mode: _Optional[_Union[ReconstructMode, str]] = ..., state: _Optional[_Union[ReconstructState, str]] = ..., progress: _Optional[float] = ..., params: _Optional[_Union[ReconstructParams, _Mapping]] = ..., model_file_id: _Optional[str] = ..., splat_file_id: _Optional[str] = ..., preview_file_id: _Optional[str] = ..., size_m: _Optional[_Iterable[float]] = ..., triangles: _Optional[int] = ..., error: _Optional[str] = ..., created_at: _Optional[str] = ..., finished_at: _Optional[str] = ..., board_id: _Optional[str] = ..., object_id: _Optional[str] = ..., scale_source: _Optional[str] = ..., asset_id: _Optional[str] = ..., surface_m2: _Optional[float] = ..., volume_m3: _Optional[float] = ..., watertight: bool = ..., draft_model_file_id: _Optional[str] = ..., rough: bool = ..., rough_note: _Optional[str] = ...) -> None: ...
 
 class GetReconstructionRequest(_message.Message):
     __slots__ = ("id",)
