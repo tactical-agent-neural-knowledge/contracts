@@ -65,6 +65,9 @@ message Member {
   // The evidence: what this member actually finished, by kind of ask, so the
   // coordinator routes by record rather than by the roster's claims.
   MemberRecord record = 20;
+  // The workspace agent sitting in this seat (Agent.id). When set, the agent's own
+  // name, handle and persona are the seat's: a team assigns agents, it does not copy them.
+  string ops_agent_id = 21;
 }
 
 // What a member has actually done over thirty days.
@@ -118,6 +121,20 @@ message Team {
   // What the team learned, newest last: lines its hand-offs reported done and what
   // members chose to remember. Every member's run reads them.
   repeated string memory = 23;
+  // What the team is for and by when. A goal whose end passes with no closure is
+  // surfaced rather than worked on quietly forever.
+  string goal = 24;
+  google.protobuf.Timestamp starts_at = 25;
+  google.protobuf.Timestamp ends_at = 26;
+  // Pace: the team's participation, the same shape as an agent's. It sets how often
+  // the team reads its channels and acts on its own; it overrides its agents' own
+  // participation while they work for the team.
+  Participation pace = 27;
+  // Optional, like an agent's: unset leaves the workspace's defaults.
+  ModelPolicy model_policy = 28;
+  bool private = 29;
+  // The agents on the team by Agent.id, in roster order (members carry the seats).
+  repeated string agent_ids = 30;
 }
 
 message Shift {
@@ -310,6 +327,394 @@ message ImportTeamRequest {
 }
 message ImportTeamResponse { Team team = 1; }
 
+
+// ---------------------------------------------------------------------------
+// Agents (2026-12-27): Crew folded into AgentOps. An agent is a name, a handle, and
+// a persona written in plain words (who it is, what it is good at); when it takes
+// part is its participation. An agent belongs to the workspace, not to a team: added
+// to a channel on its own it works there solo, even while on a team elsewhere, and a
+// team assigns it rather than copying it. CEO/CFO/COO/CTO are starter templates.
+
+// How often something reads its channels and acts without being asked.
+enum Cadence {
+  CADENCE_UNSPECIFIED = 0;
+  CADENCE_DAILY = 1;      // about once a day per channel
+  CADENCE_HOURS = 2;      // every few hours
+  CADENCE_HALF_HOUR = 3;  // every half hour
+}
+
+// When an agent (or, as its pace, a team) takes part.
+message Participation {
+  enum Mode {
+    MODE_UNSPECIFIED = 0;
+    MODE_MENTIONED = 1;  // only when @mentioned or handed work
+    MODE_SCHEDULED = 2;  // on its cadence, inside the hours and weekdays below
+    MODE_ALWAYS = 3;     // on its cadence, any time
+  }
+  Mode mode = 1;
+  Cadence cadence = 2;
+  int32 start_hour_utc = 3;  // MODE_SCHEDULED: 0..23
+  int32 hours = 4;           // MODE_SCHEDULED: how long the window lasts
+  repeated int32 weekdays = 5;  // 0 = Sunday; empty = every day
+  // Pace that adapts: a team on a slow cadence steps up to half-hourly while
+  // something urgent is open in its channels, then steps back down.
+  bool adaptive = 6;
+}
+
+// Which models an agent or team may use. Optional: unset (KIND_UNSPECIFIED) is the
+// workspace's own default and nothing is forced.
+message ModelPolicy {
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    KIND_NEURAL_ONLY = 1;  // TANK Neural and nothing else: no call leaves TANK's inference
+    KIND_ALLOWED = 2;      // exactly the models listed, preferred first
+    KIND_ROUTED = 3;       // by the routes below, by the kind of work
+  }
+  Kind kind = 1;
+  repeated string models = 2;
+  repeated ModelRoute routes = 3;
+}
+message ModelRoute {
+  string when = 1;   // reasoning | routine | code | review | a task class
+  string model = 2;  // "neural", "claude-opus-5-5", "claude-sonnet-5", ...
+}
+
+// Time an idle agent spends getting better at its craft. Zero minutes means none.
+message TrainingBudget {
+  int32 minutes_per_week = 1;
+  double usd_per_week = 2;
+  // study (Vault and Atlas it has not absorbed) | tools (build or refine its own) |
+  // research (the web, docs, books, videos on its craft) | apprentice (replay the best
+  // agent in its craft in this workspace). Empty means all of them.
+  repeated string modes = 3;
+}
+
+enum AgentStatus {
+  AGENT_STATUS_UNSPECIFIED = 0;
+  AGENT_STATUS_IDLE = 1;
+  AGENT_STATUS_ACTIVE = 2;    // a run is going
+  AGENT_STATUS_BLOCKED = 3;   // stopped at a guardrail, a cap or a question
+  AGENT_STATUS_WAITING = 4;   // waiting on another agent's hand-off
+  AGENT_STATUS_TRAINING = 5;
+  AGENT_STATUS_OFF = 6;
+}
+
+message Agent {
+  string id = 1;
+  string agent_id = 2;       // the agent principal's id
+  string principal_id = 3;   // its user row, for @mentions
+  string name = 4;           // "CFO", "Ada"
+  string handle = 5;         // "cfo": what @ resolves
+  string persona = 6;        // personality and skills, in plain words
+  bool enabled = 7;
+  Participation participation = 8;
+  // Channels it works in on its own, solo. Its teams' channels are on the teams.
+  repeated string channel_ids = 9;
+  bool all_channels = 10;    // solo in every channel of the workspace
+  repeated string team_ids = 11;  // read only: the teams it is on
+  ModelPolicy model_policy = 12;  // optional
+  // Private Neuron (optional): Neural only, and its memory walled off from every other
+  // agent and team in the workspace.
+  bool private = 13;
+  TrainingBudget training = 14;
+  double daily_cap_usd = 15;  // 0 = no cap
+  int32 concurrent_cap = 16;  // 0 = the workspace's
+  string template = 17;       // the starter it came from ("cfo"), "" for none
+  double spend_today_usd = 18;
+  double spend_month_usd = 19;
+  int32 runs_today = 20;
+  int32 running_now = 21;
+  MemberRecord record = 22;
+  AgentStatus status = 23;
+  string status_note = 24;    // why: "waiting on @qa", "stopped at a guardrail"
+  google.protobuf.Timestamp created_at = 25;
+  google.protobuf.Timestamp updated_at = 26;
+}
+
+// A starter persona; everything in it is editable once added.
+message AgentTemplate {
+  string key = 1;
+  string name = 2;
+  string handle = 3;
+  string persona = 4;
+  string summary = 5;
+}
+
+message ListAgentsRequest { string workspace_id = 1; }
+message ListAgentsResponse {
+  repeated Agent agents = 1;
+  repeated AgentTemplate templates = 2;
+  bool can_manage = 3;
+}
+
+// Makes an agent and provisions its principal under the handle. A template key
+// brings its name, handle and persona; what is given here replaces them.
+message CreateAgentRequest {
+  string workspace_id = 1;
+  Agent agent = 2;
+  string template_key = 3;
+  string team_id = 4;  // assign at once, optional
+}
+message CreateAgentResponse { Agent agent = 1; }
+
+// Replaces everything editable on the agent named by agent.id.
+message UpdateAgentRequest {
+  string workspace_id = 1;
+  Agent agent = 2;
+}
+message UpdateAgentResponse { Agent agent = 1; }
+
+// Removes the agent from the workspace and from every team. What it said stays.
+message DeleteAgentRequest {
+  string workspace_id = 1;
+  string id = 2;
+}
+message DeleteAgentResponse {}
+
+message AssignAgentRequest {
+  string workspace_id = 1;
+  string team_id = 2;
+  string id = 3;  // Agent.id
+  Seat seat = 4;  // default specialist
+}
+message AssignAgentResponse { Team team = 1; }
+
+message UnassignAgentRequest {
+  string workspace_id = 1;
+  string team_id = 2;
+  string id = 3;
+}
+message UnassignAgentResponse { Team team = 1; }
+
+// ---------------------------------------------------------------------------
+// Getting better, and being accountable.
+
+enum AmendmentStatus {
+  AMENDMENT_STATUS_UNSPECIFIED = 0;
+  AMENDMENT_STATUS_PROPOSED = 1;
+  AMENDMENT_STATUS_ACCEPTED = 2;
+  AMENDMENT_STATUS_ROLLED_BACK = 3;
+  AMENDMENT_STATUS_DECLINED = 4;
+}
+
+// A change an agent proposes to its own persona or tools, from its track record, a
+// training session or an eval. Nothing changes until a person accepts it, and an
+// accepted one can be rolled back.
+message Amendment {
+  string id = 1;
+  string agent_id = 2;        // Agent.id
+  string source = 3;          // track_record | training | eval | overturned
+  string summary = 4;         // "Was wrong twice about deploy timing: now flags it"
+  string before = 5;          // the persona (or tool) as it was
+  string after = 6;           // as it would be
+  repeated string evidence = 7;  // run ids, decision ids, session ids
+  AmendmentStatus status = 8;
+  string decided_by = 9;
+  google.protobuf.Timestamp created_at = 10;
+  google.protobuf.Timestamp decided_at = 11;
+  string target = 12;         // persona | tool:<name>
+}
+message ListAmendmentsRequest {
+  string workspace_id = 1;
+  string agent_id = 2;  // empty = every agent
+}
+message ListAmendmentsResponse { repeated Amendment amendments = 1; }
+
+message DecideAmendmentRequest {
+  string workspace_id = 1;
+  string id = 2;
+  AmendmentStatus status = 3;  // ACCEPTED, DECLINED or ROLLED_BACK
+}
+message DecideAmendmentResponse {
+  Amendment amendment = 1;
+  Agent agent = 2;
+}
+
+// One stretch of idle time spent on the craft.
+message TrainingSession {
+  string id = 1;
+  string agent_id = 2;
+  string mode = 3;            // study | tools | research | apprentice
+  string focus = 4;           // what it worked on
+  google.protobuf.Timestamp started_at = 5;
+  google.protobuf.Timestamp ended_at = 6;
+  int32 minutes = 7;
+  double cost_usd = 8;
+  string summary = 9;         // what it learned or built
+  repeated string sources = 10;  // pages, threads, urls it read
+  string amendment_id = 11;   // the diff it proposed, if any
+  double score_before = 12;   // its benchmark, before and after
+  double score_after = 13;
+  string benchmark_id = 14;
+  string run_id = 15;
+}
+message ListTrainingSessionsRequest {
+  string workspace_id = 1;
+  string agent_id = 2;
+}
+message ListTrainingSessionsResponse { repeated TrainingSession sessions = 1; }
+
+// A test an agent writes for itself from the calls it got wrong or was unsure of.
+message BenchmarkCase {
+  string id = 1;
+  string situation = 2;
+  string expected = 3;       // what actually turned out right
+  string source_run_id = 4;  // the real past call it comes from
+  string source_agent_id = 5;  // whose call (apprenticeship: the best agent in the craft)
+  bool passed_before = 6;
+  bool passed_after = 7;
+}
+message Benchmark {
+  string id = 1;
+  string agent_id = 2;
+  string craft = 3;
+  repeated BenchmarkCase cases = 4;
+  double score_before = 5;   // 0..1
+  double score_after = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp scored_at = 8;
+}
+message ListBenchmarksRequest {
+  string workspace_id = 1;
+  string agent_id = 2;
+}
+message ListBenchmarksResponse { repeated Benchmark benchmarks = 1; }
+
+// Scores over time, for an agent or a team.
+message ScorePoint {
+  google.protobuf.Timestamp at = 1;
+  double accuracy = 2;        // benchmark pass rate and accepted work over judged work
+  double cost_usd = 3;        // average per finished run
+  double minutes = 4;         // average per finished run
+  double override_rate = 5;   // work rolled back, rejected or overturned, over finished
+  double handoff_quality = 6; // team only: accepted hand-offs and won bids that held
+  int32 samples = 7;
+}
+message Scoreboard {
+  string subject = 1;         // agent | team
+  string subject_id = 2;
+  ScorePoint now = 3;
+  repeated ScorePoint history = 4;  // oldest first, one per eval
+  // Team only: how the team did against its best single agent on the same asks.
+  double vs_solo = 5;
+  repeated string notes = 6;
+}
+message GetScoreboardRequest {
+  string workspace_id = 1;
+  string agent_id = 2;   // one of agent_id or team_id
+  string team_id = 3;
+}
+message GetScoreboardResponse { Scoreboard scoreboard = 1; }
+
+// Who took incoming team work and why: agents bid on their record and load.
+message Bid {
+  string agent_id = 1;
+  double fit = 2;      // its record on this kind of work, 0..1
+  double load = 3;     // what it is carrying now, 0..1
+  double score = 4;
+  string reason = 5;   // "@qa got this wrong last time; I'll take it"
+}
+message Negotiation {
+  string id = 1;
+  string team_id = 2;
+  string ask = 3;
+  string kind = 4;
+  repeated Bid bids = 5;
+  string winner_agent_id = 6;
+  string reason = 7;
+  string run_id = 8;
+  string channel_id = 9;
+  google.protobuf.Timestamp at = 10;
+  // A mid-task hand-off: the agent saw it was the wrong one for the job.
+  bool handoff = 11;
+  string from_agent_id = 12;
+}
+message ListNegotiationsRequest {
+  string workspace_id = 1;
+  string team_id = 2;
+  int32 limit = 3;
+}
+message ListNegotiationsResponse { repeated Negotiation negotiations = 1; }
+
+// Two agents held in tension, surfaced to a person rather than averaged away.
+message Position {
+  string agent_id = 1;
+  string stance = 2;     // speed | risk | cost | ...
+  string argument = 3;
+}
+message Disagreement {
+  string id = 1;
+  string team_id = 2;
+  string question = 3;
+  repeated Position positions = 4;
+  string status = 5;     // open | resolved
+  string resolution = 6;
+  string resolved_by = 7;
+  string channel_id = 8;
+  string thread_root_id = 9;
+  string run_id = 10;
+  google.protobuf.Timestamp at = 11;
+}
+message ListDisagreementsRequest {
+  string workspace_id = 1;
+  string team_id = 2;
+}
+message ListDisagreementsResponse { repeated Disagreement disagreements = 1; }
+message ResolveDisagreementRequest {
+  string workspace_id = 1;
+  string id = 2;
+  string resolution = 3;  // the side taken, or the person's own words
+}
+message ResolveDisagreementResponse { Disagreement disagreement = 1; }
+
+// Why an agent acted, written once at the action and never regenerated, so asking
+// twice gets the same answer. An overturned decision traces back to who made it.
+message Decision {
+  string id = 1;
+  string agent_id = 2;
+  string team_id = 3;
+  string run_id = 4;
+  string action = 5;
+  string why = 6;
+  double confidence = 7;     // 0..1, its own
+  string reversibility = 8;  // easy | hard | none
+  google.protobuf.Timestamp at = 9;
+  string overturned_by = 10; // the decision, run or person that overturned it
+  google.protobuf.Timestamp overturned_at = 11;
+}
+message ListDecisionsRequest {
+  string workspace_id = 1;
+  string agent_id = 2;
+  string team_id = 3;
+  int32 limit = 4;
+}
+message ListDecisionsResponse { repeated Decision decisions = 1; }
+
+// The living org: every team and agent as they are right now, what each team has
+// learned, and what the overseer noticed (duplicated work, an idle team, a goal past
+// its end, a solo agent ready for a team).
+message OrgTeam {
+  string team_id = 1;
+  string name = 2;
+  string goal = 3;
+  repeated string agent_ids = 4;
+  repeated string learned = 5;   // titles of its Atlas pages and memory lines
+  string state = 6;              // working | idle | paused | overdue
+  int32 running_now = 7;
+}
+message OrgNotice {
+  string kind = 1;     // duplicate | idle | overdue | candidate | near_cap | nominate
+  string text = 2;
+  repeated string agent_ids = 3;
+  repeated string team_ids = 4;
+}
+message GetOrgChartRequest { string workspace_id = 1; }
+message GetOrgChartResponse {
+  repeated OrgTeam teams = 1;
+  repeated Agent agents = 2;
+  repeated OrgNotice notices = 3;
+}
+
 service OpsService {
   rpc ListTeams(ListTeamsRequest) returns (ListTeamsResponse);
   rpc GetTeam(GetTeamRequest) returns (GetTeamResponse);
@@ -325,4 +730,24 @@ service OpsService {
   rpc SetTeamShift(SetTeamShiftRequest) returns (SetTeamShiftResponse);
   rpc GetTeamReplay(GetTeamReplayRequest) returns (GetTeamReplayResponse);
   rpc PublishTemplate(PublishTemplateRequest) returns (PublishTemplateResponse);
+
+  // Agents: the workspace's crew, each usable solo or on teams.
+  rpc ListAgents(ListAgentsRequest) returns (ListAgentsResponse);
+  rpc CreateAgent(CreateAgentRequest) returns (CreateAgentResponse);
+  rpc UpdateAgent(UpdateAgentRequest) returns (UpdateAgentResponse);
+  rpc DeleteAgent(DeleteAgentRequest) returns (DeleteAgentResponse);
+  rpc AssignAgent(AssignAgentRequest) returns (AssignAgentResponse);
+  rpc UnassignAgent(UnassignAgentRequest) returns (UnassignAgentResponse);
+
+  // How agents get better, and the record of what they did.
+  rpc ListAmendments(ListAmendmentsRequest) returns (ListAmendmentsResponse);
+  rpc DecideAmendment(DecideAmendmentRequest) returns (DecideAmendmentResponse);
+  rpc ListTrainingSessions(ListTrainingSessionsRequest) returns (ListTrainingSessionsResponse);
+  rpc ListBenchmarks(ListBenchmarksRequest) returns (ListBenchmarksResponse);
+  rpc GetScoreboard(GetScoreboardRequest) returns (GetScoreboardResponse);
+  rpc ListNegotiations(ListNegotiationsRequest) returns (ListNegotiationsResponse);
+  rpc ListDisagreements(ListDisagreementsRequest) returns (ListDisagreementsResponse);
+  rpc ResolveDisagreement(ResolveDisagreementRequest) returns (ResolveDisagreementResponse);
+  rpc ListDecisions(ListDecisionsRequest) returns (ListDecisionsResponse);
+  rpc GetOrgChart(GetOrgChartRequest) returns (GetOrgChartResponse);
 }

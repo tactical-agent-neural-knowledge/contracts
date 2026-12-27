@@ -24,6 +24,8 @@ class GuardrailScope(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     GUARDRAIL_SCOPE_UNSPECIFIED: _ClassVar[GuardrailScope]
     GUARDRAIL_SCOPE_WORKSPACE: _ClassVar[GuardrailScope]
     GUARDRAIL_SCOPE_TREAD: _ClassVar[GuardrailScope]
+    GUARDRAIL_SCOPE_AGENT: _ClassVar[GuardrailScope]
+    GUARDRAIL_SCOPE_TEAM: _ClassVar[GuardrailScope]
 
 class Strength(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -51,6 +53,8 @@ GUARDRAIL_KIND_TOOLS: GuardrailKind
 GUARDRAIL_SCOPE_UNSPECIFIED: GuardrailScope
 GUARDRAIL_SCOPE_WORKSPACE: GuardrailScope
 GUARDRAIL_SCOPE_TREAD: GuardrailScope
+GUARDRAIL_SCOPE_AGENT: GuardrailScope
+GUARDRAIL_SCOPE_TEAM: GuardrailScope
 STRENGTH_UNSPECIFIED: Strength
 STRENGTH_WEAK: Strength
 STRENGTH_OK: Strength

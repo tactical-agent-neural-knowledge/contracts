@@ -46,6 +46,8 @@ const (
 )
 
 // CrewServiceClient is a client for the tank.crew.v1.CrewService service.
+//
+// Deprecated: do not use.
 type CrewServiceClient interface {
 	ListCrew(context.Context, *connect.Request[v1.ListCrewRequest]) (*connect.Response[v1.ListCrewResponse], error)
 	AddMember(context.Context, *connect.Request[v1.AddMemberRequest]) (*connect.Response[v1.AddMemberResponse], error)
@@ -60,6 +62,8 @@ type CrewServiceClient interface {
 //
 // The URL supplied here should be the base URL for the Connect or gRPC server (for example,
 // http://api.acme.com or https://acme.com/grpc).
+//
+// Deprecated: do not use.
 func NewCrewServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) CrewServiceClient {
 	baseURL = strings.TrimRight(baseURL, "/")
 	crewServiceMethods := v1.File_tank_crew_v1_crew_proto.Services().ByName("CrewService").Methods()
@@ -120,6 +124,8 @@ func (c *crewServiceClient) RemoveMember(ctx context.Context, req *connect.Reque
 }
 
 // CrewServiceHandler is an implementation of the tank.crew.v1.CrewService service.
+//
+// Deprecated: do not use.
 type CrewServiceHandler interface {
 	ListCrew(context.Context, *connect.Request[v1.ListCrewRequest]) (*connect.Response[v1.ListCrewResponse], error)
 	AddMember(context.Context, *connect.Request[v1.AddMemberRequest]) (*connect.Response[v1.AddMemberResponse], error)
@@ -132,6 +138,8 @@ type CrewServiceHandler interface {
 //
 // By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
 // and JSON codecs. They also support gzip compression.
+//
+// Deprecated: do not use.
 func NewCrewServiceHandler(svc CrewServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
 	crewServiceMethods := v1.File_tank_crew_v1_crew_proto.Services().ByName("CrewService").Methods()
 	crewServiceListCrewHandler := connect.NewUnaryHandler(
