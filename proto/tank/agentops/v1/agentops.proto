@@ -279,6 +279,14 @@ message CreateTeamRequest {
   string template_key = 5;
   repeated Member members = 6;
   string channel_id = 7;
+  // The team's goal, timeline and pace, and its optional model policy and private
+  // memory, set on the one create screen.
+  string goal = 8;
+  google.protobuf.Timestamp starts_at = 9;
+  google.protobuf.Timestamp ends_at = 10;
+  Participation pace = 11;
+  ModelPolicy model_policy = 12;
+  bool private = 13;
 }
 message CreateTeamResponse { Team team = 1; }
 

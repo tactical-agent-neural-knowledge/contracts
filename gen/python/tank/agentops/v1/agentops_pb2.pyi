@@ -452,7 +452,7 @@ class GetTeamResponse(_message.Message):
     def __init__(self, team: _Optional[_Union[Team, _Mapping]] = ...) -> None: ...
 
 class CreateTeamRequest(_message.Message):
-    __slots__ = ("workspace_id", "name", "handle", "purpose", "template_key", "members", "channel_id")
+    __slots__ = ("workspace_id", "name", "handle", "purpose", "template_key", "members", "channel_id", "goal", "starts_at", "ends_at", "pace", "model_policy", "private")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     NAME_FIELD_NUMBER: _ClassVar[int]
     HANDLE_FIELD_NUMBER: _ClassVar[int]
@@ -460,6 +460,12 @@ class CreateTeamRequest(_message.Message):
     TEMPLATE_KEY_FIELD_NUMBER: _ClassVar[int]
     MEMBERS_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
+    GOAL_FIELD_NUMBER: _ClassVar[int]
+    STARTS_AT_FIELD_NUMBER: _ClassVar[int]
+    ENDS_AT_FIELD_NUMBER: _ClassVar[int]
+    PACE_FIELD_NUMBER: _ClassVar[int]
+    MODEL_POLICY_FIELD_NUMBER: _ClassVar[int]
+    PRIVATE_FIELD_NUMBER: _ClassVar[int]
     workspace_id: str
     name: str
     handle: str
@@ -467,7 +473,13 @@ class CreateTeamRequest(_message.Message):
     template_key: str
     members: _containers.RepeatedCompositeFieldContainer[Member]
     channel_id: str
-    def __init__(self, workspace_id: _Optional[str] = ..., name: _Optional[str] = ..., handle: _Optional[str] = ..., purpose: _Optional[str] = ..., template_key: _Optional[str] = ..., members: _Optional[_Iterable[_Union[Member, _Mapping]]] = ..., channel_id: _Optional[str] = ...) -> None: ...
+    goal: str
+    starts_at: _timestamp_pb2.Timestamp
+    ends_at: _timestamp_pb2.Timestamp
+    pace: Participation
+    model_policy: ModelPolicy
+    private: bool
+    def __init__(self, workspace_id: _Optional[str] = ..., name: _Optional[str] = ..., handle: _Optional[str] = ..., purpose: _Optional[str] = ..., template_key: _Optional[str] = ..., members: _Optional[_Iterable[_Union[Member, _Mapping]]] = ..., channel_id: _Optional[str] = ..., goal: _Optional[str] = ..., starts_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., ends_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., pace: _Optional[_Union[Participation, _Mapping]] = ..., model_policy: _Optional[_Union[ModelPolicy, _Mapping]] = ..., private: bool = ...) -> None: ...
 
 class CreateTeamResponse(_message.Message):
     __slots__ = ("team",)
