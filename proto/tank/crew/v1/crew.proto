@@ -86,7 +86,11 @@ message UpdateMemberResponse { Member member = 1; }
 message RemoveMemberRequest { string workspace_id = 1; string member_id = 2; }
 message RemoveMemberResponse {}
 
+// Deprecated (2026-12-27): Crew is AgentOps' agents now (tank.agentops.v1 OpsService
+// ListAgents and the rest). These still answer, over the same agents, until every
+// client has moved.
 service CrewService {
+  option deprecated = true;
   rpc ListCrew(ListCrewRequest) returns (ListCrewResponse);
   rpc AddMember(AddMemberRequest) returns (AddMemberResponse);
   rpc UpdateMember(UpdateMemberRequest) returns (UpdateMemberResponse);

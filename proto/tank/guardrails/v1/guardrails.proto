@@ -36,6 +36,8 @@ enum GuardrailScope {
   GUARDRAIL_SCOPE_UNSPECIFIED = 0;
   GUARDRAIL_SCOPE_WORKSPACE = 1; // every Tread in the workspace
   GUARDRAIL_SCOPE_TREAD = 2;     // one Tread (scope_id is its channel id)
+  GUARDRAIL_SCOPE_AGENT = 3;     // one AgentOps agent, wherever it works (scope_id is its Agent.id)
+  GUARDRAIL_SCOPE_TEAM = 4;      // one AgentOps team, in every channel it works in (scope_id is its team id)
 }
 
 // How much a guardrail can promise, computed as it is typed and stored with it.

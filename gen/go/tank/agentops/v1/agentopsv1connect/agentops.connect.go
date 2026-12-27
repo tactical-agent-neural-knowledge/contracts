@@ -63,6 +63,48 @@ const (
 	// OpsServicePublishTemplateProcedure is the fully-qualified name of the OpsService's
 	// PublishTemplate RPC.
 	OpsServicePublishTemplateProcedure = "/tank.agentops.v1.OpsService/PublishTemplate"
+	// OpsServiceListAgentsProcedure is the fully-qualified name of the OpsService's ListAgents RPC.
+	OpsServiceListAgentsProcedure = "/tank.agentops.v1.OpsService/ListAgents"
+	// OpsServiceCreateAgentProcedure is the fully-qualified name of the OpsService's CreateAgent RPC.
+	OpsServiceCreateAgentProcedure = "/tank.agentops.v1.OpsService/CreateAgent"
+	// OpsServiceUpdateAgentProcedure is the fully-qualified name of the OpsService's UpdateAgent RPC.
+	OpsServiceUpdateAgentProcedure = "/tank.agentops.v1.OpsService/UpdateAgent"
+	// OpsServiceDeleteAgentProcedure is the fully-qualified name of the OpsService's DeleteAgent RPC.
+	OpsServiceDeleteAgentProcedure = "/tank.agentops.v1.OpsService/DeleteAgent"
+	// OpsServiceAssignAgentProcedure is the fully-qualified name of the OpsService's AssignAgent RPC.
+	OpsServiceAssignAgentProcedure = "/tank.agentops.v1.OpsService/AssignAgent"
+	// OpsServiceUnassignAgentProcedure is the fully-qualified name of the OpsService's UnassignAgent
+	// RPC.
+	OpsServiceUnassignAgentProcedure = "/tank.agentops.v1.OpsService/UnassignAgent"
+	// OpsServiceListAmendmentsProcedure is the fully-qualified name of the OpsService's ListAmendments
+	// RPC.
+	OpsServiceListAmendmentsProcedure = "/tank.agentops.v1.OpsService/ListAmendments"
+	// OpsServiceDecideAmendmentProcedure is the fully-qualified name of the OpsService's
+	// DecideAmendment RPC.
+	OpsServiceDecideAmendmentProcedure = "/tank.agentops.v1.OpsService/DecideAmendment"
+	// OpsServiceListTrainingSessionsProcedure is the fully-qualified name of the OpsService's
+	// ListTrainingSessions RPC.
+	OpsServiceListTrainingSessionsProcedure = "/tank.agentops.v1.OpsService/ListTrainingSessions"
+	// OpsServiceListBenchmarksProcedure is the fully-qualified name of the OpsService's ListBenchmarks
+	// RPC.
+	OpsServiceListBenchmarksProcedure = "/tank.agentops.v1.OpsService/ListBenchmarks"
+	// OpsServiceGetScoreboardProcedure is the fully-qualified name of the OpsService's GetScoreboard
+	// RPC.
+	OpsServiceGetScoreboardProcedure = "/tank.agentops.v1.OpsService/GetScoreboard"
+	// OpsServiceListNegotiationsProcedure is the fully-qualified name of the OpsService's
+	// ListNegotiations RPC.
+	OpsServiceListNegotiationsProcedure = "/tank.agentops.v1.OpsService/ListNegotiations"
+	// OpsServiceListDisagreementsProcedure is the fully-qualified name of the OpsService's
+	// ListDisagreements RPC.
+	OpsServiceListDisagreementsProcedure = "/tank.agentops.v1.OpsService/ListDisagreements"
+	// OpsServiceResolveDisagreementProcedure is the fully-qualified name of the OpsService's
+	// ResolveDisagreement RPC.
+	OpsServiceResolveDisagreementProcedure = "/tank.agentops.v1.OpsService/ResolveDisagreement"
+	// OpsServiceListDecisionsProcedure is the fully-qualified name of the OpsService's ListDecisions
+	// RPC.
+	OpsServiceListDecisionsProcedure = "/tank.agentops.v1.OpsService/ListDecisions"
+	// OpsServiceGetOrgChartProcedure is the fully-qualified name of the OpsService's GetOrgChart RPC.
+	OpsServiceGetOrgChartProcedure = "/tank.agentops.v1.OpsService/GetOrgChart"
 )
 
 // OpsServiceClient is a client for the tank.agentops.v1.OpsService service.
@@ -81,6 +123,24 @@ type OpsServiceClient interface {
 	SetTeamShift(context.Context, *connect.Request[v1.SetTeamShiftRequest]) (*connect.Response[v1.SetTeamShiftResponse], error)
 	GetTeamReplay(context.Context, *connect.Request[v1.GetTeamReplayRequest]) (*connect.Response[v1.GetTeamReplayResponse], error)
 	PublishTemplate(context.Context, *connect.Request[v1.PublishTemplateRequest]) (*connect.Response[v1.PublishTemplateResponse], error)
+	// Agents: the workspace's crew, each usable solo or on teams.
+	ListAgents(context.Context, *connect.Request[v1.ListAgentsRequest]) (*connect.Response[v1.ListAgentsResponse], error)
+	CreateAgent(context.Context, *connect.Request[v1.CreateAgentRequest]) (*connect.Response[v1.CreateAgentResponse], error)
+	UpdateAgent(context.Context, *connect.Request[v1.UpdateAgentRequest]) (*connect.Response[v1.UpdateAgentResponse], error)
+	DeleteAgent(context.Context, *connect.Request[v1.DeleteAgentRequest]) (*connect.Response[v1.DeleteAgentResponse], error)
+	AssignAgent(context.Context, *connect.Request[v1.AssignAgentRequest]) (*connect.Response[v1.AssignAgentResponse], error)
+	UnassignAgent(context.Context, *connect.Request[v1.UnassignAgentRequest]) (*connect.Response[v1.UnassignAgentResponse], error)
+	// How agents get better, and the record of what they did.
+	ListAmendments(context.Context, *connect.Request[v1.ListAmendmentsRequest]) (*connect.Response[v1.ListAmendmentsResponse], error)
+	DecideAmendment(context.Context, *connect.Request[v1.DecideAmendmentRequest]) (*connect.Response[v1.DecideAmendmentResponse], error)
+	ListTrainingSessions(context.Context, *connect.Request[v1.ListTrainingSessionsRequest]) (*connect.Response[v1.ListTrainingSessionsResponse], error)
+	ListBenchmarks(context.Context, *connect.Request[v1.ListBenchmarksRequest]) (*connect.Response[v1.ListBenchmarksResponse], error)
+	GetScoreboard(context.Context, *connect.Request[v1.GetScoreboardRequest]) (*connect.Response[v1.GetScoreboardResponse], error)
+	ListNegotiations(context.Context, *connect.Request[v1.ListNegotiationsRequest]) (*connect.Response[v1.ListNegotiationsResponse], error)
+	ListDisagreements(context.Context, *connect.Request[v1.ListDisagreementsRequest]) (*connect.Response[v1.ListDisagreementsResponse], error)
+	ResolveDisagreement(context.Context, *connect.Request[v1.ResolveDisagreementRequest]) (*connect.Response[v1.ResolveDisagreementResponse], error)
+	ListDecisions(context.Context, *connect.Request[v1.ListDecisionsRequest]) (*connect.Response[v1.ListDecisionsResponse], error)
+	GetOrgChart(context.Context, *connect.Request[v1.GetOrgChartRequest]) (*connect.Response[v1.GetOrgChartResponse], error)
 }
 
 // NewOpsServiceClient constructs a client for the tank.agentops.v1.OpsService service. By default,
@@ -178,25 +238,137 @@ func NewOpsServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...
 			connect.WithSchema(opsServiceMethods.ByName("PublishTemplate")),
 			connect.WithClientOptions(opts...),
 		),
+		listAgents: connect.NewClient[v1.ListAgentsRequest, v1.ListAgentsResponse](
+			httpClient,
+			baseURL+OpsServiceListAgentsProcedure,
+			connect.WithSchema(opsServiceMethods.ByName("ListAgents")),
+			connect.WithClientOptions(opts...),
+		),
+		createAgent: connect.NewClient[v1.CreateAgentRequest, v1.CreateAgentResponse](
+			httpClient,
+			baseURL+OpsServiceCreateAgentProcedure,
+			connect.WithSchema(opsServiceMethods.ByName("CreateAgent")),
+			connect.WithClientOptions(opts...),
+		),
+		updateAgent: connect.NewClient[v1.UpdateAgentRequest, v1.UpdateAgentResponse](
+			httpClient,
+			baseURL+OpsServiceUpdateAgentProcedure,
+			connect.WithSchema(opsServiceMethods.ByName("UpdateAgent")),
+			connect.WithClientOptions(opts...),
+		),
+		deleteAgent: connect.NewClient[v1.DeleteAgentRequest, v1.DeleteAgentResponse](
+			httpClient,
+			baseURL+OpsServiceDeleteAgentProcedure,
+			connect.WithSchema(opsServiceMethods.ByName("DeleteAgent")),
+			connect.WithClientOptions(opts...),
+		),
+		assignAgent: connect.NewClient[v1.AssignAgentRequest, v1.AssignAgentResponse](
+			httpClient,
+			baseURL+OpsServiceAssignAgentProcedure,
+			connect.WithSchema(opsServiceMethods.ByName("AssignAgent")),
+			connect.WithClientOptions(opts...),
+		),
+		unassignAgent: connect.NewClient[v1.UnassignAgentRequest, v1.UnassignAgentResponse](
+			httpClient,
+			baseURL+OpsServiceUnassignAgentProcedure,
+			connect.WithSchema(opsServiceMethods.ByName("UnassignAgent")),
+			connect.WithClientOptions(opts...),
+		),
+		listAmendments: connect.NewClient[v1.ListAmendmentsRequest, v1.ListAmendmentsResponse](
+			httpClient,
+			baseURL+OpsServiceListAmendmentsProcedure,
+			connect.WithSchema(opsServiceMethods.ByName("ListAmendments")),
+			connect.WithClientOptions(opts...),
+		),
+		decideAmendment: connect.NewClient[v1.DecideAmendmentRequest, v1.DecideAmendmentResponse](
+			httpClient,
+			baseURL+OpsServiceDecideAmendmentProcedure,
+			connect.WithSchema(opsServiceMethods.ByName("DecideAmendment")),
+			connect.WithClientOptions(opts...),
+		),
+		listTrainingSessions: connect.NewClient[v1.ListTrainingSessionsRequest, v1.ListTrainingSessionsResponse](
+			httpClient,
+			baseURL+OpsServiceListTrainingSessionsProcedure,
+			connect.WithSchema(opsServiceMethods.ByName("ListTrainingSessions")),
+			connect.WithClientOptions(opts...),
+		),
+		listBenchmarks: connect.NewClient[v1.ListBenchmarksRequest, v1.ListBenchmarksResponse](
+			httpClient,
+			baseURL+OpsServiceListBenchmarksProcedure,
+			connect.WithSchema(opsServiceMethods.ByName("ListBenchmarks")),
+			connect.WithClientOptions(opts...),
+		),
+		getScoreboard: connect.NewClient[v1.GetScoreboardRequest, v1.GetScoreboardResponse](
+			httpClient,
+			baseURL+OpsServiceGetScoreboardProcedure,
+			connect.WithSchema(opsServiceMethods.ByName("GetScoreboard")),
+			connect.WithClientOptions(opts...),
+		),
+		listNegotiations: connect.NewClient[v1.ListNegotiationsRequest, v1.ListNegotiationsResponse](
+			httpClient,
+			baseURL+OpsServiceListNegotiationsProcedure,
+			connect.WithSchema(opsServiceMethods.ByName("ListNegotiations")),
+			connect.WithClientOptions(opts...),
+		),
+		listDisagreements: connect.NewClient[v1.ListDisagreementsRequest, v1.ListDisagreementsResponse](
+			httpClient,
+			baseURL+OpsServiceListDisagreementsProcedure,
+			connect.WithSchema(opsServiceMethods.ByName("ListDisagreements")),
+			connect.WithClientOptions(opts...),
+		),
+		resolveDisagreement: connect.NewClient[v1.ResolveDisagreementRequest, v1.ResolveDisagreementResponse](
+			httpClient,
+			baseURL+OpsServiceResolveDisagreementProcedure,
+			connect.WithSchema(opsServiceMethods.ByName("ResolveDisagreement")),
+			connect.WithClientOptions(opts...),
+		),
+		listDecisions: connect.NewClient[v1.ListDecisionsRequest, v1.ListDecisionsResponse](
+			httpClient,
+			baseURL+OpsServiceListDecisionsProcedure,
+			connect.WithSchema(opsServiceMethods.ByName("ListDecisions")),
+			connect.WithClientOptions(opts...),
+		),
+		getOrgChart: connect.NewClient[v1.GetOrgChartRequest, v1.GetOrgChartResponse](
+			httpClient,
+			baseURL+OpsServiceGetOrgChartProcedure,
+			connect.WithSchema(opsServiceMethods.ByName("GetOrgChart")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // opsServiceClient implements OpsServiceClient.
 type opsServiceClient struct {
-	listTeams       *connect.Client[v1.ListTeamsRequest, v1.ListTeamsResponse]
-	getTeam         *connect.Client[v1.GetTeamRequest, v1.GetTeamResponse]
-	createTeam      *connect.Client[v1.CreateTeamRequest, v1.CreateTeamResponse]
-	updateTeam      *connect.Client[v1.UpdateTeamRequest, v1.UpdateTeamResponse]
-	deleteTeam      *connect.Client[v1.DeleteTeamRequest, v1.DeleteTeamResponse]
-	attachTeam      *connect.Client[v1.AttachTeamRequest, v1.AttachTeamResponse]
-	detachTeam      *connect.Client[v1.DetachTeamRequest, v1.DetachTeamResponse]
-	exportTeam      *connect.Client[v1.ExportTeamRequest, v1.ExportTeamResponse]
-	importTeam      *connect.Client[v1.ImportTeamRequest, v1.ImportTeamResponse]
-	setTeamPause    *connect.Client[v1.SetTeamPauseRequest, v1.SetTeamPauseResponse]
-	stopTeam        *connect.Client[v1.StopTeamRequest, v1.StopTeamResponse]
-	setTeamShift    *connect.Client[v1.SetTeamShiftRequest, v1.SetTeamShiftResponse]
-	getTeamReplay   *connect.Client[v1.GetTeamReplayRequest, v1.GetTeamReplayResponse]
-	publishTemplate *connect.Client[v1.PublishTemplateRequest, v1.PublishTemplateResponse]
+	listTeams            *connect.Client[v1.ListTeamsRequest, v1.ListTeamsResponse]
+	getTeam              *connect.Client[v1.GetTeamRequest, v1.GetTeamResponse]
+	createTeam           *connect.Client[v1.CreateTeamRequest, v1.CreateTeamResponse]
+	updateTeam           *connect.Client[v1.UpdateTeamRequest, v1.UpdateTeamResponse]
+	deleteTeam           *connect.Client[v1.DeleteTeamRequest, v1.DeleteTeamResponse]
+	attachTeam           *connect.Client[v1.AttachTeamRequest, v1.AttachTeamResponse]
+	detachTeam           *connect.Client[v1.DetachTeamRequest, v1.DetachTeamResponse]
+	exportTeam           *connect.Client[v1.ExportTeamRequest, v1.ExportTeamResponse]
+	importTeam           *connect.Client[v1.ImportTeamRequest, v1.ImportTeamResponse]
+	setTeamPause         *connect.Client[v1.SetTeamPauseRequest, v1.SetTeamPauseResponse]
+	stopTeam             *connect.Client[v1.StopTeamRequest, v1.StopTeamResponse]
+	setTeamShift         *connect.Client[v1.SetTeamShiftRequest, v1.SetTeamShiftResponse]
+	getTeamReplay        *connect.Client[v1.GetTeamReplayRequest, v1.GetTeamReplayResponse]
+	publishTemplate      *connect.Client[v1.PublishTemplateRequest, v1.PublishTemplateResponse]
+	listAgents           *connect.Client[v1.ListAgentsRequest, v1.ListAgentsResponse]
+	createAgent          *connect.Client[v1.CreateAgentRequest, v1.CreateAgentResponse]
+	updateAgent          *connect.Client[v1.UpdateAgentRequest, v1.UpdateAgentResponse]
+	deleteAgent          *connect.Client[v1.DeleteAgentRequest, v1.DeleteAgentResponse]
+	assignAgent          *connect.Client[v1.AssignAgentRequest, v1.AssignAgentResponse]
+	unassignAgent        *connect.Client[v1.UnassignAgentRequest, v1.UnassignAgentResponse]
+	listAmendments       *connect.Client[v1.ListAmendmentsRequest, v1.ListAmendmentsResponse]
+	decideAmendment      *connect.Client[v1.DecideAmendmentRequest, v1.DecideAmendmentResponse]
+	listTrainingSessions *connect.Client[v1.ListTrainingSessionsRequest, v1.ListTrainingSessionsResponse]
+	listBenchmarks       *connect.Client[v1.ListBenchmarksRequest, v1.ListBenchmarksResponse]
+	getScoreboard        *connect.Client[v1.GetScoreboardRequest, v1.GetScoreboardResponse]
+	listNegotiations     *connect.Client[v1.ListNegotiationsRequest, v1.ListNegotiationsResponse]
+	listDisagreements    *connect.Client[v1.ListDisagreementsRequest, v1.ListDisagreementsResponse]
+	resolveDisagreement  *connect.Client[v1.ResolveDisagreementRequest, v1.ResolveDisagreementResponse]
+	listDecisions        *connect.Client[v1.ListDecisionsRequest, v1.ListDecisionsResponse]
+	getOrgChart          *connect.Client[v1.GetOrgChartRequest, v1.GetOrgChartResponse]
 }
 
 // ListTeams calls tank.agentops.v1.OpsService.ListTeams.
@@ -269,6 +441,86 @@ func (c *opsServiceClient) PublishTemplate(ctx context.Context, req *connect.Req
 	return c.publishTemplate.CallUnary(ctx, req)
 }
 
+// ListAgents calls tank.agentops.v1.OpsService.ListAgents.
+func (c *opsServiceClient) ListAgents(ctx context.Context, req *connect.Request[v1.ListAgentsRequest]) (*connect.Response[v1.ListAgentsResponse], error) {
+	return c.listAgents.CallUnary(ctx, req)
+}
+
+// CreateAgent calls tank.agentops.v1.OpsService.CreateAgent.
+func (c *opsServiceClient) CreateAgent(ctx context.Context, req *connect.Request[v1.CreateAgentRequest]) (*connect.Response[v1.CreateAgentResponse], error) {
+	return c.createAgent.CallUnary(ctx, req)
+}
+
+// UpdateAgent calls tank.agentops.v1.OpsService.UpdateAgent.
+func (c *opsServiceClient) UpdateAgent(ctx context.Context, req *connect.Request[v1.UpdateAgentRequest]) (*connect.Response[v1.UpdateAgentResponse], error) {
+	return c.updateAgent.CallUnary(ctx, req)
+}
+
+// DeleteAgent calls tank.agentops.v1.OpsService.DeleteAgent.
+func (c *opsServiceClient) DeleteAgent(ctx context.Context, req *connect.Request[v1.DeleteAgentRequest]) (*connect.Response[v1.DeleteAgentResponse], error) {
+	return c.deleteAgent.CallUnary(ctx, req)
+}
+
+// AssignAgent calls tank.agentops.v1.OpsService.AssignAgent.
+func (c *opsServiceClient) AssignAgent(ctx context.Context, req *connect.Request[v1.AssignAgentRequest]) (*connect.Response[v1.AssignAgentResponse], error) {
+	return c.assignAgent.CallUnary(ctx, req)
+}
+
+// UnassignAgent calls tank.agentops.v1.OpsService.UnassignAgent.
+func (c *opsServiceClient) UnassignAgent(ctx context.Context, req *connect.Request[v1.UnassignAgentRequest]) (*connect.Response[v1.UnassignAgentResponse], error) {
+	return c.unassignAgent.CallUnary(ctx, req)
+}
+
+// ListAmendments calls tank.agentops.v1.OpsService.ListAmendments.
+func (c *opsServiceClient) ListAmendments(ctx context.Context, req *connect.Request[v1.ListAmendmentsRequest]) (*connect.Response[v1.ListAmendmentsResponse], error) {
+	return c.listAmendments.CallUnary(ctx, req)
+}
+
+// DecideAmendment calls tank.agentops.v1.OpsService.DecideAmendment.
+func (c *opsServiceClient) DecideAmendment(ctx context.Context, req *connect.Request[v1.DecideAmendmentRequest]) (*connect.Response[v1.DecideAmendmentResponse], error) {
+	return c.decideAmendment.CallUnary(ctx, req)
+}
+
+// ListTrainingSessions calls tank.agentops.v1.OpsService.ListTrainingSessions.
+func (c *opsServiceClient) ListTrainingSessions(ctx context.Context, req *connect.Request[v1.ListTrainingSessionsRequest]) (*connect.Response[v1.ListTrainingSessionsResponse], error) {
+	return c.listTrainingSessions.CallUnary(ctx, req)
+}
+
+// ListBenchmarks calls tank.agentops.v1.OpsService.ListBenchmarks.
+func (c *opsServiceClient) ListBenchmarks(ctx context.Context, req *connect.Request[v1.ListBenchmarksRequest]) (*connect.Response[v1.ListBenchmarksResponse], error) {
+	return c.listBenchmarks.CallUnary(ctx, req)
+}
+
+// GetScoreboard calls tank.agentops.v1.OpsService.GetScoreboard.
+func (c *opsServiceClient) GetScoreboard(ctx context.Context, req *connect.Request[v1.GetScoreboardRequest]) (*connect.Response[v1.GetScoreboardResponse], error) {
+	return c.getScoreboard.CallUnary(ctx, req)
+}
+
+// ListNegotiations calls tank.agentops.v1.OpsService.ListNegotiations.
+func (c *opsServiceClient) ListNegotiations(ctx context.Context, req *connect.Request[v1.ListNegotiationsRequest]) (*connect.Response[v1.ListNegotiationsResponse], error) {
+	return c.listNegotiations.CallUnary(ctx, req)
+}
+
+// ListDisagreements calls tank.agentops.v1.OpsService.ListDisagreements.
+func (c *opsServiceClient) ListDisagreements(ctx context.Context, req *connect.Request[v1.ListDisagreementsRequest]) (*connect.Response[v1.ListDisagreementsResponse], error) {
+	return c.listDisagreements.CallUnary(ctx, req)
+}
+
+// ResolveDisagreement calls tank.agentops.v1.OpsService.ResolveDisagreement.
+func (c *opsServiceClient) ResolveDisagreement(ctx context.Context, req *connect.Request[v1.ResolveDisagreementRequest]) (*connect.Response[v1.ResolveDisagreementResponse], error) {
+	return c.resolveDisagreement.CallUnary(ctx, req)
+}
+
+// ListDecisions calls tank.agentops.v1.OpsService.ListDecisions.
+func (c *opsServiceClient) ListDecisions(ctx context.Context, req *connect.Request[v1.ListDecisionsRequest]) (*connect.Response[v1.ListDecisionsResponse], error) {
+	return c.listDecisions.CallUnary(ctx, req)
+}
+
+// GetOrgChart calls tank.agentops.v1.OpsService.GetOrgChart.
+func (c *opsServiceClient) GetOrgChart(ctx context.Context, req *connect.Request[v1.GetOrgChartRequest]) (*connect.Response[v1.GetOrgChartResponse], error) {
+	return c.getOrgChart.CallUnary(ctx, req)
+}
+
 // OpsServiceHandler is an implementation of the tank.agentops.v1.OpsService service.
 type OpsServiceHandler interface {
 	ListTeams(context.Context, *connect.Request[v1.ListTeamsRequest]) (*connect.Response[v1.ListTeamsResponse], error)
@@ -285,6 +537,24 @@ type OpsServiceHandler interface {
 	SetTeamShift(context.Context, *connect.Request[v1.SetTeamShiftRequest]) (*connect.Response[v1.SetTeamShiftResponse], error)
 	GetTeamReplay(context.Context, *connect.Request[v1.GetTeamReplayRequest]) (*connect.Response[v1.GetTeamReplayResponse], error)
 	PublishTemplate(context.Context, *connect.Request[v1.PublishTemplateRequest]) (*connect.Response[v1.PublishTemplateResponse], error)
+	// Agents: the workspace's crew, each usable solo or on teams.
+	ListAgents(context.Context, *connect.Request[v1.ListAgentsRequest]) (*connect.Response[v1.ListAgentsResponse], error)
+	CreateAgent(context.Context, *connect.Request[v1.CreateAgentRequest]) (*connect.Response[v1.CreateAgentResponse], error)
+	UpdateAgent(context.Context, *connect.Request[v1.UpdateAgentRequest]) (*connect.Response[v1.UpdateAgentResponse], error)
+	DeleteAgent(context.Context, *connect.Request[v1.DeleteAgentRequest]) (*connect.Response[v1.DeleteAgentResponse], error)
+	AssignAgent(context.Context, *connect.Request[v1.AssignAgentRequest]) (*connect.Response[v1.AssignAgentResponse], error)
+	UnassignAgent(context.Context, *connect.Request[v1.UnassignAgentRequest]) (*connect.Response[v1.UnassignAgentResponse], error)
+	// How agents get better, and the record of what they did.
+	ListAmendments(context.Context, *connect.Request[v1.ListAmendmentsRequest]) (*connect.Response[v1.ListAmendmentsResponse], error)
+	DecideAmendment(context.Context, *connect.Request[v1.DecideAmendmentRequest]) (*connect.Response[v1.DecideAmendmentResponse], error)
+	ListTrainingSessions(context.Context, *connect.Request[v1.ListTrainingSessionsRequest]) (*connect.Response[v1.ListTrainingSessionsResponse], error)
+	ListBenchmarks(context.Context, *connect.Request[v1.ListBenchmarksRequest]) (*connect.Response[v1.ListBenchmarksResponse], error)
+	GetScoreboard(context.Context, *connect.Request[v1.GetScoreboardRequest]) (*connect.Response[v1.GetScoreboardResponse], error)
+	ListNegotiations(context.Context, *connect.Request[v1.ListNegotiationsRequest]) (*connect.Response[v1.ListNegotiationsResponse], error)
+	ListDisagreements(context.Context, *connect.Request[v1.ListDisagreementsRequest]) (*connect.Response[v1.ListDisagreementsResponse], error)
+	ResolveDisagreement(context.Context, *connect.Request[v1.ResolveDisagreementRequest]) (*connect.Response[v1.ResolveDisagreementResponse], error)
+	ListDecisions(context.Context, *connect.Request[v1.ListDecisionsRequest]) (*connect.Response[v1.ListDecisionsResponse], error)
+	GetOrgChart(context.Context, *connect.Request[v1.GetOrgChartRequest]) (*connect.Response[v1.GetOrgChartResponse], error)
 }
 
 // NewOpsServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -378,6 +648,102 @@ func NewOpsServiceHandler(svc OpsServiceHandler, opts ...connect.HandlerOption) 
 		connect.WithSchema(opsServiceMethods.ByName("PublishTemplate")),
 		connect.WithHandlerOptions(opts...),
 	)
+	opsServiceListAgentsHandler := connect.NewUnaryHandler(
+		OpsServiceListAgentsProcedure,
+		svc.ListAgents,
+		connect.WithSchema(opsServiceMethods.ByName("ListAgents")),
+		connect.WithHandlerOptions(opts...),
+	)
+	opsServiceCreateAgentHandler := connect.NewUnaryHandler(
+		OpsServiceCreateAgentProcedure,
+		svc.CreateAgent,
+		connect.WithSchema(opsServiceMethods.ByName("CreateAgent")),
+		connect.WithHandlerOptions(opts...),
+	)
+	opsServiceUpdateAgentHandler := connect.NewUnaryHandler(
+		OpsServiceUpdateAgentProcedure,
+		svc.UpdateAgent,
+		connect.WithSchema(opsServiceMethods.ByName("UpdateAgent")),
+		connect.WithHandlerOptions(opts...),
+	)
+	opsServiceDeleteAgentHandler := connect.NewUnaryHandler(
+		OpsServiceDeleteAgentProcedure,
+		svc.DeleteAgent,
+		connect.WithSchema(opsServiceMethods.ByName("DeleteAgent")),
+		connect.WithHandlerOptions(opts...),
+	)
+	opsServiceAssignAgentHandler := connect.NewUnaryHandler(
+		OpsServiceAssignAgentProcedure,
+		svc.AssignAgent,
+		connect.WithSchema(opsServiceMethods.ByName("AssignAgent")),
+		connect.WithHandlerOptions(opts...),
+	)
+	opsServiceUnassignAgentHandler := connect.NewUnaryHandler(
+		OpsServiceUnassignAgentProcedure,
+		svc.UnassignAgent,
+		connect.WithSchema(opsServiceMethods.ByName("UnassignAgent")),
+		connect.WithHandlerOptions(opts...),
+	)
+	opsServiceListAmendmentsHandler := connect.NewUnaryHandler(
+		OpsServiceListAmendmentsProcedure,
+		svc.ListAmendments,
+		connect.WithSchema(opsServiceMethods.ByName("ListAmendments")),
+		connect.WithHandlerOptions(opts...),
+	)
+	opsServiceDecideAmendmentHandler := connect.NewUnaryHandler(
+		OpsServiceDecideAmendmentProcedure,
+		svc.DecideAmendment,
+		connect.WithSchema(opsServiceMethods.ByName("DecideAmendment")),
+		connect.WithHandlerOptions(opts...),
+	)
+	opsServiceListTrainingSessionsHandler := connect.NewUnaryHandler(
+		OpsServiceListTrainingSessionsProcedure,
+		svc.ListTrainingSessions,
+		connect.WithSchema(opsServiceMethods.ByName("ListTrainingSessions")),
+		connect.WithHandlerOptions(opts...),
+	)
+	opsServiceListBenchmarksHandler := connect.NewUnaryHandler(
+		OpsServiceListBenchmarksProcedure,
+		svc.ListBenchmarks,
+		connect.WithSchema(opsServiceMethods.ByName("ListBenchmarks")),
+		connect.WithHandlerOptions(opts...),
+	)
+	opsServiceGetScoreboardHandler := connect.NewUnaryHandler(
+		OpsServiceGetScoreboardProcedure,
+		svc.GetScoreboard,
+		connect.WithSchema(opsServiceMethods.ByName("GetScoreboard")),
+		connect.WithHandlerOptions(opts...),
+	)
+	opsServiceListNegotiationsHandler := connect.NewUnaryHandler(
+		OpsServiceListNegotiationsProcedure,
+		svc.ListNegotiations,
+		connect.WithSchema(opsServiceMethods.ByName("ListNegotiations")),
+		connect.WithHandlerOptions(opts...),
+	)
+	opsServiceListDisagreementsHandler := connect.NewUnaryHandler(
+		OpsServiceListDisagreementsProcedure,
+		svc.ListDisagreements,
+		connect.WithSchema(opsServiceMethods.ByName("ListDisagreements")),
+		connect.WithHandlerOptions(opts...),
+	)
+	opsServiceResolveDisagreementHandler := connect.NewUnaryHandler(
+		OpsServiceResolveDisagreementProcedure,
+		svc.ResolveDisagreement,
+		connect.WithSchema(opsServiceMethods.ByName("ResolveDisagreement")),
+		connect.WithHandlerOptions(opts...),
+	)
+	opsServiceListDecisionsHandler := connect.NewUnaryHandler(
+		OpsServiceListDecisionsProcedure,
+		svc.ListDecisions,
+		connect.WithSchema(opsServiceMethods.ByName("ListDecisions")),
+		connect.WithHandlerOptions(opts...),
+	)
+	opsServiceGetOrgChartHandler := connect.NewUnaryHandler(
+		OpsServiceGetOrgChartProcedure,
+		svc.GetOrgChart,
+		connect.WithSchema(opsServiceMethods.ByName("GetOrgChart")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/tank.agentops.v1.OpsService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case OpsServiceListTeamsProcedure:
@@ -408,6 +774,38 @@ func NewOpsServiceHandler(svc OpsServiceHandler, opts ...connect.HandlerOption) 
 			opsServiceGetTeamReplayHandler.ServeHTTP(w, r)
 		case OpsServicePublishTemplateProcedure:
 			opsServicePublishTemplateHandler.ServeHTTP(w, r)
+		case OpsServiceListAgentsProcedure:
+			opsServiceListAgentsHandler.ServeHTTP(w, r)
+		case OpsServiceCreateAgentProcedure:
+			opsServiceCreateAgentHandler.ServeHTTP(w, r)
+		case OpsServiceUpdateAgentProcedure:
+			opsServiceUpdateAgentHandler.ServeHTTP(w, r)
+		case OpsServiceDeleteAgentProcedure:
+			opsServiceDeleteAgentHandler.ServeHTTP(w, r)
+		case OpsServiceAssignAgentProcedure:
+			opsServiceAssignAgentHandler.ServeHTTP(w, r)
+		case OpsServiceUnassignAgentProcedure:
+			opsServiceUnassignAgentHandler.ServeHTTP(w, r)
+		case OpsServiceListAmendmentsProcedure:
+			opsServiceListAmendmentsHandler.ServeHTTP(w, r)
+		case OpsServiceDecideAmendmentProcedure:
+			opsServiceDecideAmendmentHandler.ServeHTTP(w, r)
+		case OpsServiceListTrainingSessionsProcedure:
+			opsServiceListTrainingSessionsHandler.ServeHTTP(w, r)
+		case OpsServiceListBenchmarksProcedure:
+			opsServiceListBenchmarksHandler.ServeHTTP(w, r)
+		case OpsServiceGetScoreboardProcedure:
+			opsServiceGetScoreboardHandler.ServeHTTP(w, r)
+		case OpsServiceListNegotiationsProcedure:
+			opsServiceListNegotiationsHandler.ServeHTTP(w, r)
+		case OpsServiceListDisagreementsProcedure:
+			opsServiceListDisagreementsHandler.ServeHTTP(w, r)
+		case OpsServiceResolveDisagreementProcedure:
+			opsServiceResolveDisagreementHandler.ServeHTTP(w, r)
+		case OpsServiceListDecisionsProcedure:
+			opsServiceListDecisionsHandler.ServeHTTP(w, r)
+		case OpsServiceGetOrgChartProcedure:
+			opsServiceGetOrgChartHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -471,4 +869,68 @@ func (UnimplementedOpsServiceHandler) GetTeamReplay(context.Context, *connect.Re
 
 func (UnimplementedOpsServiceHandler) PublishTemplate(context.Context, *connect.Request[v1.PublishTemplateRequest]) (*connect.Response[v1.PublishTemplateResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.PublishTemplate is not implemented"))
+}
+
+func (UnimplementedOpsServiceHandler) ListAgents(context.Context, *connect.Request[v1.ListAgentsRequest]) (*connect.Response[v1.ListAgentsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.ListAgents is not implemented"))
+}
+
+func (UnimplementedOpsServiceHandler) CreateAgent(context.Context, *connect.Request[v1.CreateAgentRequest]) (*connect.Response[v1.CreateAgentResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.CreateAgent is not implemented"))
+}
+
+func (UnimplementedOpsServiceHandler) UpdateAgent(context.Context, *connect.Request[v1.UpdateAgentRequest]) (*connect.Response[v1.UpdateAgentResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.UpdateAgent is not implemented"))
+}
+
+func (UnimplementedOpsServiceHandler) DeleteAgent(context.Context, *connect.Request[v1.DeleteAgentRequest]) (*connect.Response[v1.DeleteAgentResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.DeleteAgent is not implemented"))
+}
+
+func (UnimplementedOpsServiceHandler) AssignAgent(context.Context, *connect.Request[v1.AssignAgentRequest]) (*connect.Response[v1.AssignAgentResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.AssignAgent is not implemented"))
+}
+
+func (UnimplementedOpsServiceHandler) UnassignAgent(context.Context, *connect.Request[v1.UnassignAgentRequest]) (*connect.Response[v1.UnassignAgentResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.UnassignAgent is not implemented"))
+}
+
+func (UnimplementedOpsServiceHandler) ListAmendments(context.Context, *connect.Request[v1.ListAmendmentsRequest]) (*connect.Response[v1.ListAmendmentsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.ListAmendments is not implemented"))
+}
+
+func (UnimplementedOpsServiceHandler) DecideAmendment(context.Context, *connect.Request[v1.DecideAmendmentRequest]) (*connect.Response[v1.DecideAmendmentResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.DecideAmendment is not implemented"))
+}
+
+func (UnimplementedOpsServiceHandler) ListTrainingSessions(context.Context, *connect.Request[v1.ListTrainingSessionsRequest]) (*connect.Response[v1.ListTrainingSessionsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.ListTrainingSessions is not implemented"))
+}
+
+func (UnimplementedOpsServiceHandler) ListBenchmarks(context.Context, *connect.Request[v1.ListBenchmarksRequest]) (*connect.Response[v1.ListBenchmarksResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.ListBenchmarks is not implemented"))
+}
+
+func (UnimplementedOpsServiceHandler) GetScoreboard(context.Context, *connect.Request[v1.GetScoreboardRequest]) (*connect.Response[v1.GetScoreboardResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.GetScoreboard is not implemented"))
+}
+
+func (UnimplementedOpsServiceHandler) ListNegotiations(context.Context, *connect.Request[v1.ListNegotiationsRequest]) (*connect.Response[v1.ListNegotiationsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.ListNegotiations is not implemented"))
+}
+
+func (UnimplementedOpsServiceHandler) ListDisagreements(context.Context, *connect.Request[v1.ListDisagreementsRequest]) (*connect.Response[v1.ListDisagreementsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.ListDisagreements is not implemented"))
+}
+
+func (UnimplementedOpsServiceHandler) ResolveDisagreement(context.Context, *connect.Request[v1.ResolveDisagreementRequest]) (*connect.Response[v1.ResolveDisagreementResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.ResolveDisagreement is not implemented"))
+}
+
+func (UnimplementedOpsServiceHandler) ListDecisions(context.Context, *connect.Request[v1.ListDecisionsRequest]) (*connect.Response[v1.ListDecisionsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.ListDecisions is not implemented"))
+}
+
+func (UnimplementedOpsServiceHandler) GetOrgChart(context.Context, *connect.Request[v1.GetOrgChartRequest]) (*connect.Response[v1.GetOrgChartResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.GetOrgChart is not implemented"))
 }
