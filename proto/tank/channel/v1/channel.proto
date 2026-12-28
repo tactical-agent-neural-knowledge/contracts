@@ -33,6 +33,17 @@ enum NotifyPref {
   NOTIFY_PREF_NOTHING = 3;
 }
 
+// Whose messages stop notifying the caller in one channel. ALL is the old
+// `muted`: it also silences @mentions and keeps the channel out of the badge.
+// AGENTS and PEOPLE drop messages by who wrote them (an agent or bot, or a
+// person) and still let an @mention of the caller through.
+enum MuteScope {
+  MUTE_SCOPE_UNSPECIFIED = 0; // not muted
+  MUTE_SCOPE_AGENTS = 1;
+  MUTE_SCOPE_PEOPLE = 2;
+  MUTE_SCOPE_ALL = 3;
+}
+
 // The pinned Goal Header of a Tread.
 message TreadGoal {
   string goal = 1;
@@ -104,6 +115,8 @@ message ChannelReadState {
   optional int32 unread_count = 7;
   // The caller's own view of this Tread; UNSPECIFIED follows Channel.default_view.
   ChannelView view = 8;
+  // muted is true exactly when this is MUTE_SCOPE_ALL.
+  MuteScope mute = 9;
 }
 
 message CreateChannelRequest {
@@ -262,6 +275,8 @@ message SetChannelPreferenceRequest {
   optional bool muted = 3;
   optional bool starred = 4;
   optional ChannelView view = 5;
+  // Wins over muted when both are set; muted = true is MUTE_SCOPE_ALL, false is UNSPECIFIED.
+  optional MuteScope mute = 6;
 }
 message SetChannelPreferenceResponse {
   ChannelReadState read_state = 1;
