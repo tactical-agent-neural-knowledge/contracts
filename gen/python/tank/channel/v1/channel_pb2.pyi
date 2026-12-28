@@ -28,6 +28,13 @@ class NotifyPref(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     NOTIFY_PREF_ALL: _ClassVar[NotifyPref]
     NOTIFY_PREF_MENTIONS: _ClassVar[NotifyPref]
     NOTIFY_PREF_NOTHING: _ClassVar[NotifyPref]
+
+class MuteScope(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    MUTE_SCOPE_UNSPECIFIED: _ClassVar[MuteScope]
+    MUTE_SCOPE_AGENTS: _ClassVar[MuteScope]
+    MUTE_SCOPE_PEOPLE: _ClassVar[MuteScope]
+    MUTE_SCOPE_ALL: _ClassVar[MuteScope]
 CHANNEL_TYPE_UNSPECIFIED: ChannelType
 CHANNEL_TYPE_PUBLIC: ChannelType
 CHANNEL_TYPE_PRIVATE: ChannelType
@@ -41,6 +48,10 @@ NOTIFY_PREF_UNSPECIFIED: NotifyPref
 NOTIFY_PREF_ALL: NotifyPref
 NOTIFY_PREF_MENTIONS: NotifyPref
 NOTIFY_PREF_NOTHING: NotifyPref
+MUTE_SCOPE_UNSPECIFIED: MuteScope
+MUTE_SCOPE_AGENTS: MuteScope
+MUTE_SCOPE_PEOPLE: MuteScope
+MUTE_SCOPE_ALL: MuteScope
 
 class TreadGoal(_message.Message):
     __slots__ = ("goal", "assignee_ids", "pipeline_status", "updated_at", "updated_by")
@@ -109,7 +120,7 @@ class ThreadReadState(_message.Message):
     def __init__(self, thread_root_id: _Optional[str] = ..., last_read_thread_seq: _Optional[int] = ...) -> None: ...
 
 class ChannelReadState(_message.Message):
-    __slots__ = ("channel_id", "last_read_seq", "mention_count", "muted", "starred", "notify_pref", "unread_count", "view")
+    __slots__ = ("channel_id", "last_read_seq", "mention_count", "muted", "starred", "notify_pref", "unread_count", "view", "mute")
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
     LAST_READ_SEQ_FIELD_NUMBER: _ClassVar[int]
     MENTION_COUNT_FIELD_NUMBER: _ClassVar[int]
@@ -118,6 +129,7 @@ class ChannelReadState(_message.Message):
     NOTIFY_PREF_FIELD_NUMBER: _ClassVar[int]
     UNREAD_COUNT_FIELD_NUMBER: _ClassVar[int]
     VIEW_FIELD_NUMBER: _ClassVar[int]
+    MUTE_FIELD_NUMBER: _ClassVar[int]
     channel_id: str
     last_read_seq: int
     mention_count: int
@@ -126,7 +138,8 @@ class ChannelReadState(_message.Message):
     notify_pref: NotifyPref
     unread_count: int
     view: ChannelView
-    def __init__(self, channel_id: _Optional[str] = ..., last_read_seq: _Optional[int] = ..., mention_count: _Optional[int] = ..., muted: bool = ..., starred: bool = ..., notify_pref: _Optional[_Union[NotifyPref, str]] = ..., unread_count: _Optional[int] = ..., view: _Optional[_Union[ChannelView, str]] = ...) -> None: ...
+    mute: MuteScope
+    def __init__(self, channel_id: _Optional[str] = ..., last_read_seq: _Optional[int] = ..., mention_count: _Optional[int] = ..., muted: bool = ..., starred: bool = ..., notify_pref: _Optional[_Union[NotifyPref, str]] = ..., unread_count: _Optional[int] = ..., view: _Optional[_Union[ChannelView, str]] = ..., mute: _Optional[_Union[MuteScope, str]] = ...) -> None: ...
 
 class CreateChannelRequest(_message.Message):
     __slots__ = ("workspace_id", "type", "name", "purpose", "member_ids")
@@ -383,18 +396,20 @@ class UnarchiveChannelResponse(_message.Message):
     def __init__(self, channel: _Optional[_Union[Channel, _Mapping]] = ...) -> None: ...
 
 class SetChannelPreferenceRequest(_message.Message):
-    __slots__ = ("channel_id", "notify_pref", "muted", "starred", "view")
+    __slots__ = ("channel_id", "notify_pref", "muted", "starred", "view", "mute")
     CHANNEL_ID_FIELD_NUMBER: _ClassVar[int]
     NOTIFY_PREF_FIELD_NUMBER: _ClassVar[int]
     MUTED_FIELD_NUMBER: _ClassVar[int]
     STARRED_FIELD_NUMBER: _ClassVar[int]
     VIEW_FIELD_NUMBER: _ClassVar[int]
+    MUTE_FIELD_NUMBER: _ClassVar[int]
     channel_id: str
     notify_pref: NotifyPref
     muted: bool
     starred: bool
     view: ChannelView
-    def __init__(self, channel_id: _Optional[str] = ..., notify_pref: _Optional[_Union[NotifyPref, str]] = ..., muted: bool = ..., starred: bool = ..., view: _Optional[_Union[ChannelView, str]] = ...) -> None: ...
+    mute: MuteScope
+    def __init__(self, channel_id: _Optional[str] = ..., notify_pref: _Optional[_Union[NotifyPref, str]] = ..., muted: bool = ..., starred: bool = ..., view: _Optional[_Union[ChannelView, str]] = ..., mute: _Optional[_Union[MuteScope, str]] = ...) -> None: ...
 
 class SetChannelPreferenceResponse(_message.Message):
     __slots__ = ("read_state",)
