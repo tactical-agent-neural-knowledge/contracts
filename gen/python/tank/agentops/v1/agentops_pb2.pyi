@@ -1016,6 +1016,64 @@ class GetScoreboardResponse(_message.Message):
     scoreboard: Scoreboard
     def __init__(self, scoreboard: _Optional[_Union[Scoreboard, _Mapping]] = ...) -> None: ...
 
+class GetRouterSavingsRequest(_message.Message):
+    __slots__ = ("workspace_id", "agent_id", "days")
+    WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
+    AGENT_ID_FIELD_NUMBER: _ClassVar[int]
+    DAYS_FIELD_NUMBER: _ClassVar[int]
+    workspace_id: str
+    agent_id: str
+    days: int
+    def __init__(self, workspace_id: _Optional[str] = ..., agent_id: _Optional[str] = ..., days: _Optional[int] = ...) -> None: ...
+
+class RouterTierUse(_message.Message):
+    __slots__ = ("tier", "asks", "input_tokens", "output_tokens", "accepted", "corrected")
+    TIER_FIELD_NUMBER: _ClassVar[int]
+    ASKS_FIELD_NUMBER: _ClassVar[int]
+    INPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    OUTPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    ACCEPTED_FIELD_NUMBER: _ClassVar[int]
+    CORRECTED_FIELD_NUMBER: _ClassVar[int]
+    tier: str
+    asks: int
+    input_tokens: int
+    output_tokens: int
+    accepted: int
+    corrected: int
+    def __init__(self, tier: _Optional[str] = ..., asks: _Optional[int] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., accepted: _Optional[int] = ..., corrected: _Optional[int] = ...) -> None: ...
+
+class RouterSavings(_message.Message):
+    __slots__ = ("agent_id", "days", "asks", "tiers", "frontier_tokens_per_ask", "baseline_tokens_per_ask", "baseline_runs", "saved_share", "cache_hit_rate", "shadow_agreement", "shadow_scored")
+    AGENT_ID_FIELD_NUMBER: _ClassVar[int]
+    DAYS_FIELD_NUMBER: _ClassVar[int]
+    ASKS_FIELD_NUMBER: _ClassVar[int]
+    TIERS_FIELD_NUMBER: _ClassVar[int]
+    FRONTIER_TOKENS_PER_ASK_FIELD_NUMBER: _ClassVar[int]
+    BASELINE_TOKENS_PER_ASK_FIELD_NUMBER: _ClassVar[int]
+    BASELINE_RUNS_FIELD_NUMBER: _ClassVar[int]
+    SAVED_SHARE_FIELD_NUMBER: _ClassVar[int]
+    CACHE_HIT_RATE_FIELD_NUMBER: _ClassVar[int]
+    SHADOW_AGREEMENT_FIELD_NUMBER: _ClassVar[int]
+    SHADOW_SCORED_FIELD_NUMBER: _ClassVar[int]
+    agent_id: str
+    days: int
+    asks: int
+    tiers: _containers.RepeatedCompositeFieldContainer[RouterTierUse]
+    frontier_tokens_per_ask: float
+    baseline_tokens_per_ask: float
+    baseline_runs: int
+    saved_share: float
+    cache_hit_rate: float
+    shadow_agreement: float
+    shadow_scored: int
+    def __init__(self, agent_id: _Optional[str] = ..., days: _Optional[int] = ..., asks: _Optional[int] = ..., tiers: _Optional[_Iterable[_Union[RouterTierUse, _Mapping]]] = ..., frontier_tokens_per_ask: _Optional[float] = ..., baseline_tokens_per_ask: _Optional[float] = ..., baseline_runs: _Optional[int] = ..., saved_share: _Optional[float] = ..., cache_hit_rate: _Optional[float] = ..., shadow_agreement: _Optional[float] = ..., shadow_scored: _Optional[int] = ...) -> None: ...
+
+class GetRouterSavingsResponse(_message.Message):
+    __slots__ = ("savings",)
+    SAVINGS_FIELD_NUMBER: _ClassVar[int]
+    savings: RouterSavings
+    def __init__(self, savings: _Optional[_Union[RouterSavings, _Mapping]] = ...) -> None: ...
+
 class Bid(_message.Message):
     __slots__ = ("agent_id", "fit", "load", "score", "reason")
     AGENT_ID_FIELD_NUMBER: _ClassVar[int]
