@@ -1081,6 +1081,9 @@ message RadarRow {
   double neural_cost_usd = 36;
   double neural_charge_usd = 37;
   double neural_gpu_share_usd = 38;            // the monthly GPU figure allocated by token share
+  int32 router_asks = 39;                      // questions neural-router agents took (agent.router_calls)
+  int32 router_frontier_asks = 40;             // of those, the ones escalated to a frontier model
+  int64 router_frontier_tokens = 41;           // the frontier tokens of those escalations' runs
 }
 
 message RadarTotals {

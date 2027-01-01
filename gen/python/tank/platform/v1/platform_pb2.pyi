@@ -1598,7 +1598,7 @@ class RadarModelTokens(_message.Message):
     def __init__(self, model: _Optional[str] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., cache_read_tokens: _Optional[int] = ..., cache_write_tokens: _Optional[int] = ..., cost_usd: _Optional[float] = ...) -> None: ...
 
 class RadarRow(_message.Message):
-    __slots__ = ("workspace_id", "slug", "name", "kind", "plan", "segment", "segment_source", "owner_email", "runs", "completed_runs", "failed_runs", "tasks", "success_rate", "runs_per_task", "cost_usd", "charge_usd", "margin_usd", "margin_pct", "input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens", "models", "cost_per_completed_run_usd", "sunk_cost_usd", "prepaid", "credit_balance_usd", "burn_per_day_usd", "runway_days", "last_run_at", "prior_cost_usd", "estimated_runs", "flags", "neural_input_tokens", "neural_output_tokens", "neural_cost_usd", "neural_charge_usd", "neural_gpu_share_usd")
+    __slots__ = ("workspace_id", "slug", "name", "kind", "plan", "segment", "segment_source", "owner_email", "runs", "completed_runs", "failed_runs", "tasks", "success_rate", "runs_per_task", "cost_usd", "charge_usd", "margin_usd", "margin_pct", "input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens", "models", "cost_per_completed_run_usd", "sunk_cost_usd", "prepaid", "credit_balance_usd", "burn_per_day_usd", "runway_days", "last_run_at", "prior_cost_usd", "estimated_runs", "flags", "neural_input_tokens", "neural_output_tokens", "neural_cost_usd", "neural_charge_usd", "neural_gpu_share_usd", "router_asks", "router_frontier_asks", "router_frontier_tokens")
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     SLUG_FIELD_NUMBER: _ClassVar[int]
     NAME_FIELD_NUMBER: _ClassVar[int]
@@ -1637,6 +1637,9 @@ class RadarRow(_message.Message):
     NEURAL_COST_USD_FIELD_NUMBER: _ClassVar[int]
     NEURAL_CHARGE_USD_FIELD_NUMBER: _ClassVar[int]
     NEURAL_GPU_SHARE_USD_FIELD_NUMBER: _ClassVar[int]
+    ROUTER_ASKS_FIELD_NUMBER: _ClassVar[int]
+    ROUTER_FRONTIER_ASKS_FIELD_NUMBER: _ClassVar[int]
+    ROUTER_FRONTIER_TOKENS_FIELD_NUMBER: _ClassVar[int]
     workspace_id: str
     slug: str
     name: str
@@ -1675,7 +1678,10 @@ class RadarRow(_message.Message):
     neural_cost_usd: float
     neural_charge_usd: float
     neural_gpu_share_usd: float
-    def __init__(self, workspace_id: _Optional[str] = ..., slug: _Optional[str] = ..., name: _Optional[str] = ..., kind: _Optional[str] = ..., plan: _Optional[str] = ..., segment: _Optional[str] = ..., segment_source: _Optional[str] = ..., owner_email: _Optional[str] = ..., runs: _Optional[int] = ..., completed_runs: _Optional[int] = ..., failed_runs: _Optional[int] = ..., tasks: _Optional[int] = ..., success_rate: _Optional[float] = ..., runs_per_task: _Optional[float] = ..., cost_usd: _Optional[float] = ..., charge_usd: _Optional[float] = ..., margin_usd: _Optional[float] = ..., margin_pct: _Optional[float] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., cache_read_tokens: _Optional[int] = ..., cache_write_tokens: _Optional[int] = ..., models: _Optional[_Iterable[_Union[RadarModelTokens, _Mapping]]] = ..., cost_per_completed_run_usd: _Optional[float] = ..., sunk_cost_usd: _Optional[float] = ..., prepaid: bool = ..., credit_balance_usd: _Optional[float] = ..., burn_per_day_usd: _Optional[float] = ..., runway_days: _Optional[float] = ..., last_run_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., prior_cost_usd: _Optional[float] = ..., estimated_runs: _Optional[int] = ..., flags: _Optional[_Iterable[str]] = ..., neural_input_tokens: _Optional[int] = ..., neural_output_tokens: _Optional[int] = ..., neural_cost_usd: _Optional[float] = ..., neural_charge_usd: _Optional[float] = ..., neural_gpu_share_usd: _Optional[float] = ...) -> None: ...
+    router_asks: int
+    router_frontier_asks: int
+    router_frontier_tokens: int
+    def __init__(self, workspace_id: _Optional[str] = ..., slug: _Optional[str] = ..., name: _Optional[str] = ..., kind: _Optional[str] = ..., plan: _Optional[str] = ..., segment: _Optional[str] = ..., segment_source: _Optional[str] = ..., owner_email: _Optional[str] = ..., runs: _Optional[int] = ..., completed_runs: _Optional[int] = ..., failed_runs: _Optional[int] = ..., tasks: _Optional[int] = ..., success_rate: _Optional[float] = ..., runs_per_task: _Optional[float] = ..., cost_usd: _Optional[float] = ..., charge_usd: _Optional[float] = ..., margin_usd: _Optional[float] = ..., margin_pct: _Optional[float] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., cache_read_tokens: _Optional[int] = ..., cache_write_tokens: _Optional[int] = ..., models: _Optional[_Iterable[_Union[RadarModelTokens, _Mapping]]] = ..., cost_per_completed_run_usd: _Optional[float] = ..., sunk_cost_usd: _Optional[float] = ..., prepaid: bool = ..., credit_balance_usd: _Optional[float] = ..., burn_per_day_usd: _Optional[float] = ..., runway_days: _Optional[float] = ..., last_run_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., prior_cost_usd: _Optional[float] = ..., estimated_runs: _Optional[int] = ..., flags: _Optional[_Iterable[str]] = ..., neural_input_tokens: _Optional[int] = ..., neural_output_tokens: _Optional[int] = ..., neural_cost_usd: _Optional[float] = ..., neural_charge_usd: _Optional[float] = ..., neural_gpu_share_usd: _Optional[float] = ..., router_asks: _Optional[int] = ..., router_frontier_asks: _Optional[int] = ..., router_frontier_tokens: _Optional[int] = ...) -> None: ...
 
 class RadarTotals(_message.Message):
     __slots__ = ("runs", "completed_runs", "failed_runs", "cost_usd", "charge_usd", "margin_usd", "margin_pct", "sunk_cost_usd", "cost_per_completed_run_usd", "input_tokens", "output_tokens", "models", "neural_tokens", "neural_cost_usd", "neural_charge_usd")
