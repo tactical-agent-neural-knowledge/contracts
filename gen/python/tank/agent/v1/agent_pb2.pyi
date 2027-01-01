@@ -32,12 +32,22 @@ class RunState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     RUN_STATE_AWAITING_ANSWER: _ClassVar[RunState]
     RUN_STATE_QUEUED: _ClassVar[RunState]
 
+class RouterProjectType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    ROUTER_PROJECT_TYPE_UNSPECIFIED: _ClassVar[RouterProjectType]
+    ROUTER_PROJECT_TYPE_CODE: _ClassVar[RouterProjectType]
+    ROUTER_PROJECT_TYPE_SEARCH: _ClassVar[RouterProjectType]
+    ROUTER_PROJECT_TYPE_DATABASE: _ClassVar[RouterProjectType]
+    ROUTER_PROJECT_TYPE_CALCULATOR: _ClassVar[RouterProjectType]
+    ROUTER_PROJECT_TYPE_GENERAL: _ClassVar[RouterProjectType]
+
 class AgentKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     AGENT_KIND_UNSPECIFIED: _ClassVar[AgentKind]
     AGENT_KIND_WORKSPACE: _ClassVar[AgentKind]
     AGENT_KIND_CREW: _ClassVar[AgentKind]
     AGENT_KIND_NEURAL: _ClassVar[AgentKind]
+    AGENT_KIND_ROUTER: _ClassVar[AgentKind]
 
 class RunRefusalReason(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -103,10 +113,17 @@ RUN_STATE_APPROVAL_EXPIRED: RunState
 RUN_STATE_BLOCKED: RunState
 RUN_STATE_AWAITING_ANSWER: RunState
 RUN_STATE_QUEUED: RunState
+ROUTER_PROJECT_TYPE_UNSPECIFIED: RouterProjectType
+ROUTER_PROJECT_TYPE_CODE: RouterProjectType
+ROUTER_PROJECT_TYPE_SEARCH: RouterProjectType
+ROUTER_PROJECT_TYPE_DATABASE: RouterProjectType
+ROUTER_PROJECT_TYPE_CALCULATOR: RouterProjectType
+ROUTER_PROJECT_TYPE_GENERAL: RouterProjectType
 AGENT_KIND_UNSPECIFIED: AgentKind
 AGENT_KIND_WORKSPACE: AgentKind
 AGENT_KIND_CREW: AgentKind
 AGENT_KIND_NEURAL: AgentKind
+AGENT_KIND_ROUTER: AgentKind
 RUN_REFUSAL_REASON_UNSPECIFIED: RunRefusalReason
 RUN_REFUSAL_REASON_FREE_PLAN: RunRefusalReason
 RUN_REFUSAL_REASON_OUT_OF_FUNDS: RunRefusalReason
@@ -134,7 +151,7 @@ CHECKS_MODE_TANK: ChecksMode
 CHECKS_MODE_OWN_CI: ChecksMode
 
 class Agent(_message.Message):
-    __slots__ = ("id", "workspace_id", "principal_id", "name", "scopes", "title", "skill", "kind", "model", "model_pinned", "min_plan")
+    __slots__ = ("id", "workspace_id", "principal_id", "name", "scopes", "title", "skill", "kind", "model", "model_pinned", "min_plan", "router")
     ID_FIELD_NUMBER: _ClassVar[int]
     WORKSPACE_ID_FIELD_NUMBER: _ClassVar[int]
     PRINCIPAL_ID_FIELD_NUMBER: _ClassVar[int]
@@ -146,6 +163,7 @@ class Agent(_message.Message):
     MODEL_FIELD_NUMBER: _ClassVar[int]
     MODEL_PINNED_FIELD_NUMBER: _ClassVar[int]
     MIN_PLAN_FIELD_NUMBER: _ClassVar[int]
+    ROUTER_FIELD_NUMBER: _ClassVar[int]
     id: str
     workspace_id: str
     principal_id: str
@@ -157,7 +175,18 @@ class Agent(_message.Message):
     model: str
     model_pinned: bool
     min_plan: str
-    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., principal_id: _Optional[str] = ..., name: _Optional[str] = ..., scopes: _Optional[_Iterable[str]] = ..., title: _Optional[str] = ..., skill: _Optional[str] = ..., kind: _Optional[_Union[AgentKind, str]] = ..., model: _Optional[str] = ..., model_pinned: bool = ..., min_plan: _Optional[str] = ...) -> None: ...
+    router: RouterConfig
+    def __init__(self, id: _Optional[str] = ..., workspace_id: _Optional[str] = ..., principal_id: _Optional[str] = ..., name: _Optional[str] = ..., scopes: _Optional[_Iterable[str]] = ..., title: _Optional[str] = ..., skill: _Optional[str] = ..., kind: _Optional[_Union[AgentKind, str]] = ..., model: _Optional[str] = ..., model_pinned: bool = ..., min_plan: _Optional[str] = ..., router: _Optional[_Union[RouterConfig, _Mapping]] = ...) -> None: ...
+
+class RouterConfig(_message.Message):
+    __slots__ = ("project_type", "escalate_below", "cache_ttl_seconds")
+    PROJECT_TYPE_FIELD_NUMBER: _ClassVar[int]
+    ESCALATE_BELOW_FIELD_NUMBER: _ClassVar[int]
+    CACHE_TTL_SECONDS_FIELD_NUMBER: _ClassVar[int]
+    project_type: RouterProjectType
+    escalate_below: float
+    cache_ttl_seconds: int
+    def __init__(self, project_type: _Optional[_Union[RouterProjectType, str]] = ..., escalate_below: _Optional[float] = ..., cache_ttl_seconds: _Optional[int] = ...) -> None: ...
 
 class Run(_message.Message):
     __slots__ = ("id", "workspace_id", "channel_id", "thread_root_id", "agent_id", "requested_by", "state", "branch", "pr_url", "cost_usd", "status_message_id", "started_at", "ended_at", "plan_hash", "pending_gate_id", "prepared", "acked_at", "sandbox_ready_at", "first_reply_at", "state_changed_at", "status")

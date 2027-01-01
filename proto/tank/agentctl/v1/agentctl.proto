@@ -152,7 +152,8 @@ message RunContext {
   // it current with UpdateTreadPlan. Unset when the Tread has none yet.
   tank.agent.v1.TreadPlan tread_plan = 32;
   // How the run was started: "" (a summon), recon, neural, remediation, continue,
-  // verify, crew, or ops (an Ops team member at work).
+  // verify, crew, ops (an Ops team member at work), or router (a neural-router agent's ask
+  // that its cheaper tiers escalated: a lean preamble and its project type's tools only).
   string mode = 33;
   // The Ops team this run's agent is on, when it is on one: the roster, who may hand
   // work to whom, and the triggers that route an ask.
@@ -213,6 +214,9 @@ message RunContext {
   // commands, URLs that must answer 200 with a marker); report_completion is refused until
   // TANK has run that check on the pushed commit, or on the live URLs after the deploy.
   string acceptance_first = 48;
+  // A router run's project type: code | search | database | calculator | general; "" for
+  // every other run.
+  string router_project = 49;
 }
 
 // One preview secret as the app sees it (RunContext.preview_env).

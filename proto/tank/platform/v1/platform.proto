@@ -893,6 +893,19 @@ message BenchmarkMethod {
   google.protobuf.Timestamp to = 3;
 }
 
+// BenchmarkSource is one source an agent with several of them drew on over the range
+// (@tank and neural-router, 2027-01-01: "what was used for what and how many tokens and the
+// cost from each"): a model, or one of a neural-router's tiers (tool, cache, neural, frontier).
+message BenchmarkSource {
+  string agent = 1;                            // "tank" or "neural-router"
+  string source = 2;                           // the model, or "tool" / "cache" for a tier with none
+  string used_for = 3;                         // @tank: the run's mode ("task", "plan", "verify", ...); neural-router: tier and project type ("neural · database")
+  int64 calls = 4;                             // runs for a model, asks for a tier
+  int64 input_tokens = 5;                      // cache reads and writes included
+  int64 output_tokens = 6;
+  double cost_usd = 7;                         // TANK's raw cost, before markup
+}
+
 message GetBenchmarksResponse {
   google.protobuf.Timestamp from = 1;          // the range actually covered
   google.protobuf.Timestamp to = 2;
@@ -912,6 +925,7 @@ message GetBenchmarksResponse {
   double sandbox_hour_usd = 16;                // the hourly basis of sandbox_usd
   double charged_usd = 17;                     // debited from prepaid agent time in charged_months
   repeated string charged_months = 18;         // YYYY-MM, every month the range touches
+  repeated BenchmarkSource sources = 19;       // most cost first
 }
 
 // Workspace performance (Robby, 2026-12-03): what every workspace's agents and people
@@ -1067,6 +1081,9 @@ message RadarRow {
   double neural_cost_usd = 36;
   double neural_charge_usd = 37;
   double neural_gpu_share_usd = 38;            // the monthly GPU figure allocated by token share
+  int32 router_asks = 39;                      // questions neural-router agents took (agent.router_calls)
+  int32 router_frontier_asks = 40;             // of those, the ones escalated to a frontier model
+  int64 router_frontier_tokens = 41;           // the frontier tokens of those escalations' runs
 }
 
 message RadarTotals {

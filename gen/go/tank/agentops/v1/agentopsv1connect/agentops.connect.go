@@ -91,6 +91,9 @@ const (
 	// OpsServiceGetScoreboardProcedure is the fully-qualified name of the OpsService's GetScoreboard
 	// RPC.
 	OpsServiceGetScoreboardProcedure = "/tank.agentops.v1.OpsService/GetScoreboard"
+	// OpsServiceGetRouterSavingsProcedure is the fully-qualified name of the OpsService's
+	// GetRouterSavings RPC.
+	OpsServiceGetRouterSavingsProcedure = "/tank.agentops.v1.OpsService/GetRouterSavings"
 	// OpsServiceListNegotiationsProcedure is the fully-qualified name of the OpsService's
 	// ListNegotiations RPC.
 	OpsServiceListNegotiationsProcedure = "/tank.agentops.v1.OpsService/ListNegotiations"
@@ -136,6 +139,9 @@ type OpsServiceClient interface {
 	ListTrainingSessions(context.Context, *connect.Request[v1.ListTrainingSessionsRequest]) (*connect.Response[v1.ListTrainingSessionsResponse], error)
 	ListBenchmarks(context.Context, *connect.Request[v1.ListBenchmarksRequest]) (*connect.Response[v1.ListBenchmarksResponse], error)
 	GetScoreboard(context.Context, *connect.Request[v1.GetScoreboardRequest]) (*connect.Response[v1.GetScoreboardResponse], error)
+	// A neural-router agent's savings: frontier tokens per ask against the workspace's other
+	// agents, the cache hit rate, the tier mix and Neural's shadow agreement. Owners and admins.
+	GetRouterSavings(context.Context, *connect.Request[v1.GetRouterSavingsRequest]) (*connect.Response[v1.GetRouterSavingsResponse], error)
 	ListNegotiations(context.Context, *connect.Request[v1.ListNegotiationsRequest]) (*connect.Response[v1.ListNegotiationsResponse], error)
 	ListDisagreements(context.Context, *connect.Request[v1.ListDisagreementsRequest]) (*connect.Response[v1.ListDisagreementsResponse], error)
 	ResolveDisagreement(context.Context, *connect.Request[v1.ResolveDisagreementRequest]) (*connect.Response[v1.ResolveDisagreementResponse], error)
@@ -304,6 +310,12 @@ func NewOpsServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...
 			connect.WithSchema(opsServiceMethods.ByName("GetScoreboard")),
 			connect.WithClientOptions(opts...),
 		),
+		getRouterSavings: connect.NewClient[v1.GetRouterSavingsRequest, v1.GetRouterSavingsResponse](
+			httpClient,
+			baseURL+OpsServiceGetRouterSavingsProcedure,
+			connect.WithSchema(opsServiceMethods.ByName("GetRouterSavings")),
+			connect.WithClientOptions(opts...),
+		),
 		listNegotiations: connect.NewClient[v1.ListNegotiationsRequest, v1.ListNegotiationsResponse](
 			httpClient,
 			baseURL+OpsServiceListNegotiationsProcedure,
@@ -364,6 +376,7 @@ type opsServiceClient struct {
 	listTrainingSessions *connect.Client[v1.ListTrainingSessionsRequest, v1.ListTrainingSessionsResponse]
 	listBenchmarks       *connect.Client[v1.ListBenchmarksRequest, v1.ListBenchmarksResponse]
 	getScoreboard        *connect.Client[v1.GetScoreboardRequest, v1.GetScoreboardResponse]
+	getRouterSavings     *connect.Client[v1.GetRouterSavingsRequest, v1.GetRouterSavingsResponse]
 	listNegotiations     *connect.Client[v1.ListNegotiationsRequest, v1.ListNegotiationsResponse]
 	listDisagreements    *connect.Client[v1.ListDisagreementsRequest, v1.ListDisagreementsResponse]
 	resolveDisagreement  *connect.Client[v1.ResolveDisagreementRequest, v1.ResolveDisagreementResponse]
@@ -496,6 +509,11 @@ func (c *opsServiceClient) GetScoreboard(ctx context.Context, req *connect.Reque
 	return c.getScoreboard.CallUnary(ctx, req)
 }
 
+// GetRouterSavings calls tank.agentops.v1.OpsService.GetRouterSavings.
+func (c *opsServiceClient) GetRouterSavings(ctx context.Context, req *connect.Request[v1.GetRouterSavingsRequest]) (*connect.Response[v1.GetRouterSavingsResponse], error) {
+	return c.getRouterSavings.CallUnary(ctx, req)
+}
+
 // ListNegotiations calls tank.agentops.v1.OpsService.ListNegotiations.
 func (c *opsServiceClient) ListNegotiations(ctx context.Context, req *connect.Request[v1.ListNegotiationsRequest]) (*connect.Response[v1.ListNegotiationsResponse], error) {
 	return c.listNegotiations.CallUnary(ctx, req)
@@ -550,6 +568,9 @@ type OpsServiceHandler interface {
 	ListTrainingSessions(context.Context, *connect.Request[v1.ListTrainingSessionsRequest]) (*connect.Response[v1.ListTrainingSessionsResponse], error)
 	ListBenchmarks(context.Context, *connect.Request[v1.ListBenchmarksRequest]) (*connect.Response[v1.ListBenchmarksResponse], error)
 	GetScoreboard(context.Context, *connect.Request[v1.GetScoreboardRequest]) (*connect.Response[v1.GetScoreboardResponse], error)
+	// A neural-router agent's savings: frontier tokens per ask against the workspace's other
+	// agents, the cache hit rate, the tier mix and Neural's shadow agreement. Owners and admins.
+	GetRouterSavings(context.Context, *connect.Request[v1.GetRouterSavingsRequest]) (*connect.Response[v1.GetRouterSavingsResponse], error)
 	ListNegotiations(context.Context, *connect.Request[v1.ListNegotiationsRequest]) (*connect.Response[v1.ListNegotiationsResponse], error)
 	ListDisagreements(context.Context, *connect.Request[v1.ListDisagreementsRequest]) (*connect.Response[v1.ListDisagreementsResponse], error)
 	ResolveDisagreement(context.Context, *connect.Request[v1.ResolveDisagreementRequest]) (*connect.Response[v1.ResolveDisagreementResponse], error)
@@ -714,6 +735,12 @@ func NewOpsServiceHandler(svc OpsServiceHandler, opts ...connect.HandlerOption) 
 		connect.WithSchema(opsServiceMethods.ByName("GetScoreboard")),
 		connect.WithHandlerOptions(opts...),
 	)
+	opsServiceGetRouterSavingsHandler := connect.NewUnaryHandler(
+		OpsServiceGetRouterSavingsProcedure,
+		svc.GetRouterSavings,
+		connect.WithSchema(opsServiceMethods.ByName("GetRouterSavings")),
+		connect.WithHandlerOptions(opts...),
+	)
 	opsServiceListNegotiationsHandler := connect.NewUnaryHandler(
 		OpsServiceListNegotiationsProcedure,
 		svc.ListNegotiations,
@@ -796,6 +823,8 @@ func NewOpsServiceHandler(svc OpsServiceHandler, opts ...connect.HandlerOption) 
 			opsServiceListBenchmarksHandler.ServeHTTP(w, r)
 		case OpsServiceGetScoreboardProcedure:
 			opsServiceGetScoreboardHandler.ServeHTTP(w, r)
+		case OpsServiceGetRouterSavingsProcedure:
+			opsServiceGetRouterSavingsHandler.ServeHTTP(w, r)
 		case OpsServiceListNegotiationsProcedure:
 			opsServiceListNegotiationsHandler.ServeHTTP(w, r)
 		case OpsServiceListDisagreementsProcedure:
@@ -913,6 +942,10 @@ func (UnimplementedOpsServiceHandler) ListBenchmarks(context.Context, *connect.R
 
 func (UnimplementedOpsServiceHandler) GetScoreboard(context.Context, *connect.Request[v1.GetScoreboardRequest]) (*connect.Response[v1.GetScoreboardResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.GetScoreboard is not implemented"))
+}
+
+func (UnimplementedOpsServiceHandler) GetRouterSavings(context.Context, *connect.Request[v1.GetRouterSavingsRequest]) (*connect.Response[v1.GetRouterSavingsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.agentops.v1.OpsService.GetRouterSavings is not implemented"))
 }
 
 func (UnimplementedOpsServiceHandler) ListNegotiations(context.Context, *connect.Request[v1.ListNegotiationsRequest]) (*connect.Response[v1.ListNegotiationsResponse], error) {
