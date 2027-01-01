@@ -121,6 +121,15 @@ const (
 	// PlatformServiceGetBenchmarksProcedure is the fully-qualified name of the PlatformService's
 	// GetBenchmarks RPC.
 	PlatformServiceGetBenchmarksProcedure = "/tank.platform.v1.PlatformService/GetBenchmarks"
+	// PlatformServiceListHeadToHeadRunsProcedure is the fully-qualified name of the PlatformService's
+	// ListHeadToHeadRuns RPC.
+	PlatformServiceListHeadToHeadRunsProcedure = "/tank.platform.v1.PlatformService/ListHeadToHeadRuns"
+	// PlatformServiceGetHeadToHeadRunProcedure is the fully-qualified name of the PlatformService's
+	// GetHeadToHeadRun RPC.
+	PlatformServiceGetHeadToHeadRunProcedure = "/tank.platform.v1.PlatformService/GetHeadToHeadRun"
+	// PlatformServiceStartHeadToHeadRunProcedure is the fully-qualified name of the PlatformService's
+	// StartHeadToHeadRun RPC.
+	PlatformServiceStartHeadToHeadRunProcedure = "/tank.platform.v1.PlatformService/StartHeadToHeadRun"
 	// PlatformServiceGetWorkspacePerformanceProcedure is the fully-qualified name of the
 	// PlatformService's GetWorkspacePerformance RPC.
 	PlatformServiceGetWorkspacePerformanceProcedure = "/tank.platform.v1.PlatformService/GetWorkspacePerformance"
@@ -179,6 +188,9 @@ type PlatformServiceClient interface {
 	GetEvalSeries(context.Context, *connect.Request[v1.GetEvalSeriesRequest]) (*connect.Response[v1.GetEvalSeriesResponse], error)
 	StartEvalRun(context.Context, *connect.Request[v1.StartEvalRunRequest]) (*connect.Response[v1.StartEvalRunResponse], error)
 	GetBenchmarks(context.Context, *connect.Request[v1.GetBenchmarksRequest]) (*connect.Response[v1.GetBenchmarksResponse], error)
+	ListHeadToHeadRuns(context.Context, *connect.Request[v1.ListHeadToHeadRunsRequest]) (*connect.Response[v1.ListHeadToHeadRunsResponse], error)
+	GetHeadToHeadRun(context.Context, *connect.Request[v1.GetHeadToHeadRunRequest]) (*connect.Response[v1.GetHeadToHeadRunResponse], error)
+	StartHeadToHeadRun(context.Context, *connect.Request[v1.StartHeadToHeadRunRequest]) (*connect.Response[v1.StartHeadToHeadRunResponse], error)
 	GetWorkspacePerformance(context.Context, *connect.Request[v1.GetWorkspacePerformanceRequest]) (*connect.Response[v1.GetWorkspacePerformanceResponse], error)
 	GetRadar(context.Context, *connect.Request[v1.GetRadarRequest]) (*connect.Response[v1.GetRadarResponse], error)
 	SetWorkspaceSegment(context.Context, *connect.Request[v1.SetWorkspaceSegmentRequest]) (*connect.Response[v1.SetWorkspaceSegmentResponse], error)
@@ -380,6 +392,24 @@ func NewPlatformServiceClient(httpClient connect.HTTPClient, baseURL string, opt
 			connect.WithSchema(platformServiceMethods.ByName("GetBenchmarks")),
 			connect.WithClientOptions(opts...),
 		),
+		listHeadToHeadRuns: connect.NewClient[v1.ListHeadToHeadRunsRequest, v1.ListHeadToHeadRunsResponse](
+			httpClient,
+			baseURL+PlatformServiceListHeadToHeadRunsProcedure,
+			connect.WithSchema(platformServiceMethods.ByName("ListHeadToHeadRuns")),
+			connect.WithClientOptions(opts...),
+		),
+		getHeadToHeadRun: connect.NewClient[v1.GetHeadToHeadRunRequest, v1.GetHeadToHeadRunResponse](
+			httpClient,
+			baseURL+PlatformServiceGetHeadToHeadRunProcedure,
+			connect.WithSchema(platformServiceMethods.ByName("GetHeadToHeadRun")),
+			connect.WithClientOptions(opts...),
+		),
+		startHeadToHeadRun: connect.NewClient[v1.StartHeadToHeadRunRequest, v1.StartHeadToHeadRunResponse](
+			httpClient,
+			baseURL+PlatformServiceStartHeadToHeadRunProcedure,
+			connect.WithSchema(platformServiceMethods.ByName("StartHeadToHeadRun")),
+			connect.WithClientOptions(opts...),
+		),
 		getWorkspacePerformance: connect.NewClient[v1.GetWorkspacePerformanceRequest, v1.GetWorkspacePerformanceResponse](
 			httpClient,
 			baseURL+PlatformServiceGetWorkspacePerformanceProcedure,
@@ -463,6 +493,9 @@ type platformServiceClient struct {
 	getEvalSeries           *connect.Client[v1.GetEvalSeriesRequest, v1.GetEvalSeriesResponse]
 	startEvalRun            *connect.Client[v1.StartEvalRunRequest, v1.StartEvalRunResponse]
 	getBenchmarks           *connect.Client[v1.GetBenchmarksRequest, v1.GetBenchmarksResponse]
+	listHeadToHeadRuns      *connect.Client[v1.ListHeadToHeadRunsRequest, v1.ListHeadToHeadRunsResponse]
+	getHeadToHeadRun        *connect.Client[v1.GetHeadToHeadRunRequest, v1.GetHeadToHeadRunResponse]
+	startHeadToHeadRun      *connect.Client[v1.StartHeadToHeadRunRequest, v1.StartHeadToHeadRunResponse]
 	getWorkspacePerformance *connect.Client[v1.GetWorkspacePerformanceRequest, v1.GetWorkspacePerformanceResponse]
 	getRadar                *connect.Client[v1.GetRadarRequest, v1.GetRadarResponse]
 	setWorkspaceSegment     *connect.Client[v1.SetWorkspaceSegmentRequest, v1.SetWorkspaceSegmentResponse]
@@ -623,6 +656,21 @@ func (c *platformServiceClient) GetBenchmarks(ctx context.Context, req *connect.
 	return c.getBenchmarks.CallUnary(ctx, req)
 }
 
+// ListHeadToHeadRuns calls tank.platform.v1.PlatformService.ListHeadToHeadRuns.
+func (c *platformServiceClient) ListHeadToHeadRuns(ctx context.Context, req *connect.Request[v1.ListHeadToHeadRunsRequest]) (*connect.Response[v1.ListHeadToHeadRunsResponse], error) {
+	return c.listHeadToHeadRuns.CallUnary(ctx, req)
+}
+
+// GetHeadToHeadRun calls tank.platform.v1.PlatformService.GetHeadToHeadRun.
+func (c *platformServiceClient) GetHeadToHeadRun(ctx context.Context, req *connect.Request[v1.GetHeadToHeadRunRequest]) (*connect.Response[v1.GetHeadToHeadRunResponse], error) {
+	return c.getHeadToHeadRun.CallUnary(ctx, req)
+}
+
+// StartHeadToHeadRun calls tank.platform.v1.PlatformService.StartHeadToHeadRun.
+func (c *platformServiceClient) StartHeadToHeadRun(ctx context.Context, req *connect.Request[v1.StartHeadToHeadRunRequest]) (*connect.Response[v1.StartHeadToHeadRunResponse], error) {
+	return c.startHeadToHeadRun.CallUnary(ctx, req)
+}
+
 // GetWorkspacePerformance calls tank.platform.v1.PlatformService.GetWorkspacePerformance.
 func (c *platformServiceClient) GetWorkspacePerformance(ctx context.Context, req *connect.Request[v1.GetWorkspacePerformanceRequest]) (*connect.Response[v1.GetWorkspacePerformanceResponse], error) {
 	return c.getWorkspacePerformance.CallUnary(ctx, req)
@@ -695,6 +743,9 @@ type PlatformServiceHandler interface {
 	GetEvalSeries(context.Context, *connect.Request[v1.GetEvalSeriesRequest]) (*connect.Response[v1.GetEvalSeriesResponse], error)
 	StartEvalRun(context.Context, *connect.Request[v1.StartEvalRunRequest]) (*connect.Response[v1.StartEvalRunResponse], error)
 	GetBenchmarks(context.Context, *connect.Request[v1.GetBenchmarksRequest]) (*connect.Response[v1.GetBenchmarksResponse], error)
+	ListHeadToHeadRuns(context.Context, *connect.Request[v1.ListHeadToHeadRunsRequest]) (*connect.Response[v1.ListHeadToHeadRunsResponse], error)
+	GetHeadToHeadRun(context.Context, *connect.Request[v1.GetHeadToHeadRunRequest]) (*connect.Response[v1.GetHeadToHeadRunResponse], error)
+	StartHeadToHeadRun(context.Context, *connect.Request[v1.StartHeadToHeadRunRequest]) (*connect.Response[v1.StartHeadToHeadRunResponse], error)
 	GetWorkspacePerformance(context.Context, *connect.Request[v1.GetWorkspacePerformanceRequest]) (*connect.Response[v1.GetWorkspacePerformanceResponse], error)
 	GetRadar(context.Context, *connect.Request[v1.GetRadarRequest]) (*connect.Response[v1.GetRadarResponse], error)
 	SetWorkspaceSegment(context.Context, *connect.Request[v1.SetWorkspaceSegmentRequest]) (*connect.Response[v1.SetWorkspaceSegmentResponse], error)
@@ -892,6 +943,24 @@ func NewPlatformServiceHandler(svc PlatformServiceHandler, opts ...connect.Handl
 		connect.WithSchema(platformServiceMethods.ByName("GetBenchmarks")),
 		connect.WithHandlerOptions(opts...),
 	)
+	platformServiceListHeadToHeadRunsHandler := connect.NewUnaryHandler(
+		PlatformServiceListHeadToHeadRunsProcedure,
+		svc.ListHeadToHeadRuns,
+		connect.WithSchema(platformServiceMethods.ByName("ListHeadToHeadRuns")),
+		connect.WithHandlerOptions(opts...),
+	)
+	platformServiceGetHeadToHeadRunHandler := connect.NewUnaryHandler(
+		PlatformServiceGetHeadToHeadRunProcedure,
+		svc.GetHeadToHeadRun,
+		connect.WithSchema(platformServiceMethods.ByName("GetHeadToHeadRun")),
+		connect.WithHandlerOptions(opts...),
+	)
+	platformServiceStartHeadToHeadRunHandler := connect.NewUnaryHandler(
+		PlatformServiceStartHeadToHeadRunProcedure,
+		svc.StartHeadToHeadRun,
+		connect.WithSchema(platformServiceMethods.ByName("StartHeadToHeadRun")),
+		connect.WithHandlerOptions(opts...),
+	)
 	platformServiceGetWorkspacePerformanceHandler := connect.NewUnaryHandler(
 		PlatformServiceGetWorkspacePerformanceProcedure,
 		svc.GetWorkspacePerformance,
@@ -1002,6 +1071,12 @@ func NewPlatformServiceHandler(svc PlatformServiceHandler, opts ...connect.Handl
 			platformServiceStartEvalRunHandler.ServeHTTP(w, r)
 		case PlatformServiceGetBenchmarksProcedure:
 			platformServiceGetBenchmarksHandler.ServeHTTP(w, r)
+		case PlatformServiceListHeadToHeadRunsProcedure:
+			platformServiceListHeadToHeadRunsHandler.ServeHTTP(w, r)
+		case PlatformServiceGetHeadToHeadRunProcedure:
+			platformServiceGetHeadToHeadRunHandler.ServeHTTP(w, r)
+		case PlatformServiceStartHeadToHeadRunProcedure:
+			platformServiceStartHeadToHeadRunHandler.ServeHTTP(w, r)
 		case PlatformServiceGetWorkspacePerformanceProcedure:
 			platformServiceGetWorkspacePerformanceHandler.ServeHTTP(w, r)
 		case PlatformServiceGetRadarProcedure:
@@ -1145,6 +1220,18 @@ func (UnimplementedPlatformServiceHandler) StartEvalRun(context.Context, *connec
 
 func (UnimplementedPlatformServiceHandler) GetBenchmarks(context.Context, *connect.Request[v1.GetBenchmarksRequest]) (*connect.Response[v1.GetBenchmarksResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.platform.v1.PlatformService.GetBenchmarks is not implemented"))
+}
+
+func (UnimplementedPlatformServiceHandler) ListHeadToHeadRuns(context.Context, *connect.Request[v1.ListHeadToHeadRunsRequest]) (*connect.Response[v1.ListHeadToHeadRunsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.platform.v1.PlatformService.ListHeadToHeadRuns is not implemented"))
+}
+
+func (UnimplementedPlatformServiceHandler) GetHeadToHeadRun(context.Context, *connect.Request[v1.GetHeadToHeadRunRequest]) (*connect.Response[v1.GetHeadToHeadRunResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.platform.v1.PlatformService.GetHeadToHeadRun is not implemented"))
+}
+
+func (UnimplementedPlatformServiceHandler) StartHeadToHeadRun(context.Context, *connect.Request[v1.StartHeadToHeadRunRequest]) (*connect.Response[v1.StartHeadToHeadRunResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("tank.platform.v1.PlatformService.StartHeadToHeadRun is not implemented"))
 }
 
 func (UnimplementedPlatformServiceHandler) GetWorkspacePerformance(context.Context, *connect.Request[v1.GetWorkspacePerformanceRequest]) (*connect.Response[v1.GetWorkspacePerformanceResponse], error) {
