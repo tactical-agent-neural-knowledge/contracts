@@ -63,6 +63,30 @@ message Agent {
   // StartRun checks it server-side; a free workspace is refused with
   // RUN_REFUSAL_REASON_PREMIUM_ONLY_AGENT and no trial run is spent.
   string min_plan = 11;
+  // How a neural-router agent (AGENT_KIND_ROUTER) routes its asks; unset for every other kind.
+  RouterConfig router = 12;
+}
+
+// What a neural-router agent works on, and how eagerly it leaves the frontier model. Each ask
+// goes to the cheapest tier that can answer it: a deterministic tool, a cached answer, TANK's
+// Neural model, and a frontier model only for what those cannot answer.
+message RouterConfig {
+  RouterProjectType project_type = 1;
+  // 0..1: the least confidence a Neural answer needs to be posted without escalating.
+  // 0 means the default (0.7).
+  double escalate_below = 2;
+  // How long a cached answer is served, in seconds. 0 means the default (one day); negative
+  // turns the answer cache off.
+  int32 cache_ttl_seconds = 3;
+}
+
+enum RouterProjectType {
+  ROUTER_PROJECT_TYPE_UNSPECIFIED = 0;  // general: no deterministic tier, Neural then frontier
+  ROUTER_PROJECT_TYPE_CODE = 1;
+  ROUTER_PROJECT_TYPE_SEARCH = 2;
+  ROUTER_PROJECT_TYPE_DATABASE = 3;
+  ROUTER_PROJECT_TYPE_CALCULATOR = 4;
+  ROUTER_PROJECT_TYPE_GENERAL = 5;
 }
 
 // What an agent principal is. @neural is the agent of kind AGENT_KIND_NEURAL: it resolves to
@@ -76,6 +100,9 @@ enum AgentKind {
   AGENT_KIND_WORKSPACE = 1;    // the workspace's own agent (@tank)
   AGENT_KIND_CREW = 2;         // a Crew member (tank.crew.v1)
   AGENT_KIND_NEURAL = 3;       // the built-in Neural agent: premium, pinned to the Neural model
+  // A neural-router agent: opt-in, routes each ask to the cheapest tier that answers it
+  // (Agent.router). The workspace agent never routes this way.
+  AGENT_KIND_ROUTER = 4;
 }
 
 message Run {

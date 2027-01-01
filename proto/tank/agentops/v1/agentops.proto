@@ -3,6 +3,7 @@ syntax = "proto3";
 package tank.agentops.v1;
 
 import "google/protobuf/timestamp.proto";
+import "tank/agent/v1/agent.proto";
 
 option go_package = "github.com/tactical-agent-neural-knowledge/contracts/gen/go/tank/agentops/v1;agentopsv1";
 
@@ -437,6 +438,9 @@ message Agent {
   string status_note = 24;    // why: "waiting on @qa", "stopped at a guardrail"
   google.protobuf.Timestamp created_at = 25;
   google.protobuf.Timestamp updated_at = 26;
+  // Set, this agent is a neural-router (tank.agent.v1.AGENT_KIND_ROUTER): it answers from the
+  // cheapest tier that can, and sends only the rest to a frontier model.
+  tank.agent.v1.RouterConfig router = 27;
 }
 
 // A starter persona; everything in it is editable once added.

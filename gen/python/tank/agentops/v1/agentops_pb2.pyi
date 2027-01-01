@@ -1,4 +1,5 @@
 from google.protobuf import timestamp_pb2 as _timestamp_pb2
+from tank.agent.v1 import agent_pb2 as _agent_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
@@ -640,7 +641,7 @@ class TrainingBudget(_message.Message):
     def __init__(self, minutes_per_week: _Optional[int] = ..., usd_per_week: _Optional[float] = ..., modes: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class Agent(_message.Message):
-    __slots__ = ("id", "agent_id", "principal_id", "name", "handle", "persona", "enabled", "participation", "channel_ids", "all_channels", "team_ids", "model_policy", "private", "training", "daily_cap_usd", "concurrent_cap", "template", "spend_today_usd", "spend_month_usd", "runs_today", "running_now", "record", "status", "status_note", "created_at", "updated_at")
+    __slots__ = ("id", "agent_id", "principal_id", "name", "handle", "persona", "enabled", "participation", "channel_ids", "all_channels", "team_ids", "model_policy", "private", "training", "daily_cap_usd", "concurrent_cap", "template", "spend_today_usd", "spend_month_usd", "runs_today", "running_now", "record", "status", "status_note", "created_at", "updated_at", "router")
     ID_FIELD_NUMBER: _ClassVar[int]
     AGENT_ID_FIELD_NUMBER: _ClassVar[int]
     PRINCIPAL_ID_FIELD_NUMBER: _ClassVar[int]
@@ -667,6 +668,7 @@ class Agent(_message.Message):
     STATUS_NOTE_FIELD_NUMBER: _ClassVar[int]
     CREATED_AT_FIELD_NUMBER: _ClassVar[int]
     UPDATED_AT_FIELD_NUMBER: _ClassVar[int]
+    ROUTER_FIELD_NUMBER: _ClassVar[int]
     id: str
     agent_id: str
     principal_id: str
@@ -693,7 +695,8 @@ class Agent(_message.Message):
     status_note: str
     created_at: _timestamp_pb2.Timestamp
     updated_at: _timestamp_pb2.Timestamp
-    def __init__(self, id: _Optional[str] = ..., agent_id: _Optional[str] = ..., principal_id: _Optional[str] = ..., name: _Optional[str] = ..., handle: _Optional[str] = ..., persona: _Optional[str] = ..., enabled: bool = ..., participation: _Optional[_Union[Participation, _Mapping]] = ..., channel_ids: _Optional[_Iterable[str]] = ..., all_channels: bool = ..., team_ids: _Optional[_Iterable[str]] = ..., model_policy: _Optional[_Union[ModelPolicy, _Mapping]] = ..., private: bool = ..., training: _Optional[_Union[TrainingBudget, _Mapping]] = ..., daily_cap_usd: _Optional[float] = ..., concurrent_cap: _Optional[int] = ..., template: _Optional[str] = ..., spend_today_usd: _Optional[float] = ..., spend_month_usd: _Optional[float] = ..., runs_today: _Optional[int] = ..., running_now: _Optional[int] = ..., record: _Optional[_Union[MemberRecord, _Mapping]] = ..., status: _Optional[_Union[AgentStatus, str]] = ..., status_note: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    router: _agent_pb2.RouterConfig
+    def __init__(self, id: _Optional[str] = ..., agent_id: _Optional[str] = ..., principal_id: _Optional[str] = ..., name: _Optional[str] = ..., handle: _Optional[str] = ..., persona: _Optional[str] = ..., enabled: bool = ..., participation: _Optional[_Union[Participation, _Mapping]] = ..., channel_ids: _Optional[_Iterable[str]] = ..., all_channels: bool = ..., team_ids: _Optional[_Iterable[str]] = ..., model_policy: _Optional[_Union[ModelPolicy, _Mapping]] = ..., private: bool = ..., training: _Optional[_Union[TrainingBudget, _Mapping]] = ..., daily_cap_usd: _Optional[float] = ..., concurrent_cap: _Optional[int] = ..., template: _Optional[str] = ..., spend_today_usd: _Optional[float] = ..., spend_month_usd: _Optional[float] = ..., runs_today: _Optional[int] = ..., running_now: _Optional[int] = ..., record: _Optional[_Union[MemberRecord, _Mapping]] = ..., status: _Optional[_Union[AgentStatus, str]] = ..., status_note: _Optional[str] = ..., created_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., router: _Optional[_Union[_agent_pb2.RouterConfig, _Mapping]] = ...) -> None: ...
 
 class AgentTemplate(_message.Message):
     __slots__ = ("key", "name", "handle", "persona", "summary")
