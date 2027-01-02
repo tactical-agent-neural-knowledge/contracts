@@ -19,6 +19,9 @@ func TestHeadToHeadRunSurvivesTheWire(t *testing.T) {
 			Entries: []*platformv1.HeadToHeadEntry{{
 				Contestant: "neural-router", Score: 1, Correct: true, DurationMs: 812, InputTokens: 420, OutputTokens: 90, CostUsd: 0.0004,
 				Sources: []*platformv1.BenchmarkSource{{Agent: "neural-router", Source: "tool", UsedFor: "tool · calculator", Calls: 1}},
+			}, {
+				Contestant: "tank", Score: 1, Correct: true, DurationMs: 410000, CostUsd: 1.9, RunId: "397562142424352974",
+				Sources: []*platformv1.BenchmarkSource{{Agent: "tank", Source: "claude-sonnet-5", UsedFor: "task", Calls: 12}},
 			}},
 		}},
 		Totals: []*platformv1.HeadToHeadTotal{{Contestant: "tank", Tasks: 3, Correct: 2, MeanScore: 0.7, CostUsd: 0.31}},
@@ -34,5 +37,9 @@ func TestHeadToHeadRunSurvivesTheWire(t *testing.T) {
 	e := out.GetRun().GetTasks()[0].GetEntries()[0]
 	if !proto.Equal(in, out) || e.GetSources()[0].GetUsedFor() != "tool · calculator" || !e.GetCorrect() || out.GetRun().GetTotals()[0].GetCorrect() != 2 {
 		t.Fatalf("head-to-head run lost on the wire: %v", out)
+	}
+	// @tank's entry names the real run that answered; a one-call contestant names none.
+	if got := out.GetRun().GetTasks()[0].GetEntries(); got[1].GetRunId() != "397562142424352974" || got[0].GetRunId() != "" {
+		t.Fatalf("run id lost on the wire: %v", got)
 	}
 }

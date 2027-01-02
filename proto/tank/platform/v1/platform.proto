@@ -945,6 +945,7 @@ message HeadToHeadEntry {
   repeated BenchmarkSource sources = 9;        // @tank and neural-router: what was used for what
   string answer = 10;                          // the start of the answer, at most 2,000 characters
   string error = 11;                           // set when the contestant gave no answer
+  string run_id = 12;                          // the real @tank run behind the entry; empty for one-call contestants
 }
 
 message HeadToHeadTask {
