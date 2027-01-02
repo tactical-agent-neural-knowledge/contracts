@@ -950,7 +950,7 @@ message HeadToHeadEntry {
 
 message HeadToHeadTask {
   string id = 1;
-  string size = 2;                             // "small", "medium" or "large"
+  string size = 2;                             // "small", "medium", "large" or "repository" (a project's files and a change to make)
   string kind = 3;                             // the task's family: "calculation", "lookup", "code", ...
   string title = 4;
   string prompt = 5;
