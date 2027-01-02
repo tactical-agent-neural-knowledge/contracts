@@ -1433,7 +1433,7 @@ class GetBenchmarksResponse(_message.Message):
     def __init__(self, to: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., total: _Optional[_Union[BenchmarkGroup, _Mapping]] = ..., days: _Optional[_Iterable[_Union[BenchmarkGroup, _Mapping]]] = ..., sizes: _Optional[_Iterable[_Union[BenchmarkGroup, _Mapping]]] = ..., workspaces: _Optional[_Iterable[_Union[BenchmarkGroup, _Mapping]]] = ..., stages: _Optional[_Iterable[_Union[BenchmarkStage, _Mapping]]] = ..., platform: _Optional[_Iterable[_Union[BenchmarkLine, _Mapping]]] = ..., methods: _Optional[_Iterable[_Union[BenchmarkMethod, _Mapping]]] = ..., runs_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., tasks_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., cost_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., stages_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., warm_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., checks_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., sandbox_hour_usd: _Optional[float] = ..., charged_usd: _Optional[float] = ..., charged_months: _Optional[_Iterable[str]] = ..., sources: _Optional[_Iterable[_Union[BenchmarkSource, _Mapping]]] = ..., **kwargs) -> None: ...
 
 class HeadToHeadEntry(_message.Message):
-    __slots__ = ("contestant", "score", "correct", "verdict", "duration_ms", "input_tokens", "output_tokens", "cost_usd", "sources", "answer", "error")
+    __slots__ = ("contestant", "score", "correct", "verdict", "duration_ms", "input_tokens", "output_tokens", "cost_usd", "sources", "answer", "error", "run_id")
     CONTESTANT_FIELD_NUMBER: _ClassVar[int]
     SCORE_FIELD_NUMBER: _ClassVar[int]
     CORRECT_FIELD_NUMBER: _ClassVar[int]
@@ -1445,6 +1445,7 @@ class HeadToHeadEntry(_message.Message):
     SOURCES_FIELD_NUMBER: _ClassVar[int]
     ANSWER_FIELD_NUMBER: _ClassVar[int]
     ERROR_FIELD_NUMBER: _ClassVar[int]
+    RUN_ID_FIELD_NUMBER: _ClassVar[int]
     contestant: str
     score: float
     correct: bool
@@ -1456,7 +1457,8 @@ class HeadToHeadEntry(_message.Message):
     sources: _containers.RepeatedCompositeFieldContainer[BenchmarkSource]
     answer: str
     error: str
-    def __init__(self, contestant: _Optional[str] = ..., score: _Optional[float] = ..., correct: bool = ..., verdict: _Optional[str] = ..., duration_ms: _Optional[int] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., cost_usd: _Optional[float] = ..., sources: _Optional[_Iterable[_Union[BenchmarkSource, _Mapping]]] = ..., answer: _Optional[str] = ..., error: _Optional[str] = ...) -> None: ...
+    run_id: str
+    def __init__(self, contestant: _Optional[str] = ..., score: _Optional[float] = ..., correct: bool = ..., verdict: _Optional[str] = ..., duration_ms: _Optional[int] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., cost_usd: _Optional[float] = ..., sources: _Optional[_Iterable[_Union[BenchmarkSource, _Mapping]]] = ..., answer: _Optional[str] = ..., error: _Optional[str] = ..., run_id: _Optional[str] = ...) -> None: ...
 
 class HeadToHeadTask(_message.Message):
     __slots__ = ("id", "size", "kind", "title", "prompt", "entries")
