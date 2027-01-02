@@ -4482,7 +4482,7 @@ export type HeadToHeadTask = Message<"tank.platform.v1.HeadToHeadTask"> & {
   id: string;
 
   /**
-   * "small", "medium" or "large"
+   * "small", "medium", "large" or "repository" (a project's files and a change to make)
    *
    * @generated from field: string size = 2;
    */
