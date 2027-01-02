@@ -1432,6 +1432,126 @@ class GetBenchmarksResponse(_message.Message):
     sources: _containers.RepeatedCompositeFieldContainer[BenchmarkSource]
     def __init__(self, to: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., total: _Optional[_Union[BenchmarkGroup, _Mapping]] = ..., days: _Optional[_Iterable[_Union[BenchmarkGroup, _Mapping]]] = ..., sizes: _Optional[_Iterable[_Union[BenchmarkGroup, _Mapping]]] = ..., workspaces: _Optional[_Iterable[_Union[BenchmarkGroup, _Mapping]]] = ..., stages: _Optional[_Iterable[_Union[BenchmarkStage, _Mapping]]] = ..., platform: _Optional[_Iterable[_Union[BenchmarkLine, _Mapping]]] = ..., methods: _Optional[_Iterable[_Union[BenchmarkMethod, _Mapping]]] = ..., runs_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., tasks_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., cost_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., stages_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., warm_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., checks_from: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., sandbox_hour_usd: _Optional[float] = ..., charged_usd: _Optional[float] = ..., charged_months: _Optional[_Iterable[str]] = ..., sources: _Optional[_Iterable[_Union[BenchmarkSource, _Mapping]]] = ..., **kwargs) -> None: ...
 
+class HeadToHeadEntry(_message.Message):
+    __slots__ = ("contestant", "score", "correct", "verdict", "duration_ms", "input_tokens", "output_tokens", "cost_usd", "sources", "answer", "error")
+    CONTESTANT_FIELD_NUMBER: _ClassVar[int]
+    SCORE_FIELD_NUMBER: _ClassVar[int]
+    CORRECT_FIELD_NUMBER: _ClassVar[int]
+    VERDICT_FIELD_NUMBER: _ClassVar[int]
+    DURATION_MS_FIELD_NUMBER: _ClassVar[int]
+    INPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    OUTPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    COST_USD_FIELD_NUMBER: _ClassVar[int]
+    SOURCES_FIELD_NUMBER: _ClassVar[int]
+    ANSWER_FIELD_NUMBER: _ClassVar[int]
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    contestant: str
+    score: float
+    correct: bool
+    verdict: str
+    duration_ms: int
+    input_tokens: int
+    output_tokens: int
+    cost_usd: float
+    sources: _containers.RepeatedCompositeFieldContainer[BenchmarkSource]
+    answer: str
+    error: str
+    def __init__(self, contestant: _Optional[str] = ..., score: _Optional[float] = ..., correct: bool = ..., verdict: _Optional[str] = ..., duration_ms: _Optional[int] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., cost_usd: _Optional[float] = ..., sources: _Optional[_Iterable[_Union[BenchmarkSource, _Mapping]]] = ..., answer: _Optional[str] = ..., error: _Optional[str] = ...) -> None: ...
+
+class HeadToHeadTask(_message.Message):
+    __slots__ = ("id", "size", "kind", "title", "prompt", "entries")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    SIZE_FIELD_NUMBER: _ClassVar[int]
+    KIND_FIELD_NUMBER: _ClassVar[int]
+    TITLE_FIELD_NUMBER: _ClassVar[int]
+    PROMPT_FIELD_NUMBER: _ClassVar[int]
+    ENTRIES_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    size: str
+    kind: str
+    title: str
+    prompt: str
+    entries: _containers.RepeatedCompositeFieldContainer[HeadToHeadEntry]
+    def __init__(self, id: _Optional[str] = ..., size: _Optional[str] = ..., kind: _Optional[str] = ..., title: _Optional[str] = ..., prompt: _Optional[str] = ..., entries: _Optional[_Iterable[_Union[HeadToHeadEntry, _Mapping]]] = ...) -> None: ...
+
+class HeadToHeadTotal(_message.Message):
+    __slots__ = ("contestant", "tasks", "correct", "mean_score", "duration_ms", "input_tokens", "output_tokens", "cost_usd")
+    CONTESTANT_FIELD_NUMBER: _ClassVar[int]
+    TASKS_FIELD_NUMBER: _ClassVar[int]
+    CORRECT_FIELD_NUMBER: _ClassVar[int]
+    MEAN_SCORE_FIELD_NUMBER: _ClassVar[int]
+    DURATION_MS_FIELD_NUMBER: _ClassVar[int]
+    INPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    OUTPUT_TOKENS_FIELD_NUMBER: _ClassVar[int]
+    COST_USD_FIELD_NUMBER: _ClassVar[int]
+    contestant: str
+    tasks: int
+    correct: int
+    mean_score: float
+    duration_ms: int
+    input_tokens: int
+    output_tokens: int
+    cost_usd: float
+    def __init__(self, contestant: _Optional[str] = ..., tasks: _Optional[int] = ..., correct: _Optional[int] = ..., mean_score: _Optional[float] = ..., duration_ms: _Optional[int] = ..., input_tokens: _Optional[int] = ..., output_tokens: _Optional[int] = ..., cost_usd: _Optional[float] = ...) -> None: ...
+
+class HeadToHeadRun(_message.Message):
+    __slots__ = ("id", "started_at", "finished_at", "state", "trigger", "error", "contestants", "tasks", "totals")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    STARTED_AT_FIELD_NUMBER: _ClassVar[int]
+    FINISHED_AT_FIELD_NUMBER: _ClassVar[int]
+    STATE_FIELD_NUMBER: _ClassVar[int]
+    TRIGGER_FIELD_NUMBER: _ClassVar[int]
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    CONTESTANTS_FIELD_NUMBER: _ClassVar[int]
+    TASKS_FIELD_NUMBER: _ClassVar[int]
+    TOTALS_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    started_at: _timestamp_pb2.Timestamp
+    finished_at: _timestamp_pb2.Timestamp
+    state: str
+    trigger: str
+    error: str
+    contestants: _containers.RepeatedScalarFieldContainer[str]
+    tasks: _containers.RepeatedCompositeFieldContainer[HeadToHeadTask]
+    totals: _containers.RepeatedCompositeFieldContainer[HeadToHeadTotal]
+    def __init__(self, id: _Optional[str] = ..., started_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., finished_at: _Optional[_Union[_timestamp_pb2.Timestamp, _Mapping]] = ..., state: _Optional[str] = ..., trigger: _Optional[str] = ..., error: _Optional[str] = ..., contestants: _Optional[_Iterable[str]] = ..., tasks: _Optional[_Iterable[_Union[HeadToHeadTask, _Mapping]]] = ..., totals: _Optional[_Iterable[_Union[HeadToHeadTotal, _Mapping]]] = ...) -> None: ...
+
+class ListHeadToHeadRunsRequest(_message.Message):
+    __slots__ = ("limit",)
+    LIMIT_FIELD_NUMBER: _ClassVar[int]
+    limit: int
+    def __init__(self, limit: _Optional[int] = ...) -> None: ...
+
+class ListHeadToHeadRunsResponse(_message.Message):
+    __slots__ = ("runs", "totals")
+    RUNS_FIELD_NUMBER: _ClassVar[int]
+    TOTALS_FIELD_NUMBER: _ClassVar[int]
+    runs: _containers.RepeatedCompositeFieldContainer[HeadToHeadRun]
+    totals: _containers.RepeatedCompositeFieldContainer[HeadToHeadTotal]
+    def __init__(self, runs: _Optional[_Iterable[_Union[HeadToHeadRun, _Mapping]]] = ..., totals: _Optional[_Iterable[_Union[HeadToHeadTotal, _Mapping]]] = ...) -> None: ...
+
+class GetHeadToHeadRunRequest(_message.Message):
+    __slots__ = ("id",)
+    ID_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    def __init__(self, id: _Optional[str] = ...) -> None: ...
+
+class GetHeadToHeadRunResponse(_message.Message):
+    __slots__ = ("run",)
+    RUN_FIELD_NUMBER: _ClassVar[int]
+    run: HeadToHeadRun
+    def __init__(self, run: _Optional[_Union[HeadToHeadRun, _Mapping]] = ...) -> None: ...
+
+class StartHeadToHeadRunRequest(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class StartHeadToHeadRunResponse(_message.Message):
+    __slots__ = ("run",)
+    RUN_FIELD_NUMBER: _ClassVar[int]
+    run: HeadToHeadRun
+    def __init__(self, run: _Optional[_Union[HeadToHeadRun, _Mapping]] = ...) -> None: ...
+
 class GetWorkspacePerformanceRequest(_message.Message):
     __slots__ = ("time_zone",)
     TIME_ZONE_FIELD_NUMBER: _ClassVar[int]
